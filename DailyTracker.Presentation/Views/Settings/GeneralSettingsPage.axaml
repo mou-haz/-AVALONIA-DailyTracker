@@ -1,0 +1,65 @@
+<UserControl
+    x:Class="DailyTracker.Views.GeneralSettingsPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:appServices="using:DailyTracker.Application.Services"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:vm="using:DailyTracker.Application.ViewModels"
+    x:DataType="vm:GeneralSettingsViewModel"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <Grid>
+            <StackPanel
+                MaxWidth="1000"
+                HorizontalAlignment="Stretch"
+                Spacing="{StaticResource SettingsCardSpacing}">
+
+                <!--<StackPanel.ChildrenTransitions>
+                    <EntranceThemeTransition FromVerticalOffset="50" />
+                    <RepositionThemeTransition IsStaggeringEnabled="False" />
+                </StackPanel.ChildrenTransitions>-->
+
+                <TextBlock Text="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[GeneralSettingsOptionsHeader], Mode=OneWay}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+                <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[LocalizationSettingsHeader], Mode=OneWay}">
+                    <myControls:SettingsCard.HeaderIcon>
+                        <fluControls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xF2B7;" />
+                    </myControls:SettingsCard.HeaderIcon>
+                    <ComboBox
+                        DisplayMemberBinding="{Binding (appServices:Localities).Name}"
+                        ItemsSource="{Binding Source=appServices:Localities.List}"
+                        SelectedItem="{Binding Locality, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[NotificationRefreshFrequencyCard], Mode=OneWay}">
+                    <fluControls:NumberBox Minimum="1" Value="{Binding NotificationRefreshMins, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RecentCountCard], Mode=OneWay}">
+                    <fluControls:NumberBox Minimum="1" Value="{Binding RecentCount, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+            </StackPanel>
+
+            <!-- <controls:Loading
+                x:Name="LoadingLayer"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Content="{Binding LoadingItem, Mode=OneWay}"
+                ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+                IsLoading="{Binding IsBusy, Mode=OneWay}">
+                <controls:Loading.Background>
+                    <brushes:AcrylicBrush
+                        BlurAmount="8"
+                        TintColor="Black"
+                        TintOpacity="0.4" />
+                </controls:Loading.Background>
+            </controls:Loading>-->
+        </Grid>
+    </ScrollViewer>
+</UserControl>

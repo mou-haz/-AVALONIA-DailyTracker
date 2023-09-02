@@ -1,0 +1,50 @@
+﻿<UserControl
+    x:Class="DailyTracker.Views.WelcomeView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:vm="using:DailyTracker.Application.ViewModels"
+    VerticalAlignment="Stretch"
+    x:DataType="vm:WelcomeViewModel"
+    mc:Ignorable="d">
+
+    <DockPanel
+        Margin="0,48,0,0"
+        VerticalAlignment="Stretch"
+        LastChildFill="True">
+
+        <Button
+            Margin="0,10,0,0"
+            HorizontalAlignment="Stretch"
+            Background="ForestGreen"
+            Command="{Binding InitializeAppCommand, Mode=OneWay}"
+            Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[WelcomeInitiate], Mode=OneWay}"
+            DockPanel.Dock="Bottom"
+            FontFamily="Cairo"
+            FontSize="18"
+            IsVisible="{Binding IsFinalPage, Mode=OneWay}" />
+
+        <Button
+            Margin="0,10,0,0"
+            HorizontalAlignment="Stretch"
+            Background="Gray"
+            Command="{Binding GoToNextPageCommand, Mode=OneWay}"
+            Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Next], Mode=OneWay}"
+            DockPanel.Dock="Bottom"
+            FontFamily="Cairo"
+            FontSize="18"
+            IsVisible="{Binding !IsFinalPage, Mode=OneWay}" />
+
+        <fluControls:Frame
+            x:Name="rootFrame"
+            VerticalAlignment="Stretch"
+            VerticalContentAlignment="Stretch"
+            DockPanel.Dock="Top" />
+
+    </DockPanel>
+
+</UserControl>

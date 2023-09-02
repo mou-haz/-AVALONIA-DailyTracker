@@ -1,0 +1,50 @@
+﻿<UserControl
+    x:Class="DailyTracker.Views.SettingsPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:vm="using:DailyTracker.Application.ViewModels"
+    x:DataType="vm:SettingsViewModel"
+    mc:Ignorable="d">
+
+    <fluControls:NavigationView
+        IsBackButtonVisible="False"
+        IsPaneOpen="True"
+        IsPaneToggleButtonVisible="False"
+        IsSettingsVisible="False"
+        MenuItemTemplateSelector="{StaticResource NavigationItemTemplateSelector}"
+        MenuItemsSource="{Binding NavigationItems, Mode=OneWay}"
+        SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+
+        <fluControls:NavigationView.PaneHeader>
+            <Image
+                Width="320"
+                Height="150"
+                HorizontalAlignment="Right"
+                Source="Assets/AppLogo.png"
+                Stretch="Fill" />
+        </fluControls:NavigationView.PaneHeader>
+
+        <fluControls:NavigationView.PaneFooter>
+            <StackPanel Orientation="Vertical">
+                <TextBlock
+                    Text="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[AppName], Mode=OneWay}"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    HorizontalAlignment="Stretch"
+                    TextAlignment="Center"
+                    TextWrapping="WrapWithOverflow">
+                    "https://github.com/mouhamedhazem149/WINUI3.DailyCompanion">https://github.com/mouhamedhazem149/WINUI3.DailyCompanion
+                </TextBlock>
+            </StackPanel>
+        </fluControls:NavigationView.PaneFooter>
+
+        <fluControls:Frame x:Name="rootFrame" />
+
+    </fluControls:NavigationView>
+</UserControl>

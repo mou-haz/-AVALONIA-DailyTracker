@@ -1,0 +1,42 @@
+﻿global using System;
+global using System.Collections.Generic;
+global using System.Threading;
+global using System.Threading.Tasks;
+global using System.IO;
+global using System.Text;
+global using System.Linq;
+global using System.ComponentModel;
+global using System.ComponentModel.DataAnnotations;
+global using System.Collections.ObjectModel;
+global using System.Linq.Expressions;
+global using System.Reflection;
+global using System.Diagnostics;
+
+global using DailyTracker.Application.Services.Navigation;
+global using DailyTracker.Base.Application.Services.Activation.Handlers;
+global using DailyTracker.Base.Domain;
+global using DailyTracker.Base.Application;
+global using DailyTracker.Application.Helpers;
+global using DailyTracker.Base.Application.ViewModels;
+global using DailyTracker.Base.Application.Messages;
+global using DailyTracker.Base.Domain.Entities;
+global using DailyTracker.Application.Properties;
+global using DailyTracker.Base.Application.CQRS.Commands;
+global using DailyTracker.Domain.Repository;
+global using DailyTracker.Base.Domain.Repository;
+global using DailyTracker.Base.Application.CQRS.Queries;
+global using DailyTracker.Domain;
+global using DailyTracker.Domain.Repositories;
+global using DailyTracker.Base.Application.CQRS.Requests;
+global using DailyTracker.Base.Application.Models;
+global using DailyTracker.Base.Domain.Enums;
+global using DailyTracker.Base.Application.Services;
+global using DailyTracker.Application.DomainOperations;
+global using DailyTracker.Application.Models;
+
+global using CommunityToolkit.Diagnostics;
+global using CommunityToolkit.Mvvm.ComponentModel;
+global using CommunityToolkit.Mvvm.Messaging;
+global using CommunityToolkit.Mvvm.Input;
+
+global using MediatR;

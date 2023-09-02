@@ -1,0 +1,116 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:application="using:DailyTracker.Base.Application"
+    xmlns:controls="using:FluentAvalonia.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:styles="using:DailyTracker.Styles"
+    mc:Ignorable="d">
+
+    <ControlTheme
+        x:Key="AttentionDotInfoBadgeStyle"
+        BasedOn="{StaticResource {x:Type controls:InfoBadge}}"
+        TargetType="controls:InfoBadge">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorAttentionBrush}" />
+    </ControlTheme>
+    <ControlTheme
+        x:Key="AttentionValueInfoBadgeStyle"
+        BasedOn="{StaticResource AttentionDotInfoBadgeStyle}"
+        TargetType="controls:InfoBadge" />
+    <ControlTheme
+        x:Key="AttentionIconInfoBadgeStyle"
+        BasedOn="{StaticResource AttentionDotInfoBadgeStyle}"
+        TargetType="controls:InfoBadge">
+        <Setter Property="Padding" Value="0,4,0,2" />
+        <Setter Property="IconSource">
+            <Setter.Value>
+                <controls:FontIconSource Glyph="&#xEA38;" />
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+    <ControlTheme
+        x:Key="InformationalDotInfoBadgeStyle"
+        BasedOn="{StaticResource {x:Type controls:InfoBadge}}"
+        TargetType="controls:InfoBadge">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorSolidNeutralBrush}" />
+    </ControlTheme>
+    <ControlTheme
+        x:Key="InformationalValueInfoBadgeStyle"
+        BasedOn="{StaticResource InformationalDotInfoBadgeStyle}"
+        TargetType="controls:InfoBadge" />
+    <ControlTheme
+        x:Key="InformationalIconInfoBadgeStyle"
+        BasedOn="{StaticResource InformationalDotInfoBadgeStyle}"
+        TargetType="controls:InfoBadge">
+        <Setter Property="Padding" Value="0,4,0,2" />
+        <Setter Property="IconSource">
+            <Setter.Value>
+                <controls:FontIconSource Glyph="&#xF13F;" />
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+    <ControlTheme
+        x:Key="SuccessDotInfoBadgeStyle"
+        BasedOn="{StaticResource {x:Type controls:InfoBadge}}"
+        TargetType="controls:InfoBadge">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+    </ControlTheme>
+    <ControlTheme
+        x:Key="SuccessValueInfoBadgeStyle"
+        BasedOn="{StaticResource SuccessDotInfoBadgeStyle}"
+        TargetType="controls:InfoBadge" />
+    <ControlTheme
+        x:Key="SuccessIconInfoBadgeStyle"
+        BasedOn="{StaticResource SuccessDotInfoBadgeStyle}"
+        TargetType="controls:InfoBadge">
+        <Setter Property="IconSource">
+            <Setter.Value>
+                <controls:SymbolIconSource Symbol="Accept" />
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+    <ControlTheme
+        x:Key="CautionDotInfoBadgeStyle"
+        BasedOn="{StaticResource {x:Type controls:InfoBadge}}"
+        TargetType="controls:InfoBadge">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}" />
+    </ControlTheme>
+    <ControlTheme
+        x:Key="CautionValueInfoBadgeStyle"
+        BasedOn="{StaticResource CautionDotInfoBadgeStyle}"
+        TargetType="controls:InfoBadge" />
+    <ControlTheme
+        x:Key="CautionIconInfoBadgeStyle"
+        BasedOn="{StaticResource CautionDotInfoBadgeStyle}"
+        TargetType="controls:InfoBadge">
+        <Setter Property="IconSource">
+            <Setter.Value>
+                <controls:SymbolIconSource Symbol="Important" />
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+    <ControlTheme
+        x:Key="CriticalDotInfoBadgeStyle"
+        BasedOn="{StaticResource {x:Type controls:InfoBadge}}"
+        TargetType="controls:InfoBadge">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </ControlTheme>
+    <ControlTheme
+        x:Key="CriticalValueInfoBadgeStyle"
+        BasedOn="{StaticResource CriticalDotInfoBadgeStyle}"
+        TargetType="controls:InfoBadge" />
+    <ControlTheme
+        x:Key="CriticalIconInfoBadgeStyle"
+        BasedOn="{StaticResource CriticalDotInfoBadgeStyle}"
+        TargetType="controls:InfoBadge">
+        <Setter Property="IconSource">
+            <Setter.Value>
+                <controls:SymbolIconSource Symbol="Cancel" />
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

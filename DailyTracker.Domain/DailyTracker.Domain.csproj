@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <RootNamespace>DailyTracker.Domain</RootNamespace>
+    <Platforms>x86;x64;arm64;AnyCPU</Platforms>
+  </PropertyGroup>
+	
+  <ItemGroup>
+		<PackageReference Include="CommunityToolkit.Common" Version="$(CTKVersion)" />
+		<PackageReference Include="CommunityToolkit.Diagnostics" Version="$(CTKVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <ProjectReference Include="..\BaseBlock.Domain\BuildBase.Domain.csproj" />
+  </ItemGroup>
+	
+</Project>

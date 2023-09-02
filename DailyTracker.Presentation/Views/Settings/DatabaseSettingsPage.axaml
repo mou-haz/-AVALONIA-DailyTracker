@@ -1,0 +1,163 @@
+<UserControl
+    x:Class="DailyTracker.Views.DatabaseSettingsPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:enum="using:DailyTracker.Base.Domain.Enums"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:vm="using:DailyTracker.Application.ViewModels"
+    x:DataType="vm:DatabaseSettingsViewModel"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <Grid>
+            <StackPanel
+                MaxWidth="1000"
+                HorizontalAlignment="Stretch"
+                Spacing="{StaticResource SettingsCardSpacing}">
+
+                <!--<StackPanel.ChildrenTransitions>
+                    <EntranceThemeTransition FromVerticalOffset="50" />
+                    <RepositionThemeTransition IsStaggeringEnabled="False" />
+                </StackPanel.ChildrenTransitions>-->
+
+                <TextBlock Text="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[DatabaseSettingsOptionsHeader], Mode=OneWay}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+                <myControls:SettingsExpander Description="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[BackupSettingsSection], Mode=OneWay}" Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[BackupSettingsSectionHeader], Mode=OneWay}">
+                    <myControls:SettingsExpander.HeaderIcon>
+                        <fluControls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE777;" />
+                    </myControls:SettingsExpander.HeaderIcon>
+
+                    <myControls:SettingsExpander.Content>
+                        <ToggleSwitch
+                            IsChecked="{Binding RegularBackup, Mode=TwoWay}"
+                            OffContent="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RegularBackupOff], Mode=OneWay}"
+                            OnContent="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RegularBackupOn], Mode=OneWay}" />
+                    </myControls:SettingsExpander.Content>
+
+                    <myControls:SettingsExpander.Items>
+
+                        <myControls:SettingsCard Description="{Binding BackupPath, Mode=OneWay}" Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[CurrentBackupLocationSettingsHeader], Mode=OneWay}">
+                            <myControls:SettingsCard.HeaderIcon>
+                                <fluControls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE1F6;" />
+                            </myControls:SettingsCard.HeaderIcon>
+                            <Button Command="{Binding SelectBackupPathCommand, Mode=OneWay}" Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[SelectBackupPath], Mode=OneWay}" />
+                        </myControls:SettingsCard>
+
+                        <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[BackupFrequencySettings], Mode=OneWay}">
+                            <myControls:SettingsCard.HeaderIcon>
+                                <fluControls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE916;" />
+                            </myControls:SettingsCard.HeaderIcon>
+                            <fluControls:NumberBox Minimum="1" Value="{Binding BackupInterval, Mode=TwoWay}" />
+                        </myControls:SettingsCard>
+
+                    </myControls:SettingsExpander.Items>
+                </myControls:SettingsExpander>
+
+                <fluControls:SettingsExpander
+                    Description="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RestoreAndSyncDescription], Mode=OneWay}"
+                    Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RestoreAndSyncHeader], Mode=OneWay}"
+                    IsVisible="{Binding CanExecuteDbCommands}">
+                    <fluControls:SettingsExpander.IconSource>
+                        <fluControls:FontIconSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE895;" />
+                    </fluControls:SettingsExpander.IconSource>
+
+                    <fluControls:SettingsExpander.Items>
+
+                        <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[BackupCommandSettingsCard], Mode=OneWay}">
+                            <Button Command="{Binding BackupCommand, Mode=OneWay}" Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Backup], Mode=OneWay}" />
+                        </myControls:SettingsCard>
+
+                        <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RestoreCommandSettingsCard], Mode=OneWay}">
+                            <Button Command="{Binding RestoreCommand, Mode=OneWay}" Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Restore], Mode=OneWay}" />
+                        </myControls:SettingsCard>
+
+                        <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[SyncCommandSettingsCard], Mode=OneWay}">
+                            <Button Command="{Binding SyncCommand, Mode=OneWay}" Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Sync], Mode=OneWay}" />
+                        </myControls:SettingsCard>
+
+                    </fluControls:SettingsExpander.Items>
+
+                </fluControls:SettingsExpander>
+
+                <fluControls:SettingsExpander Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[DatabaseSettingsOptionsHeader], Mode=OneWay}">
+                    <fluControls:SettingsExpander.IconSource>
+                        <fluControls:FontIconSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE965;" />
+                    </fluControls:SettingsExpander.IconSource>
+
+                    <fluControls:SettingsExpander.Footer>
+                        <DockPanel Margin="0,10">
+                            <Button
+                                Background="Firebrick"
+                                Command="{Binding ResetLocalDataCommand}"
+                                Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[ResetLocalDatabase], Mode=OneWay}"
+                                DockPanel.Dock="Left"
+                                IsVisible="{Binding IsLocalProvider, Mode=OneWay}" />
+                            <Button
+                                HorizontalAlignment="Right"
+                                Command="{Binding SaveDBChangesCommand}"
+                                Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[SaveDbSettings], Mode=OneWay}"
+                                DockPanel.Dock="Right" />
+                        </DockPanel>
+                    </fluControls:SettingsExpander.Footer>
+
+                    <fluControls:SettingsExpander.Items>
+
+                        <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[DbProviderTypeSettingsCard], Mode=OneWay}">
+                            <ComboBox ItemsSource="{local:EnumMarkup enum:DataProviderType}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
+                        </myControls:SettingsCard>
+
+                        <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[DbConnectionStringSettingsHeader], Mode=OneWay}" IsVisible="{Binding !IsLocalProvider, Mode=OneWay}">
+                            <DockPanel LastChildFill="True" ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                <Button
+                                    Margin="16,7"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding ValidateSqlConnectionCommand}"
+                                    Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[ValidateConnection], Mode=OneWay}"
+                                    DockPanel.Dock="Bottom" />
+
+                                <fluControls:InfoBadge
+                                    DockPanel.Dock="Right"
+                                    IsVisible="{Binding !IsValidSqlConnection, Mode=OneWay}"
+                                    Theme="{StaticResource CriticalIconInfoBadgeStyle}" />
+                                <fluControls:InfoBadge
+                                    DockPanel.Dock="Right"
+                                    IsVisible="{Binding IsValidSqlConnection, Mode=OneWay}"
+                                    Theme="{StaticResource SuccessIconInfoBadgeStyle}" />
+
+                                <TextBox
+                                    MaxWidth="600"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    Text="{Binding SqlConnectionString, Mode=TwoWay}"
+                                    TextWrapping="Wrap" />
+                            </DockPanel>
+                        </myControls:SettingsCard>
+
+                    </fluControls:SettingsExpander.Items>
+
+                </fluControls:SettingsExpander>
+
+            </StackPanel>
+
+            <!--<Loading
+                x:Name="LoadingLayer"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Content="{Binding LoadingItem, Mode=OneWay}"
+                ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+                IsLoading="{Binding IsBusy, Mode=OneWay}">
+                <Loading.Background>
+                    <brushes:AcrylicBrush
+                        BlurAmount="8"
+                        TintColor="Black"
+                        TintOpacity="0.4" />
+                </Loading.Background>
+            </Loading>-->
+        </Grid>
+    </ScrollViewer>
+
+</UserControl>

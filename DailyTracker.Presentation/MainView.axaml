@@ -1,0 +1,65 @@
+<UserControl
+    x:Class="DailyTracker.Views.MainView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:labs="using:Avalonia.Labs.Controls"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    mc:Ignorable="d">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <myControls:TitleBar
+            x:Name="titleBar"
+            VerticalAlignment="Top"
+            AppTitleText="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[AppName], Mode=OneWay}" />
+
+        <StackPanel Grid.Row="2" Orientation="Vertical">
+
+            <fluControls:Frame x:Name="mainFrame">
+                <fluControls:Frame.Content>
+                    <Grid>
+
+                        <Image
+                            x:Name="backImage"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Opacity="0.9"
+                            Source="Assets/logo3.png"
+                            Stretch="Uniform" />
+
+                        <!--<controls:Loading
+					FontFamily="El Messiri"
+					FontSize="20"
+					IsLoading="True">
+
+					<controls:Loading.Content>
+						<StackPanel Padding="12" Orientation="Vertical">
+							<TextBlock
+								VerticalAlignment="Center"
+								Foreground="White"
+								Text="جاري بدء البرنامج" />
+							<ProgressRing Foreground="#FF0078D7" IsIndeterminate="True" />
+						</StackPanel>
+					</controls:Loading.Content>
+
+					<controls:Loading.Background>
+						<brushes:AcrylicBrush
+							BlurAmount="8"
+							TintColor="Transparent"
+							TintOpacity="0.4" />
+					</controls:Loading.Background>
+				</controls:Loading>-->
+                    </Grid>
+                </fluControls:Frame.Content>
+            </fluControls:Frame>
+        </StackPanel>
+    </Grid>
+</UserControl>

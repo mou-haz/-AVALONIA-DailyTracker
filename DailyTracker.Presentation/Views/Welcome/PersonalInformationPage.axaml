@@ -1,0 +1,64 @@
+﻿<UserControl
+    x:Class="DailyTracker.Views.PersonalInformationPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:vm="using:DailyTracker.Application.ViewModels"
+    x:DataType="vm:PersonalInformationSettingsViewModel"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <Grid>
+            <StackPanel
+                MaxWidth="1000"
+                HorizontalAlignment="Stretch"
+                Spacing="{StaticResource SettingsCardSpacing}">
+
+                <myControls:ValidationControl ShowErrorsCommand="{Binding ShowErrorsCommand, Mode=OneWay}" ViewModel="{Binding Settings, Mode=OneWay}" />
+
+                <TextBlock Text="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[PersonalInformationSettingsHeader], Mode=OneWay}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+                <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Username], Mode=OneWay}">
+                    <TextBox Text="{Binding Settings.UserName, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Address], Mode=OneWay}">
+                    <TextBox Text="{Binding Settings.Address, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Phone], Mode=OneWay}">
+                    <TextBox Text="{Binding Settings.Phone, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Email], Mode=OneWay}">
+                    <TextBox Text="{Binding Settings.Email, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Webpage], Mode=OneWay}">
+                    <TextBox Text="{Binding Settings.Webpage, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <TextBlock Text="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[AppInformationSettingsHeader], Mode=OneWay}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+                <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Serial], Mode=OneWay}">
+                    <TextBox Text="{Binding Settings.SerialNumber, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <Button
+                    Margin="8,10,8,0"
+                    HorizontalAlignment="Stretch"
+                    Background="ForestGreen"
+                    Command="{Binding SavePersonalInformationCommand}"
+                    Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Save], Mode=OneWay}"
+                    FontFamily="Cairo"
+                    FontSize="14" />
+
+            </StackPanel>
+
+        </Grid>
+    </ScrollViewer>
+</UserControl>

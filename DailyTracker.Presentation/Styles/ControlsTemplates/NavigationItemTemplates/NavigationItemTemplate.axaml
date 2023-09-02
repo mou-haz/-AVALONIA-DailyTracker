@@ -1,0 +1,38 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:application="using:DailyTracker.Base.Application"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:styles="using:DailyTracker.Styles"
+    mc:Ignorable="d">
+
+    <styles:NavigationItemTemplateSelector
+        x:Key="NavigationItemTemplateSelector"
+        NavigationItemSeparatorTemplate="{StaticResource NavigationItemSeparatorTemplate}"
+        NavigationItemTemplate="{StaticResource NavigationItemTemplate}" />
+
+    <DataTemplate x:Key="NavigationItemSeparatorTemplate">
+        <fluControls:NavigationViewItemSeparator />
+    </DataTemplate>
+
+    <DataTemplate x:Key="NavigationItemTemplate" x:DataType="application:NavigationItem">
+        <fluControls:NavigationViewItem
+            Content="{Binding Label, Mode=OneWay}"
+            IconSource="{Binding IconSource, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}"
+            MenuItemsSource="{Binding NavigationItems, Mode=OneWay}">
+
+            <fluControls:NavigationViewItem.InfoBadge>
+                <fluControls:InfoBadge
+                    IsVisible="{Binding HasBadge, Mode=OneWay}"
+                    Theme="{DynamicResource CriticalValueInfoBadgeStyle}"
+                    Value="{Binding Badge, Mode=OneWay}" />
+            </fluControls:NavigationViewItem.InfoBadge>
+        </fluControls:NavigationViewItem>
+
+    </DataTemplate>
+
+</ResourceDictionary>

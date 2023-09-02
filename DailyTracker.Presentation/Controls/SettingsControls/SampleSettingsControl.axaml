@@ -1,0 +1,71 @@
+<UserControl
+    x:Class="DailyTracker.Controls.SampleSettingsControl"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+
+    <StackPanel>
+        <myControls:SettingsCard Description="someDescription" Header="someHeader">
+            <TextBlock Text="Some Content Befor Style" />
+        </myControls:SettingsCard>
+
+        <myControls:SettingsCard
+            ContentAlignment="Left"
+            Description="someDescription"
+            Header="someHeader">
+            <TextBlock Text="Some Content Befor Style" />
+        </myControls:SettingsCard>
+
+        <myControls:SettingsCard
+            ContentAlignment="Vertical"
+            Description="someDescription"
+            Header="someHeader">
+            <TextBlock Text="Some Content Befor Style" />
+        </myControls:SettingsCard>
+
+        <myControls:SettingsCard Description="someDescription" Header="someHeader">
+            <ToggleSwitch />
+        </myControls:SettingsCard>
+
+        <myControls:SettingsExpander>
+            <myControls:SettingsExpander.Header>
+                <fluControls:SymbolIcon Symbol="Go" />
+            </myControls:SettingsExpander.Header>
+
+            <myControls:SettingsExpander.Content>
+                <ToggleSwitch />
+            </myControls:SettingsExpander.Content>
+
+            <myControls:SettingsCard
+                Description="someDescription"
+                Header="someHeader"
+                IsClickEnabled="false">
+                <ToggleSwitch />
+            </myControls:SettingsCard>
+
+            <myControls:SettingsCard IsClickEnabled="true">
+                <myControls:SettingsCard.Header>
+                    <fluControls:SymbolIcon Symbol="Alert" />
+                </myControls:SettingsCard.Header>
+                <fluControls:NumberBox Minimum="1" />
+            </myControls:SettingsCard>
+
+        </myControls:SettingsExpander>
+
+        <myControls:SettingsExpander>
+            <myControls:SettingsCard
+                Description="someDescription"
+                Header="someHeader"
+                IsClickEnabled="true">
+                <ToggleSwitch />
+            </myControls:SettingsCard>
+        </myControls:SettingsExpander>
+    </StackPanel>
+
+</UserControl>

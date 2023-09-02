@@ -1,0 +1,446 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddOperation" xml:space="preserve">
+    <value>إضافة بيانات</value>
+  </data>
+  <data name="addTodo" xml:space="preserve">
+    <value>إضافة مهمة</value>
+  </data>
+  <data name="AppStarting" xml:space="preserve">
+    <value>جاري بدء البرنامج</value>
+  </data>
+  <data name="AuxillaryPanelLoad" xml:space="preserve">
+    <value>تحميل القائمة المساعدة</value>
+  </data>
+  <data name="AvgFinancesLabel" xml:space="preserve">
+    <value>متوسط قيمة العمليات المالية</value>
+  </data>
+  <data name="AvgNotesLabel" xml:space="preserve">
+    <value>متوسط طول الملاحظات</value>
+  </data>
+  <data name="AvgTodosLabel" xml:space="preserve">
+    <value>متوسط مدة المهام</value>
+  </data>
+  <data name="BackupOperation" xml:space="preserve">
+    <value>النسخ الاحتياطي لقاعدة البيانات</value>
+  </data>
+  <data name="CancelledByUser" xml:space="preserve">
+    <value>تم الإلغاء بواسطة المستخدم</value>
+  </data>
+  <data name="Checkpoints" xml:space="preserve">
+    <value>النقاط الفاصلة</value>
+  </data>
+  <data name="ConfirmDeleteMsg" xml:space="preserve">
+    <value>سيتم حذف جميع العناصر المختارة ! تأكيد ؟</value>
+  </data>
+  <data name="ConfirmDeleteTitle" xml:space="preserve">
+    <value>تأكيد الحذف</value>
+  </data>
+  <data name="ConfirmMarkNotificationDoneMsg" xml:space="preserve">
+    <value>سيتم تحديث تاريخ الانهاء للإشعارات المحددة 
+{0}
+ ؟! هل أنت متأكد</value>
+  </data>
+  <data name="ConfirmNegResponse" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="ConfirmPosResponse" xml:space="preserve">
+    <value>تأكيد</value>
+  </data>
+  <data name="DashboardLoadingFinances" xml:space="preserve">
+    <value>جاري تحميل بيانات العمليات المالية</value>
+  </data>
+  <data name="DashboardLoadingNotes" xml:space="preserve">
+    <value>جاري تحميل بيانات الملاحظات</value>
+  </data>
+  <data name="DashboardLoadingTodos" xml:space="preserve">
+    <value>جاري تحميل بيانات المهام</value>
+  </data>
+  <data name="decreaseChar" xml:space="preserve">
+    <value>ᐁ</value>
+  </data>
+  <data name="DecryptNotesOperation" xml:space="preserve">
+    <value>فك تشفير الملاحظات</value>
+  </data>
+  <data name="DecryptNotesOperationSuccess" xml:space="preserve">
+    <value>تم فك تشفير الملاحظات بنجاح</value>
+  </data>
+  <data name="DeletedMsg" xml:space="preserve">
+    <value>تم الحذف</value>
+  </data>
+  <data name="DeleteError" xml:space="preserve">
+    <value>خطأ أثناء حذف</value>
+  </data>
+  <data name="DeleteOperation" xml:space="preserve">
+    <value>حذف البيانات</value>
+  </data>
+  <data name="DeleteSuccess" xml:space="preserve">
+    <value>نجاح الحذف</value>
+  </data>
+  <data name="DeleteSuccessMsg" xml:space="preserve">
+    <value>تم حذفها بنجاح</value>
+  </data>
+  <data name="DeletingMsg" xml:space="preserve">
+    <value>يتم الحذف</value>
+  </data>
+  <data name="DoneCompleted" xml:space="preserve">
+    <value>منتهي مكتمل</value>
+  </data>
+  <data name="DoneNotCompleted" xml:space="preserve">
+    <value>غير منتهي مكتمل</value>
+  </data>
+  <data name="EditOperation" xml:space="preserve">
+    <value>تعديل البيانات</value>
+  </data>
+  <data name="EditSuccess" xml:space="preserve">
+    <value>تم التعديل بنجاح</value>
+  </data>
+  <data name="EncryptNotesOperation" xml:space="preserve">
+    <value>تشفير الملاحظات</value>
+  </data>
+  <data name="EncryptNotesOperationSuccess" xml:space="preserve">
+    <value>تم تشفير الملاحظات بنجاح</value>
+  </data>
+  <data name="EncryptSelectPasswordInvalidKeyMessage" xml:space="preserve">
+    <value>المفتاح غير صالح. هل تريد المحاولة مرة أخرى؟</value>
+  </data>
+  <data name="EncryptSelectPasswordMessage" xml:space="preserve">
+    <value>أدخل كلمة المرور لتشفير الملحوظات من 32-20 رقم (لا تستخدم مسافات) 'الأحرف العربية تحسب برقمين'", "",</value>
+  </data>
+  <data name="ExternalEditMsg" xml:space="preserve">
+    <value>خطر :: تم تعديل هذه المهمة بشكل خارجي</value>
+  </data>
+  <data name="ExtractingShortcut" xml:space="preserve">
+    <value>استخراج الاختصارات من المسار</value>
+  </data>
+  <data name="FailedLoadAuxillaryPreviousNode" xml:space="preserve">
+    <value>فشل تحميل العناصر السابقة</value>
+  </data>
+  <data name="FailedLoadAuxillaryRecentNode" xml:space="preserve">
+    <value>فشل تحميل ما تم إضافته مؤخرا</value>
+  </data>
+  <data name="FailedLoadAuxillaryRequiredNode" xml:space="preserve">
+    <value>فشل تحميل العناصر المطلوبة</value>
+  </data>
+  <data name="FailedLoadAuxillarySimilarNode" xml:space="preserve">
+    <value>فشل تحميل العناصر المماثلة</value>
+  </data>
+  <data name="Finances" xml:space="preserve">
+    <value>العمليات المالية</value>
+  </data>
+  <data name="FirstTimeUse" xml:space="preserve">
+    <value>بدء اول مرة</value>
+  </data>
+  <data name="HiddenFolderAddQuery" xml:space="preserve">
+    <value>هل تريد اضافة المجلدات المخفية ؟</value>
+  </data>
+  <data name="increaseChar" xml:space="preserve">
+    <value>ᐃ</value>
+  </data>
+  <data name="ItemSelect" xml:space="preserve">
+    <value>اختيار عنصر</value>
+  </data>
+  <data name="Loaded" xml:space="preserve">
+    <value>تم التحميل</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>جاري التحميل</value>
+  </data>
+  <data name="LoggingIn" xml:space="preserve">
+    <value>جاري تسجيل الدخول</value>
+  </data>
+  <data name="LogInError" xml:space="preserve">
+    <value>خطأ في تسجيل الدخول</value>
+  </data>
+  <data name="LoginPasswordErrorMsg" xml:space="preserve">
+    <value>برجاء إدخال كلمة مرور صالحة.</value>
+  </data>
+  <data name="Logs" xml:space="preserve">
+    <value>السجلات</value>
+  </data>
+  <data name="MonthLabel" xml:space="preserve">
+    <value>هذا الشهر</value>
+  </data>
+  <data name="Navigating" xml:space="preserve">
+    <value>جاري الانتقال لصفحة</value>
+  </data>
+  <data name="NavigatingBackLoading" xml:space="preserve">
+    <value>جاري تحميل الصفحة السابقة</value>
+  </data>
+  <data name="newString" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="NotDoneCompleted" xml:space="preserve">
+    <value>منتهي غير مكتمل</value>
+  </data>
+  <data name="NotDoneNotCompleted" xml:space="preserve">
+    <value>غير منتهي غير مكتمل</value>
+  </data>
+  <data name="NotePoints" xml:space="preserve">
+    <value>نقاط الملاحظات</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>الملاحظات</value>
+  </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+  <data name="NotificationTitle" xml:space="preserve">
+    <value>إخطار</value>
+  </data>
+  <data name="OperationFailed" xml:space="preserve">
+    <value>فشلت العملية</value>
+  </data>
+  <data name="OperationSuccess" xml:space="preserve">
+    <value>تمت العملية بنجاح</value>
+  </data>
+  <data name="PathAdded" xml:space="preserve">
+    <value>تم إضافة المسار</value>
+  </data>
+  <data name="PathAddNotCompleted" xml:space="preserve">
+    <value>لم يتم اكتمال إضافة المسار</value>
+  </data>
+  <data name="PreviousNode" xml:space="preserve">
+    <value>الخيارات السابقة</value>
+  </data>
+  <data name="Processes" xml:space="preserve">
+    <value>العمليات</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>جاهز :)</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>تم إضافته مؤخرا</value>
+  </data>
+  <data name="Refreshed" xml:space="preserve">
+    <value>تم التنشيط</value>
+  </data>
+  <data name="Refreshing" xml:space="preserve">
+    <value>جاري التنشيط</value>
+  </data>
+  <data name="RequiredFinancesLabel" xml:space="preserve">
+    <value>العمليات المالية المطلوبة</value>
+  </data>
+  <data name="RequiredNode" xml:space="preserve">
+    <value>العناصر المطلوبة</value>
+  </data>
+  <data name="RequiredTodosLabel" xml:space="preserve">
+    <value>المهام المطلوبة</value>
+  </data>
+  <data name="RestoreOperation" xml:space="preserve">
+    <value>استعادة قاعدة البيانات من الملف</value>
+  </data>
+  <data name="SavedMsg" xml:space="preserve">
+    <value>تم حفظ</value>
+  </data>
+  <data name="SavedSuccess" xml:space="preserve">
+    <value>تم الحفظ بنجاح</value>
+  </data>
+  <data name="SavingMsg" xml:space="preserve">
+    <value>جاري حفظ</value>
+  </data>
+  <data name="Seconds" xml:space="preserve">
+    <value>ثوانٍ</value>
+  </data>
+  <data name="SelectString" xml:space="preserve">
+    <value>اختار</value>
+  </data>
+  <data name="SettingsTab" xml:space="preserve">
+    <value>إعدادات البرنامج</value>
+  </data>
+  <data name="Shortcuts" xml:space="preserve">
+    <value>الاختصارات</value>
+  </data>
+  <data name="ShortcutStart" xml:space="preserve">
+    <value>بدء الاختصار</value>
+  </data>
+  <data name="SimilarNode" xml:space="preserve">
+    <value>العناصر المماثلة</value>
+  </data>
+  <data name="stableChar" xml:space="preserve">
+    <value>ᐊ</value>
+  </data>
+  <data name="SyncOperation" xml:space="preserve">
+    <value>مزامنة قاعدة البيانات</value>
+  </data>
+  <data name="TabLoading" xml:space="preserve">
+    <value>جاري تحميل التبويب</value>
+  </data>
+  <data name="TabNew" xml:space="preserve">
+    <value>تبويب جديد</value>
+  </data>
+  <data name="TabString" xml:space="preserve">
+    <value>تبويب</value>
+  </data>
+  <data name="ToAddFolderLevelsQuery" xml:space="preserve">
+    <value>ادخل عدد مستويات المجلدات للإضافة</value>
+  </data>
+  <data name="Todos" xml:space="preserve">
+    <value>المهام</value>
+  </data>
+  <data name="TotalFinancesCountLabel" xml:space="preserve">
+    <value>إجمالي عدد العمليات المالية</value>
+  </data>
+  <data name="TotalFinancesExpandLabel" xml:space="preserve">
+    <value>إجمالي مصروفات العمليات المالية</value>
+  </data>
+  <data name="TotalFinancesIncomeLabel" xml:space="preserve">
+    <value>إجمالي دخل العمليات المالية</value>
+  </data>
+  <data name="TotalFinancesTransLabel" xml:space="preserve">
+    <value>إجمالي تحويلات العمليات المالية</value>
+  </data>
+  <data name="TotalNotesLabel" xml:space="preserve">
+    <value>إجمالي عدد الملاحظات</value>
+  </data>
+  <data name="TotalTodosDurationLabel" xml:space="preserve">
+    <value>إجمالي مدة المهام</value>
+  </data>
+  <data name="TotalTodosLabel" xml:space="preserve">
+    <value>إجمالي عدد المهام</value>
+  </data>
+  <data name="UpdateConfirm" xml:space="preserve">
+    <value>تأكيد تحديث البيانات</value>
+  </data>
+  <data name="UpdateError" xml:space="preserve">
+    <value>خطأ أثناء التحديث</value>
+  </data>
+  <data name="UpdateOperation" xml:space="preserve">
+    <value>تحديث البيانات</value>
+  </data>
+  <data name="Updating" xml:space="preserve">
+    <value>يتم تحديث</value>
+  </data>
+  <data name="UserCancelled" xml:space="preserve">
+    <value>تم الإلغاء بواسطة المستخدم</value>
+  </data>
+  <data name="ValidateInput" xml:space="preserve">
+    <value>التحقق من المدخلات</value>
+  </data>
+  <data name="Wallets" xml:space="preserve">
+    <value>المحافظ</value>
+  </data>
+  <data name="WelcomePreparing" xml:space="preserve">
+    <value>يتم تجهيز البرنامج .</value>
+  </data>
+  <data name="WelcomeWindow" xml:space="preserve">
+    <value>نافذة الترحيب</value>
+  </data>
+</root>
