@@ -32,7 +32,7 @@
                     </myControls:SettingsCard.HeaderIcon>
                     <ComboBox
                         DisplayMemberBinding="{Binding (appServices:Localities).Name}"
-                        ItemsSource="{Binding Source=appServices:Localities.List}"
+                        ItemsSource="{Binding Source={x:Static appServices:Localities.List}}"
                         SelectedItem="{Binding Locality, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 

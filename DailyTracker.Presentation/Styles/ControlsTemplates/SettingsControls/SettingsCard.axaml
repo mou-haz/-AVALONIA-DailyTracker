@@ -154,7 +154,7 @@
                                 <ir:AdaptiveClassSetter
                                     MinWidth="{DynamicResource SettingsCardWrapNoIconThreshold}"
                                     MaxWidth="{DynamicResource SettingsCardWrapThreshold}"
-                                    ClassName="ShouldWrap"
+                                    ClassName="shouldwrap"
                                     MaxWidthOperator="LessThan"
                                     MinWidthOperator="GreaterThanOrEqual" />
                             </ir:AdaptiveBehavior>
@@ -162,7 +162,7 @@
                                 <ir:AdaptiveClassSetter
                                     MinWidth="0"
                                     MaxWidth="{DynamicResource SettingsCardWrapNoIconThreshold}"
-                                    ClassName="ShouldIconCollapse"
+                                    ClassName="shouldiconcollapse"
                                     MaxWidthOperator="LessThan"
                                     MinWidthOperator="GreaterThanOrEqual" />
                             </ir:AdaptiveBehavior>
@@ -187,17 +187,22 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <ContentPresenter
-                                x:Name="PART_HeaderIconPresenter"
+                            <Viewbox
+                                x:Name="PART_HeaderIconPresenterHolder"
                                 Grid.RowSpan="1"
-                                MaxWidth="{DynamicResource SettingsCardIconMaxSize}"
-                                MaxHeight="{DynamicResource SettingsCardIconMaxSize}"
-                                Margin="{DynamicResource SettingsCardHeaderIconMargin}"
-                                Content="{TemplateBinding HeaderIcon}" />
+                                MaxWidth="{DynamicResource SettingsCardHeaderIconMaxSize}"
+                                MaxHeight="{DynamicResource SettingsCardHeaderIconMaxSize}"
+                                Margin="{DynamicResource SettingsCardHeaderIconMargin}">
+                                <ContentPresenter
+                                    x:Name="PART_HeaderIconPresenter"
+                                    AutomationProperties.AccessibilityView="Raw"
+                                    Content="{TemplateBinding HeaderIcon}" />
+                            </Viewbox>
 
                             <StackPanel
+                                x:Name="HeaderPanel"
                                 Grid.Column="1"
-                                Margin="0,0,12,0"
+                                Margin="0,0,24,0"
                                 VerticalAlignment="Center"
                                 Orientation="Vertical">
                                 <ContentPresenter
@@ -218,32 +223,29 @@
                             <ContentPresenter
                                 x:Name="PART_ContentPresenter"
                                 Grid.Column="2"
-                                MinWidth="{DynamicResource SettingsCardContentMinWidth}"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Center"
                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 Content="{TemplateBinding Content}" />
+                            <!--  MinWidth="{DynamicResource SettingsCardContentMinWidth}"  -->
 
-                            <ContentControl
-                                x:Name="PART_ActionIconPresenter"
+                            <Viewbox
+                                x:Name="PART_ActionIconPresenterHolder"
                                 Grid.RowSpan="2"
                                 Grid.Column="3"
-                                Width="{DynamicResource SettingsCardActionButtonWidth}"
-                                Height="{DynamicResource SettingsCardActionButtonHeight}"
-                                Margin="4,0,-8,0"
+                                MaxWidth="{DynamicResource SettingsCardActionIconMaxSize}"
+                                MaxHeight="{DynamicResource SettingsCardActionIconMaxSize}"
+                                Margin="{DynamicResource SettingsCardActionIconMargin}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
-                                HorizontalContentAlignment="Center"
-                                VerticalContentAlignment="Center"
-                                AutomationProperties.ControlTypeOverride="Button"
-                                AutomationProperties.Name="{TemplateBinding ActionIconToolTip}"
-                                Content="{TemplateBinding ActionIcon}"
-                                CornerRadius="{DynamicResource ControlCornerRadius}"
-                                FontFamily="{DynamicResource SymbolThemeFontFamily}"
-                                FontSize="11"
-                                IsTabStop="True"
-                                IsVisible="false"
-                                ToolTip.Tip="{TemplateBinding ActionIconToolTip}" />
+                                IsVisible="false">
+                                <ContentPresenter
+                                    x:Name="PART_ActionIconPresenter"
+                                    AutomationProperties.AccessibilityView="Raw"
+                                    Content="{TemplateBinding ActionIcon}"
+                                    FontFamily="{DynamicResource SymbolThemeFontFamily}"
+                                    ToolTip.Tip="{TemplateBinding ActionIconToolTip}" />
+                            </Viewbox>
                         </Grid>
                     </Border>
                 </ControlTemplate>
@@ -257,9 +259,10 @@
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
 
-        <Style Selector="^ /template/ ContentPresenter#PART_DescriptionPresenter > fluControls|HyperlinkButton">
+        <Style Selector="^ /template/ ContentPresenter#PART_DescriptionPresenter fluControls|HyperlinkButton">
             <Setter Property="FontSize" Value="{DynamicResource SettingsCardDescriptionFontSize}" />
             <Setter Property="Padding" Value="0,0,0,-1" />
+            <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <!--  END OF DOES NOT WORK  -->
 
@@ -287,29 +290,29 @@
         </Style>
 
         <!--  Pointerover Visual State  -->
-        <Style Selector="^:pointerover /template/ Border#PART_RootBorder">
+        <Style Selector="^:pointerover[IsClickEnabled=true] /template/ Border#PART_RootBorder">
             <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPointerOver}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPointerOver}" />
         </Style>
-        <Style Selector="^:pointerover /template/ ContentPresenter#PART_HeaderPresenter">
+        <Style Selector="^:pointerover[IsClickEnabled=true] /template/ ContentPresenter#PART_HeaderPresenter">
             <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundPointerOver}" />
         </Style>
-        <Style Selector="^:pointerover /template/ ContentPresenter#PART_HeaderIconPresenter">
+        <Style Selector="^:pointerover[IsClickEnabled=true] /template/ ContentPresenter#PART_HeaderIconPresenter">
             <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundPointerOver}" />
         </Style>
 
         <!--  Pressed Visual State  -->
-        <Style Selector="^:pressed /template/ Border#PART_RootBorder">
+        <Style Selector="^:pressed[IsClickEnabled=true] /template/ Border#PART_RootBorder">
             <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPressed}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPressed}" />
         </Style>
-        <Style Selector="^:pressed /template/ ContentPresenter#PART_HeaderPresenter">
+        <Style Selector="^:pressed[IsClickEnabled=true] /template/ ContentPresenter#PART_HeaderPresenter">
             <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundPressed}" />
         </Style>
-        <Style Selector="^:pressed /template/ ContentPresenter#PART_HeaderIconPresenter">
+        <Style Selector="^:pressed[IsClickEnabled=true] /template/ ContentPresenter#PART_HeaderIconPresenter">
             <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundPressed}" />
         </Style>
-        <Style Selector="^:pressed /template/ ContentPresenter#PART_DescriptionPresenter">
+        <Style Selector="^:pressed[IsClickEnabled=true] /template/ ContentPresenter#PART_DescriptionPresenter">
             <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundPressed}" />
         </Style>
 
@@ -324,13 +327,11 @@
             <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundDisabled}" />
         </Style>
         <Style Selector="^:disabled /template/ ContentPresenter#PART_DescriptionPresenter">
-            <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundDisabled}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource SettingsCardForegroundDisabled}" />
         </Style>
 
         <!--  Left ContentAlignment Visual State  -->
-        <Style Selector="^[ContentAlignment=Left] /template/ ContentPresenter#PART_ActionIconPresenter">
-            <Setter Property="(Grid.Row)" Value="0" />
-        </Style>
+        <!--  Header/Description/Icon collapsed, content is to the left. Great for e.g. Checkboxes  -->
         <Style Selector="^[ContentAlignment=Left] /template/ ContentPresenter#PART_HeaderIconPresenter">
             <Setter Property="IsVisible" Value="False" />
         </Style>
@@ -341,11 +342,13 @@
             <Setter Property="IsVisible" Value="False" />
         </Style>
         <Style Selector="^[ContentAlignment=Left] /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="(Grid.Column)" Value="0" />
+            <Setter Property="(Grid.Row)" Value="1" />
+            <Setter Property="(Grid.Column)" Value="1" />
             <Setter Property="HorizontalAlignment" Value="Left" />
         </Style>
 
         <!--  Vertical ContentAlignment Visual State  -->
+        <!--  Similiar to Left, but the HeaderIcon/Header/Description is visible  -->
         <Style Selector="^[ContentAlignment=Vertical] /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="(Grid.Row)" Value="1" />
             <Setter Property="(Grid.Column)" Value="1" />
@@ -354,32 +357,37 @@
             <Setter Property="Margin" Value="{DynamicResource SettingsCardVerticalHeaderContentSpacing}" />
         </Style>
 
-        <!--  ShouldWrap Visual State  -->
+        <!--  shouldwrap Visual State  -->
         <!--  Whenever the control width is less than SettingsCardWrapThreshold, the Content is below the Header/Description  -->
-        <Style Selector="^.ShouldWrap /template/ ContentPresenter#PART_ContentPresenter">
+        <Style Selector="^.shouldwrap /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="(Grid.Column)" Value="1" />
             <Setter Property="(Grid.Row)" Value="1" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="HorizontalContentAlignment" Value="Left" />
             <Setter Property="Margin" Value="{DynamicResource SettingsCardVerticalHeaderContentSpacing}" />
         </Style>
-        <Style Selector="^.ShouldWrap /template/ StackPanel#HeaderPanel">
+        <Style Selector="^.shouldwrap /template/ StackPanel#HeaderPanel">
             <Setter Property="Margin" Value="0" />
         </Style>
 
         <!--  For even smaller widths: the HeaderIcon is collapsed.  -->
-        <!--  ShouldIconCollapse Visual State  -->
-        <Style Selector="^.ShouldIconCollapse /template/ ContentPresenter#PART_ContentPresenter">
+        <!--  shouldiconcollapse Visual State  -->
+        <Style Selector="^.shouldiconcollapse /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="(Grid.Column)" Value="1" />
             <Setter Property="(Grid.Row)" Value="1" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="HorizontalContentAlignment" Value="Left" />
             <Setter Property="Margin" Value="{DynamicResource SettingsCardVerticalHeaderContentSpacing}" />
         </Style>
-        <Style Selector="^.ShouldIconCollapse /template/ StackPanel#HeaderPanel">
+        <Style Selector="^.shouldiconcollapse /template/ StackPanel#HeaderPanel">
             <Setter Property="Margin" Value="0" />
         </Style>
-        <Style Selector="^.ShouldIconCollapse /template/ ViewBox#PART_HeaderIconPresenterHolder">
+        <Style Selector="^.shouldiconcollapse /template/ ContentPresenter#PART_HeaderIconPresenter">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <!--  Collapsing the Content presenter whenever it's empty  -->
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter:empty">
             <Setter Property="IsVisible" Value="False" />
         </Style>
 
@@ -396,11 +404,12 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleSwitch">
                     <Border
+                        VerticalAlignment="Stretch"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}">
-                        <Grid VerticalAlignment="Center">
+                        <Grid VerticalAlignment="Stretch">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="*" />
@@ -422,24 +431,26 @@
                             <Grid
                                 Grid.Row="1"
                                 HorizontalAlignment="Right"
-                                VerticalAlignment="Top">
-                                <Grid.RowDefinitions>
+                                VerticalAlignment="Center">
+                                <!--  removed from original winui settingscard style?  -->
+                                <!--<Grid.RowDefinitions>
                                     <RowDefinition Height="{DynamicResource ToggleSwitchPreContentMargin}" />
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="{DynamicResource ToggleSwitchPostContentMargin}" />
-                                </Grid.RowDefinitions>
+                                </Grid.RowDefinitions>-->
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="12" MaxWidth="12" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
 
-                                <Border Background="{DynamicResource ToggleSwitchContainerBackground}" CornerRadius="{TemplateBinding CornerRadius}">
-                                    <Grid
-                                        x:Name="SwitchAreaGrid"
-                                        Grid.RowSpan="3"
-                                        Grid.ColumnSpan="3"
-                                        Margin="0,5" />
+                                <Border
+                                    Grid.RowSpan="3"
+                                    Grid.ColumnSpan="3"
+                                    Margin="0,5"
+                                    Background="{DynamicResource ToggleSwitchContainerBackground}"
+                                    CornerRadius="{TemplateBinding CornerRadius}">
+                                    <Grid x:Name="SwitchAreaGrid" />
                                 </Border>
 
                                 <ContentPresenter
@@ -447,6 +458,7 @@
                                     Grid.RowSpan="3"
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    AutomationProperties.AccessibilityView="Raw"
                                     Content="{TemplateBinding OffContent}"
                                     ContentTemplate="{TemplateBinding OffContentTemplate}"
                                     Foreground="{TemplateBinding Foreground}"
@@ -458,6 +470,7 @@
                                     Grid.RowSpan="3"
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    AutomationProperties.AccessibilityView="Raw"
                                     Content="{TemplateBinding OnContent}"
                                     ContentTemplate="{TemplateBinding OnContentTemplate}"
                                     Foreground="{TemplateBinding Foreground}"
@@ -535,9 +548,9 @@
                                             </TransformGroup>
                                         </Rectangle.RenderTransform>
                                     </Rectangle>
-                                    <!--<Grid.RenderTransform>
-                                    <TranslateTransform x:Name="KnobTranslateTransform" />
-                                </Grid.RenderTransform>-->
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform />
+                                    </Grid.RenderTransform>
                                 </Grid>
                                 <Thumb
                                     x:Name="SwitchThumb"
@@ -555,6 +568,8 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+
+        <!--  TODO: VisualStates  -->
 
     </ControlTheme>
 

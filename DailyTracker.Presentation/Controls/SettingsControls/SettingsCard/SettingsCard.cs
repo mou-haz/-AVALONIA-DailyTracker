@@ -4,6 +4,7 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Collections.Specialized;
+using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -14,7 +15,6 @@ namespace DailyTracker.Controls;
 /// This is the base control to create consistent settings experiences, inline with the Windows 11 design language.
 /// A SettingsCard can also be hosted within a SettingsExpander.
 /// </summary>
-[PseudoClasses(":pointerover", ":pressed", ":disabled")]
 [TemplatePart(Name = ActionIconPresenterHolder, Type = typeof(Viewbox))]
 [TemplatePart(Name = HeaderPresenter, Type = typeof(ContentPresenter))]
 [TemplatePart(Name = DescriptionPresenter, Type = typeof(ContentPresenter))]
@@ -48,6 +48,7 @@ public partial class SettingsCard : Button
     {
         base.OnApplyTemplate(e);
         //IsEnabledChanged -= OnIsEnabledChanged;
+        GetTemplateChild = e.NameScope.Find;
         OnActionIconChanged();
         OnHeaderChanged();
         OnHeaderIconChanged();
@@ -99,45 +100,54 @@ public partial class SettingsCard : Button
         {
             PseudoClasses.Set(":pressed", true);
         }
-        
+
         base.OnKeyDown(e);
     }
 
-    protected override void OnPointerEntered(PointerEventArgs e)
-    {
-        base.OnPointerEntered(e);
-        PseudoClasses.Set(":pointerover", true);
-    }
-    protected override void OnPointerExited(PointerEventArgs e)
-    {
-        base.OnPointerExited(e);
-        PseudoClasses.Set(":pointerover", false);
-    }
+    //protected override void OnPointerEntered(PointerEventArgs e)
+    //{
+    //    if (IsClickEnabled)
+    //    {
+    //        base.OnPointerEntered(e);
+    //        PseudoClasses.Set(":pointerover", true);
+    //    }
+    //}
+    //protected override void OnPointerExited(PointerEventArgs e)
+    //{
+    //    if (IsClickEnabled)
+    //    {
+    //        base.OnPointerExited(e);
+    //        PseudoClasses.Set(":pointerover", false);
+    //    }
+    //}
 
-    protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
-    {
-        base.OnPointerCaptureLost(e);
-        PseudoClasses.Set(":pointerover", false);
-    }
+    //protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+    //{
+    //    if (IsClickEnabled)
+    //    {
+    //        base.OnPointerCaptureLost(e);
+    //        PseudoClasses.Set(":pointerover", false);
+    //    }
+    //}
 
-    protected override void OnPointerPressed(PointerPressedEventArgs e)
-    {
-        //  e.Handled = true;
-        if (IsClickEnabled)
-        {
-            base.OnPointerPressed(e);
-            PseudoClasses.Set(":pressed", true);
-        }
-    }
+    //protected override void OnPointerPressed(PointerPressedEventArgs e)
+    //{
+    //    //  e.Handled = true;
+    //    if (IsClickEnabled)
+    //    {
+    //        base.OnPointerPressed(e);
+    //        PseudoClasses.Set(":pressed", true);
+    //    }
+    //}
 
-    protected override void OnPointerReleased(PointerReleasedEventArgs e)
-    {
-        if (IsClickEnabled)
-        {
-            base.OnPointerReleased(e);
-            PseudoClasses.Set(":pressed", false);
-        }
-    }
+    //protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    //{
+    //    if (IsClickEnabled)
+    //    {
+    //        base.OnPointerReleased(e);
+    //        PseudoClasses.Set(":pressed", false);
+    //    }
+    //}
 
     /// <summary>
     /// Creates AutomationPeer
@@ -167,9 +177,6 @@ public partial class SettingsCard : Button
 
         switch (change.Property.Name)
         {
-            case nameof(IsEnabled):
-                PseudoClasses.Set(":disabled", !IsEnabled);
-                break;
             case nameof(IsClickEnabled):
                 OnIsClickEnabledChanged();
                 break;
@@ -217,8 +224,5 @@ public partial class SettingsCard : Button
         }
     }
 
-    private object GetTemplateChild(string controlName)
-    {
-        return VisualChildren.SingleOrDefault(_ => _.Name == controlName);
-    }
+    private Func<string, object> GetTemplateChild = _ => null;
 }

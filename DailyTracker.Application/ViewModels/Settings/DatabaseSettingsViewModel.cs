@@ -19,6 +19,11 @@ public partial class DatabaseSettingsViewModel : ViewModelBase, ISupportMessageU
         Load();
     }
 
+    private string GetAdjustedForProviderConnectionString =>
+        SelectedProvider == DataProviderType.SQLite
+        ? ILocalSettingsService.SqliteDbName.GetFullPath().GetAsSqliteConnectionString()
+        : SqlConnectionString;
+
     public bool CanExecuteDbCommands { get; }
 
     private void UpdateCurrentSettingsValues()
@@ -32,7 +37,7 @@ public partial class DatabaseSettingsViewModel : ViewModelBase, ISupportMessageU
     [NotifyCanExecuteChangedFor(nameof(SaveDBChangesCommand))] 
     private DataProviderType _selectedProvider;
 
-    partial void OnSelectedProviderChanged(DataProviderType oldValue, DataProviderType newValue)
+    /*partial void OnSelectedProviderChanged(DataProviderType oldValue, DataProviderType newValue)
     {
         if (newValue == DataProviderType.SQLite)
         {
@@ -45,7 +50,7 @@ public partial class DatabaseSettingsViewModel : ViewModelBase, ISupportMessageU
             SqlConnectionString = _tempConnectionString;
             _tempConnectionString = string.Empty;
         }
-    }
+    }*/
 
     public bool IsLocalProvider => SelectedProvider == DataProviderType.SQLite;
 
@@ -102,12 +107,12 @@ public partial class DatabaseSettingsViewModel : ViewModelBase, ISupportMessageU
     {
         try
         {
-            if (string.IsNullOrWhiteSpace(SqlConnectionString))
+            if (string.IsNullOrWhiteSpace(GetAdjustedForProviderConnectionString))
             {
                 return false;
             }
 
-            var result = await _mediator.Send(new ValidateSQLConnectionCommand(SelectedProvider,SqlConnectionString), cancellationToken)
+            var result = await _mediator.Send(new ValidateSQLConnectionCommand(SelectedProvider, GetAdjustedForProviderConnectionString), cancellationToken)
                 .ConfigureAwait(false);
 
             return result.Value;
@@ -157,7 +162,7 @@ public partial class DatabaseSettingsViewModel : ViewModelBase, ISupportMessageU
         DisableAllViews("جاري انتظار إنشاء قاعدة البيانات...");
         
         var result = await _mediator.Send(
-            new CreateDatabaseForConnectionStringCommand(SelectedProvider, SqlConnectionString, _shouldSync.Value),
+            new CreateDatabaseForConnectionStringCommand(SelectedProvider, GetAdjustedForProviderConnectionString, _shouldSync.Value),
             cancellationToken).ConfigureAwait(false);
 
         EnableAllViews("تم إنشاء قاعدة البيانات");

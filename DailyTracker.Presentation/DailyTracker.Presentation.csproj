@@ -38,6 +38,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+	<Compile Update="Controls\Tests\SampleSettingsControlPage.axaml.cs">
+	  <DependentUpon>SampleSettingsControlPage.axaml</DependentUpon>
+	</Compile>
     <EmbeddedResource Update="Assets\Resources.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

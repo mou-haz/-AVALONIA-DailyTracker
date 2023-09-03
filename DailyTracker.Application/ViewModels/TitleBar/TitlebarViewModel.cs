@@ -255,7 +255,7 @@ public sealed partial class TitlebarViewModel : ObservableRecipient,
 
     private void UpdateBadgeIcon()
     {
-        if (!RuntimeHelper.IsMSIX)
+        //if (!RuntimeHelper.IsMSIX)
         {
             return;
         }

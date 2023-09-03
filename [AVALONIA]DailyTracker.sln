@@ -37,7 +37,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DailyTracker.Persistance", 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{14318D6A-6438-4086-A20F-0DAD67F3BFFD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DailyTracker.Presentation", "DailyTracker.Presentation\DailyTracker.Presentation.csproj", "{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DailyTracker.Presentation", "DailyTracker.Presentation\DailyTracker.Presentation.csproj", "{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -133,8 +133,8 @@ Global
 		{DABCA145-AC33-4B2B-AD96-310A641B78EE}.Release|x86.Deploy.0 = Release|Any CPU
 		{AAA15343-8E2D-4532-9985-4318F82AA9F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{AAA15343-8E2D-4532-9985-4318F82AA9F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{AAA15343-8E2D-4532-9985-4318F82AA9F4}.Debug|arm64.ActiveCfg = Debug|Any CPU
-		{AAA15343-8E2D-4532-9985-4318F82AA9F4}.Debug|arm64.Build.0 = Debug|Any CPU
+		{AAA15343-8E2D-4532-9985-4318F82AA9F4}.Debug|arm64.ActiveCfg = Debug|arm64
+		{AAA15343-8E2D-4532-9985-4318F82AA9F4}.Debug|arm64.Build.0 = Debug|arm64
 		{AAA15343-8E2D-4532-9985-4318F82AA9F4}.Debug|x64.ActiveCfg = Debug|x64
 		{AAA15343-8E2D-4532-9985-4318F82AA9F4}.Debug|x64.Build.0 = Debug|x64
 		{AAA15343-8E2D-4532-9985-4318F82AA9F4}.Debug|x86.ActiveCfg = Debug|x86
@@ -245,12 +245,12 @@ Global
 		{ADCBD6AA-FE04-43AC-851C-1C9C3CDCCC66}.Release|x86.Build.0 = Release|x86
 		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|arm64.ActiveCfg = Debug|Any CPU
-		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|arm64.Build.0 = Debug|Any CPU
-		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|x64.Build.0 = Debug|Any CPU
-		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|x86.Build.0 = Debug|Any CPU
+		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|arm64.ActiveCfg = Debug|ARM64
+		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|arm64.Build.0 = Debug|ARM64
+		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|x64.ActiveCfg = Debug|x64
+		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|x64.Build.0 = Debug|x64
+		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|x86.ActiveCfg = Debug|x86
+		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Debug|x86.Build.0 = Debug|x86
 		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Release|Any CPU.Build.0 = Release|Any CPU
 		{BE5B57D6-9096-4E9F-AF28-47CA4B6C30BC}.Release|arm64.ActiveCfg = Release|Any CPU

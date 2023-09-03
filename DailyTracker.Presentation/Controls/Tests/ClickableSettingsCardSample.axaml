@@ -1,0 +1,52 @@
+<!--  Licensed to the .NET Foundation under one or more agreements. The .NET Foundation licenses this file to you under the MIT license. See the LICENSE file in the project root for more information.  -->
+<UserControl
+    x:Class="SettingsControlsExperiment.Samples.ClickableSettingsCardSample"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:DailyTracker.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <StackPanel Spacing="4">
+        <controls:SettingsCard
+            x:Name="settingsCard"
+            Description="A SettingsCard can be made clickable and you can leverage the Command property or Click event."
+            Header="A clickable SettingsCard"
+            IsClickEnabled="True">
+            <controls:SettingsCard.ActionIcon>
+                <fluControls:FontIcon Glyph="&#xE8A7;" />
+            </controls:SettingsCard.ActionIcon>
+            <controls:SettingsCard.HeaderIcon>
+                <fluControls:FontIcon Glyph="&#xE799;" />
+            </controls:SettingsCard.HeaderIcon>
+        </controls:SettingsCard>
+
+        <controls:SettingsCard
+            ActionIconToolTip="Open in new window"
+            Description="You can customize the ActionIcon and ActionIconToolTip."
+            Header="Customizing the ActionIcon"
+            IsClickEnabled="True">
+            <controls:SettingsCard.ActionIcon>
+                <fluControls:FontIcon Glyph="&#xE8A7;" />
+            </controls:SettingsCard.ActionIcon>
+            <controls:SettingsCard.HeaderIcon>
+                <fluControls:FontIcon Glyph="&#xE774;" />
+            </controls:SettingsCard.HeaderIcon>
+        </controls:SettingsCard>
+
+        <controls:SettingsCard
+            Header="Hiding the ActionIcon"
+            IsActionIconVisible="False"
+            IsClickEnabled="True">
+            <controls:SettingsCard.ActionIcon>
+                <fluControls:FontIcon Glyph="&#xE8A7;" />
+            </controls:SettingsCard.ActionIcon>
+            <controls:SettingsCard.HeaderIcon>
+                <fluControls:FontIcon Glyph="&#xE72E;" />
+            </controls:SettingsCard.HeaderIcon>
+        </controls:SettingsCard>
+    </StackPanel>
+</UserControl>

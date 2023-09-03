@@ -5,30 +5,36 @@ namespace DailyTracker.Infrastructure.Services;
 
 public sealed class DispatcherService : IDispatcherService
 {
-    public Task InvokeAsync(Action function, object _param = null)
+    public async Task InvokeAsync(Action function, object _param = null)
     {
         if (function == null)
         {
-            return Task.CompletedTask;
+            return;
         }
 
-        Dispatcher.UIThread.Post(function,DispatcherPriority.Background);
-        return Task.CompletedTask;
+        await Dispatcher.UIThread.InvokeAsync(function, GetPriority(_param));
+    }
+
+    private static DispatcherPriority GetPriority(object _param)
+    {
+        return _param is DispatcherPriority dispatcherPriority
+                    ? dispatcherPriority
+                    : DispatcherPriority.Background;
     }
 
     public async Task<T> InvokeAsync<T>(Func<T> function, object _param = null)
     {
-        return await Dispatcher.UIThread.InvokeAsync(function, DispatcherPriority.Background);
+        return await Dispatcher.UIThread.InvokeAsync(function, GetPriority(_param));
     }
 
     public async Task InvokeAsync(Func<Task> function, object _param = null)
     {
-        await Dispatcher.UIThread.InvokeAsync(function, DispatcherPriority.Background).ConfigureAwait(false);
+        await Dispatcher.UIThread.InvokeAsync(function, GetPriority(_param)).ConfigureAwait(false);
     }
 
     public async Task<T> InvokeAsync<T>(Func<Task<T>> function, object _param = null)
     {
-        return await Dispatcher.UIThread.InvokeAsync(function, DispatcherPriority.Background).ConfigureAwait(false);
+        return await Dispatcher.UIThread.InvokeAsync(function, GetPriority(_param)).ConfigureAwait(false);
     }
 
     public async Task InvokeAsync(Func<Task>[] function, object _param = null)

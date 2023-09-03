@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Avalonia.Threading;
+using Microsoft.Extensions.Configuration;
 using Serilog;
 
 namespace DailyTracker.Infrastructure.Services.Activation;
@@ -127,7 +128,7 @@ internal sealed class ActivationService : IActivationService
         }
 
         //TODO: Check Any initilization needed
-        _dialogService.Initialize(new Lazy<TopLevel>(App.GetTopLevel));
+        _dialogService.Initialize(() => Dispatcher.UIThread.Invoke(App.GetTopLevel));
         _navigationService.Initialize(_startupControl.GetMainNavigationFrame());
 
         _logService.Information(@$"App started by user at : {DateTime.Now:f}");

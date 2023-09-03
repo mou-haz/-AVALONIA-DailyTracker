@@ -6,6 +6,10 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         var _titleBar = mainView.titleBar;
-        _titleBar.Margin = new(_titleBar.Margin.Left, _titleBar.Margin.Top,147, _titleBar.Margin.Bottom);
+        _titleBar.Margin = new(_titleBar.Margin.Left, _titleBar.Margin.Top, 147, _titleBar.Margin.Bottom);
+
+#if DEBUG
+        this.AttachDevTools();
+#endif
     }
 }

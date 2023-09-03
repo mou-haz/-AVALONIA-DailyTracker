@@ -7,10 +7,10 @@ namespace DailyTracker.Application.Services;
 
 public sealed class DialogService : IDialogService
 {
-    private Lazy<TopLevel> _topLevelFactory;
+    private Func<TopLevel> _topLevelFactory;
     public void Initialize(object sender)
     {
-        if (sender is Lazy<TopLevel> _lazyFactory)
+        if (sender is Func<TopLevel> _lazyFactory)
         {
             _topLevelFactory = _lazyFactory;
         }
@@ -45,7 +45,7 @@ public sealed class DialogService : IDialogService
                 dialog.CloseButtonText = cancel;
             }
 
-            var _result = await dialog.ShowAsync();
+            var _result = await dialog.ShowAsync(_topLevelFactory());
             return Result<bool>.Ok(_result == ContentDialogResult.Primary);
         }
     }
@@ -71,7 +71,7 @@ public sealed class DialogService : IDialogService
                 dialog.CloseButtonCommand = cancelCommand;
             }
 
-            var _result = await dialog.ShowAsync(_topLevelFactory.Value);
+            var _result = await dialog.ShowAsync(_topLevelFactory());
             return Result<bool>.Ok(_result == ContentDialogResult.Primary);
         }
     }
@@ -113,7 +113,7 @@ public sealed class DialogService : IDialogService
                 SecondaryButtonText = cancelButtonText,
             };
 
-            return await dialog.ShowAsync(_topLevelFactory.Value) == ContentDialogResult.Primary
+            return await dialog.ShowAsync(_topLevelFactory()) == ContentDialogResult.Primary
                 ? Result<string>.Ok(inputTextBox.Text)
                 : Result<string>.Error("Error : operation cancelled by user");
         };
@@ -160,7 +160,7 @@ public sealed class DialogService : IDialogService
                 SecondaryButtonText = cancelButtonText
             };
 
-            return await dialog.ShowAsync(_topLevelFactory.Value) == ContentDialogResult.Primary
+            return await dialog.ShowAsync(_topLevelFactory()) == ContentDialogResult.Primary
                 ? Result<double>.Ok(inputNumberbox.Value)
                 : Result<double>.Error("Error : operation cancelled by user");
         }
@@ -198,7 +198,7 @@ public sealed class DialogService : IDialogService
                 SecondaryButtonText = cancelButtonText,
             };
 
-            return await dialog.ShowAsync(_topLevelFactory.Value) == ContentDialogResult.Primary
+            return await dialog.ShowAsync(_topLevelFactory()) == ContentDialogResult.Primary
                 ? Result<DateTime>.Ok(intputDatetimeBox.SelectedDate?.Date ?? DateTime.Now)
                 : Result<DateTime>.Error("Error : operation cancelled by user");
         }
@@ -230,7 +230,7 @@ public sealed class DialogService : IDialogService
                 SecondaryButtonText = cancelButtonText
             };
 
-            return await dialog.ShowAsync(_topLevelFactory.Value) == ContentDialogResult.Primary
+            return await dialog.ShowAsync(_topLevelFactory()) == ContentDialogResult.Primary
                 ? Result<T>.Ok((T)inputCombobox.SelectedItem)
                 : Result<T>.Error("Error : operation cancelled by user");
         }

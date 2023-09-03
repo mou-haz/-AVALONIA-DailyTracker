@@ -8,8 +8,9 @@
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    Margin="0,8"
     mc:Ignorable="d">
-    <Grid>
+    <Grid VerticalAlignment="Stretch">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -21,21 +22,23 @@
             VerticalAlignment="Top"
             AppTitleText="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[AppName], Mode=OneWay}" />
 
-        <StackPanel Grid.Row="2" Orientation="Vertical">
+        <fluControls:Frame
+            x:Name="mainFrame"
+            Grid.Row="2"
+            VerticalAlignment="Stretch"
+            VerticalContentAlignment="Stretch">
+            <fluControls:Frame.Content>
+                <Grid>
 
-            <fluControls:Frame x:Name="mainFrame">
-                <fluControls:Frame.Content>
-                    <Grid>
+                    <Image
+                        x:Name="backImage"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Opacity="0.9"
+                        Source="Assets/logo3.png"
+                        Stretch="Uniform" />
 
-                        <Image
-                            x:Name="backImage"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Bottom"
-                            Opacity="0.9"
-                            Source="Assets/logo3.png"
-                            Stretch="Uniform" />
-
-                        <!--<controls:Loading
+                    <!--<controls:Loading
 					FontFamily="El Messiri"
 					FontSize="20"
 					IsLoading="True">
@@ -57,9 +60,8 @@
 							TintOpacity="0.4" />
 					</controls:Loading.Background>
 				</controls:Loading>-->
-                    </Grid>
-                </fluControls:Frame.Content>
-            </fluControls:Frame>
-        </StackPanel>
+                </Grid>
+            </fluControls:Frame.Content>
+        </fluControls:Frame>
     </Grid>
 </UserControl>

@@ -4,7 +4,6 @@
     <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
     <WasmMainJSPath>AppBundle\main.js</WasmMainJSPath>
     <OutputType>Exe</OutputType>
-	<Platforms>AnyCPU;x64;x86;arm64</Platforms>
   </PropertyGroup>
 
   <ItemGroup>

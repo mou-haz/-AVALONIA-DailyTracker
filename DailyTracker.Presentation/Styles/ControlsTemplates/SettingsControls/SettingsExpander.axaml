@@ -10,10 +10,13 @@
     mc:Ignorable="d">
 
     <x:String x:Key="SettingsExpanderChevronToolTip">Show all settings</x:String>
-    <Thickness x:Key="SettingsExpanderHeaderPadding">16,10,0,10</Thickness>
+    <Thickness x:Key="SettingsExpanderHeaderPadding">16,10,4,10</Thickness>
     <Thickness x:Key="SettingsExpanderItemPadding">58,8,44,8</Thickness>
     <Thickness x:Key="SettingsExpanderItemBorderThickness">0,1,0,0</Thickness>
     <Thickness x:Key="ClickableSettingsExpanderItemPadding">58,8,16,8</Thickness>
+    <x:Double x:Key="SettingsExpanderContentMinHeight">16</x:Double>
+    <x:Double x:Key="SettingsExpanderChevronButtonWidth">32</x:Double>
+    <x:Double x:Key="SettingsExpanderChevronButtonHeight">32</x:Double>
 
     <ControlTheme
         x:Key="DefaultSettingsExpanderItemStyle"
@@ -32,6 +35,12 @@
         <Setter Property="Padding" Value="{DynamicResource ClickableSettingsExpanderItemPadding}" />
     </ControlTheme>
 
+
+    <myControls:SettingsExpanderItemThemeSelector
+        x:Key="SettingsExpanderItemStyleSelector"
+        ClickableTheme="{StaticResource ClickableSettingsExpanderItemStyle}"
+        DefaultTheme="{StaticResource DefaultSettingsExpanderItemStyle}" />
+
     <!--  Implicitly applied default style  -->
     <ControlTheme x:Key="{x:Type myControls:SettingsExpander}" TargetType="myControls:SettingsExpander">
         <Setter Property="Background" Value="{DynamicResource SettingsCardBackground}" />
@@ -40,23 +49,26 @@
         <Setter Property="BorderThickness" Value="{DynamicResource SettingsCardBorderThickness}" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
         <Setter Property="MinHeight" Value="{DynamicResource SettingsCardMinHeight}" />
-        <!--<Setter Property="win:AutomationProperties.AutomationControlType" Value="Group" />-->
-        <!--<Setter Property="win:AutomationProperties.Name" Value="{TemplateBinding Header}" />-->
-        <Setter Property="MaxWidth" Value="{DynamicResource SettingsCardMaxWidth}" />
         <Setter Property="MinWidth" Value="{DynamicResource SettingsCardMinWidth}" />
         <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Padding" Value="{DynamicResource SettingsExpanderHeaderPadding}" />
         <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="ItemContainerStyleSelector" Value="{StaticResource SettingsExpanderItemStyleSelector}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:SettingsExpander">
                     <Expander
-                        MaxWidth="{TemplateBinding MaxWidth}"
+                        MinWidth="{TemplateBinding MinWidth}"
+                        MinHeight="{TemplateBinding MinHeight}"
                         HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        AutomationProperties.HelpText="{TemplateBinding AutomationProperties.HelpText}"
+                        AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
                         IsExpanded="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                         IsTabStop="False"
                         Theme="{StaticResource SettingsExpanderExpanderStyle}">
@@ -68,19 +80,38 @@
                                 BorderThickness="0"
                                 Content="{TemplateBinding Content}"
                                 Description="{TemplateBinding Description}"
+                                Foreground="{DynamicResource SettingsCardForeground}"
                                 Header="{TemplateBinding Header}"
                                 HeaderIcon="{TemplateBinding HeaderIcon}"
-                                IsClickEnabled="False" />
+                                IsClickEnabled="False"
+                                IsHitTestVisible="False" />
                         </Expander.Header>
                         <Expander.Content>
-                            <ItemsPresenter />
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <ContentPresenter Content="{TemplateBinding ItemsHeader}" />
+                                <ItemsRepeater
+                                    x:Name="PART_ItemsRepeater"
+                                    Grid.Row="1"
+                                    ItemTemplate="{Binding ItemTemplate, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ItemsRepeater.Layout>
+                                        <StackLayout Orientation="Vertical" />
+                                    </ItemsRepeater.Layout>
+                                </ItemsRepeater>
+                                <ContentPresenter Grid.Row="2" Content="{TemplateBinding ItemsFooter}" />
+                            </Grid>
                         </Expander.Content>
                     </Expander>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
 
-        <Style Selector="^ /template/ myControls|SettingsCard">
+        <!--  Alternative for ItemContainerStyleSelector?  -->
+        <Style Selector="^ /template/ myControls|SettingsCard[IsClickEnabled=False]">
             <Setter Property="Theme" Value="{DynamicResource DefaultSettingsExpanderItemStyle}" />
         </Style>
 
@@ -119,23 +150,33 @@
                             HorizontalContentAlignment="{StaticResource ExpanderHeaderHorizontalContentAlignment}"
                             VerticalContentAlignment="{StaticResource ExpanderHeaderVerticalContentAlignment}"
                             AutomationProperties.AutomationId="ExpanderToggleButton"
+                            AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
+                            Background="{DynamicResource SettingsCardBackground}"
                             BorderBrush="{DynamicResource ExpanderHeaderBorderBrush}"
                             BorderThickness="{DynamicResource ExpanderHeaderBorderThickness}"
                             Content="{TemplateBinding Header}"
                             ContentTemplate="{TemplateBinding HeaderTemplate}"
                             CornerRadius="{TemplateBinding CornerRadius}"
+                            Foreground="{TemplateBinding Foreground}"
                             IsChecked="{Binding Path=IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                             IsEnabled="{TemplateBinding IsEnabled}"
-                            IsTabStop="False"
+                            IsTabStop="True"
                             Theme="{StaticResource SettingsExpanderHeaderDownStyle}" />
-                        <!--  The clip is a composition clip applied in code  -->
-                        <Border x:Name="ExpanderContentClip" Grid.Row="1">
+                        <!--
+                            The clip is a composition clip applied in code for microsoft ui controls, here it will be applied
+                            on template application for settingsExpander ?
+                        -->
+                        <Border
+                            x:Name="ExpanderContentClip"
+                            Grid.Row="1"
+                            ClipToBounds="True">
                             <Border
                                 x:Name="ExpanderContent"
-                                MinHeight="{TemplateBinding MinHeight}"
+                                MinHeight="{DynamicResource SettingsExpanderContentMinHeight}"
                                 Padding="{TemplateBinding Padding}"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
+                                Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{StaticResource ExpanderContentDownBorderThickness}"
                                 CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BottomCornerRadiusFilterConverter}}"
@@ -146,13 +187,6 @@
                                     VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                     Content="{TemplateBinding Content}"
                                     ContentTemplate="{TemplateBinding ContentTemplate}" />
-                                <Border.RenderTransform>
-                                    <TransformGroup>
-                                        <ScaleTransform />
-                                        <SkewTransform />
-                                        <RotateTransform />
-                                    </TransformGroup>
-                                </Border.RenderTransform>
                             </Border>
                         </Border>
                     </Grid>
@@ -160,98 +194,75 @@
             </Setter.Value>
         </Setter>
 
-        <!--  TODO: SUB  -->
-        <!--<VisualState x:Name="ExpandUp">
-            <VisualState.Storyboard>
-                <Storyboard>
-                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ExpanderContent" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
-                        <DiscreteDoubleKeyFrame KeyTime="0" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.ContentHeight}" />
-                        <SplineDoubleKeyFrame
-                            KeySpline="0.0, 0.0, 0.0, 1.0"
-                            KeyTime="0:0:0.333"
-                            Value="0" />
-                    </DoubleAnimationUsingKeyFrames>
-                </Storyboard>
-            </VisualState.Storyboard>
-        </VisualState>-->
         <!--  ExpandUp  -->
         <Style Selector="^:expanded:up /template/ ToggleButton#ExpanderHeader">
             <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource BottomCornerRadiusFilterConverter}}" />
         </Style>
         <Style Selector="^:expanded:up /template/ Border#ExpanderContent">
             <Setter Property="IsVisible" Value="True" />
+            <Style.Animations>
+                <Animation Duration="0:0:0.333">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="TranslateTransform.Y" Value="{Binding $self.Bounds.Height}" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
         </Style>
 
-        <!--  TODO: SUB  -->
-        <!--<VisualState x:Name="ExpandDown">
-            <VisualState.Storyboard>
-                <Storyboard>
-                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ExpanderContent" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
-                        <DiscreteDoubleKeyFrame KeyTime="0" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.NegativeContentHeight}" />
-                        <SplineDoubleKeyFrame
-                            KeySpline="0.0, 0.0, 0.0, 1.0"
-                            KeyTime="0:0:0.333"
-                            Value="0" />
-                    </DoubleAnimationUsingKeyFrames>
-                </Storyboard>
-            </VisualState.Storyboard>
-        </VisualState>-->
         <!--  ExpandDown  -->
         <Style Selector="^:expanded:down /template/ ToggleButton#ExpanderHeader">
             <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource TopCornerRadiusFilterConverter}}" />
         </Style>
         <Style Selector="^:expanded:down /template/ Border#ExpanderContent">
             <Setter Property="IsVisible" Value="True" />
+            <Style.Animations>
+                <Animation Duration="0:0:0.333">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="TranslateTransform.Y" Value="{Binding $self.Bounds.Height, Converter={StaticResource MultiplyConverter}, ConverterParameter=-1}" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
         </Style>
 
-        <!--  TODO: SUB  -->
-        <!--<VisualState x:Name="CollapseUp">
-            <VisualState.Storyboard>
-                <Storyboard>
-                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ExpanderContent" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
-                        <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
-                        <SplineDoubleKeyFrame
-                            KeySpline="1.0, 1.0, 0.0, 1.0"
-                            KeyTime="0:0:0.167"
-                            Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.NegativeContentHeight}" />
-                    </DoubleAnimationUsingKeyFrames>
-                </Storyboard>
-            </VisualState.Storyboard>
-        </VisualState>-->
         <!--  CollapseUp  -->
         <Style Selector="^:not(:expanded):up /template/ Border#ExpanderContent">
+            <Style.Animations>
+                <Animation Duration="0:0:0.167">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="TranslateTransform.Y" Value="{Binding $self.Bounds.Height, Converter={StaticResource MultiplyConverter}, ConverterParameter=-1}" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
             <Setter Property="IsVisible" Value="False" />
         </Style>
 
-        <!--  TODO: SUB  -->
-        <!--<VisualState x:Name="CollapseDown">
-			<VisualState.Storyboard>
-				<Storyboard>
-					<DoubleAnimationUsingKeyFrames Storyboard.TargetName="ExpanderContent" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
-						<DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
-						<SplineDoubleKeyFrame
-							KeySpline="1.0, 1.0, 0.0, 1.0"
-							KeyTime="0:0:0.167"
-							Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.ContentHeight}" />
-					</DoubleAnimationUsingKeyFrames>
-				</Storyboard>
-			</VisualState.Storyboard>
-		</VisualState>-->
         <!--  CollapseDown  -->
         <Style Selector="^:not(:expanded):down /template/ Border#ExpanderContent">
+            <Style.Animations>
+                <Animation Duration="0:0:0.167">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="TranslateTransform.Y" Value="{Binding $self.Bounds.Height}" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
             <Setter Property="IsVisible" Value="False" />
         </Style>
 
-        <!--  TODO: SUB  -->
-        <!--<VisualState x:Name="Up">
-			<VisualState.Setters>
-				<Setter Target="Row0.Height" Value="*" />
-				<Setter Target="Row1.Height" Value="Auto" />
-			</VisualState.Setters>
-		</VisualState>-->
         <!--  ExpandDirectionStates  -->
         <Style Selector="^:up /template/ ToggleButton#ExpanderHeader">
-            <!--<Setter Property="Theme" Value="{StaticResource ExpanderHeaderUpStyle}" />-->
+            <Setter Property="Theme" Value="{StaticResource FluentExpanderToggleButtonUpTheme}" />
             <Setter Property="(Grid.Row)" Value="1" />
         </Style>
 
@@ -260,10 +271,19 @@
             <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource TopCornerRadiusFilterConverter}}" />
         </Style>
 
-        <!--<Style Selector="^:up /template/ Grid#RootGrid">
-            <Setter Property="(RowDefinitions[0].Height)" Value="*" />
-            <Setter Property="(RowDefinitions[1].Height)" Value="Auto" />
-        </Style>-->
+        <Style Selector="^:up /template/ Border#ExpanderContentClip">
+            <Setter Property="(Grid.Row)" Value="0" />
+        </Style>
+        <Style Selector="^:up /template/ Grid#RootGrid">
+            <!--<Setter Property="Grid.RowDefinitions">
+                <Setter.Value>
+                    <RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </RowDefinitions>
+                </Setter.Value>
+            </Setter>-->
+        </Style>
 
     </ControlTheme>
 
@@ -275,7 +295,8 @@
                 <ControlTemplate TargetType="ToggleButton">
                     <Border
                         x:Name="ToggleButtonBorder"
-                        Background="{TemplateBinding Background}"
+                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        Background="{DynamicResource SettingsCardBackground}"
                         BorderBrush="{DynamicResource ExpanderHeaderBorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}">
@@ -284,8 +305,7 @@
                             Width="{TemplateBinding Width}"
                             MinWidth="{TemplateBinding MinWidth}"
                             MinHeight="{TemplateBinding MinHeight}"
-                            MaxWidth="{TemplateBinding MaxWidth}"
-                            HorizontalAlignment="{TemplateBinding HorizontalAlignment}">
+                            MaxWidth="{TemplateBinding MaxWidth}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -304,9 +324,9 @@
                             <ContentControl
                                 x:Name="ExpandCollapseChevronBorder"
                                 Grid.Column="1"
-                                Width="{StaticResource SettingsCardActionButtonWidth}"
-                                Height="{StaticResource SettingsCardActionButtonHeight}"
-                                Margin="4,0,8,0"
+                                Width="{StaticResource SettingsExpanderChevronButtonWidth}"
+                                Height="{StaticResource SettingsExpanderChevronButtonHeight}"
+                                Margin="0,0,8,0"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 HorizontalContentAlignment="Center"
@@ -316,21 +336,23 @@
                                 BorderBrush="{DynamicResource ExpanderChevronBorderBrush}"
                                 BorderThickness="{DynamicResource ExpanderChevronBorderThickness}"
                                 CornerRadius="{DynamicResource ControlCornerRadius}"
-                                IsTabStop="True"
+                                IsTabStop="False"
                                 ToolTip.Tip="{StaticResource SettingsExpanderChevronToolTip}">
 
-                                <fluControls:FontIcon
+                                <PathIcon
+                                    Name="ExpandCollapseChevron"
                                     Width="16"
                                     Height="16"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     AutomationProperties.AccessibilityView="Raw"
-                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                    Data="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"
                                     FontSize="16"
-                                    Foreground="{DynamicResource ExpanderChevronForeground}"
-                                    Glyph="{StaticResource ExpanderChevronDownGlyph}"
-                                    RenderTransformOrigin="0.5, 0.5" />
-
+                                    Foreground="{DynamicResource ExpanderChevronForeground}">
+                                    <PathIcon.RenderTransform>
+                                        <RotateTransform />
+                                    </PathIcon.RenderTransform>
+                                </PathIcon>
                             </ContentControl>
 
                         </Grid>
@@ -338,18 +360,6 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-
-        <!--  Normal  -->
-        <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-            <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderForeground}" />
-        </Style>
-        <Style Selector="^ /template/ Border#ToggleButtonBorder">
-            <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrush}" />
-            <Setter Property="Background" Value="{DynamicResource SettingsCardBackground}" />
-        </Style>
-        <Style Selector="^ /template/ fluControls|FontIconSource">
-            <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronForeground}" />
-        </Style>
 
         <!--  PointerOver  -->
         <Style Selector="^:pointerover /template/ ContentPresenter#ContentPresenter">
@@ -359,7 +369,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPointerOver}" />
             <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPointerOver}" />
         </Style>
-        <Style Selector="^:pointerover /template/ fluControls|FontIconSource">
+        <Style Selector="^:pointerover /template/ PathIcon#ExpandCollapseChevron">
             <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPointerOverForeground}" />
         </Style>
 
@@ -371,7 +381,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPressed}" />
             <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPressed}" />
         </Style>
-        <Style Selector="^:pressed /template/ fluControls|FontIconSource">
+        <Style Selector="^:pressed /template/ PathIcon#ExpandCollapseChevron">
             <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPressedForeground}" />
         </Style>
 
@@ -382,20 +392,81 @@
         <Style Selector="^:disabled /template/ Border#ToggleButtonBorder">
             <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushDisabled}" />
         </Style>
-        <Style Selector="^:disabled /template/ fluControls|FontIconSource">
+        <Style Selector="^:disabled /template/ PathIcon#ExpandCollapseChevron">
             <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderDisabledForeground}" />
         </Style>
 
         <!--  Checked  -->
-        <Style Selector="^:not(:pointerover):not(:pressed):not(:disabled):checked /template/ ContentPresenter#ContentPresenter">
+        <Style Selector="^:checked /template/ ContentPresenter#ContentPresenter">
             <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderForeground}" />
         </Style>
-        <Style Selector="^:not(:pointerover):not(:pressed):not(:disabled):checked /template/ Border#ExpandCollapseChevronBorder">
+        <Style Selector="^:checked /template/ Border#ExpandCollapseChevronBorder">
             <Setter Property="BorderBrush" Value="{DynamicResource ExpanderChevronBorderBrush}" />
             <Setter Property="Background" Value="{DynamicResource ExpanderChevronBackground}" />
         </Style>
-        <Style Selector="^:not(:pointerover):not(:pressed):not(:disabled):checked /template/ fluControls|FontIconSource">
+        <Style Selector="^:checked /template/ PathIcon#ExpandCollapseChevron">
             <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronForeground}" />
+        </Style>
+
+        <!--  CheckedPointerOver  -->
+        <Style Selector="^:checked:pointerover /template/ ContentPresenter#ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderForegroundPointerOver}" />
+        </Style>
+        <Style Selector="^:checked:pointerover /template/ Border#ToggleButtonBorder">
+            <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPointerOver}" />
+            <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPointerOver}" />
+        </Style>
+        <Style Selector="^:checked:pointerover /template/ PathIcon#ExpandCollapseChevron">
+            <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPointerOverForeground}" />
+        </Style>
+
+        <!--  CheckedPressed  -->
+        <Style Selector="^:checked:pressed /template/ ContentPresenter#ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderForegroundPressed}" />
+        </Style>
+        <Style Selector="^:checked:pressed /template/ Border#ToggleButtonBorder">
+            <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPressed}" />
+            <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPressed}" />
+        </Style>
+        <Style Selector="^:checked:pressed /template/ PathIcon#ExpandCollapseChevron">
+            <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPressedForeground}" />
+        </Style>
+
+        <!--  CheckedDisabled  -->
+        <Style Selector="^:checked:disabled /template/ ContentPresenter#ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderDisabledForeground}" />
+        </Style>
+        <Style Selector="^:checked:disabled /template/ Border#ToggleButtonBorder">
+            <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushDisabled}" />
+        </Style>
+        <Style Selector="^:checked:disabled /template/ PathIcon#ExpandCollapseChevron">
+            <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderDisabledForeground}" />
+        </Style>
+
+        <Style Selector="^:checked /template/ PathIcon#ExpandCollapseChevron">
+            <Style.Animations>
+                <Animation FillMode="Forward" Duration="0:0:0.333">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="RotateTransform.Angle" Value="0" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="RotateTransform.Angle" Value="180" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="^:not(:checked) /template/ PathIcon#ExpandCollapseChevron">
+            <Style.Animations>
+                <Animation FillMode="Forward" Duration="0:0:0.167">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="RotateTransform.Angle" Value="180" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="RotateTransform.Angle" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
         </Style>
 
     </ControlTheme>

@@ -9,7 +9,7 @@
     mc:Ignorable="d">
 
     <x:Double x:Key="BodyTextBlockFontSize">14</x:Double>
-    <x:Double x:Key="SettingsCardSpacing">3</x:Double>
+    <x:Double x:Key="SettingsCardSpacing">10</x:Double>
     <x:Double x:Key="BodyStrongTextBlockFontSize">14</x:Double>
 
     <ControlTheme x:Key="BaseTextBlockStyle" TargetType="TextBlock">

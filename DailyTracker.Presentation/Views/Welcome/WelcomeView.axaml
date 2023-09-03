@@ -9,6 +9,7 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:vm="using:DailyTracker.Application.ViewModels"
     VerticalAlignment="Stretch"
+    VerticalContentAlignment="Stretch"
     x:DataType="vm:WelcomeViewModel"
     mc:Ignorable="d">
 

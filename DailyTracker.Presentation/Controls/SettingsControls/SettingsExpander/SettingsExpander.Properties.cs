@@ -6,7 +6,7 @@ using Avalonia.Metadata;
 
 namespace DailyTracker.Controls;
 
-public partial class SettingsExpander : ItemsControl
+public partial class SettingsExpander
 {
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="Header"/> property.
@@ -29,25 +29,25 @@ public partial class SettingsExpander : ItemsControl
         nameof(HeaderIcon),
         null);
 
+    /// <summary>
+    /// The backing <see cref="DependencyProperty"/> for the <see cref="Content"/> property.
+    /// </summary>
+    public static readonly StyledProperty<object> ContentProperty = AvaloniaProperty.Register<SettingsExpander, object>(nameof(Content));
 
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="Content"/> property.
     /// </summary>
-    public static readonly StyledProperty<StyledElement> ContentProperty = AvaloniaProperty.Register<SettingsExpander, StyledElement>(
-        nameof(Content),
-        null);
+    public static readonly StyledProperty<StyledElement> ItemsHeaderProperty = AvaloniaProperty.Register<SettingsExpander, StyledElement>(nameof(ItemsHeader));
+
+    /// <summary>
+    /// The backing <see cref="DependencyProperty"/> for the <see cref="Content"/> property.
+    /// </summary>
+    public static readonly StyledProperty<StyledElement> ItemsFooterProperty = AvaloniaProperty.Register<SettingsExpander, StyledElement>(nameof(ItemsFooter));
 
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="IsExpanded"/> property.
     /// </summary>
-    public static readonly StyledProperty<bool> IsExpandedProperty = AvaloniaProperty.Register<SettingsExpander, bool>(
-     nameof(IsExpanded),
-     false,
-     coerce: (d, e) =>
-     {
-         ((SettingsExpander)d).OnIsExpandedPropertyChanged(((SettingsExpander)d).IsExpanded, e);
-         return e;
-     });
+    public static readonly StyledProperty<bool> IsExpandedProperty = AvaloniaProperty.Register<SettingsExpander, bool>(nameof(IsExpanded),false);
 
     /// <summary>
     /// 
@@ -83,10 +83,27 @@ public partial class SettingsExpander : ItemsControl
     /// <summary>
     /// Gets or sets the Content.
     /// </summary>
-    public StyledElement Content
+    public object Content
     {
         get => GetValue(ContentProperty);
         set => SetValue(ContentProperty, value);
+    }
+    /// <summary>
+    /// Gets or sets the ItemsFooter.
+    /// </summary>
+    public StyledElement ItemsHeader
+    {
+        get => GetValue(ItemsHeaderProperty);
+        set => SetValue(ItemsHeaderProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the ItemsFooter.
+    /// </summary>
+    public StyledElement ItemsFooter
+    {
+        get => GetValue(ItemsFooterProperty);
+        set => SetValue(ItemsFooterProperty, value);
     }
 
     /// <summary>
@@ -96,9 +113,5 @@ public partial class SettingsExpander : ItemsControl
     {
         get => GetValue(IsExpandedProperty);
         set => SetValue(IsExpandedProperty, value);
-    }
-    protected virtual void OnIsExpandedPropertyChanged(bool oldValue, bool newValue)
-    {
-        OnIsExpandedChanged(oldValue, newValue);
     }
 }

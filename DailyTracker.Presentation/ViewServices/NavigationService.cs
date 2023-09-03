@@ -24,11 +24,11 @@ public sealed class NavigationService : INavigationService
 
     public bool IsMainView => true;
 
-    public object Content => Frame?.Content;
+    public object Content => Dispatcher.UIThread.Invoke(() => Frame?.Content);
     public Frame Frame { get; private set; }
 
-    public bool CanGoBack => Frame?.CanGoBack ?? false;
-    public bool CanGoForward => Frame?.CanGoForward ?? false;
+    public bool CanGoBack => Dispatcher.UIThread.Invoke(() => Frame?.CanGoBack ?? false);
+    public bool CanGoForward => Dispatcher.UIThread.Invoke(() => Frame?.CanGoForward ?? false);
     public bool CanNavigate => Frame is not null;
 
     //public void GoBack() => Frame.GoBack();  modded ?
@@ -37,7 +37,7 @@ public sealed class NavigationService : INavigationService
         var currentPage = Content?.GetType();
         do
         {
-            Frame?.GoBack();
+            Dispatcher.UIThread.Invoke(() => Frame?.GoBack());
         }
         while (Content?.GetType() == currentPage && CanGoBack);
 
@@ -46,7 +46,7 @@ public sealed class NavigationService : INavigationService
 
     public async Task GoForward()
     {
-        Frame?.GoForward();
+        Dispatcher.UIThread.Invoke(() => Frame?.GoForward());
         await NavigatedToPreparationFunction(Content).ConfigureAwait(false);
     }
 
@@ -106,30 +106,30 @@ public sealed class NavigationService : INavigationService
     
     public async Task<bool> Navigate(Type viewModelType, object parameter = null)
     {
-        return await Navigate(viewModelType, parameter, null).ConfigureAwait(false);
-    }
-
-    public async Task<bool> Navigate(Type viewModelType, object parameter = null, NavigationTransitionInfo navigationTransitionInfo = null)
-    {
         Microsoft.AppCenter.Analytics.Analytics.TrackEvent($"Navigating", new Dictionary<string, string>()
         {
             { "pageType: ",viewModelType?.ToString() },
             { "parameter: ",parameter?.ToString() },
         });
+        
+        return await Dispatcher.UIThread.InvokeAsync(() => Navigate(viewModelType, parameter, null)).ConfigureAwait(false);
+    }
 
-        await CheckAndHandleINavigatedFrom().ConfigureAwait(false);
+    public async Task<bool> Navigate(Type viewModelType, object parameter = null, NavigationTransitionInfo navigationTransitionInfo = null)
+    {
+
+        await CheckAndHandleINavigatedFrom();
 
         if (Frame == null)
         {
             throw new InvalidOperationException("Navigation frame not initialized.");
         }
 
-        var result = await Dispatcher.UIThread.InvokeAsync(() => Frame.Navigate(_pageService.GetPageType(viewModelType), parameter, navigationTransitionInfo));
+        var result = Frame.Navigate(_pageService.GetPageType(viewModelType), parameter, navigationTransitionInfo);
 
-        await NavigatedToPreparationFunction(Content).ConfigureAwait(false);
+        await NavigatedToPreparationFunction(Content);
 
-        await CheckAndHandleINavigatedTo(parameter).ConfigureAwait(false);
-
+        await CheckAndHandleINavigatedTo(parameter);
         return result;
     }
 

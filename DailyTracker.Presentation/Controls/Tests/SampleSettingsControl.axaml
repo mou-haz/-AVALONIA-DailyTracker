@@ -38,23 +38,23 @@
                 <fluControls:SymbolIcon Symbol="Go" />
             </myControls:SettingsExpander.Header>
 
-            <myControls:SettingsExpander.Content>
-                <ToggleSwitch />
-            </myControls:SettingsExpander.Content>
+            <ToggleSwitch />
 
-            <myControls:SettingsCard
-                Description="someDescription"
-                Header="someHeader"
-                IsClickEnabled="false">
-                <ToggleSwitch />
-            </myControls:SettingsCard>
+            <myControls:SettingsExpander.Items>
+                <myControls:SettingsCard
+                    Description="someDescription"
+                    Header="someHeader"
+                    IsClickEnabled="false">
+                    <ToggleSwitch />
+                </myControls:SettingsCard>
 
-            <myControls:SettingsCard IsClickEnabled="true">
-                <myControls:SettingsCard.Header>
-                    <fluControls:SymbolIcon Symbol="Alert" />
-                </myControls:SettingsCard.Header>
-                <fluControls:NumberBox Minimum="1" />
-            </myControls:SettingsCard>
+                <myControls:SettingsCard IsClickEnabled="true">
+                    <myControls:SettingsCard.Header>
+                        <fluControls:SymbolIcon Symbol="Alert" />
+                    </myControls:SettingsCard.Header>
+                    <fluControls:NumberBox Minimum="1" />
+                </myControls:SettingsCard>
+            </myControls:SettingsExpander.Items>
 
         </myControls:SettingsExpander>
 

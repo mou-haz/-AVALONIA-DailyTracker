@@ -12,5 +12,9 @@
     Icon="/Assets/avalonia-logo.ico"
     WindowState="Maximized"
     mc:Ignorable="d">
-    <views:MainView Name="mainView" Margin="0,7,0,0"/>
+    <views:MainView
+        Name="mainView"
+        Margin="0,7,0,0"
+        VerticalAlignment="Stretch"
+        VerticalContentAlignment="Stretch" />
 </Window>

@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 
 namespace DailyTracker.Base.Domain;
 
@@ -81,7 +82,23 @@ public static partial class Extensions
         }
 
         result.Append($"pooling={pooling.ToString()};");
+
+        Debug.WriteLine(result.ToString());
         return result.ToString();
+    }
+
+    public static string GetDbPathForSQLiteConnectionString(string _connectionString)
+    {
+        var connStringParts = _connectionString.Split(';');
+        foreach (var part in connStringParts)
+        {
+            var keyValue = part.Split('=');
+            if (keyValue.Length == 2 && keyValue[0].Trim().ToLower() == "data source")
+            {
+                return keyValue[1].Trim();
+            }
+        }
+        throw new ArgumentException("Not Valid SQLite _connectionString");
     }
 
     public static T NonNullUpdate<T>(T Source, T Value, bool OverrideUpdate = false)

@@ -31,15 +31,12 @@
                         <fluControls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE777;" />
                     </myControls:SettingsExpander.HeaderIcon>
 
-                    <myControls:SettingsExpander.Content>
-                        <ToggleSwitch
-                            IsChecked="{Binding RegularBackup, Mode=TwoWay}"
-                            OffContent="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RegularBackupOff], Mode=OneWay}"
-                            OnContent="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RegularBackupOn], Mode=OneWay}" />
-                    </myControls:SettingsExpander.Content>
+                    <ToggleSwitch
+                        IsChecked="{Binding RegularBackup, Mode=TwoWay}"
+                        OffContent="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RegularBackupOff], Mode=OneWay}"
+                        OnContent="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RegularBackupOn], Mode=OneWay}" />
 
                     <myControls:SettingsExpander.Items>
-
                         <myControls:SettingsCard Description="{Binding BackupPath, Mode=OneWay}" Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[CurrentBackupLocationSettingsHeader], Mode=OneWay}">
                             <myControls:SettingsCard.HeaderIcon>
                                 <fluControls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE1F6;" />
@@ -53,21 +50,20 @@
                             </myControls:SettingsCard.HeaderIcon>
                             <fluControls:NumberBox Minimum="1" Value="{Binding BackupInterval, Mode=TwoWay}" />
                         </myControls:SettingsCard>
-
                     </myControls:SettingsExpander.Items>
                 </myControls:SettingsExpander>
 
-                <fluControls:SettingsExpander
+                <myControls:SettingsExpander
                     Description="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RestoreAndSyncDescription], Mode=OneWay}"
                     Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[RestoreAndSyncHeader], Mode=OneWay}"
                     IsVisible="{Binding CanExecuteDbCommands}">
-                    <fluControls:SettingsExpander.IconSource>
-                        <fluControls:FontIconSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE895;" />
-                    </fluControls:SettingsExpander.IconSource>
+                    <myControls:SettingsExpander.HeaderIcon>
+                        <fluControls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE895;" />
+                    </myControls:SettingsExpander.HeaderIcon>
 
-                    <fluControls:SettingsExpander.Items>
+                    <myControls:SettingsExpander.Items>
 
-                        <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[BackupCommandSettingsCard], Mode=OneWay}">
+                        <myControls:SettingsCard Description="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[BackupCommandSettingsCard], Mode=OneWay}">
                             <Button Command="{Binding BackupCommand, Mode=OneWay}" Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Backup], Mode=OneWay}" />
                         </myControls:SettingsCard>
 
@@ -79,17 +75,17 @@
                             <Button Command="{Binding SyncCommand, Mode=OneWay}" Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Sync], Mode=OneWay}" />
                         </myControls:SettingsCard>
 
-                    </fluControls:SettingsExpander.Items>
+                    </myControls:SettingsExpander.Items>
 
-                </fluControls:SettingsExpander>
+                </myControls:SettingsExpander>
 
-                <fluControls:SettingsExpander Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[DatabaseSettingsOptionsHeader], Mode=OneWay}">
-                    <fluControls:SettingsExpander.IconSource>
-                        <fluControls:FontIconSource FontFamily="Segoe MDL2 Assets" Glyph="&#xE965;" />
-                    </fluControls:SettingsExpander.IconSource>
+                <myControls:SettingsExpander Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[DatabaseSettingsOptionsHeader], Mode=OneWay}">
+                    <myControls:SettingsExpander.HeaderIcon>
+                        <fluControls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE965;" />
+                    </myControls:SettingsExpander.HeaderIcon>
 
-                    <fluControls:SettingsExpander.Footer>
-                        <DockPanel Margin="0,10">
+                    <myControls:SettingsExpander.ItemsFooter>
+                        <DockPanel Margin="7,10">
                             <Button
                                 Background="Firebrick"
                                 Command="{Binding ResetLocalDataCommand}"
@@ -102,9 +98,9 @@
                                 Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[SaveDbSettings], Mode=OneWay}"
                                 DockPanel.Dock="Right" />
                         </DockPanel>
-                    </fluControls:SettingsExpander.Footer>
+                    </myControls:SettingsExpander.ItemsFooter>
 
-                    <fluControls:SettingsExpander.Items>
+                    <myControls:SettingsExpander.Items>
 
                         <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[DbProviderTypeSettingsCard], Mode=OneWay}">
                             <ComboBox ItemsSource="{local:EnumMarkup enum:DataProviderType}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
@@ -137,9 +133,9 @@
                             </DockPanel>
                         </myControls:SettingsCard>
 
-                    </fluControls:SettingsExpander.Items>
+                    </myControls:SettingsExpander.Items>
 
-                </fluControls:SettingsExpander>
+                </myControls:SettingsExpander>
 
             </StackPanel>
 

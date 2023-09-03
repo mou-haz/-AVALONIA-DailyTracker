@@ -1,4 +1,5 @@
 ﻿//using System.Data.SQLite;
+using System.IO;
 using DailyTracker.Base.Domain.UnitOfWorks.DataStorage;
 using DailyTracker.Persistance.DataSource;
 using SQLite;
@@ -57,11 +58,18 @@ public sealed class SQLiteDb : PersistanceDbContext
 
         var settingsItem = await SettingsSet.FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
 
-        using var destConnection = new SQLiteConnection(_connectionString,false);
+        var _sourceDbPath = Extensions.GetDbPathForSQLiteConnectionString(dbContext.Database.GetDbConnection().ConnectionString);
+        var _currentDbPath = Extensions.GetDbPathForSQLiteConnectionString(_connectionString);
 
-        using var sourceConnection = new SQLiteConnection(dbContext.Database.GetDbConnection().ConnectionString,false);
+        if (Path.GetFullPath(_sourceDbPath) == Path.GetFullPath(_currentDbPath))
+        {
+            return;
+        }
 
-        sourceConnection.Backup(destConnection.DatabasePath);
+        var sourceConnection = new SQLiteAsyncConnection(_sourceDbPath, false);
+       
+        await sourceConnection.BackupAsync(_currentDbPath).ConfigureAwait(false);
+        await sourceConnection.CloseAsync().ConfigureAwait(false);
 
         if (GetUserSettingsFromNewSource)
         {

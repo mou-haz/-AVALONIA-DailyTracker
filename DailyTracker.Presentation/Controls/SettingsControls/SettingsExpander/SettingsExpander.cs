@@ -2,16 +2,25 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using Avalonia.Controls;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 
 namespace DailyTracker.Controls;
-public partial class SettingsExpander : ItemsControl
+
+[TemplatePart(Name = PART_ItemsRepeater, Type = typeof(ItemsRepeater))]
+[TemplatePart(Name = PART_ExpanderHeader, Type = typeof(ToggleButton))]
+public partial class SettingsExpander : ContentControl
 {
+    private const string PART_ItemsRepeater = "PART_ItemsRepeater";
+    private const string PART_ExpanderHeader = "ExpanderHeader";
+    private ItemsRepeater? _itemsRepeater;
     /// <summary>
     /// The SettingsExpander is a collapsable control to host multiple SettingsCards.
     /// </summary>
     public SettingsExpander()
     {
+        Items = new List<object>();
     }
 
     /// <inheritdoc />
@@ -19,25 +28,30 @@ public partial class SettingsExpander : ItemsControl
     {
         base.OnApplyTemplate(e);
         RegisterAutomation();
+
+        if (_itemsRepeater != null)
+        {
+            _itemsRepeater.ElementPrepared -= ItemsRepeater_ElementPrepared;
+        }
+
+        _itemsRepeater = e.NameScope.Find(PART_ItemsRepeater) as ItemsRepeater;
+
+        if (_itemsRepeater != null)
+        {
+            _itemsRepeater.ElementPrepared += ItemsRepeater_ElementPrepared;
+
+            // Update it's source based on our current items properties.
+            OnItemsConnectedPropertyChanged();
+        }
     }
 
     private void RegisterAutomation()
     {
-        if (Header != null && Header.GetType() == typeof(string))
+        if (Header is string headerString && headerString != string.Empty)
         {
-            string? headerString = Header.ToString();
-            if (!string.IsNullOrEmpty(headerString))
+            if (!string.IsNullOrEmpty(headerString) && string.IsNullOrEmpty(AutomationProperties.GetName(this)))
             {
                 AutomationProperties.SetName(this, headerString);
-            }
-
-            if (Content != null && Content.GetType() != typeof(Button))
-            {
-                // We do not want to override the default AutomationProperties.Name of a button. Its Content property already describes what it does.
-                if (!string.IsNullOrEmpty(headerString))
-                {
-                    AutomationProperties.SetName((StyledElement)Content, headerString);
-                }
             }
         }
     }
@@ -51,22 +65,33 @@ public partial class SettingsExpander : ItemsControl
         return new SettingsExpanderAutomationPeer(this);
     }
 
-    /// <inheritdoc />
-    protected override bool NeedsContainerOverride(object? item, int index, out object? recycleKey)
-    {
-        var _temp = base.NeedsContainerOverride(item, index, out recycleKey);
-        return item is not SettingsCard;
-    }
-
-    protected override Control CreateContainerForItemOverride(object? item, int index, object? recycleKey)
-    {
-        var _temp = base.CreateContainerForItemOverride(item, index, recycleKey);
-        return new SettingsCard();
-    }
-
     private void OnIsExpandedChanged(bool oldValue, bool newValue)
     {
         var peer = ControlAutomationPeer.FromElement(this) as SettingsExpanderAutomationPeer;
         peer?.RaiseExpandedChangedEvent(newValue);
+
+        if (newValue)
+        {
+            Expanded?.Invoke(this, EventArgs.Empty);
+        }
+        else
+        {
+            Collapsed?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+
+        switch (change.Property)
+        {
+            case var _ when change.Property == ItemsSourceProperty || change.Property == ItemsProperty:
+                OnItemsConnectedPropertyChanged();
+                break;
+            case var _ when change.Property == IsExpandedProperty:
+                OnIsExpandedChanged((bool)change.OldValue, (bool)change.NewValue);
+                break;
+        }
     }
 }
