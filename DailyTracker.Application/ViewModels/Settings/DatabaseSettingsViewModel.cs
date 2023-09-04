@@ -21,7 +21,7 @@ public partial class DatabaseSettingsViewModel : ViewModelBase, ISupportMessageU
 
     private string GetAdjustedForProviderConnectionString =>
         SelectedProvider == DataProviderType.SQLite
-        ? ILocalSettingsService.SqliteDbName.GetFullPath().GetAsSqliteConnectionString()
+        ? SettingsService.SqliteDbName.GetFullPath().GetAsSqliteConnectionString()
         : SqlConnectionString;
 
     public bool CanExecuteDbCommands { get; }

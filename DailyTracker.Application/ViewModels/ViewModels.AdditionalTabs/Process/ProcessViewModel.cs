@@ -3,7 +3,7 @@
 public sealed partial class ProcessViewModel : GenericModelHomeViewModel<ProcessModel, ProcessEntity>
 {
     public override string ViewName => Resources.Processes;
-    public override IconSource Icon => new (@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\process_icons\process.png");
+    public override IconSource Icon => new (new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\process_icons\process.png"));
 
     public ProcessViewModel(ICommonServices commonServices)
         : base(commonServices)

@@ -9,6 +9,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     Margin="0,8"
+    FontFamily="Cairo"
     mc:Ignorable="d">
     <Grid VerticalAlignment="Stretch">
         <Grid.RowDefinitions>
@@ -35,7 +36,7 @@
                         HorizontalAlignment="Center"
                         VerticalAlignment="Bottom"
                         Opacity="0.9"
-                        Source="Assets/logo3.png"
+                        Source="avares://DailyTracker.Presentation/Assets/logo3.png"
                         Stretch="Uniform" />
 
                     <!--<controls:Loading

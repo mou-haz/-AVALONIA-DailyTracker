@@ -4,7 +4,7 @@ public sealed partial class TodoViewModel : GenericModelHomeViewModel<TodoModel,
 {
     public override string ViewName => Resources.Todos;
 
-    public override IconSource Icon => new (@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\todo_icons\todo.png");
+    public override IconSource Icon => new (new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\todo_icons\todo.png"));
 
     public TodoViewModel(ICommonServices commonServices)
         : base(commonServices) { }

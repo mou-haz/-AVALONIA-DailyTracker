@@ -26,14 +26,15 @@
 
         <StackPanel
             Grid.Column="1"
+            Margin="30,0,0,0"
             HorizontalAlignment="Left"
             IsHitTestVisible="True"
             Orientation="Horizontal"
             Spacing="5">
             <!--  TODO: Translations for title  -->
-            <Image
+            <!--<Image
                 Grid.Column="0"
-                Margin="30,0,0,0"
+
                 Source="avares://DailyTracker/Assets/app_icon.png" />
 
             <TextBlock
@@ -42,7 +43,7 @@
                 VerticalAlignment="Center"
                 Classes="CaptionTextBlockStyle"
                 Text="{Binding ElementName=layoutRoot, Path=AppTitleText, Mode=OneWay}"
-                TextWrapping="NoWrap" />
+                TextWrapping="NoWrap" />-->
 
             <myControls:SymbolButton
                 Command="{Binding RefreshCommand}"
@@ -65,6 +66,7 @@
             IsVisible="{Binding IsInitialized, Mode=OneWay}">
             <myControls:SymbolButton
                 Grid.Column="3"
+                Width="65"
                 Background="{Binding TitlebarNotificationState, Mode=OneWay, Converter={StaticResource NotifStateConverter}}"
                 Click="NotificationsButton_Click"
                 IsVisible="{Binding IsInitialized, Mode=OneWay}"

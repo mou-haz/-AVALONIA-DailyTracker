@@ -15,7 +15,8 @@ internal class IconSourceGenerator : IValueConverter
 
         if (_iconSource.UriSource is not null)
         {
-            return new BitmapIconSource() { UriSource = _iconSource.UriSource };
+            return null;
+            //return new BitmapIconSource() { UriSource = _iconSource.UriSource };
         }
 
         return null;

@@ -18,7 +18,7 @@ public sealed partial class AuxTabViewModel : BaseTabViewModel
                 "تبويب المحافظ",
                 NavigationParameter: new NavigationItem(typeof(WalletViewModel), "تبويب المحافظ"))
                 {
-                    IconSource = new(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\wallet_icons\wallet.png"),
+                    IconSource = new(new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\wallet_icons\wallet.png")),
                 };
 
             yield return
@@ -27,7 +27,7 @@ public sealed partial class AuxTabViewModel : BaseTabViewModel
                 "تبويب الإشعارات",
                 NavigationParameter: new NavigationItem(typeof(NotificationViewModel), "تبويب الإشعارات"))
                 {
-                    IconSource = new(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\notification_icons\notification.png"),
+                    IconSource = new(new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\notification_icons\notification.png")),
                 };
 
             yield return
@@ -36,7 +36,7 @@ public sealed partial class AuxTabViewModel : BaseTabViewModel
                 "تبويب الاختصارات",
                 NavigationParameter: new NavigationItem(typeof(ShortcutViewModel), "تبويب الاختصارات"))
                 {
-                    IconSource = new(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\shortcut_icons\shortcut.png"),
+                    IconSource = new(new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\shortcut_icons\shortcut.png")),
                 };
 
             yield return
@@ -45,7 +45,7 @@ public sealed partial class AuxTabViewModel : BaseTabViewModel
                 "تبويب العمليات",
                 NavigationParameter: new NavigationItem(typeof(ProcessViewModel), "تبويب العمليات"))
                {
-                   IconSource = new(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\process_icons\process.png"),
+                   IconSource = new(new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\process_icons\process.png")),
                };
         }
     }

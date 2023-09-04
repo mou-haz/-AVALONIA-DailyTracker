@@ -63,7 +63,7 @@
 
                     <myControls:SettingsExpander.Items>
 
-                        <myControls:SettingsCard Description="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[BackupCommandSettingsCard], Mode=OneWay}">
+                        <myControls:SettingsCard Header="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[BackupCommandHeader], Mode=OneWay}">
                             <Button Command="{Binding BackupCommand, Mode=OneWay}" Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[Backup], Mode=OneWay}" />
                         </myControls:SettingsCard>
 

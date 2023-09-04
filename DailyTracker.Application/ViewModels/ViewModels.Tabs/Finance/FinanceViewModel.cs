@@ -3,7 +3,7 @@
 public sealed class FinanceViewModel : GenericModelHomeViewModel<FinanceModel, FinanceEntity>
 {
     public override string ViewName => Resources.Finances;
-    public override IconSource Icon => new (@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\finances_icons\finances.png");
+    public override IconSource Icon => new (new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\finances_icons\finances.png"));
 
     public FinanceViewModel(ICommonServices commonServices)
         : base(commonServices)

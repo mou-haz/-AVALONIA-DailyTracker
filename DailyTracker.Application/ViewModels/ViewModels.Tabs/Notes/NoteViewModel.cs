@@ -3,7 +3,7 @@
 public sealed class NoteViewModel : GenericModelHomeViewModel<NotesModel, NoteEntity>
 {
     public override string ViewName => Resources.Notes;
-    public override IconSource Icon => new (@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\notes_icons\notes.png");
+    public override IconSource Icon => new (new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\notes_icons\notes.png"));
 
     public NoteViewModel(ICommonServices commonServices)
         : base(commonServices)

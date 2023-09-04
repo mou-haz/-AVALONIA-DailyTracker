@@ -89,7 +89,7 @@
                 Height="320"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Source="Assets/AppLogo.png"
+                Source="avares://DailyTracker.Presentation/Assets/AppLogo.png"
                 Stretch="Uniform" />
 
         </Grid>

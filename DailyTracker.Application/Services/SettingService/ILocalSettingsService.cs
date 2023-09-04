@@ -13,9 +13,9 @@ public interface ILocalSettingsService
     string AppName { get; }
 
 #if DEBUG
-    public const string SqliteDbName = "DailyTrackerAppDb.db";
+    public string SqliteDbName => $"{AppName}Db.db";
 #else
-    public const string SqliteDbName = "DailyTrackerAppDb";
+    public string SqliteDbName => $"{AppName}Db";
 #endif
 
     private void UpdateLocalSettingsProperty(object newValue, [CallerMemberName] string propertyName = null)

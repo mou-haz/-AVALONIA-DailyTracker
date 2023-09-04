@@ -9,6 +9,8 @@ public sealed class DatabaseModule : Autofac.Module
         builder.Register(
             componentContext =>
             {
+                Debug.WriteLine("DatabaseModule");
+                
                 var localSettingService = componentContext.Resolve<ILocalSettingsService>();
 
                 var _dataProviderType = localSettingService.DataProviderType;
@@ -16,7 +18,7 @@ public sealed class DatabaseModule : Autofac.Module
 
                 if (string.IsNullOrWhiteSpace(_connectionString) && _dataProviderType == DataProviderType.SQLite)
                 {
-                    _connectionString = ILocalSettingsService.SqliteDbName.GetFullPath().GetAsSqliteConnectionString();
+                    _connectionString = localSettingService.SqliteDbName.GetFullPath().GetAsSqliteConnectionString();
                 }
 
                 var _dataStorageFactory = componentContext.Resolve<IDataStorageFactory>();

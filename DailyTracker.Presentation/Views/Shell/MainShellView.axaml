@@ -1,0 +1,83 @@
+﻿<UserControl
+    x:Class="DailyTracker.Views.MainShellView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:i="using:Avalonia.Xaml.Interactivity"
+    xmlns:ic="using:Avalonia.Xaml.Interactions.Core"
+    xmlns:ir="using:Avalonia.Xaml.Interactions.Responsive"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:vm="using:DailyTracker.Application.ViewModels"
+    x:DataType="vm:MainShellViewModel"
+    mc:Ignorable="d">
+
+    <Grid>
+
+        <!--  (DON'T DELETE) margin for top of navigation view content
+        <Grid.Resources>
+            <Thickness x:Key="NavigationViewContentMargin">0,48,0,0</Thickness>
+        </Grid.Resources>  ..-->
+
+        <fluControls:NavigationView
+            FooterMenuItemsSource="{Binding FooterItems, Mode=OneWay}"
+            IsBackEnabled="{Binding CanGoBack, Mode=OneWay}"
+            IsHitTestVisible="True"
+            IsPaneOpen="{Binding IsPaneOpen, Mode=TwoWay}"
+            IsSettingsVisible="False"
+            IsTabStop="False"
+            MenuItemTemplateSelector="{StaticResource NavigationItemTemplateSelector}"
+            MenuItemsSource="{Binding Items, Mode=OneWay}"
+            SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+
+            <i:Interaction.Behaviors>
+
+                <ic:EventTriggerBehavior EventName="BackRequested">
+                    <ic:InvokeCommandAction Command="{Binding GoBackCommand}" />
+                </ic:EventTriggerBehavior>
+
+            </i:Interaction.Behaviors>
+
+            <fluControls:NavigationView.AutoCompleteBox>
+                <AutoCompleteBox
+                    x:Name="tabsSearchBox"
+                    VerticalAlignment="Center"
+                    Watermark="Search" />
+            </fluControls:NavigationView.AutoCompleteBox>
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <fluControls:Frame x:Name="rootFrame" IsEnabled="{Binding IsEnabled, Mode=OneWay}" />
+                <Grid Grid.Row="1" Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToColorConverter}}">
+                    <TextBlock
+                        Margin="5,2.5"
+                        Foreground="White"
+						TextAlignment="End"
+                        Text="{Binding Message, Mode=OneWay}" />
+                </Grid>
+            </Grid>
+
+        </fluControls:NavigationView>
+
+        <!--<controls:Loading
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Content="{Binding LoadingItem, Mode=OneWay}"
+            ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+            IsLoading="{Binding IsBusy, Mode=OneWay}">
+            <controls:Loading.Background>
+                <brushes:AcrylicBrush
+                    BlurAmount="8"
+                    TintColor="Black"
+                    TintOpacity="0.4" />
+            </controls:Loading.Background>
+        </controls:Loading>-->
+    </Grid>
+</UserControl>

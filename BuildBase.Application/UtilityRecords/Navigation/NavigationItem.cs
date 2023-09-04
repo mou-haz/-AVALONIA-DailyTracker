@@ -8,15 +8,23 @@ public enum NavigationItemType
 
 public readonly struct IconSource
 {
+    public string PathData { get; } = null;
     public int? Glyph { get; } = null;
     public Uri? UriSource { get; } = null;
+    
     public IconSource(int _glyph)
     {
         Glyph = _glyph;
     }
-    public IconSource(string _uriPath)
+    
+    public IconSource(Uri _uriPath)
     {
-        UriSource = new Uri(_uriPath);
+        UriSource = _uriPath;
+    }
+
+    public IconSource(string _pathData)
+    {
+        PathData = _pathData;
     }
 }
 

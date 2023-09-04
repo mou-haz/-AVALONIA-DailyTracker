@@ -3,7 +3,7 @@
 public sealed partial class WalletViewModel : GenericModelHomeViewModel<WalletModel, WalletEntity>
 {
     public override string ViewName => Resources.Wallets;
-    public override IconSource Icon => new (@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\wallet_icons\wallet.png");
+    public override IconSource Icon => new (new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\wallet_icons\wallet.png"));
 
     public WalletViewModel(ICommonServices commonServices)
         : base(commonServices)

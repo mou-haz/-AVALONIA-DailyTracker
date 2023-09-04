@@ -17,6 +17,7 @@ public sealed partial class DashboardViewModel : ObservableObject , INavigatedTo
 
     async partial void OnSelectedTabChanged(int value)
     {
+#if false
         switch (value)
         {
             case 0:
@@ -29,6 +30,7 @@ public sealed partial class DashboardViewModel : ObservableObject , INavigatedTo
                 await _navigationManager.Navigate<NotesDashboardViewModel>().ConfigureAwait(false);
                 break;
         }
+#endif
     }
 
     [RelayCommand]

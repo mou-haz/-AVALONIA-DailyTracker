@@ -123,6 +123,9 @@
   <data name="addTodo" xml:space="preserve">
     <value>إضافة مهمة</value>
   </data>
+  <data name="Alerts" xml:space="preserve">
+    <value>Alerts</value>
+  </data>
   <data name="AppStarting" xml:space="preserve">
     <value>جاري بدء البرنامج</value>
   </data>
@@ -175,6 +178,9 @@
   </data>
   <data name="DashboardLoadingTodos" xml:space="preserve">
     <value>جاري تحميل بيانات المهام</value>
+  </data>
+  <data name="DatabaseSettingsPage" xml:space="preserve">
+    <value>Database and Backup Settings</value>
   </data>
   <data name="decreaseChar" xml:space="preserve">
     <value>ᐁ</value>
@@ -260,6 +266,9 @@
   <data name="FirstTimeUse" xml:space="preserve">
     <value>بدء اول مرة</value>
   </data>
+  <data name="GeneralSettingsPage" xml:space="preserve">
+    <value>General Settings</value>
+  </data>
   <data name="HiddenFolderAddQuery" xml:space="preserve">
     <value>هل تريد اضافة المجلدات المخفية ؟</value>
   </data>
@@ -283,6 +292,9 @@
   </data>
   <data name="LoginPasswordErrorMsg" xml:space="preserve">
     <value>برجاء إدخال كلمة مرور صالحة.</value>
+  </data>
+  <data name="LoginSettingsPage" xml:space="preserve">
+    <value>Login Settings</value>
   </data>
   <data name="Logs" xml:space="preserve">
     <value>السجلات</value>
@@ -315,7 +327,7 @@
     <value>الإشعارات</value>
   </data>
   <data name="NotificationTitle" xml:space="preserve">
-    <value>إخطار</value>
+    <value>Notification</value>
   </data>
   <data name="OperationFailed" xml:space="preserve">
     <value>فشلت العملية</value>
@@ -328,6 +340,9 @@
   </data>
   <data name="PathAddNotCompleted" xml:space="preserve">
     <value>لم يتم اكتمال إضافة المسار</value>
+  </data>
+  <data name="PersonalSettingsPage" xml:space="preserve">
+    <value>Personal Information Settings Page</value>
   </data>
   <data name="PreviousNode" xml:space="preserve">
     <value>الخيارات السابقة</value>
@@ -353,6 +368,9 @@
   <data name="Refreshing" xml:space="preserve">
     <value>جاري التنشيط</value>
   </data>
+  <data name="RequiredFinancesCount" xml:space="preserve">
+    <value>Required Finances Count</value>
+  </data>
   <data name="RequiredFinancesLabel" xml:space="preserve">
     <value>العمليات المالية المطلوبة</value>
   </data>
@@ -361,6 +379,9 @@
   </data>
   <data name="RequiredPropertyError" xml:space="preserve">
     <value>'{0}' ألا يكون فارغ يجب </value>
+  </data>
+  <data name="RequiredTodosCount" xml:space="preserve">
+    <value>Required Todos Count</value>
   </data>
   <data name="RequiredTodosLabel" xml:space="preserve">
     <value>المهام المطلوبة</value>
@@ -380,6 +401,9 @@
   <data name="Seconds" xml:space="preserve">
     <value>ثوانٍ</value>
   </data>
+  <data name="SelectDatabaseProviderType" xml:space="preserve">
+    <value>Select database provider type:</value>
+  </data>
   <data name="SelectString" xml:space="preserve">
     <value>اختار</value>
   </data>
@@ -391,6 +415,9 @@
   </data>
   <data name="ShortcutStart" xml:space="preserve">
     <value>بدء الاختصار</value>
+  </data>
+  <data name="ShouldSyncNewDb" xml:space="preserve">
+    <value>Should the new db be sync to current data ?</value>
   </data>
   <data name="SimilarNode" xml:space="preserve">
     <value>العناصر المماثلة</value>

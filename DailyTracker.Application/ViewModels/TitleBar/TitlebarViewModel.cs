@@ -47,7 +47,7 @@ public sealed partial class TitlebarViewModel : ObservableRecipient,
     private int alertCount;
 
     [ObservableProperty]
-    private bool isInitialized = true;
+    private bool isInitialized = false;
 
     [ObservableProperty]
     private System.Numerics.Vector3 translation = new(34, 0, 0);

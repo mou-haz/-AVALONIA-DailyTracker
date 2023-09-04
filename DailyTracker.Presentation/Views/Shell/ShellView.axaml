@@ -1,0 +1,63 @@
+﻿<UserControl
+    x:Class="DailyTracker.Views.ShellView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:i="using:Avalonia.Xaml.Interactivity"
+    xmlns:ic="using:Avalonia.Xaml.Interactions.Core"
+    xmlns:ir="using:Avalonia.Xaml.Interactions.Responsive"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:vm="using:DailyTracker.Application.ViewModels"
+    x:DataType="vm:MainShellViewModel"
+    mc:Ignorable="d">
+
+    <Grid Background="{DynamicResource ApplicationPageBackgroundThemeBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <fluControls:Frame
+                x:Name="rootFrame"
+                Grid.Row="0"
+                IsEnabled="{Binding IsEnabled, Mode=OneWay}" />
+
+            <TextBlock
+                Grid.Row="1"
+                Foreground="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToColorConverter}}"
+                Text="{Binding Message, Mode=OneWay}" />
+            <!--<controls:InAppNotification
+                    x:Name="NotificationToast"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    ContentTemplate="{StaticResource InAppNotificationTemplate}"
+                    HorizontalOffset="100"
+                    StackMode="StackInFront" />-->
+        </Grid>
+
+        <Grid IsVisible="{Binding IsLocked, Mode=OneWay}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="3*" />
+                <RowDefinition Height="1*" />
+            </Grid.RowDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <Image Width="640" Source="avares://Assets/SplashScreen.scale-200.png" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    FontSize="18"
+                    Text="Application is locked" />
+                <fluControls:HyperlinkButton
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Click="OnUnlockClick"
+                    Content="Switch to main view to unlock"
+                    FontSize="18"
+                    Foreground="White" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -75,13 +75,16 @@
                                 IsVisible="{Binding UnMatch, Mode=OneWay}"
                                 Text="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[UnmatchedPasswordLabel], Mode=OneWay}" />
 
-                            <Button
-                                Margin="5,0,5,0"
-                                HorizontalAlignment="Right"
-                                Command="{Binding UpdatePasswordCommand}"
-                                Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[UpdatePassword], Mode=OneWay}" />
                         </StackPanel>
                     </myControls:SettingsExpander.Items>
+
+                    <myControls:SettingsExpander.ItemsFooter>
+                        <Button
+                            Margin="5,3"
+                            HorizontalAlignment="Right"
+                            Command="{Binding UpdatePasswordCommand}"
+                            Content="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[UpdatePassword], Mode=OneWay}" />
+                    </myControls:SettingsExpander.ItemsFooter>
                 </myControls:SettingsExpander>
 
             </StackPanel>

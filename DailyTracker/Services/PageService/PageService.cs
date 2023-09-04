@@ -38,8 +38,8 @@ public sealed class PageService : IPageService, IDataTemplate
         Configure<WelcomeViewModel, WelcomeView>();
         Configure<PersonalInformationSettingsViewModel, PersonalInformationPage>();
 
-        //Configure<ShellViewModel, ShellView>();
-        //Configure<MainShellViewModel, MainShellView>();
+        Configure<ShellViewModel, ShellView>();
+        Configure<MainShellViewModel, MainShellView>();
 
         //Configure<TodoViewModel, TodoPage>();
         //Configure<TodoDetailsViewModel, TodoView>();
@@ -100,11 +100,11 @@ public sealed class PageService : IPageService, IDataTemplate
         ////Configure<GenericListViewModel<ProcessModel, ProcessEntity>, ProcessListView>();
         //Configure<GenericDetailsViewModel<ProcessModel, ProcessEntity>, ProcessView>();
 
-        //Configure<DashboardViewModel, DashboardPage>();
+        Configure<DashboardViewModel, DashboardPage>();
 
-        //Configure<TodosDashboardViewModel, TodosDashboardPage>();
-        //Configure<FinancesDashboardViewModel, FinancesDashboardPage>();
-        //Configure<NotesDashboardViewModel, NotesDashboardPage>();
+        Configure<TodosDashboardViewModel, TodosDashboardPage>();
+        Configure<FinancesDashboardViewModel, FinancesDashboardPage>();
+        Configure<NotesDashboardViewModel, NotesDashboardPage>();
 
         //Configure<ApplogDataGridListViewModel, AppLogsPage>();
         //Configure<AppLogsViewModel, AppLogsPage>();
@@ -113,13 +113,13 @@ public sealed class PageService : IPageService, IDataTemplate
         ////Configure<GenericListViewModel<ApplogModel, ApplogEntity>, ApplogListView>();
         //Configure<GenericDetailsViewModel<ApplogModel, ApplogEntity>, AppLogsPage>();
 
-        Configure<Application.ViewModels.SettingsViewModel, DailyTracker.Views.SettingsPage>();
+        Configure<SettingsViewModel, SettingsPage>();
         Configure<GeneralSettingsViewModel, GeneralSettingsPage>();
         Configure<DatabaseSettingsViewModel, DatabaseSettingsPage>();
         Configure<LoginSettingsViewModel, LoginSettingsPage>();
 
-        //Configure<MainTabsHolderViewModel, MainTabHolderPage>();
-        //Configure<AuxTabsHolderViewModel, AuxTabHolderPage>();
+        Configure<MainTabsHolderViewModel, MainTabHolderPage>();
+        Configure<AuxTabsHolderViewModel, AuxTabHolderPage>();
     }
 
     public Type GetPageType<TViewModel>()

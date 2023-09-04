@@ -1,0 +1,114 @@
+﻿<UserControl
+    x:Class="DailyTracker.Views.NotesDashboardPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:interactions="using:Avalonia.Xaml.Interactions.Core"
+    xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
+    xmlns:ir="using:Avalonia.Xaml.Interactions.Responsive"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:vm="using:DailyTracker.Application.ViewModels"
+    x:DataType="vm:NotesDashboardViewModel"
+    mc:Ignorable="d">
+    <!--<Grid>
+        <StackPanel Padding="15" Orientation="Vertical">
+
+            <StackPanel.Resources>
+
+                <DataTemplate x:Key="NoteSfSeriesTemplate">
+                    <chart:SplineSeries
+                        EnableAnimation="True"
+                        EnableTooltip="True"
+                        IsVisibleOnLegend="True"
+                        ItemsSource="{Binding Points, Mode=OneWay}"
+                        Label="{Binding DisplayName, Mode=OneWay}"
+                        LegendIcon="Circle"
+                        ShowDataLabels="False"
+                        TooltipTemplate="{StaticResource GeneralSplineTooltipTemplate}"
+                        Type="Natural"
+                        XBindingPath="Name"
+                        YBindingPath="Value" />
+                </DataTemplate>
+
+            </StackPanel.Resources>
+
+            <ComboBox x:Name="IntervalCombobox" ItemsSource="{ui:EnumValues Type=chart:DateTimeIntervalType}" />
+
+            <TextBlock
+                x:Name="notesLineChartLabel"
+                x:Uid="NotEnoughtDataTextBlock"
+                Width="500"
+                Height="500"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                x:Load="{x:Bind ViewModel.HaveLineChartSeries, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+                HorizontalTextAlignment="Center" />
+
+            <custom:SfCartesianChartExt
+                x:Name="notesLineChart"
+                Width="500"
+                Height="500"
+                Header="نقاط الملاحظات"
+                SeriesTemplate="{StaticResource NoteSfSeriesTemplate}"
+                Source="{x:Bind ViewModel.LineChartSeries, Mode=OneWay}"
+                Visibility="{x:Bind ViewModel.HaveLineChartSeries, Mode=OneWay}">
+
+                <custom:SfCartesianChartExt.TrackballBehavior>
+                    <chart:ChartTrackballBehavior />
+                </custom:SfCartesianChartExt.TrackballBehavior>
+
+                <custom:SfCartesianChartExt.Legend>
+                    <chart:ChartLegend
+                        Padding="30,0,30,0"
+                        IconVisibility="Visible"
+                        Placement="Bottom"
+                        ToggleSeriesVisibility="True" />
+                </custom:SfCartesianChartExt.Legend>
+
+                <custom:SfCartesianChartExt.XAxes>
+                    <chart:DateTimeAxis
+                        EnableAutoIntervalOnZooming="True"
+                        Header="الفترة الزمنية"
+                        IntervalType="{Binding ElementName=IntervalCombobox, Path=SelectedItem}"
+                        ShowTrackballLabel="True">
+                        <chart:DateTimeAxis.HeaderStyle>
+                            <chart:LabelStyle FontFamily="El Messiri" />
+                        </chart:DateTimeAxis.HeaderStyle>
+                    </chart:DateTimeAxis>
+                </custom:SfCartesianChartExt.XAxes>
+
+                <custom:SfCartesianChartExt.TooltipBehavior>
+                    <chart:ChartTooltipBehavior Style="{StaticResource Tip_LabelStyle}" />
+                </custom:SfCartesianChartExt.TooltipBehavior>
+
+                <custom:SfCartesianChartExt.ZoomPanBehavior>
+                    <chart:ChartZoomPanBehavior EnableMouseWheelZooming="True" EnablePanning="True" />
+                </custom:SfCartesianChartExt.ZoomPanBehavior>
+
+                <custom:SfCartesianChartExt.YAxes>
+                    <chart:NumericalAxis
+                        EnableAutoIntervalOnZooming="True"
+                        Header="القيمة"
+                        ShowTrackballLabel="True" />
+                </custom:SfCartesianChartExt.YAxes>
+
+            </custom:SfCartesianChartExt>
+
+        </StackPanel>
+
+        <controls:Loading
+            Content="{x:Bind ViewModel.LoadingItem, Mode=OneWay}"
+            ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+            IsLoading="{x:Bind ViewModel.IsBusy, Mode=OneWay}">
+            <controls:Loading.Background>
+                <brushes:AcrylicBrush
+                    BlurAmount="8"
+                    TintColor="Transparent"
+                    TintOpacity="0.5" />
+            </controls:Loading.Background>
+        </controls:Loading>
+    </Grid>-->
+</UserControl>

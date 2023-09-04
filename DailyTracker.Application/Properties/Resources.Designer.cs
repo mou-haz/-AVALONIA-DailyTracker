@@ -79,6 +79,15 @@ namespace DailyTracker.Application.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Alerts.
+        /// </summary>
+        public static string Alerts {
+            get {
+                return ResourceManager.GetString("Alerts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to جاري بدء البرنامج.
         /// </summary>
         public static string AppStarting {
@@ -138,6 +147,15 @@ namespace DailyTracker.Application.Properties {
         public static string CancelledByUser {
             get {
                 return ResourceManager.GetString("CancelledByUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to التصنيف.
+        /// </summary>
+        public static string Category {
+            get {
+                return ResourceManager.GetString("Category", resourceCulture);
             }
         }
         
@@ -221,6 +239,15 @@ namespace DailyTracker.Application.Properties {
         public static string DashboardLoadingTodos {
             get {
                 return ResourceManager.GetString("DashboardLoadingTodos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Database and Backup Settings.
+        /// </summary>
+        public static string DatabaseSettingsPage {
+            get {
+                return ResourceManager.GetString("DatabaseSettingsPage", resourceCulture);
             }
         }
         
@@ -320,6 +347,33 @@ namespace DailyTracker.Application.Properties {
         public static string DoneNotCompleted {
             get {
                 return ResourceManager.GetString("DoneNotCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Due from.
+        /// </summary>
+        public static string Duefrom {
+            get {
+                return ResourceManager.GetString("Duefrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to مطلوب من.
+        /// </summary>
+        public static string DuefromProperty {
+            get {
+                return ResourceManager.GetString("DuefromProperty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Due to.
+        /// </summary>
+        public static string Dueto {
+            get {
+                return ResourceManager.GetString("Dueto", resourceCulture);
             }
         }
         
@@ -450,6 +504,15 @@ namespace DailyTracker.Application.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to General Settings.
+        /// </summary>
+        public static string GeneralSettingsPage {
+            get {
+                return ResourceManager.GetString("GeneralSettingsPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to هل تريد اضافة المجلدات المخفية ؟.
         /// </summary>
         public static string HiddenFolderAddQuery {
@@ -495,7 +558,7 @@ namespace DailyTracker.Application.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to تسجيل الدخول.
+        ///   Looks up a localized string similar to جاري تسجيل الدخول.
         /// </summary>
         public static string LoggingIn {
             get {
@@ -518,6 +581,15 @@ namespace DailyTracker.Application.Properties {
         public static string LoginPasswordErrorMsg {
             get {
                 return ResourceManager.GetString("LoginPasswordErrorMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Login Settings.
+        /// </summary>
+        public static string LoginSettingsPage {
+            get {
+                return ResourceManager.GetString("LoginSettingsPage", resourceCulture);
             }
         }
         
@@ -630,7 +702,7 @@ namespace DailyTracker.Application.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to إخطار.
+        ///   Looks up a localized string similar to Notification.
         /// </summary>
         public static string NotificationTitle {
             get {
@@ -675,6 +747,15 @@ namespace DailyTracker.Application.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Personal Information Settings Page.
+        /// </summary>
+        public static string PersonalSettingsPage {
+            get {
+                return ResourceManager.GetString("PersonalSettingsPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to الخيارات السابقة.
         /// </summary>
         public static string PreviousNode {
@@ -689,6 +770,24 @@ namespace DailyTracker.Application.Properties {
         public static string Processes {
             get {
                 return ResourceManager.GetString("Processes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to الحد الأدنى من الحروف ل &apos;{0}&apos; هو : {1}.
+        /// </summary>
+        public static string PropertyMinLengthError {
+            get {
+                return ResourceManager.GetString("PropertyMinLengthError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Property {0} can&apos;t be null.
+        /// </summary>
+        public static string PropertyRequiredError {
+            get {
+                return ResourceManager.GetString("PropertyRequiredError", resourceCulture);
             }
         }
         
@@ -720,11 +819,20 @@ namespace DailyTracker.Application.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to تنشيط.
+        ///   Looks up a localized string similar to جاري التنشيط.
         /// </summary>
         public static string Refreshing {
             get {
                 return ResourceManager.GetString("Refreshing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Required Finances Count.
+        /// </summary>
+        public static string RequiredFinancesCount {
+            get {
+                return ResourceManager.GetString("RequiredFinancesCount", resourceCulture);
             }
         }
         
@@ -743,6 +851,24 @@ namespace DailyTracker.Application.Properties {
         public static string RequiredNode {
             get {
                 return ResourceManager.GetString("RequiredNode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &apos;{0}&apos; ألا يكون فارغ يجب .
+        /// </summary>
+        public static string RequiredPropertyError {
+            get {
+                return ResourceManager.GetString("RequiredPropertyError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Required Todos Count.
+        /// </summary>
+        public static string RequiredTodosCount {
+            get {
+                return ResourceManager.GetString("RequiredTodosCount", resourceCulture);
             }
         }
         
@@ -801,6 +927,15 @@ namespace DailyTracker.Application.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select database provider type:.
+        /// </summary>
+        public static string SelectDatabaseProviderType {
+            get {
+                return ResourceManager.GetString("SelectDatabaseProviderType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to اختار.
         /// </summary>
         public static string SelectString {
@@ -833,6 +968,15 @@ namespace DailyTracker.Application.Properties {
         public static string ShortcutStart {
             get {
                 return ResourceManager.GetString("ShortcutStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Should the new db be sync to current data ?.
+        /// </summary>
+        public static string ShouldSyncNewDb {
+            get {
+                return ResourceManager.GetString("ShouldSyncNewDb", resourceCulture);
             }
         }
         
@@ -896,6 +1040,15 @@ namespace DailyTracker.Application.Properties {
         public static string ToAddFolderLevelsQuery {
             get {
                 return ResourceManager.GetString("ToAddFolderLevelsQuery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to المهمة.
+        /// </summary>
+        public static string Todo {
+            get {
+                return ResourceManager.GetString("Todo", resourceCulture);
             }
         }
         

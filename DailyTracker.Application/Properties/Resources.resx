@@ -123,6 +123,9 @@
   <data name="addTodo" xml:space="preserve">
     <value>إضافة مهمة</value>
   </data>
+  <data name="Alerts" xml:space="preserve">
+    <value>Alerts</value>
+  </data>
   <data name="AppStarting" xml:space="preserve">
     <value>جاري بدء البرنامج</value>
   </data>
@@ -143,6 +146,9 @@
   </data>
   <data name="CancelledByUser" xml:space="preserve">
     <value>تم الإلغاء بواسطة المستخدم</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>التصنيف</value>
   </data>
   <data name="Checkpoints" xml:space="preserve">
     <value>النقاط الفاصلة</value>
@@ -172,6 +178,9 @@
   </data>
   <data name="DashboardLoadingTodos" xml:space="preserve">
     <value>جاري تحميل بيانات المهام</value>
+  </data>
+  <data name="DatabaseSettingsPage" xml:space="preserve">
+    <value>Database and Backup Settings</value>
   </data>
   <data name="decreaseChar" xml:space="preserve">
     <value>ᐁ</value>
@@ -205,6 +214,15 @@
   </data>
   <data name="DoneNotCompleted" xml:space="preserve">
     <value>غير منتهي مكتمل</value>
+  </data>
+  <data name="Duefrom" xml:space="preserve">
+    <value>Due from</value>
+  </data>
+  <data name="DuefromProperty" xml:space="preserve">
+    <value>مطلوب من</value>
+  </data>
+  <data name="Dueto" xml:space="preserve">
+    <value>Due to</value>
   </data>
   <data name="EditOperation" xml:space="preserve">
     <value>تعديل البيانات</value>
@@ -248,6 +266,9 @@
   <data name="FirstTimeUse" xml:space="preserve">
     <value>بدء اول مرة</value>
   </data>
+  <data name="GeneralSettingsPage" xml:space="preserve">
+    <value>General Settings</value>
+  </data>
   <data name="HiddenFolderAddQuery" xml:space="preserve">
     <value>هل تريد اضافة المجلدات المخفية ؟</value>
   </data>
@@ -264,13 +285,16 @@
     <value>جاري التحميل</value>
   </data>
   <data name="LoggingIn" xml:space="preserve">
-    <value>تسجيل الدخول</value>
+    <value>جاري تسجيل الدخول</value>
   </data>
   <data name="LogInError" xml:space="preserve">
     <value>خطأ في تسجيل الدخول</value>
   </data>
   <data name="LoginPasswordErrorMsg" xml:space="preserve">
     <value>برجاء إدخال كلمة مرور صالحة.</value>
+  </data>
+  <data name="LoginSettingsPage" xml:space="preserve">
+    <value>Login Settings</value>
   </data>
   <data name="Logs" xml:space="preserve">
     <value>السجلات</value>
@@ -309,7 +333,7 @@
     <value>الإشعارات</value>
   </data>
   <data name="NotificationTitle" xml:space="preserve">
-    <value>إخطار</value>
+    <value>Notification</value>
   </data>
   <data name="OperationFailed" xml:space="preserve">
     <value>فشلت العملية</value>
@@ -323,11 +347,20 @@
   <data name="PathAddNotCompleted" xml:space="preserve">
     <value>لم يتم اكتمال إضافة المسار</value>
   </data>
+  <data name="PersonalSettingsPage" xml:space="preserve">
+    <value>Personal Information Settings Page</value>
+  </data>
   <data name="PreviousNode" xml:space="preserve">
     <value>الخيارات السابقة</value>
   </data>
   <data name="Processes" xml:space="preserve">
     <value>العمليات</value>
+  </data>
+  <data name="PropertyMinLengthError" xml:space="preserve">
+    <value>الحد الأدنى من الحروف ل '{0}' هو : {1}</value>
+  </data>
+  <data name="PropertyRequiredError" xml:space="preserve">
+    <value>Property {0} can't be null</value>
   </data>
   <data name="Ready" xml:space="preserve">
     <value>جاهز :)</value>
@@ -339,13 +372,22 @@
     <value>تم التنشيط</value>
   </data>
   <data name="Refreshing" xml:space="preserve">
-    <value>تنشيط</value>
+    <value>جاري التنشيط</value>
+  </data>
+  <data name="RequiredFinancesCount" xml:space="preserve">
+    <value>Required Finances Count</value>
   </data>
   <data name="RequiredFinancesLabel" xml:space="preserve">
     <value>العمليات المالية المطلوبة</value>
   </data>
   <data name="RequiredNode" xml:space="preserve">
     <value>العناصر المطلوبة</value>
+  </data>
+  <data name="RequiredPropertyError" xml:space="preserve">
+    <value>'{0}' ألا يكون فارغ يجب </value>
+  </data>
+  <data name="RequiredTodosCount" xml:space="preserve">
+    <value>Required Todos Count</value>
   </data>
   <data name="RequiredTodosLabel" xml:space="preserve">
     <value>المهام المطلوبة</value>
@@ -365,6 +407,9 @@
   <data name="Seconds" xml:space="preserve">
     <value>ثوانٍ</value>
   </data>
+  <data name="SelectDatabaseProviderType" xml:space="preserve">
+    <value>Select database provider type:</value>
+  </data>
   <data name="SelectString" xml:space="preserve">
     <value>اختار</value>
   </data>
@@ -376,6 +421,9 @@
   </data>
   <data name="ShortcutStart" xml:space="preserve">
     <value>بدء الاختصار</value>
+  </data>
+  <data name="ShouldSyncNewDb" xml:space="preserve">
+    <value>Should the new db be sync to current data ?</value>
   </data>
   <data name="SimilarNode" xml:space="preserve">
     <value>العناصر المماثلة</value>
@@ -397,6 +445,9 @@
   </data>
   <data name="ToAddFolderLevelsQuery" xml:space="preserve">
     <value>ادخل عدد مستويات المجلدات للإضافة</value>
+  </data>
+  <data name="Todo" xml:space="preserve">
+    <value>المهمة</value>
   </data>
   <data name="Todos" xml:space="preserve">
     <value>المهام</value>

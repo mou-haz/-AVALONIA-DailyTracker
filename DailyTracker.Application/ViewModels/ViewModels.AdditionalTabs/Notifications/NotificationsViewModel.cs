@@ -3,7 +3,7 @@
 public sealed partial class NotificationViewModel : GenericModelHomeViewModel<NotificationModel, NotificationEntity>
 {
     public override string ViewName => Resources.Notifications;
-    public override IconSource Icon => new(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\notification_icons\notification.png");
+    public override IconSource Icon => new(new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\notification_icons\notification.png"));
 
     public NotificationViewModel(ICommonServices commonServices)
         : base(commonServices)

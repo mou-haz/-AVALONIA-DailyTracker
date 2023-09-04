@@ -12,7 +12,7 @@
         x:Key="{x:Type myControls:SymbolButton}"
         BasedOn="{StaticResource {x:Type Button}}"
         TargetType="myControls:SymbolButton">
-        <Setter Property="Width" Value="65" />
+        <Setter Property="Width" Value="50" />
         <Setter Property="Height" Value="35" />
 
         <Setter Property="FontSize" Value="22" />
@@ -27,7 +27,9 @@
                         HorizontalContentAlignment="Center"
                         VerticalContentAlignment="Center"
                         BorderBrush="#00000000"
-                        BorderThickness="0">
+                        BorderThickness="0"
+                        Command="{TemplateBinding Command}"
+                        CommandParameter="{TemplateBinding CommandParameter}">
                         <fluControls:SymbolIcon
                             FontSize="{TemplateBinding FontSize}"
                             Foreground="{TemplateBinding Foreground}"

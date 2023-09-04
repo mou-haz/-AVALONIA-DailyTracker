@@ -18,7 +18,7 @@ public sealed partial class MainTabViewModel : BaseTabViewModel
                 "تبويب المهام",
                 NavigationParameter: new NavigationItem(typeof(TodoViewModel), "تبويب المهام"))
                 {
-                    IconSource = new(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\todo_icons\todo 01.png"),
+                    IconSource = new(new Uri($@"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\todo_icons\todo 01.png")),
                 };
 
             yield return
@@ -28,7 +28,7 @@ public sealed partial class MainTabViewModel : BaseTabViewModel
                     "تبويب العمليات المالية",
                     NavigationParameter: new NavigationItem(typeof(FinanceViewModel), "تبويب العمليات المالية"))
                 {
-                    IconSource = new(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\finances_icons\finances0.png"),
+                    IconSource = new(new Uri($@"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\finances_icons\finances0.png")),
                 };
 
             yield return
@@ -38,7 +38,7 @@ public sealed partial class MainTabViewModel : BaseTabViewModel
                     "تبويب الملاحظات",
                     NavigationParameter: new NavigationItem(typeof(NoteViewModel), "تبويب الملاحظات"))
                 {
-                    IconSource = new(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\notes_icons\notes.png"),
+                    IconSource = new(new Uri($@"{AppDomain.CurrentDomain.BaseDirectory}\Assets\Tabs_icons\notes_icons\notes.png")),
                 };
         }
     }

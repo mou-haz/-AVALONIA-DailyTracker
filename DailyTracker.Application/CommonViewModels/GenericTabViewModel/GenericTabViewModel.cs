@@ -55,7 +55,7 @@ public abstract partial class BaseTabViewModel : RecipientViewModelBase,
     private string title = Resources.TabNew;
 
     [ObservableProperty]
-    private IconSource icon = new (@"\Assets\Tabs_icons\new_tab.png".GetFullPath());
+    private IconSource icon = new (new Uri(@"\Assets\Tabs_icons\new_tab.png".GetFullPath()));
 
     public override void Load()
     {

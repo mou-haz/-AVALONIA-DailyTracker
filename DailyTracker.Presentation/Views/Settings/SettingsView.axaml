@@ -9,12 +9,14 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:vm="using:DailyTracker.Application.ViewModels"
     x:DataType="vm:SettingsViewModel"
+    FlowDirection="RightToLeft"
     mc:Ignorable="d">
 
     <fluControls:NavigationView
+        x:Name="navView"
         IsBackButtonVisible="False"
         IsPaneOpen="True"
-        IsPaneToggleButtonVisible="False"
+        IsPaneToggleButtonVisible="True"
         IsSettingsVisible="False"
         MenuItemTemplateSelector="{StaticResource NavigationItemTemplateSelector}"
         MenuItemsSource="{Binding NavigationItems, Mode=OneWay}"
@@ -25,7 +27,7 @@
                 Width="320"
                 Height="150"
                 HorizontalAlignment="Right"
-                Source="Assets/AppLogo.png"
+                Source="avares://DailyTracker.Presentation/Assets/AppLogo.png"
                 Stretch="Fill" />
         </fluControls:NavigationView.PaneHeader>
 
@@ -44,7 +46,7 @@
             </StackPanel>
         </fluControls:NavigationView.PaneFooter>
 
-        <fluControls:Frame x:Name="rootFrame" />
+        <fluControls:Frame x:Name="rootFrame" FlowDirection="LeftToRight" />
 
     </fluControls:NavigationView>
 </UserControl>

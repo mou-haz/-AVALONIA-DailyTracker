@@ -3,7 +3,7 @@
 public sealed partial class ShortcutViewModel : GenericModelHomeViewModel<ShortcutModel, ShortcutEntity>
 {
     public override string ViewName => Resources.Processes;
-    public override IconSource Icon => new(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\process_icons\process.png");
+    public override IconSource Icon => new(new Uri(@$"{AppDomain.CurrentDomain.BaseDirectory}\Assets\AuxTabs_icons\process_icons\process.png"));
 
     public ShortcutViewModel(ICommonServices commonServices)
        : base(commonServices)

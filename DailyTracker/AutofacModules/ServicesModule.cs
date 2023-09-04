@@ -6,16 +6,9 @@ internal sealed class ServicesModule : Autofac.Module
 {
     protected override void Load(ContainerBuilder builder)
     {
-        //if (RuntimeHelper.IsMSIX)
-        //{
-        //    builder.RegisterType<PackagedLocalSettingsService>().As<ILocalSettingsService>().SingleInstance();
-        //}
-        //else
-        //{
         builder.RegisterType<DefaultLocalSettingsService>().As<ILocalSettingsService>().SingleInstance();
-        //}
+        
         //builder.Register((container, context) => LocalizationManager.Instance).As<IStringTranslator>().SingleInstance();
-        //builder.RegisterType<ResourceStringLocalizer>().As<IStringLocalizer>();
 
         builder.RegisterType<LocalizationService>().As<ILocalizationService>().SingleInstance();
 
@@ -26,8 +19,6 @@ internal sealed class ServicesModule : Autofac.Module
 
         builder.RegisterType<UnitOfWork>().As<IUnitOfWork>().SingleInstance();
 
-        //builder.RegisterType<AppSettingService>().As<IAppSettingService>().SingleInstance();
-
         builder.RegisterType<FileService>().As<IFileService>().SingleInstance();
         
         builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
@@ -36,11 +27,7 @@ internal sealed class ServicesModule : Autofac.Module
 
         builder.RegisterType<DispatcherService>().As<IDispatcherService>().SingleInstance();
 
-        //builder.RegisterType<LogService>().As<ILogService>().SingleInstance();
-
         builder.RegisterType<TimeConverterService>().As<ITimeConverterService>().SingleInstance();
-
-        // builder.RegisterInstance(new ApplicationDataStorageHelper(ApplicationData.Current)).SingleInstance();
 
         builder.RegisterType<DomainEventsDispatcher>().As<IDomainEventsDispatcher>().InstancePerLifetimeScope();
 
