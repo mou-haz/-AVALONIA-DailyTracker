@@ -1,0 +1,31 @@
+﻿<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:styles="using:DailyTracker.Styles">
+
+    <ControlTheme x:Key="DefaultComboboxTheme" TargetType="ComboBox">
+
+        <!--
+        <Setter Property="HeaderTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <ContentPresenter
+                        x:Name="headerTextBlock"
+                        Content="{TemplateBinding Content}"
+                        Foreground="{StaticResource TextControlHeaderForeground}" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>-->
+
+        <Setter Property="styles:AttachedBehaviorsEx.AttachedBehaviors">
+            <Setter.Value>
+                <DataTemplate>
+                    <BehaviorCollection>
+                        <styles:ComboboxAffirmSelection />
+                    </BehaviorCollection>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

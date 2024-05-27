@@ -1,4 +1,6 @@
-﻿namespace DailyTracker.Views;
+﻿using DailyTracker.Application.Login;
+
+namespace DailyTracker.Views;
 
 public sealed partial class NamePasswordControl : UserControl
 {
@@ -28,33 +30,28 @@ public sealed partial class NamePasswordControl : UserControl
 
     #endregion
 
-    private void HandleLoginStateChanged(LoginStates _loginState)
+    private void HandleLoginStateChanged(LoginStates loginState)
     {
-        switch (_loginState)
+        switch (loginState)
         {
             case LoginStates.Failed:
                 ShowFailedPassword();
                 break;
+            case LoginStates.Idle:
+            case LoginStates.Authenticating:
+            case LoginStates.Success:
             default:
                 HideFailedPassword();
                 break;
         }
     }
 
-    #region Password
-    public string Password
-    {
-        get => GetValue(PasswordProperty);
-        set => SetValue(PasswordProperty, value);
-    }
-
-    public static readonly StyledProperty<string> PasswordProperty = AvaloniaProperty.Register<NamePasswordControl, string>(nameof(Password));
-    #endregion
+    public string Password => passWord?.Text;
 
     #region LoginWithPasswordCommand
     public ICommand LoginWithPasswordCommand
     {
-        get => (ICommand)GetValue(LoginWithPasswordCommandProperty);
+        get => GetValue(LoginWithPasswordCommandProperty);
         set => SetValue(LoginWithPasswordCommandProperty, value);
     }
 

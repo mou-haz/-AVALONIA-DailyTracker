@@ -1,0 +1,450 @@
+﻿<UserControl
+    x:Class="DailyTracker.Views.FinancesDashboardPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:behaviours="using:DailyTracker.Behaviours"
+    xmlns:custom="using:DailyTracker.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:interactions="using:Avalonia.Xaml.Interactions.Core"
+    xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:utilityRecords="using:DailyTracker.Base.Application.UtilityRecords"
+    xmlns:financeDashboardUseCases="clr-namespace:DailyTracker.Application.Dashboard.FinancesDashboard.FinanceDashboardUseCases;assembly=DailyTracker.Application"
+    xmlns:dashboardUtitlityRecords="clr-namespace:DailyTracker.Base.Application.UtilityRecords.DashboardUtitlityRecords;assembly=BuildBase.Application"
+    xmlns:collections="clr-namespace:System.Collections;assembly=System.Runtime"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    x:DataType="financeDashboardUseCases:FinancesDashboardViewModel"
+    mc:Ignorable="d">
+
+    <Border
+        Padding="10,5"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        CornerRadius="9">
+        <Grid RowDefinitions="Auto,Auto,*,Auto,*" ColumnDefinitions="3*,5*">
+
+            <Grid.Resources>
+
+                <!--
+                <DataTemplate x:Key="FinancesSfSeriesTemplate" x:DataType="chartingView:ChartLineSeries">
+                    <chart:ColumnSeries
+                        EnableAnimation="True"
+                        EnableTooltip="True"
+                        IsVisibleOnLegend="True"
+                        ItemsSource="{x:Bind Points}"
+                        Label="{x:Bind DisplayName}"
+                        LegendIcon="Circle"
+                        ShowDataLabels="False"
+                        XBindingPath="Name"
+                        YBindingPath="Value">
+                        <chart:ColumnSeries.TooltipTemplate>
+                            <DataTemplate x:DataType="chart:ChartSegment">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        FontWeight="Medium"
+                                        Foreground="Black"
+                                        Text="{x:Bind Series.Label, Mode=OneWay}" />
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        FontWeight="Medium"
+                                        Foreground="Black"
+                                        Text=" : " />
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        FontWeight="Medium"
+                                        Foreground="Black"
+                                        Text="{x:Bind Item.(chartingView:ChartDataPoint.Value), Mode=OneWay}" />
+                                </StackPanel>
+                            </DataTemplate>
+
+                        </chart:ColumnSeries.TooltipTemplate>
+                    </chart:ColumnSeries>
+                </DataTemplate>
+                -->
+
+        <DataTemplate x:Key="RepDashboardLabelsTemplate" DataType="collections:IEnumerable">
+            <ItemsRepeater
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                ItemTemplate="{StaticResource DashboardLabelTemplate}"
+                ItemsSource="{Binding}"
+                Layout="{StaticResource HorizontalStackLayout}" />
+        </DataTemplate>
+
+        <DataTemplate x:Key="DashboardLabelTemplate" DataType="dashboardUtitlityRecords:DashboardLabelValue">
+            <Border
+                Padding="5,3"
+                BorderBrush="DarkGray"
+                BorderThickness="2"
+                CornerRadius="9">
+            <StackPanel Background="DimGray">
+                <Grid HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
+                    <TextBlock
+                        Margin="10,0,10,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        FontFamily="ToyorAljanah"
+                        FontSize="18"
+                        FontWeight="Medium"
+                        Foreground="#F1F1F1"
+                        TextAlignment="Center"
+                        Text="{Binding Label}" />
+                </Grid>
+                <Border
+                    Padding="10,0,10,0">
+                    <StackPanel
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Bottom"
+                                Orientation="Horizontal">
+                        <TextBlock
+                                    HorizontalAlignment="Center"
+                                    FontFamily="Helvetica"
+                                    FontSize="14"
+                                    FontWeight="ExtraBold"
+                                    Foreground="#202020"
+                                    TextAlignment="Center"
+                                    Text="{Binding Value, Mode=OneWay}"
+                                    IsVisible="{Binding Value, Mode=OneWay, Converter={StaticResource StringToBoolConverter}}" />
+                        <TextBlock
+                        Margin="10,0,0,0"
+                        HorizontalAlignment="Center"
+                        FontFamily="Helvetica"
+                        FontSize="14"
+                        FontWeight="ExtraBold"
+                        Foreground="{Binding SecValueBrush, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
+                        TextAlignment="Center"
+                        Text="{Binding SecValue, Mode=OneWay}"
+                        IsVisible="{Binding CommentValue, Mode=OneWay, Converter={StaticResource StringToBoolConverter}}" />
+                    </StackPanel>
+                </Border>
+                <ContentControl
+                    Padding="7,0,0,0"
+                    HorizontalAlignment="Center"
+                    Content="{Binding Nodes, Mode=OneWay}"
+                    ContentTemplate="{StaticResource RepDashboardLabelsTemplate}" />
+            </StackPanel>
+                </Border>
+        </DataTemplate>
+                
+            </Grid.Resources>
+
+            <TextBlock
+                x:Name="financesLineChartLabel"
+                Grid.Row="0"
+                Grid.RowSpan="3"
+                Grid.Column="1"
+                Height="305"
+                Margin="0,10,15,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsVisible="{Binding HaveLineChartSeries, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+                TextAlignment="Center"
+                Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}" />
+
+            <!--
+            <custom:SfCartesianChartExt
+                x:Name="financesLineChart"
+                Grid.Row="0"
+                Grid.RowSpan="3"
+                Grid.Column="1"
+                Height="305"
+                Margin="0,10,15,0"
+                VerticalAlignment="Stretch"
+                x:Load="{Binding HaveLineChartSeries, Mode=OneWay}"
+                Header="{local:Localize Key=FinancesPerMonth}"
+                SeriesTemplate="{StaticResource FinancesSfSeriesTemplate}"
+                Source="{Binding LineChartSeries, Mode=OneWay}">
+
+                <custom:SfCartesianChartExt.TrackballBehavior>
+                    <chart:ChartTrackballBehavior />
+                </custom:SfCartesianChartExt.TrackballBehavior>
+
+                <custom:SfCartesianChartExt.Legend>
+                    <chart:ChartLegend
+                        Padding="7,0,7,0"
+                        IconVisibility="Visible"
+                        Placement="Bottom"
+                        ToggleSeriesVisibility="True" />
+                </custom:SfCartesianChartExt.Legend>
+
+                <custom:SfCartesianChartExt.XAxes>
+                    <chart:CategoryAxis
+                        EdgeLabelsDrawingMode="Center"
+                        EnableAutoIntervalOnZooming="True"
+                        Header="{local:Localize Key=DatetimeRange}"
+                        LabelsIntersectAction="MultipleRows"
+                        ShowTrackballLabel="True">
+                        <chart:CategoryAxis.HeaderStyle>
+                            <chart:LabelStyle FontFamily="El Messiri" />
+                        </chart:CategoryAxis.HeaderStyle>
+                    </chart:CategoryAxis>
+                    ~1~<chart:DateTimeAxis
+                    EdgeLabelsDrawingMode="Center"
+                    EdgeLabelsVisibilityMode="AlwaysVisible"
+                    EnableAutoIntervalOnZooming="True"
+                    Header="{local:Localize Key=DatetimeRange}"
+                    IntervalType="Months"
+                    LabelsIntersectAction="MultipleRows"
+                    ShowTrackballLabel="True">
+                    <chart:DateTimeAxis.HeaderStyle>
+                        <chart:LabelStyle FontFamily="El Messiri" />
+                    </chart:DateTimeAxis.HeaderStyle>
+                </chart:DateTimeAxis>@1@
+                </custom:SfCartesianChartExt.XAxes>
+
+                <custom:SfCartesianChartExt.TooltipBehavior>
+                    <chart:ChartTooltipBehavior Style="{StaticResource Tip_LabelStyle}" />
+                </custom:SfCartesianChartExt.TooltipBehavior>
+
+                <custom:SfCartesianChartExt.ZoomPanBehavior>
+                    <chart:ChartZoomPanBehavior
+                        EnableDirectionalZooming="True"
+                        EnableMouseWheelZooming="False"
+                        EnablePanning="True" />
+                </custom:SfCartesianChartExt.ZoomPanBehavior>
+
+                <custom:SfCartesianChartExt.YAxes>
+                    <chart:NumericalAxis
+                        EnableAutoIntervalOnZooming="True"
+                        Header="{local:Localize Key=Sum}"
+                        ShowTrackballLabel="True" />
+                </custom:SfCartesianChartExt.YAxes>
+            </custom:SfCartesianChartExt>
+            -->
+
+            <!--
+                syncfusion will throw null refernce exception if points are empty, so if empty make load false
+                ActualArea.PlotArea [null]?.ShouldPopulateLegendItems = true;
+            -->
+            <!--
+        <TextBlock
+            x:Name="CircularChartLabel"
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            Grid.Column="1"
+            Height="400"
+            Margin="0,10,0,0"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            x:Load="{Binding HavePiePoints, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+            HorizontalTextAlignment="Center"
+            Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}" />
+
+        <custom:SfCircularChartExt
+            x:Name="financeCircleChart"
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            Grid.Column="0"
+            Margin="7,0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            x:Load="{Binding HavePiePoints, Mode=OneWay}"
+            FontFamily="El Messiri">
+            <custom:SfCircularChartExt.Series>
+                <chart:DoughnutSeries
+                    EnableAnimation="True"
+                    EnableTooltip="True"
+                    FontFamily="El Messiri"
+                    GroupMode="Percentage"
+                    GroupTo="3"
+                    InnerRadius="0.6"
+                    IsVisibleOnLegend="True"
+                    ItemsSource="{Binding PieChartPoints, Mode=OneWay}"
+                    Label="{local:Localize Key=ValueByCategory}"
+                    LegendIcon="Circle"
+                    ShowDataLabels="False"
+                    TooltipTemplate="{StaticResource DoughnutTooltipTemplate}"
+                    XBindingPath="Name"
+                    YBindingPath="Value">
+            -->
+            <!--<chart:DoughnutSeries.SelectionBehavior>
+                        <chart:DataPointSelectionBehavior SelectionBrush="Green" Type="Single" />
+                    </chart:DoughnutSeries.SelectionBehavior>
+
+                    <chart:DoughnutSeries.DataLabelSettings>
+                        <chart:CircularDataLabelSettings
+                            ConnectorType="Bezier"
+                            ContentTemplate="{StaticResource DoughnutTooltipTemplate}"
+                            Context="DataLabelItem"
+                            Position="OutsideExtended"
+                            ShowConnectorLine="True" />
+                    </chart:DoughnutSeries.DataLabelSettings>-->
+            <!--
+
+                </chart:DoughnutSeries>
+            </custom:SfCircularChartExt.Series>
+
+            <custom:SfCircularChartExt.Legend>
+                <chart:ChartLegend Placement="Bottom" ToggleSeriesVisibility="True">
+                    <chart:ChartLegend.Header>
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            FontFamily="El Messiri"
+                            FontSize="10"
+                            FontWeight="Bold"
+                            Text="{local:Localize Key=ValueByCategory}" />
+                    </chart:ChartLegend.Header>
+                </chart:ChartLegend>
+            </custom:SfCircularChartExt.Legend>
+
+            <custom:SfCircularChartExt.TooltipBehavior>
+                <chart:ChartTooltipBehavior Style="{StaticResource Tip_LabelStyle}" />
+            </custom:SfCircularChartExt.TooltipBehavior>
+        </custom:SfCircularChartExt>-->
+
+            <ScrollViewer
+                Grid.Row="0"
+                Grid.Column="0"
+                HorizontalScrollBarVisibility="Auto">
+                <ContentControl
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Stretch"
+                    Content="{Binding Labels, Mode=OneWay}"
+                    ContentTemplate="{StaticResource RepDashboardLabelsTemplate}" />
+            </ScrollViewer>
+
+            <controls:NavigationViewItemSeparator
+                Grid.Row="2"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Bottom" />
+
+            <Grid
+                Grid.Row="3"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Margin="0,7,0,0"
+                HorizontalAlignment="Stretch">
+                <!--<Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>-->
+
+                <TextBlock
+                    Grid.Row="0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    FontFamily="Cairo"
+                    FontSize="24"
+                    Foreground="Red"
+                    Text="{local:Localize Key=RequiredFinances}" />
+                <Button
+                    Grid.Row="0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Command="{Binding MarkFinancesAsDoneCommand, Mode=OneWay}"
+                    CommandParameter="{Binding #requiredFinancesListview.SelectedItems, Mode=OneWay}">
+
+                    <interactivity:Interaction.Behaviors>
+                        <behaviours:ControlIsEnabledChangedBehaviours />
+                    </interactivity:Interaction.Behaviors>
+
+                    <controls:SymbolIcon Foreground="Green" Symbol="Accept" />
+                </Button>
+            </Grid>
+
+            <ListBox
+                x:Name="requiredFinancesListview"
+                Grid.Row="4"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Margin="5,0"
+                HorizontalAlignment="Stretch"
+                IsVisible="{Binding HasRequiredFinances, Mode=OneWay}"
+                ItemsSource="{Binding RequiredFinances, Mode=OneWay}"
+                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                SelectionMode="Multiple">
+
+                <interactivity:Interaction.Behaviors>
+                    <interactions:EventTriggerBehavior EventName="SelectionChanged">
+                        <interactions:InvokeCommandAction Command="{Binding SelectedRequiredFinancesChangedCommand, Mode=OneWay}" />
+                    </interactions:EventTriggerBehavior>
+                </interactivity:Interaction.Behaviors>
+
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="utilityRecords:NodeStringDecoy">
+                        <TextBlock
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Text="{Binding Text}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <controls:NavigationViewItemSeparator
+                Grid.Row="4"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Bottom" />
+
+            <TextBlock
+                x:Name="requiredFinancesLabel"
+                Grid.Row="4"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Margin="0,10,0,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsVisible="{Binding HasRequiredFinances, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+                TextAlignment="Center"
+                Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}" />
+
+            <!--<ListView
+            x:Name="newFinancesListview"
+            Grid.Row="5"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            Margin="5,0"
+            HorizontalAlignment="Stretch"
+            IncrementalLoadingThreshold="3"
+            IncrementalLoadingTrigger="Edge"
+            ItemsSource="{Binding NewFinances, Mode=OneWay}"
+            ScrollViewer.VerticalScrollBarVisibility="Visible"
+            ScrollViewer.VerticalScrollMode="Enabled"
+            SelectionMode="Single">
+            <ListView.Header>
+                <TextBlock
+                    Grid.Row="0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    FontFamily="Cairo"
+                    FontSize="24"
+                    Foreground="Red"
+                    Text="{local:Localize Key=NewThisMonth}" />
+            </ListView.Header>
+        </ListView>-->
+
+            <custom:Loading
+                Grid.Row="0"
+                Grid.RowSpan="4"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Content="{Binding LoadingItem, Mode=OneWay}"
+                ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                IsLoading="{Binding IsBusy, Mode=OneWay}">
+                <!--<custom:Loading.Background>
+                    <custom:AcrylicBrush
+                        BlurAmount="8"
+                        TintColor="Black"
+                        TintOpacity="0.4" />
+                    ~1~<brushes:BackdropBlurBrush
+                    Amount="8"
+                    FallbackColor="Black"
+                    Opacity="0.4" />@1@
+                </custom:Loading.Background>-->
+            </custom:Loading>
+
+        </Grid>
+    </Border>
+
+</UserControl>

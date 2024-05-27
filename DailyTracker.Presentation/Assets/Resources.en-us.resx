@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Address</value>
   </data>
@@ -124,7 +127,7 @@
     <value>App Information Registration</value>
   </data>
   <data name="AppName" xml:space="preserve">
-    <value>DailyTrackerApp-Avalonia [en-us]</value>
+    <value>DailyTrackerApp</value>
   </data>
   <data name="Backup" xml:space="preserve">
     <value>Backup</value>
@@ -140,6 +143,12 @@
   </data>
   <data name="BackupSettingsSectionHeader" xml:space="preserve">
     <value>Regular Backup Settings</value>
+  </data>
+  <data name="CancelAction" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Charting" xml:space="preserve">
+    <value>Charting</value>
   </data>
   <data name="CorrectFilling" xml:space="preserve">
     <value>No Problems Detected :)</value>
@@ -174,6 +183,12 @@
   <data name="FailedOperation" xml:space="preserve">
     <value>Failed!</value>
   </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="FilterCriteria" xml:space="preserve">
+    <value>Filter Criteria</value>
+  </data>
   <data name="GeneralSettingsOptionsHeader" xml:space="preserve">
     <value>General Settings</value>
   </data>
@@ -204,6 +219,9 @@
   <data name="Next" xml:space="preserve">
     <value>Next</value>
   </data>
+  <data name="NoProblemInInputSoFar" xml:space="preserve">
+    <value>No problem in your input so far :)</value>
+  </data>
   <data name="NotEnoughtDataTextBlock.Text" xml:space="preserve">
     <value>Not enough data to generate series</value>
   </data>
@@ -215,6 +233,15 @@
   </data>
   <data name="OldPasswordBoxPlaceholderText" xml:space="preserve">
     <value>Please, enter the current password</value>
+  </data>
+  <data name="OpenInNewTab" xml:space="preserve">
+    <value>Open in new tab</value>
+  </data>
+  <data name="OpenInNewWindow" xml:space="preserve">
+    <value>Open in new window</value>
+  </data>
+  <data name="OpenInSameTab" xml:space="preserve">
+    <value>Open in the same tab</value>
   </data>
   <data name="PasswordBoxPlaceholder" xml:space="preserve">
     <value>Please, enter password</value>
@@ -230,6 +257,12 @@
   </data>
   <data name="Phone" xml:space="preserve">
     <value>Phone number</value>
+  </data>
+  <data name="ProblemInInput" xml:space="preserve">
+    <value>There is some problem in your input :( , please check and correct them. </value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Progress: </value>
   </data>
   <data name="RecentCountCard" xml:space="preserve">
     <value>Recent count to load for helper menus</value>
@@ -263,6 +296,9 @@
   </data>
   <data name="SaveDbSettings" xml:space="preserve">
     <value>Save Database Settings</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
   </data>
   <data name="SelectBackupPathButton.Content" xml:space="preserve">
     <value>Update Backup Path</value>
@@ -302,5 +338,8 @@
   </data>
   <data name="WindowHelloLoginSettingsHeader" xml:space="preserve">
     <value>Login using Windows Hello!</value>
+  </data>
+  <data name="WalletCreditFinal" xml:space="preserve">
+    <value>Wallet Credit After Operation</value>
   </data>
 </root>

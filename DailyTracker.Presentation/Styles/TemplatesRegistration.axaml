@@ -1,0 +1,55 @@
+<Styles
+    x:Class="DailyTracker.Styles.TemplatesRegistration"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/General/GeneralDictionary.axaml" />
+                
+                <!--<MergeResourceInclude Source="avares://DailyTracker.Presentation/ControlTemplates/ChartsTemplates/ChartsTemplates.axaml" />
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/ControlStyles/DevExpress.Grid/GridControl.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/ControlStyles/DevExpress.Grid/GridColumns.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/ControlStyles/DevExpress.Grid/GridFilters.axaml" />
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/General/CustomDateTimePicker.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/General/StapleTabItem.axaml" />
+                -->
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Section/Section.axaml" />
+
+                <!--
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/ControlTemplates/DevExpress.Grid.Filters/SpinEditFilter.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/ControlTemplates/DevExpress.Grid.Filters/StringFilter.axaml" />
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/General/VerticalTabView.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/General/VerticalPivot.axaml" />
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/ControlTemplates/CustomTreeView/CustomTreeViewItem.axaml" />
+                -->
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/ComparablePointSourceLine/ComparablePointSourceLine.axaml" />
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/FilterControls/FilterControl.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/FilterControls/FilterInputSection.axaml" />
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/GridControls/DataGridListControl.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/GridControls/GridListSection.axaml" />
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/NavigationItem/NavigationItemTemplate.axaml" />
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Loading/Loading.axaml" />
+                
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/SymbolButton/SymbolButtonStyle.axaml" />
+                
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/SettingsControls/SettingsCard.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/SettingsControls/SettingsExpander.axaml" />
+                
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+</Styles>

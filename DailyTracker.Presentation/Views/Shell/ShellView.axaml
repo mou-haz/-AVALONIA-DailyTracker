@@ -4,22 +4,13 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:i="using:Avalonia.Xaml.Interactivity"
-    xmlns:ic="using:Avalonia.Xaml.Interactions.Core"
-    xmlns:ir="using:Avalonia.Xaml.Interactions.Responsive"
-    xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:vm="using:DailyTracker.Application.ViewModels"
-    x:DataType="vm:MainShellViewModel"
+    xmlns:mainShellViewModel="clr-namespace:DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.Application"
+    x:DataType="mainShellViewModel:MainShellViewModel"
     mc:Ignorable="d">
 
     <Grid Background="{DynamicResource ApplicationPageBackgroundThemeBrush}">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+        <Grid RowDefinitions="*,Auto">
 
             <fluControls:Frame
                 x:Name="rootFrame"
@@ -39,11 +30,7 @@
                     StackMode="StackInFront" />-->
         </Grid>
 
-        <Grid IsVisible="{Binding IsLocked, Mode=OneWay}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="3*" />
-                <RowDefinition Height="1*" />
-            </Grid.RowDefinitions>
+        <Grid IsVisible="{Binding IsLocked, Mode=OneWay}" RowDefinitions="3*,1*">
             <StackPanel VerticalAlignment="Center">
                 <Image Width="640" Source="avares://Assets/SplashScreen.scale-200.png" />
                 <TextBlock

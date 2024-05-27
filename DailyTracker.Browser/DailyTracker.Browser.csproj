@@ -11,10 +11,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia.Browser" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Browser" Version="11.0.10" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DailyTracker.Presentation\DailyTracker.Presentation.csproj" />
     <ProjectReference Include="..\DailyTracker\DailyTracker.csproj" />
   </ItemGroup>
 </Project>

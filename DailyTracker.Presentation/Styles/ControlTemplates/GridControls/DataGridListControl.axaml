@@ -1,0 +1,159 @@
+﻿<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    mc:Ignorable="d">
+
+    <ControlTheme x:Key="{x:Type myControls:DataGridListControl}" TargetType="myControls:DataGridListControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:DataGridListControl">
+
+                    <DockPanel LastChildFill="True">
+                        <DockPanel
+                            Margin="0,0,0,5"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            DockPanel.Dock="Top"
+                            LastChildFill="False">
+
+                            <ToggleButton
+                                x:Name="filterMenuButton"
+                                Margin="5,0"
+                                DockPanel.Dock="Left">
+                                <ToggleButton.Content>
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <fluControls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE71C;" />
+                                        <TextBlock FontFamily="Cairo" Text="Filters" />
+                                    </StackPanel>
+                                </ToggleButton.Content>
+                            </ToggleButton>
+
+                            <DropDownButton
+                                Margin="5,0,0,0"
+                                CornerRadius="9"
+                                DockPanel.Dock="Left"
+                                Foreground="OrangeRed"
+                                IsEnabled="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SelectedItem, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}">
+                                <DropDownButton.Content>
+                                    <fluControls:SymbolIcon Symbol="OpenFile" />
+                                </DropDownButton.Content>
+                                <DropDownButton.Flyout>
+
+                                    <MenuFlyout Placement="Bottom">
+                                        <fluControls:MenuFlyoutItem
+                                            Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToItemCommand, Mode=OneWay}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SelectedItem, Mode=OneWay}"
+                                            Text="عرض في نفس التبويب">
+
+                                            <fluControls:MenuFlyoutItem.IconSource>
+                                                <fluControls:FontIconSource Glyph="&#xE72A;" />
+                                            </fluControls:MenuFlyoutItem.IconSource>
+                                        </fluControls:MenuFlyoutItem>
+
+                                        <fluControls:MenuFlyoutItem
+                                            Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.OpenItemInNewTabCommand, Mode=OneWay}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SelectedItem, Mode=OneWay}"
+                                            Text="عرض في تبويب جديد">
+
+                                            <fluControls:MenuFlyoutItem.IconSource>
+                                                <fluControls:FontIconSource Glyph="&#xE7FD;" />
+                                            </fluControls:MenuFlyoutItem.IconSource>
+                                        </fluControls:MenuFlyoutItem>
+
+                                        <fluControls:MenuFlyoutItem
+                                            Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.OpenItemInNewWindowCommand, Mode=OneWay}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SelectedItem, Mode=OneWay}"
+                                            Text="عرض في نافذة جديدة">
+                                            <fluControls:MenuFlyoutItem.IconSource>
+                                                <fluControls:FontIconSource Glyph="&#xE8A7;" />
+                                            </fluControls:MenuFlyoutItem.IconSource>
+                                        </fluControls:MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+
+                            <Button
+                                Margin="5,0,0,0"
+                                Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToItemCommand, Mode=OneWay}"
+                                CommandParameter="{x:Null}"
+                                CornerRadius="9"
+                                DockPanel.Dock="Right"
+                                Foreground="OrangeRed"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                    <TextBlock FontFamily="Cairo" Text="إضافة" />
+                                    <fluControls:FontIcon Glyph="&#xF8AA;" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Center"
+                                Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToGridCommand, Mode=OneWay}"
+                                CornerRadius="9"
+                                DockPanel.Dock="Right"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToGrid, Mode=OneWay}">
+                                <fluControls:FontIcon Glyph="&#xF0E2;" />
+                            </Button>
+
+                            <Button
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Center"
+                                Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToChartingCommand, Mode=OneWay}"
+                                CornerRadius="9"
+                                DockPanel.Dock="Right"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToCharting, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                    <TextBlock FontFamily="Cairo" Text="رسوم بيانية" />
+                                    <fluControls:FontIcon Glyph="&#xE9D2;" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button
+                                MinWidth="50"
+                                Margin="5"
+                                Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.DeleteSelectionCommand, Mode=OneWay}"
+                                CommandParameter="{TemplateBinding SelectedItems}"
+                                DockPanel.Dock="Right"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.DeleteSelectionCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}">
+                                <fluControls:SymbolIcon Foreground="Red" Symbol="Delete" />
+                                <!-- Causing lot of animation problems comment for now
+                                <interactivity:Interaction.Behaviors>
+                                    <behaviours:ControlIsEnabledChangedBehaviours />
+                                </interactivity:Interaction.Behaviors>-->
+                            </Button>
+
+                            <TextBox
+                                x:Name="SearchTokenBox"
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Top"
+                                DockPanel.Dock="Right"
+                                Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SearchString, Mode=TwoWay}"
+                                Watermark="بحث" />
+
+                        </DockPanel>
+
+                        <myControls:FilterControl
+                            Margin="3,5"
+                            DockPanel.Dock="Top"
+                            Filter="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.ListFilter, Mode=OneWay}"
+                            IsVisible="{Binding ElementName=filterMenuButton, Path=IsChecked, Mode=OneWay}"
+                            SubmitFilterCommand="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SubmitFilterCommand, Mode=OneWay}" />
+
+                        <ContentPresenter
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            DockPanel.Dock="Top" />
+                    </DockPanel>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

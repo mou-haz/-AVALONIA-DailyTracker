@@ -1,4 +1,7 @@
-﻿namespace DailyTracker.Views;
+﻿using DailyTracker.Application.Login;
+using DailyTracker.Base.Application.Services.LoginService.LoginArguments;
+
+namespace DailyTracker.Views;
 
 public sealed partial class LoginView : UserControl, IPageWithViewModel
 {
@@ -10,8 +13,8 @@ public sealed partial class LoginView : UserControl, IPageWithViewModel
         Loaded += async (sender, arg) =>
         {
             //await ViewModel.LoginWithWindowHelloCommand.TryExecuteAsync(null).ConfigureAwait(false);
-            ViewModel.Password = "new";
-            await ViewModel.LoginWithPasswordCommand.TryExecuteAsync(null).ConfigureAwait(false);
+            await ViewModel.LoginCommand.ExecuteAsync(new DefaultLoginArgument("")).ConfigureAwait(false);
+
         };
 #endif
     }
@@ -22,7 +25,7 @@ public sealed partial class LoginView : UserControl, IPageWithViewModel
     {
         if (e.Key == Key.Enter)
         {
-            await ViewModel.LoginWithPasswordCommand.TryExecuteAsync(null).ConfigureAwait(false);
+            await ViewModel.LoginCommand.ExecuteAsync(new DefaultLoginArgument(passwordView.Password)).ConfigureAwait(false);
         }
         else
         {

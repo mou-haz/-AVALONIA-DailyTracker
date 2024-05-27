@@ -1,8 +1,15 @@
-﻿using Autofac.Extensions.DependencyInjection;
-using DailyTracker.Infrastructure.AutofacModules;
+﻿using CommunityToolkit.Mvvm.Messaging;
+using DailyTracker.Application.Common.Helpers;
+using DailyTracker.Application.Common.Services.Activation;
+using DailyTracker.Core.IocModules;
+using DailyTracker.Core.IocModules.Helpers;
+using DailyTracker.IocModules;
+using DryIoc;
+using DryIoc.Microsoft.DependencyInjection;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using SByteDev.Serilog.Sinks.AppCenter;
+using MinimalMediator.Helpers;
 using Serilog;
 
 namespace DailyTracker;
@@ -14,66 +21,88 @@ public partial class App : Avalonia.Application, IStartupControl
         AvaloniaXamlLoader.Load(this);
     }
 
-    public override async void OnFrameworkInitializationCompleted()
+    public async override void OnFrameworkInitializationCompleted()
     {
-
         // Line below is needed to remove Avalonia data validation.
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);
 
+#if true
+        const string serilogIOutputTemplate = "[{Timestamp:HH:mm:ss} {Level:u3}] [{Context}] {Message:lj}{NewLine}{Exception}";
         var _host = new HostBuilder()
             .UseContentRoot(AppContext.BaseDirectory)
-            .UseServiceProviderFactory(new AutofacServiceProviderFactory(containerBuilder =>
+            .UseServiceProviderFactory(new DryIocServiceProviderFactory())
+            .ConfigureContainer<Container>(_ => _.SetupDailyTrackerCoreModule().SetupAvaloniaHead())
+            .UseSerilog((_, loggerConfiguration) =>
             {
-                containerBuilder
-                    .RegisterModule<ActivationModule>()
-                    .RegisterModule<NavigationModule>()
-                    .RegisterModule<ServicesModule>()
-                    .RegisterModule<DatabaseModule>()
-                    .RegisterModule<MediatorModule>();
-            }))
-            .UseSerilog((hostBuilderContext, loggerConfiguration) =>
-            {
-                var serilogIOutputTemplate = "[{Timestamp:HH:mm:ss} {Level:u3}] [{Context}] {Message:lj}{NewLine}{Exception}";
-
                 loggerConfiguration
                     .Enrich.FromLogContext()
-                    /*.WriteTo.Async(_ => _.Debug(
+                    .WriteTo.Async(_ => _.Debug(
                         restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
                         outputTemplate: serilogIOutputTemplate))
-                    .WriteTo.Async(_ => _.File(
+                    /*.WriteTo.Async(_ => _.File(
                         $"Logging.txt".GetFullPath(),
                         restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
                         rollingInterval: RollingInterval.Day,
                         outputTemplate: serilogIOutputTemplate,
                         fileSizeLimitBytes: 10 * 1024 * 1024,
                         rollOnFileSizeLimit: true,
-                        retainedFileCountLimit: 5))
+                        retainedFileCountLimit: 5))*/
                     //.WriteTo.AppCenter(Serilog.Events.LogEventLevel.Verbose)
                     .WriteTo.Async(_ => _.UseDbLogService(
-                        Serilog.Events.LogEventLevel.Information,
-                        outputTemplate: serilogIOutputTemplate))*/;
+                        WeakReferenceMessenger.Default,
+                        restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
+                        outputTemplate: serilogIOutputTemplate,
+                        maxDatabaseSizeinBytes: 15 * 1024 * 1024));
             })
-            .ConfigureAppConfiguration((hostBuilderContext, configurationBuilder) =>
-            {
-                configurationBuilder
-                    .AddJsonFile("appsettings.json", optional: true)
-                    .AddJsonFile($"appsettings.{hostBuilderContext.HostingEnvironment.EnvironmentName}.json", optional: true)
-                    .AddEnvironmentVariables();
-            })
+            //.UseSerilog((_, loggerConfiguration) => loggerConfiguration
+            //    .Enrich.FromLogContext()
+            //    .WriteTo.Async(_ => _.Debug(
+            //            restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
+            //            outputTemplate: serilogIOutputTemplate)))
+            .ConfigureAppConfiguration((_, configurationBuilder) => configurationBuilder.AddJsonFile("appsettings.json", optional: true))
+            .ConfigureServices((_, services) => services.AddMinimalMediator(
+                _ => true, true, ServiceLifetime.Singleton, [ExternalAssemblies.CoreModule, ExternalAssemblies.ApplicationLayer]))
             .Build();
 
         Ioc.Default.ConfigureServices(_host.Services);
 
+        try
+        {
+            var _args = new DefaultActivationArguments(ApplicationLifetime is IClassicDesktopStyleApplicationLifetime _desktop
+                ? Json.ToObject<object>(_desktop.Args?.FirstOrDefault() ?? string.Empty)
+                : null);
+
+            var activationService = Ioc.Default.GetRequiredService<IActivationService>();
+            await activationService.ActivateAsync(_args).ConfigureAwait(false);
+        }
+        catch (Exception e)
+        {
+
+        }
+
+#else
+
+LaunchDecoy();
+
+#endif
+
         base.OnFrameworkInitializationCompleted();
+    }
 
-        var _args = new DefaultActivationArguments(ApplicationLifetime is IClassicDesktopStyleApplicationLifetime _desktop 
-            ? _desktop.Args 
-            : null);
-
-        //await PrepareForDisplay().ConfigureAwait(false);
-        var activationService = Ioc.Default.GetRequiredService<IActivationService>();
-        await activationService.ActivateAsync(_args).ConfigureAwait(false);
+    private void LaunchDecoy()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            desktop.MainWindow = new Window()
+            {
+                Content = new DecoyWindow()
+            };
+        }
+        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
+        {
+            singleViewPlatform.MainView = new DecoyWindow();
+        }
     }
 
     public static TopLevel GetTopLevel()
@@ -91,7 +120,7 @@ public partial class App : Avalonia.Application, IStartupControl
         return null;
     }
 
-    Task IStartupControl.PrepareForDisplay()
+    ValueTask IStartupControl.PrepareForDisplay()
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
@@ -102,43 +131,31 @@ public partial class App : Avalonia.Application, IStartupControl
             singleViewPlatform.MainView = new MainView();
         }
 
-        return Task.CompletedTask;
+        return ValueTask.CompletedTask;
     }
 
-    object IStartupControl.GetMainNavigationFrame()
+    ValueTask<object> IStartupControl.GetMainNavigationFrame()
     {
-        var _result = GetMainView().GetMainFrame;
+        var _result = GetMainView()?.GetMainFrame;
 
-        return _result is null 
-            ? throw new NotImplementedException("app can't start if no frame can be obtained") 
-            : _result;
+        return _result is null
+            ? throw new NotImplementedException("app can't start if no frame can be obtained")
+            : ValueTask.FromResult<object>(_result);
     }
 
-    Task IStartupControl.Activate()
+    ValueTask IStartupControl.Activate()
     {
         //TODO: check titlebar implementaion
-        var _titleBar = GetMainView().GetTitleBar;
-        _titleBar.WrapWindowAsTitlebar(null);
+        //_ = GetMainView()?.GetTitleBar;
+        //_titleBar.WrapWindowAsTitlebar(null);
 
-        return Task.CompletedTask;
+        return ValueTask.CompletedTask;
     }
 
-    private MainView GetMainView()
+    private MainView? GetMainView() => ApplicationLifetime switch
     {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-        {
-            if (desktop.MainWindow.Content is MainView _mainView)
-            {
-                return _mainView;
-            }
-        }
-        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
-        {
-            if (singleViewPlatform.MainView is MainView _mainView)
-            {
-                return _mainView;
-            }
-        }
-        return null;
-    }
+        IClassicDesktopStyleApplicationLifetime desktop when desktop.MainWindow?.Content is MainView _mainView => _mainView,
+        ISingleViewApplicationLifetime singleViewPlatform when singleViewPlatform.MainView is MainView mainView => mainView,
+        _ => null,
+    };
 }

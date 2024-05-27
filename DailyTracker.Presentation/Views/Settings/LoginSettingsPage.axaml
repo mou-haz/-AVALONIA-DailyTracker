@@ -7,8 +7,8 @@
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:vm="using:DailyTracker.Application.ViewModels"
-    x:DataType="vm:LoginSettingsViewModel"
+    xmlns:viewModels="clr-namespace:DailyTracker.Application.Settings.ViewModels;assembly=DailyTracker.Application"
+    x:DataType="viewModels:LoginSettingsViewModel"
     mc:Ignorable="d">
 
     <ScrollViewer>
@@ -89,20 +89,20 @@
 
             </StackPanel>
 
-            <!--<controls:Loading
+            <myControls:Loading
                 x:Name="LoadingLayer"
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
                 Content="{Binding LoadingItem, Mode=OneWay}"
                 ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
                 IsLoading="{Binding IsBusy, Mode=OneWay}">
-                <controls:Loading.Background>
+                <!--<controls:Loading.Background>
                     <brushes:AcrylicBrush
                         BlurAmount="8"
                         TintColor="Black"
                         TintOpacity="0.4" />
-                </controls:Loading.Background>
-            </controls:Loading>-->
+                </controls:Loading.Background>-->
+            </myControls:Loading>
         </Grid>
     </ScrollViewer>
 

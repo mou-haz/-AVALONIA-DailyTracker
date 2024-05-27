@@ -1,0 +1,52 @@
+﻿<Grid
+    x:Class="DailyTracker.Controls.ValidationControl"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    Name="RootControl"
+    mc:Ignorable="d" RowDefinitions="Auto,*">
+
+    <controls:InfoBar
+        x:Name="SuccessInfoBar"
+        Title="{local:Localize Key='SuccessfulOperation'}"
+        Grid.Row="0"
+        IsOpen="{Binding #RootControl. ViewModel.IsSubmissionSuccess, Mode=OneWay}"
+        Message="{local:Localize Key='CorrectFilling'}"
+        Severity="Success" />
+
+    <controls:InfoBar
+        x:Name="FailureInfoBar"
+        Title="{local:Localize Key='FailedOperation'}"
+        Grid.Row="0"
+        IsOpen="{Binding #RootControl. ViewModel.IsSubmissionFail, Mode=OneWay}"
+        Message="{local:Localize Key='IncorrectFilling'}"
+        Severity="Error">
+        <controls:InfoBar.ActionButton>
+            <ToggleButton
+                x:Name="showErrorsButton"
+                HorizontalAlignment="Right"
+                Content="{local:Localize Key='IncorrectFillingShowErrors'}" />
+        </controls:InfoBar.ActionButton>
+
+        <ItemsRepeater
+            MaxHeight="100"
+            ItemsSource="{Binding #RootControl. ViewModel.ValidationResults, Mode=OneWay}"
+            IsVisible="{Binding #showErrorsButton.IsChecked, Mode=OneWay}">
+            <ItemsRepeater.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding }">
+                            <!--<Run Text="{Binding #RootControl. MemberNames, Converter={StaticResource JoinConverter}, ConverterParameter=', '}" />
+                            <Run Text=": " />
+                            <Run Text="{Binding #RootControl. ErrorMessage}" />-->
+                        </TextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+    </controls:InfoBar>
+
+</Grid>

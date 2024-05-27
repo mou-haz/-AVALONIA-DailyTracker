@@ -6,12 +6,9 @@
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:i="using:Avalonia.Xaml.Interactivity"
     xmlns:ic="using:Avalonia.Xaml.Interactions.Core"
-    xmlns:ir="using:Avalonia.Xaml.Interactions.Responsive"
-    xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:vm="using:DailyTracker.Application.ViewModels"
-    x:DataType="vm:MainShellViewModel"
+    xmlns:mainShellViewModel="clr-namespace:DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.Application"
+    x:DataType="mainShellViewModel:MainShellViewModel"
     mc:Ignorable="d">
 
     <Grid>
@@ -47,18 +44,14 @@
                     Watermark="Search" />
             </fluControls:NavigationView.AutoCompleteBox>
 
-            <Grid>
-
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+            <Grid RowDefinitions="*,Auto">
 
                 <fluControls:Frame x:Name="rootFrame" IsEnabled="{Binding IsEnabled, Mode=OneWay}" />
-                <Grid Grid.Row="1" Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToColorConverter}}">
+                
+                <Grid Grid.Row="1" Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToBackColorConverter}}">
                     <TextBlock
                         Margin="5,2.5"
-                        Foreground="White"
+                        Foreground="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToForeColorConverter}}"
 						TextAlignment="End"
                         Text="{Binding Message, Mode=OneWay}" />
                 </Grid>

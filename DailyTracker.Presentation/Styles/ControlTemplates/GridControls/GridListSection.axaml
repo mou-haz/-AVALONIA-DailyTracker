@@ -1,0 +1,112 @@
+﻿<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!--  Not working in Debug ???  -->
+<!--
+    <Style TargetType="myControls:GridListSection">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:GridListSection">
+
+                    <controls:DockPanel LastChildFill="True">
+                        <controls:DockPanel
+                            Margin="0,0,0,5"
+                            Padding="5,0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            controls:DockPanel.Dock="Top"
+                            LastChildFill="False">
+
+                            <ToggleButton
+                                x:Name="filterMenuButton"
+                                Margin="5,0"
+                                controls:DockPanel.Dock="Left">
+                                <ToggleButton.Content>
+                                    <StackPanel
+                                        Background="{StaticResource CardBackgroundFillColorDefault}"
+                                        Orientation="Horizontal"
+                                        Spacing="10">
+                                        <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE71C;" />
+                                        <TextBlock FontFamily="Cairo" Text="Filters" />
+                                    </StackPanel>
+                                </ToggleButton.Content>
+                            </ToggleButton>
+
+                            <Button
+                                controls:DockPanel.Dock="Right"
+                                Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToItemCommand, Mode=OneWay}"
+                                CommandParameter="{x:Null}"
+                                CornerRadius="9"
+                                Foreground="OrangeRed"
+                                Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                    <TextBlock FontFamily="Cairo" Text="إضافة" />
+                                    <FontIcon Glyph="&#xF8AA;" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button
+                                Margin="5,0"
+                                HorizontalAlignment="Center"
+                                controls:DockPanel.Dock="Right"
+                                Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToDataGridCommand, Mode=OneWay}"
+                                CornerRadius="9"
+                                Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToDataGridCommand, Mode=OneWay, Converter={StaticResource NonNullToVisibilityConverter}}">
+                                <SymbolIcon Symbol="AllApps" />
+                            </Button>
+
+                            <Button
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Center"
+                                controls:DockPanel.Dock="Right"
+                                Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToChartingCommand, Mode=OneWay}"
+                                CornerRadius="9"
+                                Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToCharting, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                    <TextBlock FontFamily="Cairo" Text="رسوم بيانية" />
+                                    <FontIcon Glyph="&#xE9D2;" />
+                                </StackPanel>
+                            </Button>
+
+                        </controls:DockPanel>
+
+                        <myControls:FilterControl
+                            Margin="3,5"
+                            controls:DockPanel.Dock="Top"
+                            Filter="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.ListFilter, Mode=OneWay}"
+                            SubmitFilterCommand="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SubmitFilterCommand, Mode=OneWay}"
+                            Visibility="{Binding ElementName=filterMenuButton, Path=IsChecked, Mode=OneWay}" />
+
+                        <controls:AdaptiveGridView
+                            Height="700"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Stretch"
+                            DataFetchSize="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=DataFetchSize, Mode=OneWay}"
+                            DesiredWidth="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=DesiredWidth, Mode=OneWay}"
+                            IncrementalLoadingThreshold="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IncrementalLoadingThreshold, Mode=OneWay}"
+                            IncrementalLoadingTrigger="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IncrementalLoadingTrigger, Mode=OneWay}"
+                            IsItemClickEnabled="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsItemClickEnabled, Mode=OneWay}"
+                            ItemHeight="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ItemHeight, Mode=OneWay}"
+                            ItemTemplate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ItemTemplate, Mode=OneWay}"
+                            ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.Items, Mode=OneWay}"
+                            SelectionMode="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectionMode, Mode=OneWay}">
+
+                            <controls:AdaptiveGridView.ItemContainerStyle>
+                                <Style TargetType="GridViewItem">
+                                    <Setter Property="Margin" Value="5" />
+                                </Style>
+                            </controls:AdaptiveGridView.ItemContainerStyle>
+
+                    </controls:DockPanel>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+-->
+</ResourceDictionary>

@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <Platforms>AnyCPU;x64;x86;ARM64</Platforms>
@@ -12,24 +12,10 @@
   </ItemGroup>
   
   <ItemGroup>
-	  <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="8.0.0" />
-
-	  <PackageReference Include="MediatR.Extensions.Autofac.DependencyInjection" Version="11.0.0" />
-
-	  <PackageReference Include="Microsoft.AppCenter" Version="5.0.2" />
-	  <PackageReference Include="Microsoft.AppCenter.Crashes" Version="5.0.2" />
 	  <PackageReference Include="Microsoft.Extensions.Hosting" Version="7.0.1" />
-	  
-	  <PackageReference Include="SByteDev.Serilog.Sinks.AppCenter" Version="1.0.2" />
 	  
 	  <PackageReference Include="Serilog.Extensions.Hosting" Version="7.0.0" />
 	  <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
-	  
-	  <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="7.0.10">
-		  <PrivateAssets>all</PrivateAssets>
-		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		  <TreatAsUsed>true</TreatAsUsed>
-	  </PackageReference>
   </ItemGroup>
   
   <ItemGroup>
@@ -45,9 +31,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="DecoyWindow.axaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
     <None Update="Settings\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="TESTING\DependancyPropVsNotify.axaml">
+      <Generator>MSBuild:Compile</Generator>
     </None>
   </ItemGroup>
 

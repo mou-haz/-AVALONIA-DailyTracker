@@ -18,10 +18,7 @@ public partial class SettingsExpander : ContentControl
     /// <summary>
     /// The SettingsExpander is a collapsable control to host multiple SettingsCards.
     /// </summary>
-    public SettingsExpander()
-    {
-        Items = new List<object>();
-    }
+    public SettingsExpander() => Items = new List<object>();
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -60,10 +57,7 @@ public partial class SettingsExpander : ContentControl
     /// Creates AutomationPeer
     /// </summary>
     /// <returns>An automation peer for <see cref="SettingsExpander"/>.</returns>
-    protected override AutomationPeer OnCreateAutomationPeer()
-    {
-        return new SettingsExpanderAutomationPeer(this);
-    }
+    protected override AutomationPeer OnCreateAutomationPeer() => new SettingsExpanderAutomationPeer(this);
 
     private void OnIsExpandedChanged(bool oldValue, bool newValue)
     {

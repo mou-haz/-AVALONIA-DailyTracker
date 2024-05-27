@@ -1,2 +1,0 @@
-﻿namespace DailyTracker.Application.DomainOperations;
-internal sealed record GetEntitiesGroupedAsQuery<TEntity,TGroup,TReturn>(GroupingRequestConfig<TEntity,TGroup,TReturn> RequestConfig) : QueryBase<IQueryable<TReturn>> where TEntity : class, IBaseEntity;

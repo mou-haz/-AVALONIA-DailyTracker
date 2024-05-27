@@ -153,10 +153,7 @@ public partial class SettingsCard : Button
     /// Creates AutomationPeer
     /// </summary>
     /// <returns>An automation peer for <see cref="SettingsCard"/>.</returns>
-    protected override AutomationPeer OnCreateAutomationPeer()
-    {
-        return new SettingsCardAutomationPeer(this);
-    }
+    protected override AutomationPeer OnCreateAutomationPeer() => new SettingsCardAutomationPeer(this);
 
     private void OnIsClickEnabledChanged()
     {

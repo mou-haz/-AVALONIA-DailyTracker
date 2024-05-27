@@ -2,15 +2,12 @@
 
 namespace DailyTracker;
 
-public class LocalizationManager : INotifyPropertyChanged
+public sealed class LocalizationManager : INotifyPropertyChanged
 {
-    public event PropertyChangedEventHandler PropertyChanged;
+    public event PropertyChangedEventHandler? PropertyChanged;
     private static readonly Lazy<LocalizationManager> _instance = new(() => new LocalizationManager());
-    
-    private LocalizationManager()
-    {
-        Resources.Culture = CultureInfo.CurrentUICulture;
-    }
+
+    private LocalizationManager() => Resources.Culture = CultureInfo.CurrentUICulture;
 
     public static LocalizationManager Instance => _instance.Value;
 
@@ -24,6 +21,11 @@ public class LocalizationManager : INotifyPropertyChanged
         CultureInfo.CurrentCulture = culture;
         CultureInfo.CurrentUICulture = culture;
 
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
+        OnPropertyChanged(new PropertyChangedEventArgs(string.Empty));
+    }
+
+    private void OnPropertyChanged(PropertyChangedEventArgs e)
+    {
+        PropertyChanged?.Invoke(this, e);
     }
 }

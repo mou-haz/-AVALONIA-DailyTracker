@@ -1,44 +1,51 @@
 ﻿using Avalonia.Threading;
-using DailyTracker.Base.Application.Services;
+using DispatcherPriority = DailyTracker.Base.Application.Services.DispatcherService.DispatcherPriority;
 
 namespace DailyTracker.Infrastructure.Services;
 
 public sealed class DispatcherService : IDispatcherService
 {
-    public async Task InvokeAsync(Action function, object _param = null)
-    {
-        if (function == null)
-        {
-            return;
-        }
+    public bool HasThreadAccess => Dispatcher.UIThread.CheckAccess();
 
-        await Dispatcher.UIThread.InvokeAsync(function, GetPriority(_param));
+    public void Initialize(object Dispatcher) => throw new NotImplementedException("[DispatcherService] Initialize");
+    
+    private static Avalonia.Threading.DispatcherPriority GetPriority(DispatcherPriority priority) => priority switch
+    {
+        DispatcherPriority.Low => Avalonia.Threading.DispatcherPriority.Background,
+        DispatcherPriority.Normal => Avalonia.Threading.DispatcherPriority.Normal,
+        DispatcherPriority.High => Avalonia.Threading.DispatcherPriority.Send,
+        _ => Avalonia.Threading.DispatcherPriority.Background
+    };
+
+    public async Task<T> InvokeAsync<T>(Func<T> function,DispatcherPriority priority = DispatcherPriority.Normal)
+    {
+        return await Dispatcher.UIThread.InvokeAsync(function, GetPriority(priority));
     }
 
-    private static DispatcherPriority GetPriority(object _param)
+    public Task InvokeAsync(Func<Task> function,DispatcherPriority priority = DispatcherPriority.Normal)
     {
-        return _param is DispatcherPriority dispatcherPriority
-                    ? dispatcherPriority
-                    : DispatcherPriority.Background;
+        return Dispatcher.UIThread.InvokeAsync(function, GetPriority(priority));
     }
 
-    public async Task<T> InvokeAsync<T>(Func<T> function, object _param = null)
+    public Task<T> InvokeAsync<T>(Func<Task<T>> function,DispatcherPriority priority = DispatcherPriority.Normal)
     {
-        return await Dispatcher.UIThread.InvokeAsync(function, GetPriority(_param));
+        return Dispatcher.UIThread.InvokeAsync(function, GetPriority(priority));
     }
 
-    public async Task InvokeAsync(Func<Task> function, object _param = null)
+    public Task InvokeAsync(Func<Task>[] function,DispatcherPriority priority = DispatcherPriority.Normal)
     {
-        await Dispatcher.UIThread.InvokeAsync(function, GetPriority(_param)).ConfigureAwait(false);
+        return Task.WhenAll(function.Select(_ => InvokeAsync(_)));
     }
 
-    public async Task<T> InvokeAsync<T>(Func<Task<T>> function, object _param = null)
+    public async Task InvokeAsync(Action action, DispatcherPriority priority = DispatcherPriority.Normal)
     {
-        return await Dispatcher.UIThread.InvokeAsync(function, GetPriority(_param)).ConfigureAwait(false);
+        await Dispatcher.UIThread.InvokeAsync(action, GetPriority(priority));
     }
 
-    public async Task InvokeAsync(Func<Task>[] function, object _param = null)
+    public async ValueTask<T> InvokeAsync<T>(Func<ValueTask<T>> function, DispatcherPriority priority = DispatcherPriority.Normal)
     {
-        await Task.WhenAll(function.Select(_ => InvokeAsync(_))).ConfigureAwait(false);
+        return await Dispatcher.UIThread.InvokeAsync(() => function().AsTask(), GetPriority(priority));
     }
+
+    public Task InvokeAsync(IEnumerable<Func<Task>> function, DispatcherPriority priority = DispatcherPriority.Normal) => throw new NotImplementedException();
 }

@@ -3,15 +3,27 @@ using Avalonia.Metadata;
 
 namespace DailyTracker;
 
-public class LocalizationExtension : MarkupExtension
+public class LocalizeExtension : MarkupExtension
 {
+    public LocalizeExtension()
+    {
+        
+    }
+    
     [Content]
     public string Key { get; set; } = string.Empty;
 
-    public override object ProvideValue(IServiceProvider serviceProvider) => new Binding
+    public LocalizeExtension(string _key) => Key = _key;
+
+    public override object ProvideValue(IServiceProvider serviceProvider)
     {
-        Mode = BindingMode.OneWay,
-        Path = $"[{Key}]",
-        Source = LocalizationManager.Instance,
-    };
+        var _binding = new Binding
+        {
+            Mode = BindingMode.OneWay,
+            Path = $"[{Key}]",
+            Source = LocalizationManager.Instance,
+        };
+
+        return _binding;
+    }
 }

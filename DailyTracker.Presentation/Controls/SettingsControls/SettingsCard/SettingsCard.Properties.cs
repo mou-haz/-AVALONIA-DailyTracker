@@ -96,7 +96,7 @@ public partial class SettingsCard
     /// </summary>
     public object ActionIcon
     {
-        get => (object)GetValue(ActionIconProperty);
+        get => GetValue(ActionIconProperty);
         set => SetValue(ActionIconProperty, value);
     }
 
@@ -129,7 +129,7 @@ public partial class SettingsCard
 
     public bool IsActionIconVisible
     {
-        get => (bool)GetValue(IsActionIconVisibleProperty);
+        get => GetValue(IsActionIconVisibleProperty);
         set => SetValue(IsActionIconVisibleProperty, value);
     }
 }

@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:labs="using:Avalonia.Labs.Controls"
     xmlns:localStyles="using:DailyTracker.Styles"
+    xmlns:oxyAva="using:OxyPlot.Avalonia"
     xmlns:services="using:DailyTracker.Infrastructure.Services"
     xmlns:sty="using:FluentAvalonia.Styling"
     RequestedThemeVariant="Default">
@@ -22,10 +23,14 @@
         <services:PageService />
     </Application.DataTemplates>
 
+    <!--<StyleInclude Source="avares://OxyPlot.Avalonia/Themes/Default.axaml" />-->
     <Application.Styles>
+        <StyleInclude Source="avares://OxyPlot.Avalonia/Themes/Default.axaml" />
         <localStyles:StylesRegistration />
+        <localStyles:TemplatesRegistration />
         <FluentTheme />
         <labs:ControlThemes />
+        <StyleInclude Source="avares://Avalonia.Controls.TreeDataGrid/Themes/Fluent.axaml" />
         <sty:FluentAvaloniaTheme TextVerticalAlignmentOverrideBehavior="AlwaysEnabled" />
     </Application.Styles>
 </Application>

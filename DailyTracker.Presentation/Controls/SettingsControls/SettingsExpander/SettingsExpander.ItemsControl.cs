@@ -19,16 +19,16 @@ public partial class SettingsExpander
 
     public object ItemsSource
     {
-        get { return GetValue(ItemsSourceProperty); }
-        set { SetValue(ItemsSourceProperty, value); }
+        get => GetValue(ItemsSourceProperty);
+        set => SetValue(ItemsSourceProperty, value);
     }
 
     public static readonly StyledProperty<object> ItemsSourceProperty = AvaloniaProperty.Register<SettingsExpander, object>(nameof(ItemsSource));
 
     public object ItemTemplate
     {
-        get { return GetValue(ItemTemplateProperty); }
-        set { SetValue(ItemTemplateProperty, value); }
+        get => GetValue(ItemTemplateProperty);
+        set => SetValue(ItemTemplateProperty, value);
     }
 
     public static readonly StyledProperty<object> ItemTemplateProperty = AvaloniaProperty.Register<SettingsExpander, object>(nameof(ItemTemplate));

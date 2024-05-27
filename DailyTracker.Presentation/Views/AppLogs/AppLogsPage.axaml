@@ -1,0 +1,54 @@
+﻿<UserControl
+    x:Class="DailyTracker.Views.AppLogsPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:DailyTracker.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:applogs="clr-namespace:DailyTracker.Application.Applogs;assembly=DailyTracker.Application"
+    Name="logsView"
+    x:DataType="applogs:AppLogsViewModel"
+    mc:Ignorable="d">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <myControls:Section
+            x:Name="listSection"
+            Header="{Binding Title, Mode=OneWay}"
+            IsBusy="{Binding IsBusy, Mode=OneWay}"
+            LoadingItem="{Binding LoadingItem, Mode=OneWay}">
+
+            <myControls:Section.HeaderTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <StackPanel
+                        Margin="6,4,0,0"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock FontSize="18" Text="عدد السجلات : " />
+                        <TextBlock
+                            FontSize="18"
+                            Foreground="Gray"
+                            Text="{Binding}" />
+                    </StackPanel>
+                </DataTemplate>
+            </myControls:Section.HeaderTemplate>
+
+            <local:ApplogDataGridList DataContext="{Binding  Mode=OneWay}" />
+        </myControls:Section>
+
+        <myControls:Section Grid.Row="1">
+            <myControls:Section.Header>
+                <TextBlock
+                    FontSize="18"
+                    Foreground="AntiqueWhite"
+                    Text="تفاصيل السجل" />
+            </myControls:Section.Header>
+            <local:AppLogsDetails x:Name="detailsSection" DataContext="{Binding SelectedItem, Mode=OneWay}" />
+        </myControls:Section>
+    </Grid>
+</UserControl>

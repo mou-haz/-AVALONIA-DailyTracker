@@ -3,198 +3,109 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:interactions="using:Avalonia.Xaml.Interactions.Core"
-    xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
-    xmlns:ir="using:Avalonia.Xaml.Interactions.Responsive"
+    xmlns:dashboard="using:DailyTracker.Application.Dashboard"
+    xmlns:data="clr-namespace:FluentAvalonia.UI.Data;assembly=FluentAvalonia"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:vm="using:DailyTracker.Application.ViewModels"
-    x:DataType="vm:MainTabsHolderViewModel"
+    xmlns:views="using:DailyTracker.Views"
+    x:DataType="dashboard:DashboardViewModel"
     mc:Ignorable="d">
 
-    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-        <!--
-        <Button
-            Width="16"
-            Height="38"
-            Margin="1"
-            HorizontalAlignment="Left"
-            VerticalAlignment="Center"
-            Canvas.ZIndex="1"
-            Command="{x:Bind ViewModel.GoBackCommand, Mode=OneWay}"
-            IsTabStop="False"
-            UseSystemFocusVisuals="False">
-            <Button.Template>
-                <ControlTemplate>
-                    <Border
-                        x:Name="Root"
-                        Background="{ThemeResource FlipViewNextPreviousButtonBackground}"
-                        BorderBrush="{ThemeResource FlipViewNextPreviousButtonBorderBrush}"
-                        BorderThickness="{ThemeResource FlipViewButtonBorderThemeThickness}">
-                        <FontIcon
-                            x:Name="Arrow"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
-                            FontSize="{ThemeResource FlipViewButtonFontSize}"
-                            Foreground="{ThemeResource FlipViewNextPreviousArrowForeground}"
-                            Glyph="&#xEDD9;"
-                            MirroredWhenRightToLeft="True"
-                            RenderTransformOrigin="0.5, 0.5"
-                            UseLayoutRounding="False">
-                            <FontIcon.RenderTransform>
-                                <ScaleTransform x:Name="ScaleTransform" ScaleX="1" ScaleY="1" />
-                            </FontIcon.RenderTransform>
-                        </FontIcon>
-                        <VisualStateManager.VisualStateGroups>
-                            <VisualStateGroup x:Name="CommonStates">
-                                <VisualState x:Name="Normal" />
-                                <VisualState x:Name="PointerOver">
-                                    <Storyboard>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Background">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousButtonBackgroundPointerOver}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="BorderBrush">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousButtonBorderBrushPointerOver}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Arrow" Storyboard.TargetProperty="Foreground">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousArrowForegroundPointerOver}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </VisualState>
-                                <VisualState x:Name="Pressed">
-                                    <Storyboard>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Background">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousButtonBackgroundPressed}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="BorderBrush">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousButtonBorderBrushPressed}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Arrow" Storyboard.TargetProperty="Foreground">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousArrowForegroundPressed}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames
-                                            RepeatBehavior="Forever"
-                                            Storyboard.TargetName="Arrow"
-                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0.016" Value="{ThemeResource FlipViewButtonScalePressed}" />
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:30" Value="{ThemeResource FlipViewButtonScalePressed}" />
-                                        </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames
-                                            RepeatBehavior="Forever"
-                                            Storyboard.TargetName="Arrow"
-                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0.016" Value="{ThemeResource FlipViewButtonScalePressed}" />
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:30" Value="{ThemeResource FlipViewButtonScalePressed}" />
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </VisualState>
-                            </VisualStateGroup>
-                        </VisualStateManager.VisualStateGroups>
-                    </Border>
-                </ControlTemplate>
-            </Button.Template>
-        </Button>
+    <UserControl.Resources>
 
-        <Button
-            Width="16"
-            Height="38"
-            Margin="1"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Center"
-            Canvas.ZIndex="1"
-            Command="{x:Bind ViewModel.GoNextCommand, Mode=OneWay}"
-            IsTabStop="False"
-            UseSystemFocusVisuals="False">
-            <Button.Template>
-                <ControlTemplate>
-                    <Border
-                        x:Name="Root"
-                        Background="{ThemeResource FlipViewNextPreviousButtonBackground}"
-                        BorderBrush="{ThemeResource FlipViewNextPreviousButtonBorderBrush}"
-                        BorderThickness="{ThemeResource FlipViewButtonBorderThemeThickness}">
-                        <FontIcon
-                            x:Name="Arrow"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
-                            FontSize="{ThemeResource FlipViewButtonFontSize}"
-                            Foreground="{ThemeResource FlipViewNextPreviousArrowForeground}"
-                            Glyph="&#xEDDA;"
-                            MirroredWhenRightToLeft="True"
-                            RenderTransformOrigin="0.5, 0.5"
-                            UseLayoutRounding="False">
-                            <FontIcon.RenderTransform>
-                                <ScaleTransform x:Name="ScaleTransform" ScaleX="1" ScaleY="1" />
-                            </FontIcon.RenderTransform>
-                        </FontIcon>
-                        <VisualStateManager.VisualStateGroups>
-                            <VisualStateGroup x:Name="CommonStates">
-                                <VisualState x:Name="Normal" />
-                                <VisualState x:Name="PointerOver">
-                                    <Storyboard>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Background">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousButtonBackgroundPointerOver}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="BorderBrush">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousButtonBorderBrushPointerOver}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Arrow" Storyboard.TargetProperty="Foreground">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousArrowForegroundPointerOver}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </VisualState>
-                                <VisualState x:Name="Pressed">
-                                    <Storyboard>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Background">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousButtonBackgroundPressed}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="BorderBrush">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousButtonBorderBrushPressed}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Arrow" Storyboard.TargetProperty="Foreground">
-                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource FlipViewNextPreviousArrowForegroundPressed}" />
-                                        </ObjectAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames
-                                            RepeatBehavior="Forever"
-                                            Storyboard.TargetName="Arrow"
-                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0.016" Value="{ThemeResource FlipViewButtonScalePressed}" />
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:30" Value="{ThemeResource FlipViewButtonScalePressed}" />
-                                        </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames
-                                            RepeatBehavior="Forever"
-                                            Storyboard.TargetName="Arrow"
-                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0.016" Value="{ThemeResource FlipViewButtonScalePressed}" />
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:30" Value="{ThemeResource FlipViewButtonScalePressed}" />
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </VisualState>
-                            </VisualStateGroup>
-                        </VisualStateManager.VisualStateGroups>
-                    </Border>
-                </ControlTemplate>
-            </Button.Template>
-        </Button>-->
+        <!--<data:CollectionViewSource
+            x:Name="newItemsSource"
+            IsSourceGrouped="True"
+            Source="{Binding NewThisMonth, Mode=OneWay}" />
+        -->
 
-        <fluControls:Frame
-            x:Name="dashboardFrame"
-            CacheSize="0"
-            IsNavigationStackEnabled="False"
-            ZIndex="0" />
+    </UserControl.Resources>
 
-        <!--<PipsPager
-            Margin="0,0,0,5"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Bottom"
-            Canvas.ZIndex="1"
-            NextButtonVisibility="VisibleOnPointerOver"
-            NumberOfPages="3"
-            PreviousButtonVisibility="VisibleOnPointerOver"
-            SelectedPageIndex="{x:Bind ViewModel.SelectedTab, Mode=TwoWay}" />-->
+    <Grid
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        ColumnDefinitions="*,*"
+        RowDefinitions="7*,3*">
+
+        <views:TodosDashboardPage
+            Grid.Row="0"
+            Grid.Column="0"
+            DataContext="{Binding TodosDashboardViewModel, Mode=OneWay}" />
+
+        <views:FinancesDashboardPage
+            Grid.Row="0"
+            Grid.Column="1"
+            DataContext="{Binding FinancesDashboardViewModel, Mode=OneWay}" />
+
+        <Border
+            Grid.Row="1"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            Padding="10,5"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            CornerRadius="9">
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    Grid.Row="0"
+                    Margin="7,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    FontFamily="Cairo"
+                    FontSize="24"
+                    Foreground="Red"
+                    Text="{local:Localize Key=NewThisMonth}" />
+
+                <!--
+                <ListView
+                    x:Name="newThisMonthView"
+                    Grid.Row="1"
+                    Margin="5,0"
+                    HorizontalAlignment="Stretch"
+                    x:Load="{Binding DataContext.HaveNewThisMonth, Mode=OneWay}"
+                    ItemsSource="{x:Bind newItemsSource.View, Mode=OneWay}"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    ScrollViewer.VerticalScrollMode="Enabled"
+                    SelectionMode="Single">
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsStackPanel AreStickyGroupHeadersEnabled="True" />
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
+                    <ListView.GroupStyle>
+                        <GroupStyle HidesIfEmpty="True">
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate x:DataType="dashboard1:GroupInfoList">
+                                    <Border AutomationProperties.AccessibilityView="Raw">
+                                        <TextBlock
+                                            AutomationProperties.AccessibilityView="Raw"
+                                            Style="{StaticResource TitleTextBlockStyle}"
+                                            Text="{x:Bind Key}" />
+                                    </Border>
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ListView.GroupStyle>
+                </ListView>
+                -->
+
+                <TextBlock
+                    x:Name="newThisMonth"
+                    Grid.Row="1"
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding HaveNewThisMonth, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+                    Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
+                    TextAlignment="Center" />
+            </Grid>
+        </Border>
 
     </Grid>
 </UserControl>

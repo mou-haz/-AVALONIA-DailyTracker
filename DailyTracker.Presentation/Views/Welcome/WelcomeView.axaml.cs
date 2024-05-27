@@ -1,15 +1,25 @@
-﻿namespace DailyTracker.Views;
+﻿using DailyTracker.Application.Welcome;
 
-public sealed partial class WelcomeView : UserControl, IPageWithViewModel
+namespace DailyTracker.Views;
+
+public sealed partial class WelcomeView : UserControl, IPageWithViewModel<WelcomeViewModel>
 {
     public WelcomeView()
     {
         InitializeComponent();
-        
-        var welcomeViewModel = Ioc.Default.GetRequiredService<WelcomeViewModel>();
-        welcomeViewModel.OnInitialiazeNavigation(rootFrame);
-        DataContext = welcomeViewModel;
     }
 
-    public object PageViewModel => DataContext;
+    public WelcomeViewModel PageViewModelImpl => DataContext as WelcomeViewModel;
+
+    public Task SetViewModelImpl(WelcomeViewModel viewModel)
+    {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
+        }
+
+        viewModel.OnInitialiazeNavigation(rootFrame);
+        DataContext = viewModel;
+        return Task.CompletedTask;
+    }
 }

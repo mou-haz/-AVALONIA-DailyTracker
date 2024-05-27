@@ -1,16 +1,27 @@
-﻿namespace DailyTracker.Views;
+﻿using DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;
 
-public sealed partial class MainShellView : UserControl, IPageWithViewModel
+namespace DailyTracker.Views;
+
+public sealed partial class MainShellView : UserControl, IPageWithViewModel<MainShellViewModel>
 {
     public MainShellView()
     {
         InitializeComponent();
-
-        var _context = Ioc.Default.GetService<MainShellViewModel>();
-        _context.InitializeNavigationService(rootFrame);
-
-        DataContext = _context;
     }
 
-    public object PageViewModel => DataContext;
+    public Task SetViewModelImpl(MainShellViewModel viewModel)
+    {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
+        }
+
+        viewModel.InitializeNavigationService(rootFrame);
+        DataContext = viewModel;
+
+        return Task.CompletedTask;
+    }
+
+    public MainShellViewModel PageViewModelImpl => DataContext as MainShellViewModel;
+
 }

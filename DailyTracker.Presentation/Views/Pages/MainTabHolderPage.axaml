@@ -6,17 +6,15 @@
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:interactions="using:Avalonia.Xaml.Interactions.Core"
     xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
-    xmlns:ir="using:Avalonia.Xaml.Interactions.Responsive"
-    xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:viewmodels="using:DailyTracker.Application.ViewModels"
-    x:DataType="viewmodels:MainTabsHolderViewModel"
+    xmlns:tabHolderViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;assembly=DailyTracker.Application"
+    xmlns:genericTabViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;assembly=DailyTracker.Application"
+    x:DataType="tabHolderViewModel:MainTabsHolderViewModel"
     mc:Ignorable="d">
 
     <UserControl.Resources>
-        <DataTemplate x:Key="TabTemplate" x:DataType="viewmodels:BaseTabViewModel">
-            <fluControls:TabViewItem IconSource="{Binding Icon, Mode=OneWay}">
+        <DataTemplate x:Key="TabTemplate" x:DataType="genericTabViewModel:BaseTabViewModel">
+            <fluControls:TabViewItem IconSource="{Binding Icon, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}">
                 <fluControls:TabViewItem.Header>
                     <StackPanel Orientation="Horizontal">
                         <Button

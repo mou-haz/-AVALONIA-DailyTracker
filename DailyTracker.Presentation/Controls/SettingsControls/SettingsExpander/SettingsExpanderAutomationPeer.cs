@@ -21,10 +21,7 @@ public class SettingsExpanderAutomationPeer : ControlAutomationPeer
     /// Gets the control type for the element that is associated with the UI Automation peer.
     /// </summary>
     /// <returns>The control type.</returns>
-    protected override AutomationControlType GetAutomationControlTypeCore()
-    {
-        return AutomationControlType.Button;
-    }
+    protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Button;
 
     /// <summary>
     /// Called by GetClassName that gets a human readable name that, in addition to AutomationControlType,

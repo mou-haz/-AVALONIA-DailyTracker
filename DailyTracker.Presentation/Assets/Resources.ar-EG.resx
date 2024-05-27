@@ -117,20 +117,41 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="AddedDate" xml:space="preserve">
+    <value>تاريخ الإضافة</value>
+  </data>
   <data name="AddressSettingsOption.Header" xml:space="preserve">
     <value>العنوان</value>
   </data>
   <data name="AppInformationSettingsOptions.Text" xml:space="preserve">
     <value>تسجيل البيانات الخاصة بالبرنامج</value>
   </data>
+  <data name="ApplicationLocked" xml:space="preserve">
+    <value>تم إيقاف البرنامج مؤقتا</value>
+  </data>
   <data name="AppName" xml:space="preserve">
-    <value>افالونيا - الرفيق اليومي</value>
+    <value>برنامج المتابعة اليومية</value>
   </data>
   <data name="AppNameTextBlock.Text" xml:space="preserve">
     <value>برنامج المتابعة اليومية</value>
   </data>
+  <data name="AppStarting" xml:space="preserve">
+    <value>جاري بدء البرنامج</value>
+  </data>
   <data name="AppTitleBar.AppTitleText" xml:space="preserve">
     <value>برنامج المتابعة اليومية</value>
+  </data>
+  <data name="AverageDue" xml:space="preserve">
+    <value>متوسط المستحق : </value>
+  </data>
+  <data name="AverageDuration" xml:space="preserve">
+    <value>متوسط المدة المستغرقة : </value>
+  </data>
+  <data name="AveragePaid" xml:space="preserve">
+    <value>متوسط المدفوع : </value>
   </data>
   <data name="BackupCommandButton.Content" xml:space="preserve">
     <value>نسخ احتياطي</value>
@@ -141,11 +162,47 @@
   <data name="BackupFrequencySettings.Header" xml:space="preserve">
     <value>معدل النسخ الاحتياطي المحلي (بالدقائق)</value>
   </data>
+  <data name="BackupSettingsOptions" xml:space="preserve">
+    <value>إعدادات النسخ الاحتياطي</value>
+  </data>
   <data name="BackupSettingsSection.Description" xml:space="preserve">
     <value>يمكنك تغيير إعدادات النسخ الاحتياطي المنتظم</value>
   </data>
   <data name="BackupSettingsSection.Header" xml:space="preserve">
     <value>إعدادات النسخ الاحتياطي المنتظم</value>
+  </data>
+  <data name="CancelAction" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="Charting" xml:space="preserve">
+    <value>رسوم بيانية</value>
+  </data>
+  <data name="ChartType" xml:space="preserve">
+    <value>نوع الرسم البياني: </value>
+  </data>
+  <data name="Checkpoint" xml:space="preserve">
+    <value>النقطة الفاصلة</value>
+  </data>
+  <data name="CheckpointEnddate" xml:space="preserve">
+    <value>نهاية النقطة الفاصلة</value>
+  </data>
+  <data name="Checkpoints" xml:space="preserve">
+    <value>نقاط فاصلة</value>
+  </data>
+  <data name="CheckpointsStartdate" xml:space="preserve">
+    <value>بداية النقطة الفاصلة</value>
+  </data>
+  <data name="CompletionState" xml:space="preserve">
+    <value>حالة الإنهاء</value>
+  </data>
+  <data name="CorrectFilling" xml:space="preserve">
+    <value>لا توجد مشاكل في البيانات المسجلة :)</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>الرصيد</value>
   </data>
   <data name="CurrentBackupLocationSettings.Header" xml:space="preserve">
     <value>المكان الحالي للنسخ الاحتياطي المنتظم</value>
@@ -159,20 +216,113 @@
   <data name="DatabaseSettingsSection.Header" xml:space="preserve">
     <value>إعدادات قاعدة البيانات</value>
   </data>
+  <data name="DateRangeGrouping" xml:space="preserve">
+    <value>تجميع الفترات الزمنية حسب: </value>
+  </data>
+  <data name="DatetimeRange" xml:space="preserve">
+    <value>الفترة الزمنية</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>يوم</value>
+  </data>
   <data name="DbConnectionStringSettingsCard.Header" xml:space="preserve">
     <value>عنوان الاتصال بالخادم الخاص بقاعدة البيانات</value>
   </data>
   <data name="DbProviderTypeSettingsCard.Header" xml:space="preserve">
     <value>نوع المزود الخاص بقاعدة البيانات</value>
   </data>
+  <data name="Decrypt" xml:space="preserve">
+    <value>فك التشفير</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Donedate" xml:space="preserve">
+    <value>ميعاد الإنهاء</value>
+  </data>
+  <data name="Due" xml:space="preserve">
+    <value>المستحق</value>
+  </data>
+  <data name="Duedate" xml:space="preserve">
+    <value>موعد الاستحقاق</value>
+  </data>
+  <data name="Duefrom" xml:space="preserve">
+    <value>مطلوب من</value>
+  </data>
+  <data name="Dueto" xml:space="preserve">
+    <value>الجهة المستحقة</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>المدة بالدقائق</value>
+  </data>
+  <data name="DurationByCategoryLabel" xml:space="preserve">
+    <value>المدة المستغرقة حسب التصنيف</value>
+  </data>
+  <data name="DurationPerMonthForTodosGroups" xml:space="preserve">
+    <value>المدة المستغرقة / الشهر لمجموعات المهام</value>
+  </data>
+  <data name="EditInNewTab" xml:space="preserve">
+    <value>تعديل في تبويب جديد</value>
+  </data>
+  <data name="EditInNewWindow" xml:space="preserve">
+    <value>تعديل في نافذة جديدة</value>
+  </data>
+  <data name="EditInSameTab" xml:space="preserve">
+    <value>تعديل في نفس التبويب</value>
+  </data>
+  <data name="EditItem" xml:space="preserve">
+    <value>تعديل البيانات</value>
+  </data>
   <data name="EmailSettingsOption.Header" xml:space="preserve">
     <value>البريد الالكتروني</value>
+  </data>
+  <data name="Encrypt" xml:space="preserve">
+    <value>تشفير</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="FilterCriteria" xml:space="preserve">
+    <value>معيار التصفية</value>
+  </data>
+  <data name="FinanceInformation" xml:space="preserve">
+    <value>تفاصيل العملية المالية</value>
+  </data>
+  <data name="FinancesCount" xml:space="preserve">
+    <value>عدد العمليات المالية : </value>
+  </data>
+  <data name="FinancesPerMonth" xml:space="preserve">
+    <value>العمليات المالية / الشهر</value>
+  </data>
+  <data name="FinanceType" xml:space="preserve">
+    <value>نوع العملية المالية</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>من</value>
   </data>
   <data name="GeneralSettingsOptions.Text" xml:space="preserve">
     <value>الإعدادات العامة</value>
   </data>
+  <data name="GroupBy" xml:space="preserve">
+    <value>تصنيف حسب: </value>
+  </data>
+  <data name="IncorrectFilling" xml:space="preserve">
+    <value>هناك بعض المشاكل في البيانات المدخلة :( , برجاء التحقق من الأخطاء وإصلاحها</value>
+  </data>
+  <data name="LastModified" xml:space="preserve">
+    <value>تاريخ آخر تعديل</value>
+  </data>
   <data name="LocalizationSettingsOption.Header" xml:space="preserve">
     <value>اللغة</value>
+  </data>
+  <data name="LogDatetime" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="LogDescription" xml:space="preserve">
+    <value>معلومات إضافية</value>
+  </data>
+  <data name="LogDetails" xml:space="preserve">
+    <value>تفاصيل السجل: </value>
   </data>
   <data name="loginButtonSymbol.Symbol" xml:space="preserve">
     <value>Back</value>
@@ -183,20 +333,119 @@
   <data name="LoginSettingsOptions.Text" xml:space="preserve">
     <value>قسم إعدادات تسجيل الدخول</value>
   </data>
+  <data name="LogMessage" xml:space="preserve">
+    <value>الرسالة</value>
+  </data>
+  <data name="LogsCount" xml:space="preserve">
+    <value>عدد السجلات : </value>
+  </data>
+  <data name="LogType" xml:space="preserve">
+    <value>نوع السجل</value>
+  </data>
+  <data name="MarkAsDone" xml:space="preserve">
+    <value>إنهاء</value>
+  </data>
+  <data name="MatchCriteria" xml:space="preserve">
+    <value>مطابقة الشروط</value>
+  </data>
+  <data name="MaxChartCount" xml:space="preserve">
+    <value>:أقصى عدد للرسوم البيانية</value>
+  </data>
+  <data name="MaxChartCountTooltip" xml:space="preserve">
+    <value>أقصى عدد للرسوم البيانية (0 سيظهر كل الرسوم البيانية غير ذلك يتم تجميع باقي الرسوم البيانية في رسم واحد)</value>
+  </data>
+  <data name="MostUsedShortcuts" xml:space="preserve">
+    <value>الاختصارات الأكثر استخداماً</value>
+  </data>
   <data name="NewPasswordBox.Header" xml:space="preserve">
     <value>كلمة المرور الجديدة</value>
   </data>
   <data name="NewPasswordBox.PlaceholderText" xml:space="preserve">
     <value>ادخل كلمة المرور الجديدة هنا</value>
   </data>
+  <data name="NotDoneYet" xml:space="preserve">
+    <value>لم يتم الإنهاء بعد</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>الملاحظة</value>
+  </data>
+  <data name="Notepoints" xml:space="preserve">
+    <value>نقاط الملاحظات</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>الملاحظات</value>
+  </data>
+  <data name="NotesCount" xml:space="preserve">
+    <value>عدد الملاحظات : </value>
+  </data>
+  <data name="NoteTitle" xml:space="preserve">
+    <value>عنوان الملاحظة</value>
+  </data>
+  <data name="NotificationFrequency" xml:space="preserve">
+    <value>معدل التنبيه</value>
+  </data>
+  <data name="NotificationFrequencyDetailed" xml:space="preserve">
+    <value>(معدل التكرار (/ يوم</value>
+  </data>
+  <data name="NotificationInfo" xml:space="preserve">
+    <value>معلومات عن الإشعار</value>
+  </data>
+  <data name="NotificationLastDoneDate" xml:space="preserve">
+    <value>تاريخ آخر إنهاء للتنبيه</value>
+  </data>
+  <data name="NotificationLastDueDate" xml:space="preserve">
+    <value>تاريخ اخر تنبيه</value>
+  </data>
+  <data name="NotificationNextDate" xml:space="preserve">
+    <value>تاريخ التنبيه القادم</value>
+  </data>
   <data name="NotificationRefreshFrequencySettingsCard.Header" xml:space="preserve">
     <value>معدل تحديث الإشعارات</value>
+  </data>
+  <data name="NotificationRepeat" xml:space="preserve">
+    <value>تكرار</value>
+  </data>
+  <data name="NotificationRepetitionCount" xml:space="preserve">
+    <value>مرات التكرار</value>
+  </data>
+  <data name="NotificationRepetitionUnitl" xml:space="preserve">
+    <value>الموعد النهائي للتكرار</value>
+  </data>
+  <data name="NotificationsCount" xml:space="preserve">
+    <value>عدد الإشعارات : </value>
+  </data>
+  <data name="NotificationSettings" xml:space="preserve">
+    <value>إعدادات الإشعار</value>
+  </data>
+  <data name="NotificationStartDate" xml:space="preserve">
+    <value>تاريخ بداية التنبيه</value>
+  </data>
+  <data name="NotNotifiyingYet" xml:space="preserve">
+    <value>لم يتم التنبيه بعد</value>
+  </data>
+  <data name="NoUpcomingNotification" xml:space="preserve">
+    <value>لا يوجد تنبيهات قادمة</value>
   </data>
   <data name="OldPasswordBox.Header" xml:space="preserve">
     <value>كلمة المرور الحالية</value>
   </data>
   <data name="OldPasswordBox.PlaceholderText" xml:space="preserve">
     <value>برجاء ادخال كلمة المرور الحالية هنا</value>
+  </data>
+  <data name="OpenInNewTab" xml:space="preserve">
+    <value>عرض في تبويب جديد</value>
+  </data>
+  <data name="OpenInNewWindow" xml:space="preserve">
+    <value>عرض في نافذة جديدة</value>
+  </data>
+  <data name="OpenInSameTab" xml:space="preserve">
+    <value>عرض في نفس التبويب</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>المدفوع</value>
+  </data>
+  <data name="ParentShortcut" xml:space="preserve">
+    <value>الاختصار المالك</value>
   </data>
   <data name="PasswordBox.PlaceholderText" xml:space="preserve">
     <value>برجاء إدخال كلمة المرور</value>
@@ -213,6 +462,24 @@
   <data name="PhoneSettingsOption.Header" xml:space="preserve">
     <value>رقم الموبايل</value>
   </data>
+  <data name="ProcessDisplayName" xml:space="preserve">
+    <value>الاسم الظاهري للعملية</value>
+  </data>
+  <data name="ProcessesCount" xml:space="preserve">
+    <value>عدد العمليات: </value>
+  </data>
+  <data name="ProcessName" xml:space="preserve">
+    <value>اسم العملية</value>
+  </data>
+  <data name="ProcessOutput" xml:space="preserve">
+    <value>إظهار نافذة العملية</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>التقدم: </value>
+  </data>
+  <data name="Rank" xml:space="preserve">
+    <value>القيمة (للترتيب): </value>
+  </data>
   <data name="RecentCountSettingsCard.Header" xml:space="preserve">
     <value>عدد العناصر الاخيرة في بعض القوائم المساعدة</value>
   </data>
@@ -222,8 +489,20 @@
   <data name="RegularBackupToogleSwitch.OnContent" xml:space="preserve">
     <value>اسمح بالنسخ الاحتياطي المنتظم</value>
   </data>
+  <data name="RelatedEntities" xml:space="preserve">
+    <value>أشخاص ذوي صلة</value>
+  </data>
+  <data name="RelatedEntity" xml:space="preserve">
+    <value>الجهة ذات الصلة</value>
+  </data>
   <data name="RepeatNewPasswordBox.PlaceholderText" xml:space="preserve">
     <value>ادخل كلمة المرور الجديدة هنا مرة أخرى</value>
+  </data>
+  <data name="RequiredFinances" xml:space="preserve">
+    <value>العمليات المالية المطلوبة: </value>
+  </data>
+  <data name="RequiredTodosLabel" xml:space="preserve">
+    <value>المهام المطلوبة: </value>
   </data>
   <data name="ResetLocalDatabaseButton.Content" xml:space="preserve">
     <value>إعادة ضبط قاعدة البيانات</value>
@@ -240,14 +519,32 @@
   <data name="RestoreCommandSettingsCard.Header" xml:space="preserve">
     <value>استبدال قاعدة البيانات (أي بيانات غير موجودة في القاعدة الأخري يتم محوها)</value>
   </data>
+  <data name="RestoreFromLastBackupSettings.Description" xml:space="preserve">
+    <value>استرجاع من آخر نسخ احتياطي منتظم في حالة أي مشكلة خاصة بقاعدة البيانات.</value>
+  </data>
+  <data name="RestoreFromLastBackupSettings.Header" xml:space="preserve">
+    <value>الاسترجاع من آخر نسخ احتياطي</value>
+  </data>
+  <data name="Rounding" xml:space="preserve">
+    <value>تقريب: </value>
+  </data>
+  <data name="SaveBackupSettingsButton.Content" xml:space="preserve">
+    <value>حفظ إعدادات النسخ الاحتياطي</value>
+  </data>
   <data name="SaveButton.Content" xml:space="preserve">
     <value>حفظ</value>
   </data>
   <data name="SaveDbSettingsButton.Content" xml:space="preserve">
-    <value>احفظ إعدادات قاعدة البيانات</value>
+    <value>حفظ إعدادات قاعدة البيانات</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
   </data>
   <data name="SelectBackupPathButton.Content" xml:space="preserve">
     <value>حدث مسار حفظ النسخ الاحتياطي المنتظم</value>
+  </data>
+  <data name="SelectBackupPathButton.ToolTip" xml:space="preserve">
+    <value>اختار المسار لحفظ النسخ الاحتياطي المنتظم</value>
   </data>
   <data name="SelectBackupPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>اختار المسار لحفظ النسخ الاحتياطي المنتظم</value>
@@ -255,11 +552,68 @@
   <data name="SerialSettingsOption.Header" xml:space="preserve">
     <value>الرقم التسلسلي للبرنامج</value>
   </data>
+  <data name="ShortcutInfo" xml:space="preserve">
+    <value>الاختصار</value>
+  </data>
+  <data name="ShortcutName" xml:space="preserve">
+    <value>اسم الاختصار</value>
+  </data>
+  <data name="ShortcutProcess" xml:space="preserve">
+    <value>العملية المستخدمة للاختصار</value>
+  </data>
+  <data name="ShortcutsCount" xml:space="preserve">
+    <value>عدد الاختصارات: </value>
+  </data>
+  <data name="ShowChart" xml:space="preserve">
+    <value>عرض الرسم البياني</value>
+  </data>
+  <data name="SignificatEntities" xml:space="preserve">
+    <value>أشخاص ذوي أهمية</value>
+  </data>
+  <data name="Startdate" xml:space="preserve">
+    <value>موعد البداية</value>
+  </data>
+  <data name="Sum" xml:space="preserve">
+    <value>المبلغ</value>
+  </data>
   <data name="SyncCommandButton.Content" xml:space="preserve">
     <value>مزامنة</value>
   </data>
   <data name="SyncCommandSettingsCard.Header" xml:space="preserve">
     <value>مزامنة قاعدة البيانات من الملف (لن يتم حذف أي بيانات حالية إذا لم تكن موجودة في القاعدة الأخرى ولكن في حالة تواجد نسخ مطابقة يتم الاحتفاظ بالنسخة من المصدر الجديد)</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>إلى</value>
+  </data>
+  <data name="Todo" xml:space="preserve">
+    <value>المهمة</value>
+  </data>
+  <data name="TodoDatetimes" xml:space="preserve">
+    <value>التوقيتات المتعلقة</value>
+  </data>
+  <data name="TodoInformation" xml:space="preserve">
+    <value>معلومات عن المهمة</value>
+  </data>
+  <data name="TodosCount" xml:space="preserve">
+    <value>عدد المهمات: </value>
+  </data>
+  <data name="TotalDue" xml:space="preserve">
+    <value>إجمالي المستحق : </value>
+  </data>
+  <data name="TotalDuration" xml:space="preserve">
+    <value>إجمالي المدة المستغرقة : </value>
+  </data>
+  <data name="TotalPaid" xml:space="preserve">
+    <value>إجمالي المدفوع : </value>
+  </data>
+  <data name="TransferWallet" xml:space="preserve">
+    <value>المحفظة المحول إليها</value>
+  </data>
+  <data name="UnlockApp" xml:space="preserve">
+    <value>الانتقال إلى النافذة الرئيسية لإعادة فتح البرنامج</value>
   </data>
   <data name="UnmatchedPasswordLabel.Text" xml:space="preserve">
     <value>عفوا, لم تتطابق كلمتا المرور برجاء التأكد والمحاولة مرة أخرى</value>
@@ -273,6 +627,30 @@
   <data name="ValidateConnectionButton.Content" xml:space="preserve">
     <value>تحقق من صحة بيانات الاتصال</value>
   </data>
+  <data name="Value" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="ValueByCategory" xml:space="preserve">
+    <value>القيمة حسب التصنيف</value>
+  </data>
+  <data name="Wallet" xml:space="preserve">
+    <value>المحفظة</value>
+  </data>
+  <data name="WalletCredit" xml:space="preserve">
+    <value>رصيد المحفظة</value>
+  </data>
+  <data name="WalletCreditAverage" xml:space="preserve">
+    <value>متوسط رصيد المحافظ : </value>
+  </data>
+  <data name="WalletCreditTotal" xml:space="preserve">
+    <value>إجمالي رصيد المحافظ : </value>
+  </data>
+  <data name="WalletName" xml:space="preserve">
+    <value>اسم المحفظة</value>
+  </data>
+  <data name="WalletsCount" xml:space="preserve">
+    <value>عدد المحافظ  : </value>
+  </data>
   <data name="WebpageSettingsOption.Header" xml:space="preserve">
     <value>الموقع الخاص</value>
   </data>
@@ -284,5 +662,38 @@
   </data>
   <data name="WindowHelloLoginSettingsOption.Header" xml:space="preserve">
     <value>تسجيل الدخول باستخدام 'Windows Hello'</value>
+  </data>
+  <data name="WindowsHelloLogin" xml:space="preserve">
+    <value>تسجيل الدخول باستخدام Windows Hello</value>
+  </data>
+  <data name="XAxis" xml:space="preserve">
+    <value>محور السينات: </value>
+  </data>
+  <data name="WalletCreditFinal" xml:space="preserve">
+    <value>رصيد المحفظة بعد العملية</value>
+  </data>
+  <data name="NewThisMonth" xml:space="preserve">
+    <value>جديد هذا الشهر:</value>
+  </data>
+  <data name="CloseTab" xml:space="preserve">
+    <value>إغلاق التبويب</value>
+  </data>
+  <data name="DuplicateTab" xml:space="preserve">
+    <value>فتح نسخة من التبويب</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>سلع</value>
+  </data>
+  <data name="ChangeFromAverage" xml:space="preserve">
+    <value>تغير عن المتوسط</value>
+  </data>
+  <data name="ProductDue" xml:space="preserve">
+    <value>مستحق</value>
+  </data>
+  <data name="ProductPaid" xml:space="preserve">
+    <value>مدفوع</value>
+  </data>
+  <data name="ScheduleAmounts" xml:space="preserve">
+    <value>جدول الدفع والمبالغ</value>
   </data>
 </root>

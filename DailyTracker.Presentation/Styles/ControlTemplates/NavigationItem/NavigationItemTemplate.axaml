@@ -1,0 +1,58 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:application="using:DailyTracker.Base.Application.UtilityRecords.Navigation"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:styles="using:DailyTracker.Styles"
+    mc:Ignorable="d">
+
+    <styles:NavigationItemTemplateSelector
+        x:Key="NavigationItemTemplateSelector"
+        NavigationItemSeparatorTemplate="{StaticResource NavigationItemSeparatorTemplate}"
+        NavigationItemTemplate="{StaticResource NavigationItemTemplate}" />
+
+    <DataTemplate x:Key="NavigationItemSeparatorTemplate">
+        <fluControls:NavigationViewItemSeparator />
+    </DataTemplate>
+
+    <DataTemplate x:Key="NavigationItemTemplate" x:DataType="application:NavigationItem">
+        <fluControls:NavigationViewItem
+            Content="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
+            IconSource="{Binding IconSource, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}"
+            MenuItemsSource="{Binding NavigationItems, Mode=OneWay}">
+
+            <fluControls:NavigationViewItem.InfoBadge>
+                <fluControls:InfoBadge
+                    IsVisible="{Binding HasBadge, Mode=OneWay}"
+                    Theme="{StaticResource CriticalValueInfoBadgeStyle}"
+                    Value="{Binding Badge, Mode=OneWay}" />
+            </fluControls:NavigationViewItem.InfoBadge>
+        </fluControls:NavigationViewItem>
+
+    </DataTemplate>
+
+    <DataTemplate x:Key="HomeNavigationItemTemplate" x:DataType="application:NavigationItem">
+        <DockPanel
+            x:Name="itemPanel"
+            Margin="6,4,0,0"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            LastChildFill="True">
+            <TextBlock
+                Padding="0,5"
+                HorizontalAlignment="Center"
+                DockPanel.Dock="Bottom"
+                FontSize="18"
+                Text="{Binding Label}" />
+
+            <fluControls:IconSourceElement
+                Height="150"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                IconSource="{Binding IconSource, Converter={StaticResource IconSourceGenerator}}" />
+        </DockPanel>
+    </DataTemplate>
+
+</ResourceDictionary>

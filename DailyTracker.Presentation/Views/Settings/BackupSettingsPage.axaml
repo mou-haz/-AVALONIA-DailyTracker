@@ -1,0 +1,164 @@
+<UserControl
+    x:Class="DailyTracker.Views.BackupSettingsPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:databaseRelatedSettingsViewModels="clr-namespace:DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;assembly=DailyTracker.Application"
+    xmlns:local="clr-namespace:DailyTracker"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
+    xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:enums="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
+    d:DesignHeight="350"
+    d:DesignWidth="350"
+    x:DataType="databaseRelatedSettingsViewModels:BackupSettingsViewModel"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <Grid>
+            <StackPanel
+                MaxWidth="1000"
+                HorizontalAlignment="Stretch"
+                Spacing="{StaticResource SettingsCardSpacing}">
+
+                <TextBlock Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="{local:Localize Key=BackupSettingsOptions}" />
+
+                <controls:SettingsExpander Description="{local:Localize Key=BackupSettingsSection.Description}" Header="{local:Localize Key=BackupSettingsSection.Header}">
+                    <controls:SettingsExpander.HeaderIcon>
+                        <controls1:FontIcon Glyph="&#xE777;" />
+                    </controls:SettingsExpander.HeaderIcon>
+
+                    <ToggleSwitch
+                        IsChecked="{Binding RegularBackup, Mode=TwoWay}"
+                        OffContent="{local:Localize Key=RegularBackupToogleSwitch.OffContent}"
+                        OnContent="{local:Localize Key=RegularBackupToogleSwitch.OnContent}" />
+
+                    <controls:SettingsExpander.ItemsFooter>
+                        <DockPanel Margin="0,10">
+                            <Button
+                                HorizontalAlignment="Right"
+                                DockPanel.Dock="Right"
+                                Command="{Binding SaveChangesCommand}"
+                                Content="{local:Localize Key=SaveBackupSettingsButton.Content}" />
+                        </DockPanel>
+                    </controls:SettingsExpander.ItemsFooter>
+
+                    <controls:SettingsExpander.Items>
+
+                        <controls:SettingsCard Description="{local:Localize Key=RestoreFromLastBackupSettings.Description}" Header="{local:Localize Key=RestoreFromLastBackupSettings.Header}">
+                            <ToggleSwitch IsChecked="{Binding RestoreFromLastBackup, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard Header="{local:Localize Key=RestoreFromLastBackupSettings.Header}">
+                            <controls:SettingsCard.HeaderIcon>
+                                <controls1:FontIcon Glyph="&#xE916;" />
+                            </controls:SettingsCard.HeaderIcon>
+                            <controls1:NumberBox Minimum="1" Value="{Binding BackupInterval, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard Header="{local:Localize Key=DbProviderTypeSettingsCard.Header}">
+                            <ComboBox ItemsSource="{local:EnumValues Type=enums:DataProviderType}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard
+                            ContentAlignment="Vertical"
+                            Header="{local:Localize Key=CurrentBackupLocationSettings.Header}"
+                            IsVisible="{Binding IsLocalProvider, Mode=OneWay}">
+                            <!--  Description="{Binding ConnectionString, Mode=OneWay}"  -->
+
+                            <controls:SettingsCard.HeaderIcon>
+                                <controls1:FontIcon Glyph="&#xE1F6;" />
+                            </controls:SettingsCard.HeaderIcon>
+                            <StackPanel Orientation="Vertical">
+                                <Button
+                                    DockPanel.Dock="Left"
+                                    Command="{Binding SelectBackupPathCommand, Mode=OneWay}"
+                                    Content="{local:Localize Key=SelectBackupPathButton.Content}" />
+
+                                <CheckBox
+                                    Content="Compress"
+                                    IsChecked="{Binding CompressBackup, Mode=TwoWay}"
+                                    IsVisible="{Binding CanUseCompression, Mode=OneWay}" />
+                                <CheckBox
+                                    Content="Use Password For Compressed Backup"
+                                    IsChecked="{Binding UsePasswordForCompressedBackup, Mode=TwoWay}"
+                                    IsVisible="{Binding CanUseCompressionPassword, Mode=OneWay}" />
+
+                                <TextBox Text="{Binding CompressedBackupPassword, Mode=TwoWay}" IsVisible="{Binding CompressionPasswordVisible, Mode=OneWay}" />
+                            </StackPanel>
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard Header="{local:Localize Key=DbConnectionStringSettingsCard.Header}" IsVisible="{Binding IsLocalProvider, Mode=OneWay, Converter={StaticResource NegativeConverter}}">
+                            <DockPanel
+                                LastChildFill="True"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                <Button
+                                    Margin="16,7"
+                                    HorizontalAlignment="Right"
+                                    DockPanel.Dock="Bottom"
+                                    Command="{Binding ValidateSqlConnectionCommand}"
+                                    Content="{local:Localize Key=ValidateConnectionButton.Content}" />
+
+                                <controls1:InfoBadge
+                                    x:Name="failConnection"
+                                    DockPanel.Dock="Right"
+                                    Theme="{StaticResource CriticalIconInfoBadgeStyle}"
+                                    IsVisible="{Binding IsValidSqlConnection, Mode=OneWay, Converter={StaticResource NegativeConverter}}" />
+                                <controls1:InfoBadge
+                                    x:Name="successConnection"
+                                    DockPanel.Dock="Right"
+                                    Theme="{StaticResource SuccessIconInfoBadgeStyle}"
+                                    IsVisible="{Binding IsValidSqlConnection, Mode=OneWay}" />
+
+                                <TextBox
+                                    MaxWidth="600"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    Text="{Binding ConnectionString, Mode=TwoWay}"
+                                    TextWrapping="Wrap" />
+                            </DockPanel>
+                        </controls:SettingsCard>
+
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+
+                <controls:SettingsExpander
+                    Description="{local:Localize Key=RestoreAndSyncCommandsSection.Description}"
+                    Header="{local:Localize Key=RestoreAndSyncCommandsSection.Header}"
+                    IsVisible="{Binding CanExecuteDbCommands}">
+                    <controls:SettingsExpander.HeaderIcon>
+                        <controls1:FontIcon Glyph="&#xE895;" />
+                    </controls:SettingsExpander.HeaderIcon>
+
+                    <controls:SettingsExpander.Items>
+
+                        <controls:SettingsCard Header="{local:Localize Key=BackupCommandSettingsCard.Header}">
+                            <Button Command="{Binding BackupCommand, Mode=OneWay}" Content="{local:Localize Key=BackupCommandButton.Content}" />
+                        </controls:SettingsCard>
+
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+
+            </StackPanel>
+
+            <controls:Loading
+                x:Name="LoadingLayer"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Content="{Binding LoadingItem, Mode=OneWay}"
+                ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+                IsLoading="{Binding IsBusy, Mode=OneWay}">
+                <!--<controls:Loading.Background>
+                    <myControls:AcrylicBrush
+                        BlurAmount="8"
+                        TintColor="Black"
+                        TintOpacity="0.4" />
+                    ~1~<brushes:BackdropBlurBrush
+                        Amount="8"
+                        FallbackColor="Black"
+                        Opacity="0.4" />@1@
+                </controls:Loading.Background>-->
+            </controls:Loading>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

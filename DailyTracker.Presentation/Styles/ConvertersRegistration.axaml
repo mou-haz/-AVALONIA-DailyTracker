@@ -7,10 +7,14 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
+    <local:PasswordToLoginArgs x:Key="PasswordToLoginArgs" />
+    <local:FuncStringToString x:Key="FuncStringToString" />
+    <local:ColorToBrushConverter x:Key="ColorToBrushConverter" />
     <local:TabCloseRequestedArgsConverter x:Key="TabCloseRequestedArgsConverter" />
     <local:IconSourceGenerator x:Key="IconSourceGenerator" />
     <local:ToNullConverter x:Key="ToNullConverter" />
-    <local:MessageTypeToColorConverter x:Key="MessageTypeToColorConverter" />
+    <local:MessageTypeToBackColorConverter x:Key="MessageTypeToBackColorConverter" />
+    <local:MessageTypeToForeColorConverter x:Key="MessageTypeToForeColorConverter" />
     <local:NullableToNonNullableConverter x:Key="NullableToNonNullableConverter" />
     <local:TimeSpanConverter x:Key="TimeSpanConverter" />
     <local:CompletionStateToBrushConverter x:Key="CompletionStateToBrushConverter" />

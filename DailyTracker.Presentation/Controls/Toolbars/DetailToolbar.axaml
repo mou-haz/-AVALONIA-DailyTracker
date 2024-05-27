@@ -1,0 +1,122 @@
+﻿<UserControl
+    x:Class="DailyTracker.Controls.DetailToolbar"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    Name="RootControl"
+    mc:Ignorable="d">
+
+    <DockPanel LastChildFill="True">
+
+        <controls:CommandBar
+            x:Name="commandBar"
+            VerticalAlignment="Top"
+            DockPanel.Dock="Left"
+            Background="Transparent"
+            DefaultLabelPosition="Bottom"
+            OverflowButtonVisibility="Collapsed">
+            <controls:CommandBar.PrimaryCommands>
+
+                <controls:CommandBarButton
+                    x:Name="buttonCancel"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Command="{Binding #RootControl.EntityDetailsToolbarHandler.CancelCommand, Mode=OneWay}"
+                    Label="Cancel"
+                    IsVisible="{Binding #RootControl.IsCancelButtonEnabled, Mode=OneWay}" >
+                    <controls:CommandBarButton.IconSource>
+                        <controls:SymbolIconSource Symbol="Cancel"/>
+                    </controls:CommandBarButton.IconSource>
+                </controls:CommandBarButton>
+
+                <controls:CommandBarButton
+                    x:Name="buttonReset"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Command="{Binding #RootControl.EntityDetailsToolbarHandler.ResetCommand, Mode=OneWay}"
+                    Label="Redo" >
+                    <controls:CommandBarButton.IconSource>
+                        <controls:SymbolIconSource Symbol="Redo"/>
+                    </controls:CommandBarButton.IconSource>
+                </controls:CommandBarButton>
+
+                <controls:CommandBarSeparator IsVisible="{Binding #RootControl.IsDeleteButtonEnabled, Mode=OneWay}" />
+
+                <controls:CommandBarButton
+                    x:Name="buttonDelete"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Command="{Binding #RootControl.EntityDetailsToolbarHandler.DeleteCommand, Mode=OneWay}"
+                    Foreground="Red"
+                    Label="Delete"
+                    IsVisible="{Binding #RootControl.IsDeleteButtonEnabled, Mode=OneWay}" >
+                    <controls:CommandBarButton.IconSource>
+                        <controls:SymbolIconSource Symbol="Delete"/>
+                    </controls:CommandBarButton.IconSource>
+                </controls:CommandBarButton>
+
+                <controls:CommandBarButton
+                    x:Name="buttonEdit"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Command="{Binding #RootControl.EntityDetailsToolbarHandler.EditCommand, Mode=OneWay}"
+                    Label="Edit"
+                    IsVisible="{Binding #RootControl.IsEditButtonEnabled, Mode=OneWay}" >
+                    <controls:CommandBarButton.IconSource>
+                        <controls:SymbolIconSource Symbol="Edit"/>
+                    </controls:CommandBarButton.IconSource>
+                </controls:CommandBarButton>
+
+                <controls:CommandBarSeparator IsVisible="{Binding #RootControl.IsSaveButtonEnabled, Mode=OneWay}" />
+
+                <controls:CommandBarButton
+                    x:Name="buttonSave"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Command="{Binding #RootControl.EntityDetailsToolbarHandler.SaveCommand, Mode=OneWay}"
+                    Label="Save"
+                    IsVisible="{Binding #RootControl.IsSaveButtonEnabled, Mode=OneWay}"  >
+                    <controls:CommandBarButton.IconSource>
+                        <controls:SymbolIconSource Symbol="Save"/>
+                    </controls:CommandBarButton.IconSource>
+                </controls:CommandBarButton>
+
+                <controls:CommandBarSeparator IsVisible="{Binding #RootControl.IsAddButtonEnabled, Mode=OneWay}" />
+
+                <controls:CommandBarButton
+                    x:Name="buttonAdd"
+                    VerticalAlignment="Top"
+                    Command="{Binding #RootControl.EntityDetailsToolbarHandler.AddCommand, Mode=OneWay}"
+                    Label="Add"
+                    IsVisible="{Binding #RootControl.IsAddButtonEnabled, Mode=OneWay}"  >
+                    <controls:CommandBarButton.IconSource>
+                        <controls:SymbolIconSource Symbol="Add"/>
+                    </controls:CommandBarButton.IconSource>
+                </controls:CommandBarButton>
+
+            </controls:CommandBar.PrimaryCommands>
+        </controls:CommandBar>
+
+        <Button
+            VerticalAlignment="Top"
+            DockPanel.Dock="Right"
+            Command="{Binding #RootControl.EntityDetailsToolbarHandler.OpenInNewWindowCommand, Mode=OneWay}"
+            IsVisible="{Binding #RootControl.EntityDetailsToolbarHandler.OpenInNewWindowCommand, Converter={StaticResource NonnullToIsVisibleConverter}}">
+            <controls:SymbolIcon Symbol="NewWindow" />
+        </Button>
+
+        <CheckBox
+            Margin="5,0"
+            VerticalAlignment="Top"
+            DockPanel.Dock="Right"
+            Content="تفعيل الملء التلقائي عند اختيار الاقتراح"
+            IsChecked="{Binding #RootControl.EntityDetailsToolbarHandler.IsAutoFillEnabled, Mode=TwoWay}" />
+
+        <myControls:ValidationControl ViewModel="{Binding #RootControl.EntityDetailsToolbarHandler.Entity, Mode=OneWay}" />
+
+    </DockPanel>
+
+</UserControl>
