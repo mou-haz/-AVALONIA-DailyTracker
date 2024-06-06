@@ -1,5 +1,11 @@
-﻿using Avalonia.Threading;
+﻿using DailyTracker.Application.Common.Services.TimeConverterService;
 using DailyTracker.Application.Dashboard.TodosDashboard;
+using DailyTracker.Base.Application.UtilityRecords.Charting.ChartingView;
+using LiveChartsCore.Kernel.Sketches;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Drawing;
+using LiveChartsCore.SkiaSharpView.Painting;
+using SkiaSharp;
 
 namespace DailyTracker.Views;
 
@@ -8,6 +14,43 @@ public sealed partial class TodosDashboardPage : UserControl, IPageWithViewModel
     public TodosDashboardPage()
     {
         InitializeComponent();
+    }
+
+    public Func<object, IPieSeries<SkiaSharpDrawingContext>> SeriesGetter => TodoPieSeriesGetter;
+
+    public SolidColorPaint SeriesColorPaint => _seriesColorPaint; 
+    private SolidColorPaint _seriesColorPaint = new SolidColorPaint()
+    {
+        SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold),
+        Color = new SKColor(Colors.Red.R,Colors.Red.G,Colors.Red.B)
+    };
+
+    public static PieSeries<double> TodoPieSeriesGetter(object obj)
+    {
+        if (obj is not ChartDataPoint chartPoint)
+        {
+            return null;
+        }
+        
+        return new PieSeries<double>
+        {
+            Values = new[] { chartPoint.Value },
+            
+            Name = chartPoint.Name.ToString(),
+                
+            ToolTipLabelFormatter = point =>
+            {
+                return chartPoint.Name + ": { " + GetAngleAsPiePercent(point.Visual.SweepAngle) + " }" +
+                       Environment.NewLine +
+                       TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(point.Model));
+            }
+        };
+
+        string GetAngleAsPiePercent(double angle)
+        {
+            var result = angle / 360;
+            return result.ToString("P2");
+        }
     }
 
     public object PageViewModel => DataContext;
@@ -19,11 +62,12 @@ public sealed partial class TodosDashboardPage : UserControl, IPageWithViewModel
             return Dispatcher.UIThread.InvokeAsync(() => SetViewModel(viewModel), DispatcherPriority.Send);
         }
 
-        if (viewModel is TodosDashboardViewModel _TodosDashboardViewModel)
+        if (viewModel is not TodosDashboardViewModel _TodosDashboardViewModel)
         {
-            DataContext = _TodosDashboardViewModel;
+            return Task.CompletedTask;
         }
 
+        DataContext = _TodosDashboardViewModel;
         return Task.CompletedTask;
     }
 }

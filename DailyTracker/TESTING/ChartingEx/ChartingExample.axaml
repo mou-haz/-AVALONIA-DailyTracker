@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="DailyTracker.Infrastructure.TESTING.ChartingExample"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:application="using:DailyTracker.Base.Application.UtilityRecords.Navigation"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="clr-namespace:DailyTracker.Controls;assembly=DailyTracker.Presentation"
+    xmlns:testing="clr-namespace:DailyTracker.Infrastructure.TESTING"
+    xmlns:avalonia="http://oxyplot.org/avalonia"
+    xmlns:oxyPlot="clr-namespace:OxyPlot;assembly=OxyPlot"
+    xmlns:chartingView="clr-namespace:DailyTracker.Base.Application.UtilityRecords.Charting.ChartingView;assembly=BuildBase.Application"
+    xmlns:visualElements="clr-namespace:LiveChartsCore.SkiaSharpView.VisualElements;assembly=LiveChartsCore.SkiaSharpView"
+    x:Name="root"
+    x:DataType="testing:ChartingExViewModel"
+    mc:Ignorable="d">
+
+    <Grid RowDefinitions="*,*,*" ColumnDefinitions="*,*">
+
+        <controls:LivePieChartExt
+                Grid.Row="0"
+                Grid.Column="0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                FontFamily="El Messiri"
+                FontSize="10"
+                Source="{Binding PieChartPoints, Mode=OneWay}"
+                SeriesGetter="{Binding #root.SeriesGetter}"
+                TooltipTextPaint="{Binding #root.SeriesColorPaint}">
+                
+                <controls:LivePieChartExt.Title>
+                    <visualElements:LabelVisual Text="[Charting Ex] Title: LivePieChartExt"/>
+                </controls:LivePieChartExt.Title>
+            </controls:LivePieChartExt>
+        
+        <controls:LiveColumnChartExt
+            Grid.Row="2"
+            Grid.Column="0"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            FontFamily="El Messiri"
+            FontSize="10"
+            Source="{Binding FinancesLineChartSeries, Mode=OneWay}"
+            XAxes="{Binding #root.FinanceXAxis}"
+            YAxes="{Binding #root.FinanceYAxis}"
+            SeriesGetter="{Binding #root.FinanceSeriesGetter}"
+            TooltipTextPaint="{Binding #root.SeriesColorPaint}">
+            
+            <controls:LiveColumnChartExt.Title>
+                <visualElements:LabelVisual Text="[Charting Ex] Title: FianceLivePieChartExt"/>
+            </controls:LiveColumnChartExt.Title>
+            
+        </controls:LiveColumnChartExt>
+        <!--<controls:LiveColumnChartExt
+            Grid.Row="2"
+            Grid.Column="0"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            FontFamily="El Messiri"
+            FontSize="10"
+            Source="{Binding FinancesLineChartSeries, Mode=OneWay}"
+            XAxes="{Binding #root.FinanceXAxis}"
+            YAxes="{Binding #root.FinanceYAxis}"
+            SeriesGetter="{Binding #root.FinanceSeriesGetter}"
+            TooltipTextPaint="{Binding #root.SeriesColorPaint}">
+            
+            <controls:LiveColumnChartExt.Title>
+                <visualElements:LabelVisual Text="[Charting Ex] Title: FianceLivePieChartExt"/>
+            </controls:LiveColumnChartExt.Title>
+        </controls:LiveColumnChartExt>-->
+
+        <controls:SfCartesianChartExt
+                Name="todoCircleChart"
+                Grid.Row="0"
+                Grid.Column="1"
+                Margin="7,0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="White"
+                FontFamily="El Messiri">
+                <controls:SfCartesianChartExt.Series>
+                    <avalonia:PieSeries
+                        InsideLabelFormat=""
+                        OutsideLabelFormat=""
+                        TickRadialLength="0"
+                        TickHorizontalLength="0"
+                        Background="Yellow"
+                        Title="[Charting Ex] Title: SfCartesianChartExt"
+                        FontFamily="El Messiri"
+                        ItemsSource="{Binding PieChartPoints, Mode=OneWay}"
+                        LabelField="Name"
+                        ValueField="Value" 
+                        LegendFormat="Legend For Series: $1"/>
+                </controls:SfCartesianChartExt.Series>
+                
+                <!--
+                <controls:SfCartesianChartExt.Legends>
+                    <avalonia:Legend LegendPosition="BottomCenter" LegendTitle="[Charting Ex] Title: SfCartesianChartExt"/>
+                </controls:SfCartesianChartExt.Legends>
+                -->
+                
+                <controls:SfCartesianChartExt.DefaultTrackerTemplate>
+                    <ControlTemplate x:DataType="oxyPlot:TrackerHitResult">
+                        <avalonia:TrackerControl Position="{Binding Position}"
+                                                 HorizontalContentAlignment="Stretch"
+                                                 VerticalContentAlignment="Stretch"
+                                                 ShowPointer="True"
+                                                 CanCenterHorizontally="True">
+                            <TextBlock
+                                    Background="Red"
+                                    TextWrapping="Wrap"
+                                    TextAlignment="Start"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    FontSize="12"
+                                    FontWeight="Medium"
+                                    Foreground="Black">
+                                <Run Text="{Binding ((chartingView:ChartDataPoint)Item).Name ,Mode=OneWay }"/>
+                                <Run Text=": "/>
+                                <Run Text="{Binding ((chartingView:ChartDataPoint)Item).Value ,Mode=OneWay, Converter={StaticResource DatetimeConverter}}"/>
+                                </TextBlock>
+                        </avalonia:TrackerControl>
+                    </ControlTemplate>
+                </controls:SfCartesianChartExt.DefaultTrackerTemplate>
+            </controls:SfCartesianChartExt>
+        
+        <controls:OxyCartesianPlotExt
+            Name="financeLineChart"
+            Grid.Row="2"
+            Grid.Column="1"
+            Margin="7,0"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="White"
+            FontFamily="El Messiri"
+            Source="{Binding FinancesLineChartSeries}"
+            XAxisPercision="Month">
+        </controls:OxyCartesianPlotExt>
+        
+    </Grid>
+</UserControl>

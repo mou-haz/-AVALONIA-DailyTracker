@@ -1,0 +1,41 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia">
+
+    <ControlTheme x:Key="{x:Type myControls:LivePieChartExt}" TargetType="myControls:LivePieChartExt">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:LivePieChartExt">
+                    <DockPanel Background="Green" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True">
+                        
+                        <StackPanel DockPanel.Dock="{TemplateBinding LegendPositionAdjusted}">
+                            <TextBlock Text="Text Block 1"/>
+                            <TextBlock Text="Text Block 2"/>
+                            <TextBlock Text="Text Block 4"/>
+                            <TextBlock Text="Text Block 5"/>
+                            <TextBlock Text="Text Block 6"/>
+                            <TextBlock Text="Text Block 7"/>
+                            <TextBlock Text="Text Block 8"/>
+                            <TextBlock Text="Text Block 10"/>
+                        </StackPanel>
+                        
+                        <avalonia:PieChart 
+                            Name="PART_PieChart"
+                            LegendPosition="Hidden"
+                                           Series="{TemplateBinding Series}"
+                                           TooltipPosition="{TemplateBinding TooltipPosition}"
+                                           TooltipTextPaint="{TemplateBinding TooltipTextPaint}"
+                                           HorizontalAlignment="Stretch"
+                                           VerticalAlignment="Stretch"
+                                           IsVisible="{TemplateBinding IsVisible}"
+                                           FontFamily="{TemplateBinding FontFamily}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           Title="{TemplateBinding Title}"/>
+                    </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

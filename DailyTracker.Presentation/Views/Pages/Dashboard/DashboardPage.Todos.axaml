@@ -17,7 +17,9 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:todosDashboard="clr-namespace:DailyTracker.Application.Dashboard.TodosDashboard;assembly=DailyTracker.Application"
     xmlns:utilityRecords="using:DailyTracker.Base.Application.UtilityRecords"
+    xmlns:painting="clr-namespace:LiveChartsCore.SkiaSharpView.Painting;assembly=LiveChartsCore.SkiaSharpView"
     x:DataType="todosDashboard:TodosDashboardViewModel"
+    Name="root"
     mc:Ignorable="d">
 
     <UserControl.Resources>
@@ -130,7 +132,9 @@
         HorizontalAlignment="Stretch"
         VerticalAlignment="Stretch"
         CornerRadius="9">
-        <Grid ColumnDefinitions="3*,5*" RowDefinitions="Auto,Auto,*,Auto,*">
+        <Grid ColumnDefinitions="3*,5*" RowDefinitions="Auto,Auto,*,Auto,*"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch">
 
             <TextBlock
                 x:Name="CircularChartLabel"
@@ -149,29 +153,79 @@
                 ActualArea.PlotArea [null].ShouldPopulateLegendItems = true;
             -->
 
-            <avalonia:Plot
+            <custom:LivePieChartExt
+                Grid.Row="0"
+                Grid.RowSpan="3"
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                IsVisible="{Binding HavePiePoints, Mode=OneWay}"
+                FontFamily="El Messiri"
+                FontSize="10"
+                Source="{Binding PieChartPoints, Mode=OneWay}"
+                Title="{local:Localize Key=DurationByCategoryLabel}"
+                SeriesGetter="{Binding #root.SeriesGetter}"
+                TooltipTextPaint="{Binding #root.SeriesColorPaint}">
+                
+            </custom:LivePieChartExt>
+
+            <!--
+            <custom:SfCartesianChartExt
                 Name="todoCircleChart"
                 Grid.Row="0"
                 Grid.RowSpan="3"
                 Grid.Column="1"
-                Width="300"
-                Height="350"
+                Width="500"
+                Height="300"
                 Margin="7,0"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Background="Green"
+                Background="White"
                 FontFamily="El Messiri"
                 IsVisible="{Binding HavePiePoints, Mode=OneWay}">
-                <avalonia:Plot.Series>
+                <custom:SfCartesianChartExt.Series>
                     <avalonia:PieSeries
+                        InsideLabelFormat=""
+                        OutsideLabelFormat=""
+                        TickRadialLength="0"
+                        TickHorizontalLength="0"
+                        Background="Yellow"
                         Title="{local:Localize Key=DurationByCategoryLabel}"
                         FontFamily="El Messiri"
                         ItemsSource="{Binding PieChartPoints, Mode=OneWay}"
                         LabelField="Name"
                         ValueField="Value" />
-                </avalonia:Plot.Series>
-
-            </avalonia:Plot>
+                </custom:SfCartesianChartExt.Series>
+                
+                <custom:SfCartesianChartExt.Legends>
+                    <avalonia:Legend LegendPosition="BottomCenter" LegendTitle="{local:Localize Key=DurationByCategoryLabel}"/>
+                </custom:SfCartesianChartExt.Legends>
+                
+                <custom:SfCartesianChartExt.DefaultTrackerTemplate>
+                    <ControlTemplate x:DataType="oxyPlot:TrackerHitResult">
+                        <avalonia:TrackerControl Position="{Binding Position}"
+                                                 HorizontalContentAlignment="Stretch"
+                                                 VerticalContentAlignment="Stretch"
+                                                 ShowPointer="True"
+                                                 CanCenterHorizontally="True">
+                            <TextBlock
+                                    Background="Red"
+                                    TextWrapping="Wrap"
+                                    TextAlignment="Start"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    FontSize="12"
+                                    FontWeight="Medium"
+                                    Foreground="Black">
+                                <Run Text="{Binding ((chartingView:ChartDataPoint)Item).Name ,Mode=OneWay }"/>
+                                <Run Text=": "/>
+                                <Run Text="{Binding ((chartingView:ChartDataPoint)Item).Value ,Mode=OneWay, Converter={StaticResource DatetimeConverter}}"/>
+                                </TextBlock>
+                        </avalonia:TrackerControl>
+                    </ControlTemplate>
+                </custom:SfCartesianChartExt.DefaultTrackerTemplate>
+            </custom:SfCartesianChartExt>
+            -->
 
             <ScrollViewer
                 Grid.Row="0"
@@ -267,7 +321,7 @@
                 IsVisible="{Binding HasRequiredTodos, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
                 Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                 TextAlignment="Center" />
-
+               
             <myControls:Loading
                 Grid.Row="0"
                 Grid.RowSpan="4"

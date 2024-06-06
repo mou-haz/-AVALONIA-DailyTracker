@@ -6,11 +6,14 @@ using DailyTracker.Core.IocModules.Helpers;
 using DailyTracker.IocModules;
 using DryIoc;
 using DryIoc.Microsoft.DependencyInjection;
+using LiveChartsCore;
+using LiveChartsCore.SkiaSharpView;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using MinimalMediator.Helpers;
 using Serilog;
+using SkiaSharp;
 
 namespace DailyTracker;
 
@@ -19,17 +22,70 @@ public partial class App : Avalonia.Application, IStartupControl
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+        
+        LiveCharts.Configure(config => 
+                config
+                    // you can override the theme 
+                    .AddDarkTheme()  
+                    .HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))
+                    // In case you need a non-Latin based font, you must register a typeface for SkiaSharp
+                    //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('汉')) // <- Chinese 
+                    //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('あ')) // <- Japanese 
+                    //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('헬')) // <- Korean 
+                    //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('Ж'))  // <- Russian 
+
+                    //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))  // <- Arabic 
+                    //.UseRightToLeftSettings() // Enables right to left tooltips 
+
+                    // finally register your own mappers
+                    // you can learn more about mappers at:
+                    // https://livecharts.dev/docs/avalonia/2.0.0-rc2/Overview.Mappers
+
+                    // here we use the index as X, and the population as Y 
+                    //.HasMap<City>((city, index) => new(index, city.Population)) 
+            // .HasMap<Foo>( .... ) 
+            // .HasMap<Bar>( .... ) 
+        );
     }
+    
+    const string serilogIOutputTemplate = "[{Timestamp:HH:mm:ss} {Level:u3}] [{Context}] {Message:lj}{NewLine}{Exception}";
 
     public async override void OnFrameworkInitializationCompleted()
     {
         // Line below is needed to remove Avalonia data validation.
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);
+        
+#if false
+        
+        PrepareAppHost(serilogIOutputTemplate);
 
-#if true
-        const string serilogIOutputTemplate = "[{Timestamp:HH:mm:ss} {Level:u3}] [{Context}] {Message:lj}{NewLine}{Exception}";
-        var _host = new HostBuilder()
+        try
+        {
+            var _args = new DefaultActivationArguments(ApplicationLifetime is IClassicDesktopStyleApplicationLifetime _desktop
+                ? Json.ToObject<object>(_desktop.Args?.FirstOrDefault() ?? string.Empty)
+                : null);
+
+            var activationService = Ioc.Default.GetRequiredService<IActivationService>();
+            await activationService.ActivateAsync(_args).ConfigureAwait(false);
+        }
+        catch (Exception e)
+        {
+
+        }
+
+#else
+
+LaunchDecoy();
+
+#endif
+
+        base.OnFrameworkInitializationCompleted();
+    }
+
+    private static void PrepareAppHost(string serilogIOutputTemplate)
+    {
+        var host = new HostBuilder()
             .UseContentRoot(AppContext.BaseDirectory)
             .UseServiceProviderFactory(new DryIocServiceProviderFactory())
             .ConfigureContainer<Container>(_ => _.SetupDailyTrackerCoreModule().SetupAvaloniaHead())
@@ -65,39 +121,22 @@ public partial class App : Avalonia.Application, IStartupControl
                 _ => true, true, ServiceLifetime.Singleton, [ExternalAssemblies.CoreModule, ExternalAssemblies.ApplicationLayer]))
             .Build();
 
-        Ioc.Default.ConfigureServices(_host.Services);
-
-        try
-        {
-            var _args = new DefaultActivationArguments(ApplicationLifetime is IClassicDesktopStyleApplicationLifetime _desktop
-                ? Json.ToObject<object>(_desktop.Args?.FirstOrDefault() ?? string.Empty)
-                : null);
-
-            var activationService = Ioc.Default.GetRequiredService<IActivationService>();
-            await activationService.ActivateAsync(_args).ConfigureAwait(false);
-        }
-        catch (Exception e)
-        {
-
-        }
-
-#else
-
-LaunchDecoy();
-
-#endif
-
-        base.OnFrameworkInitializationCompleted();
+        Ioc.Default.ConfigureServices(host.Services);
     }
 
     private void LaunchDecoy()
     {
+        PrepareAppHost(serilogIOutputTemplate);
+
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.MainWindow = new Window()
             {
-                Content = new DecoyWindow()
+                WindowState = WindowState.Maximized,
+                
+                Content = new DecoyWindow(),
             };
+            
         }
         else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
         {

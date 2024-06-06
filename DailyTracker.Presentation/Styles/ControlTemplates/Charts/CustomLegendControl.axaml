@@ -1,0 +1,32 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:myControls="using:DailyTracker.Controls">
+
+    <ControlTheme x:Key="{x:Type myControls:CustomLegendControl}" TargetType="myControls:CustomLegendControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:CustomLegendControl">
+                    <StackPanel Orientation="Horizontal">
+                        
+                        <Border CornerRadius="50" Background="White" BorderThickness="9">
+                            <PathIcon 
+                                        Width="9" Height="9" Foreground="{Binding SeriesContext.SeriesId, RelativeSource={RelativeSource TemplatedParent},Converter={StaticResource SeriesIdToColorConverter}}" 
+                                        Data="{Binding DefaultIcon, RelativeSource={RelativeSource TemplatedParent},Mode=OneTime}"/>
+                        </Border>
+                        
+                        <Label 
+                                     Padding="8,0,0,0"
+                                     FontSize="15"
+                                     FontFamily="El Messiri"
+                                     FontWeight="Bold"
+                                     Foreground="Beige"
+                                     VerticalAlignment="Center"
+                                     VerticalContentAlignment="Center"
+                                     Content="{Binding SeriesContext.Name, RelativeSource={RelativeSource TemplatedParent}}"/>
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

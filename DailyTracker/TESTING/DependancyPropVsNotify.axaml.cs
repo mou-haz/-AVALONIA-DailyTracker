@@ -64,7 +64,7 @@ public sealed partial class DependancyPropVsNotify : UserControl,INotifyProperty
         set => SetValue(TestDependancyPropertyProperty, value);
     }
 
-    public static readonly StyledProperty<string> TestDependancyPropertyProperty = AvaloniaProperty.Register<DependancyPropVsNotify, string>(nameof(TestDependancyProperty), null);
+    public static readonly StyledProperty<string> TestDependancyPropertyProperty = AvaloniaProperty.Register<ChartingExample, string>(nameof(TestDependancyProperty), null);
     #endregion
 
     private void OnCall(object sender, RoutedEventArgs e)

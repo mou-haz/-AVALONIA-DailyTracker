@@ -201,10 +201,10 @@
             <Style.Animations>
                 <Animation Duration="0:0:0.333">
                     <KeyFrame Cue="0%">
-                        <Setter Property="TranslateTransform.Y" Value="{Binding $self.Bounds.Height}" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
                     </KeyFrame>
                     <KeyFrame Cue="100%">
-                        <Setter Property="TranslateTransform.Y" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="{Binding $self.Bounds.Height}" />
                     </KeyFrame>
                 </Animation>
             </Style.Animations>
@@ -219,10 +219,10 @@
             <Style.Animations>
                 <Animation Duration="0:0:0.333">
                     <KeyFrame Cue="0%">
-                        <Setter Property="TranslateTransform.Y" Value="{Binding $self.Bounds.Height, Converter={StaticResource MultiplyConverter}, ConverterParameter=-1}" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
                     </KeyFrame>
                     <KeyFrame Cue="100%">
-                        <Setter Property="TranslateTransform.Y" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="{Binding $self.Bounds.Height, Converter={StaticResource MultiplyConverter}, ConverterParameter=-1}" />
                     </KeyFrame>
                 </Animation>
             </Style.Animations>

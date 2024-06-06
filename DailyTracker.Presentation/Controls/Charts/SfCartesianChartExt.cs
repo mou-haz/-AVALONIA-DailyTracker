@@ -1,5 +1,6 @@
 ﻿using System.Collections.Specialized;
 using Avalonia.Controls.Templates;
+using OxyPlot.Avalonia;
 using OxyPlot.Axes;
 using Axis = OxyPlot.Avalonia.Axis;
 using CategoryAxis = OxyPlot.Avalonia.CategoryAxis;
@@ -7,8 +8,10 @@ using DateTimeAxis = OxyPlot.Avalonia.DateTimeAxis;
 
 namespace DailyTracker.Controls;
 
-public class SfCartesianChartExt : OxyPlot.Avalonia.Plot
+public class SfCartesianChartExt : Plot
 {
+    protected override Type StyleKeyOverride => typeof(Plot);
+
     #region XAxisPercision
     public DateTimePercision XAxisPercision
     {
@@ -187,7 +190,7 @@ public class SfCartesianChartExt : OxyPlot.Avalonia.Plot
             return Dispatcher.UIThread.InvokeAsync(() => AddSeriesForItem(item));
         }
         
-        if (SeriesTemplate.Build(item) is not OxyPlot.Avalonia.XYAxisSeries _series)
+        if (SeriesTemplate.Build(item) is not XYAxisSeries _series)
         {
             return Task.CompletedTask;
         }

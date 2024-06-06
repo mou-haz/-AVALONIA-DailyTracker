@@ -28,6 +28,10 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+    <Compile Update="TESTING\ChartingEx\ChartingExample.axaml.cs">
+      <DependentUpon>DependancyPropVsNotify.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
 
   <ItemGroup>

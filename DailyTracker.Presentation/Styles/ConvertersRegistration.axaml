@@ -6,7 +6,8 @@
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
-
+    
+    <local:SeriesIdToColorConverter x:Key="SeriesIdToColorConverter" />
     <local:PasswordToLoginArgs x:Key="PasswordToLoginArgs" />
     <local:FuncStringToString x:Key="FuncStringToString" />
     <local:ColorToBrushConverter x:Key="ColorToBrushConverter" />

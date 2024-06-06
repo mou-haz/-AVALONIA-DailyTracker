@@ -1,0 +1,52 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+    xmlns:liveChartsCore="clr-namespace:LiveChartsCore;assembly=LiveChartsCore">
+
+    <DataTemplate x:Key="DefaultSeriesLegendTemplate" x:DataType="liveChartsCore:ISeries">
+        <myControls:CustomLegendControl SeriesContext="{Binding}"/>
+    </DataTemplate>
+    
+    <ControlTheme x:Key="{x:Type myControls:LiveColumnChartExt}" TargetType="myControls:LiveColumnChartExt">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:LiveColumnChartExt">
+                    <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True">
+                        
+                        <ScrollViewer HorizontalContentAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      VerticalContentAlignment="Center"
+                                      DockPanel.Dock="{TemplateBinding LegendPositionAdjusted}">
+                            <ItemsControl Name="legendsPanel"
+                                          ItemsSource="{Binding ElementName=PART_ColumnChart,Path=Series}"
+                                          ItemTemplate="{Binding LegendTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DefaultSeriesLegendTemplate}}">
+                            </ItemsControl>
+                        </ScrollViewer>
+                        
+                        <avalonia:CartesianChart 
+                            x:Name="PART_ColumnChart"
+                            Name="PART_ColumnChart"
+                            LegendPosition="Left"
+                            XAxes="{Binding XAxes, RelativeSource={RelativeSource TemplatedParent}}"
+                            YAxes="{Binding YAxes, RelativeSource={RelativeSource TemplatedParent}}"
+                            Series="{TemplateBinding Series}"
+                            TooltipPosition="{Binding TooltipPosition, RelativeSource={RelativeSource TemplatedParent}}"
+                            TooltipTextPaint="{Binding TooltipTextPaint, RelativeSource={RelativeSource TemplatedParent}}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            IsVisible="{Binding IsVisible, RelativeSource={RelativeSource TemplatedParent}}"
+                            FontFamily="{Binding FontFamily, RelativeSource={RelativeSource TemplatedParent}}"
+                            FontSize="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}}"
+                            Title="{Binding Title, RelativeSource={RelativeSource TemplatedParent}}">
+                            
+                            <!--<avalonia:CartesianChart.Legend>
+                                <myControls:CustomLegend/>
+                            </avalonia:CartesianChart.Legend>-->
+                        </avalonia:CartesianChart>
+                    </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

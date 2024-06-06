@@ -12,18 +12,25 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:Loading">
-                    <Border
-                        x:Name="RootGrid"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        Opacity="0"
-                        IsVisible="false">
-                        <ContentPresenter
-                            x:Name="ContentGrid"
-                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                    </Border>
+                    <!--<ExperimentalAcrylicBorder>
+                        <ExperimentalAcrylicBorder.Material>
+                            <ExperimentalAcrylicMaterial
+                                TintColor="Black"
+                                TintOpacity="0.4"/>
+                        </ExperimentalAcrylicBorder.Material>-->
+                        <Border
+                            x:Name="RootGrid"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Opacity="0"
+                            IsVisible="false">
+                            <ContentPresenter
+                                        x:Name="ContentGrid"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                    <!--</ExperimentalAcrylicBorder>-->
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
