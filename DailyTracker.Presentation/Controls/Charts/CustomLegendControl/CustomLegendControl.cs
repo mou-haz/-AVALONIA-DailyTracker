@@ -1,13 +1,35 @@
 ﻿using Avalonia.Controls.Primitives;
+using DailyTracker.Presentation.Utilities.Extensions;
 using LiveChartsCore;
 using LiveChartsCore.Drawing;
+using LiveChartsCore.Kernel.Sketches;
+using LiveChartsCore.SkiaSharpView.Drawing;
+using LiveChartsCore.SkiaSharpView.Painting;
 
 namespace DailyTracker.Controls;
 
 public class CustomLegendControl : TemplatedControl
 {
+    public IBrush Stroke { get; private set; } = new SolidColorBrush(Colors.White);
+
+    public static readonly DirectProperty<CustomLegendControl, IBrush> StrokeProperty = AvaloniaProperty.RegisterDirect<CustomLegendControl,IBrush>(nameof(Stroke),
+        owner => owner.Stroke,
+        (owner, value) => owner.Stroke = value);
+    
+    public IBrush Fill { get; private set; } = new SolidColorBrush(Extensions.StringToColor("Default").AsAvaColor());
+    
+    public static readonly DirectProperty<CustomLegendControl, IBrush> FillProperty = AvaloniaProperty.RegisterDirect<CustomLegendControl,IBrush>(nameof(Fill),
+        owner => owner.Fill,
+        (owner, value) => owner.Fill = value);
+
     public Geometry DefaultIcon => CircleIcon;
-    private static Geometry CircleIcon = Geometry.Parse(SVGPoints.Circle);
+    
+    private static readonly Geometry CircleIcon = Geometry.Parse(SVGPoints.Circle);
+
+    public ICommand LegendClickedCommand => new RelayCommand(() =>
+    {
+        SeriesContext.IsVisible = !SeriesContext.IsVisible;
+    });
     
     public ISeries SeriesContext
     {
@@ -24,7 +46,6 @@ public class CustomLegendControl : TemplatedControl
         HandleSeriesContextChanged(e);
     }
 
-    private EventHandler<PointerReleasedEventArgs>? _cachedHandler;
     private void HandleSeriesContextChanged(AvaloniaPropertyChangedEventArgs e)
     {
         if (e.Property != SeriesContextProperty)
@@ -32,17 +53,45 @@ public class CustomLegendControl : TemplatedControl
             return;
         }
 
-        if (_cachedHandler is not null)
-        {
-            PointerReleased -= _cachedHandler;
-        }
+        UpdateStrokeAndFill();
+    }
 
-        EventHandler<PointerReleasedEventArgs> newHandler = (_, _) =>
+    private void UpdateStrokeAndFill()
+    {
+        switch (SeriesContext)
         {
-            SeriesContext.IsVisible = !SeriesContext.IsVisible;
-        };
-        
-        PointerReleased += newHandler;
-        _cachedHandler = newHandler;
+            case ILineSeries<SkiaSharpDrawingContext> lineSeries:
+            {
+                if (lineSeries.GeometryStroke is Paint strokePaint)
+                {
+                    Stroke = new SolidColorBrush(strokePaint.Color.AsAvaColor());
+                    RaisePropertyChanged(StrokeProperty!, null, Stroke);
+                }
+
+                if (lineSeries.GeometryFill is Paint fillPaint)
+                {
+                    Fill = new SolidColorBrush(fillPaint.Color.AsAvaColor());
+                    RaisePropertyChanged(FillProperty!, null, Fill);
+                }
+
+                break;
+            }
+            case IStrokedAndFilled<SkiaSharpDrawingContext> strokedAndFilled:
+            {
+                if (strokedAndFilled.Stroke is Paint strokePaint)
+                {
+                    Stroke = new SolidColorBrush(strokePaint.Color.AsAvaColor());
+                    RaisePropertyChanged(StrokeProperty!, null, Stroke);
+                }
+
+                if (strokedAndFilled.Fill is Paint fillPaint)
+                {
+                    Fill = new SolidColorBrush(fillPaint.Color.AsAvaColor());
+                    RaisePropertyChanged(FillProperty!, null, Fill);
+                }
+
+                break;
+            }
+        }
     }
 }

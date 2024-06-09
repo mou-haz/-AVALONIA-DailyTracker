@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.Messaging;
+﻿using Avalonia;
+using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Common.Services.Activation;
 using DailyTracker.Core.IocModules;
@@ -130,13 +131,20 @@ LaunchDecoy();
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new Window()
+            var mainWindow = new Window()
             {
                 WindowState = WindowState.Maximized,
                 
                 Content = new DecoyWindow(),
             };
+
+            desktop.MainWindow = mainWindow;
             
+            #if DEBUG
+            
+            mainWindow.AttachDevTools();
+            
+            #endif
         }
         else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
         {

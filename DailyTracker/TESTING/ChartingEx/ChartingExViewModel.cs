@@ -1,6 +1,8 @@
-﻿using System.Linq.Expressions;
+﻿using System.Collections.ObjectModel;
+using System.Linq.Expressions;
 using System.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using DailyTracker.Application.Common.CommonViewModels.GenericChartFlyoutViewModel.EntityChartUseCases.GetForSeries;
 using DailyTracker.Application.Common.CommonViewModels.GenericDashboardViewModel;
 using DailyTracker.Base.Application.Services.CommonServices;
@@ -13,6 +15,8 @@ using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
 using DailyTracker.Base.Domain.Entities;
 using DailyTracker.Base.Domain.Enums;
 using DailyTracker.Domain;
+using LiveChartsCore;
+using LiveChartsCore.SkiaSharpView;
 
 namespace DailyTracker.Infrastructure.TESTING;
 
@@ -22,7 +26,12 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
     private ObservableRangedCollection<ChartDataPoint> _pieChartPoints = [];
     
     [ObservableProperty]
+    private ObservableRangedCollection<ChartLineSeries> _todosLineChartSeries = [];
+
+    [ObservableProperty]
     private ObservableRangedCollection<ChartLineSeries> _financesLineChartSeries = [];
+
+    [ObservableProperty] private ChartLineSeries _financesLineChartSeriesEx = new();
 
     public async Task OnNavigatedTo(object? parameter)
     {
@@ -36,6 +45,8 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
             cancellationToken: default).ConfigureAwait(false);
 
         await LoadFinancesDashboardSeries(default).ConfigureAwait(false);
+
+        await LoadTodoLineSeries(default).ConfigureAwait(false);
     }
     
     protected async ValueTask LoadFinancesDashboardSeries(CancellationToken cancellationToken = default)
@@ -86,8 +97,10 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
 
         if (FinancesLineChartSeries.Count > 0)
         {
-            await ExecuteUITaskAsync(() => FinancesLineChartSeries.Add(
-                new ChartLineSeries(
+
+            await ExecuteUITaskAsync(() =>
+            {
+                var newSeries = new ChartLineSeries(
                     "Net",
                     FinancesLineChartSeries
                         .Where(x => x.DisplayName != FinanceType.Transfer.ToString())
@@ -95,7 +108,12 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
                         .GroupBy(p => p.Name)
                         .Select(p => new ChartDataPoint(p.Key, p.Sum(_group => _group.Value)))
                         .AsObservableRangedCollection(),
-                    ChartType.Column))).ConfigureAwait(false);
+                    ChartType.Column);
+
+                FinancesLineChartSeries.Add(newSeries);
+                FinancesLineChartSeriesEx = newSeries;
+
+            }).ConfigureAwait(false);
         }
    
         async Task ActionToUITask(Action action)
@@ -111,6 +129,38 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
         } 
     }
 
+    private ValueTask LoadTodoLineSeries(CancellationToken cancellationToken = default)
+    {
+        var sourceAggregated = LoadLineChartPoints<TodoEntity>(
+            typeof(TodoEntity).GetProperty(nameof(TodoEntity.Category)),
+            typeof(TodoEntity).GetProperty(nameof(TodoEntity.DoneDate)),
+            typeof(TodoEntity).GetProperty(nameof(TodoEntity.Duration)),
+            AggregateTypes.Sum,
+            ChartType.SPline,
+            todo => todo.Done,
+            20,
+            cancellationToken);
+
+        return TodosLineChartSeries.SyncWithNewSourceAndUpdateIfItemExistingAsync(
+            sourceAggregated,
+            (oldValue, newValue) => oldValue.SyncPointsAsync(newValue.Points,
+                ActionToUiTask,
+                cancellationToken),
+            ActionToUiTask,
+            false,
+            cancellationToken,
+            new ChartSeriesEqualityByDisplayNameComparer());
+        
+        async Task ActionToUiTask(Action action)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            await Task.Delay(15, cancellationToken).ConfigureAwait(false);
+
+            await ExecuteUITaskAsync(action, DispatcherPriority.Low).ConfigureAwait(false);
+        }
+    }
+    
     protected ValueTask LoadPieChartPoints(
         PropertyInfo pieGroupProperty,
         PropertyInfo pieSortProperty,
@@ -151,7 +201,7 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
         }
     }
     
-    protected ValueTask LoadLineChartPoints<TEntity>(
+    protected IAsyncEnumerable<ChartLineSeries> LoadLineChartPoints<TEntity>(
         PropertyInfo lineGroupProperty,
         PropertyInfo lineXAxisProperty,
         PropertyInfo lineSortProperty,
@@ -191,16 +241,8 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
                 return aggregated;
             });
 
-        return FinancesLineChartSeries.SyncWithNewSourceAndUpdateIfItemExistingAsync(
-            sourceAggregated,
-            (oldValue, newValue) => oldValue.SyncPointsAsync(newValue.Points,
-                ActionToUiTask,
-                cancellationToken),
-            ActionToUiTask,
-            false,
-            cancellationToken,
-            new ChartSeriesEqualityByDisplayNameComparer());
-
+        return sourceAggregated;
+        
         async Task ActionToUiTask(Action action)
         {
             cancellationToken.ThrowIfCancellationRequested();

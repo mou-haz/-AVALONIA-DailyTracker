@@ -20,7 +20,7 @@
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/General/StapleTabItem.axaml" />
                 -->
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Charts/LivePieChartExt.axaml" />
-                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Charts/LiveColumnChartExt.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Charts/LiveCartesianChartExt.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Charts/CustomLegendControl.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Section/Section.axaml" />

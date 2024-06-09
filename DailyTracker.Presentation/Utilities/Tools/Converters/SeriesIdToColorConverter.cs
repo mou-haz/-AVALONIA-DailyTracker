@@ -1,5 +1,7 @@
 ﻿using LiveChartsCore;
+using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.SkiaSharpView.Drawing;
+using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.Themes;
 
 namespace DailyTracker;
@@ -10,6 +12,12 @@ internal sealed class SeriesIdToColorConverter : IValueConverter
     
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
+        // if (value is IStrokedAndFilled<SkiaSharpDrawingContext> strokedAndFilled)
+        // {
+        //     var fill = strokedAndFilled.Fill as SolidColorPaint;
+        //     return new SolidColorBrush(new Color(fill.Color.Alpha,fill.Color.Red,fill.Color.Green,fill.Color.Blue));
+        // }
+        //
         if (value is not int seriesId)
         {
             return null;

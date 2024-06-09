@@ -1,6 +1,4 @@
-﻿using FluentAvalonia.UI.Controls;
-
-namespace DailyTracker.Presentation.Extensions;
+﻿namespace DailyTracker.Presentation.Extensions;
 
 public static class FrameExtensions
 {
