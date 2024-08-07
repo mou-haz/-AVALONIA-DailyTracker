@@ -1,0 +1,222 @@
+﻿<UserControl
+    x:Class="DailyTracker.Views.FinancePage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:chartingView="using:DailyTracker.Base.Application.UtilityRecords.Charting.ChartingView"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:utilityrecords="using:DailyTracker.Base.Application.UtilityRecords"
+    xmlns:viewModels="clr-namespace:DailyTracker.Application.Finances.ViewModels;assembly=DailyTracker.Application"
+    x:DataType="viewModels:FinanceViewModel"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+
+        <!--
+        <DataTemplate x:Key="FinancesSfSeriesTemplate" x:DataType="chartingView:ChartLineSeries">
+            <chart:ColumnSeries
+                EnableAnimation="True"
+                EnableTooltip="True"
+                IsVisibleOnLegend="True"
+                ItemsSource="{x:Bind Points}"
+                Label="{x:Bind DisplayName}"
+                LegendIcon="Circle"
+                ShowDataLabels="False"
+                XBindingPath="Name"
+                YBindingPath="Value">
+                <chart:ColumnSeries.TooltipTemplate>
+                    <DataTemplate x:DataType="chart:ChartSegment">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                FontWeight="Medium"
+                                Foreground="Black"
+                                Text="{x:Bind Series.Label, Mode=OneWay}" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                FontWeight="Medium"
+                                Foreground="Black"
+                                Text=" : " />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                FontWeight="Medium"
+                                Foreground="Black"
+                                Text="{x:Bind Item.(chartingView:ChartDataPoint.Value), Mode=OneWay}" />
+                        </StackPanel>
+                    </DataTemplate>
+
+                </chart:ColumnSeries.TooltipTemplate>
+            </chart:ColumnSeries>
+        </DataTemplate>
+        -->
+
+    </UserControl.Resources>
+
+    <Grid
+        Padding="5,3"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <myControls:TileGallery
+            Grid.Column="1"
+            ItemClickCommand="{Binding NavigationItemClickCommand, Mode=OneWay}"
+            ItemsSource="{Binding NavigationItems, Mode=OneWay}"
+            Orientation="Horizontal" />
+
+        <Grid Grid.Column="0" ColumnDefinitions="*,*" RowDefinitions="2*,3*">
+
+            <Border
+                Grid.Row="0"
+                Grid.Column="0"
+                Padding="10,5"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
+                CornerRadius="9">
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,*">
+
+                    <TextBox
+                        x:Name="quickSearchTerm"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        HorizontalAlignment="Stretch"
+                        Watermark="{local:Localize Key=Search}" />
+
+                    <Button
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Command="{Binding LoadQuickSearchResultsCommand}"
+                        CommandParameter="{Binding #quickSearchTerm.Text, Mode=OneWay}"
+                        Content="{ui:SymbolIcon Symbol=Find}" />
+
+                    <!--<ListView
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        ui:ListViewExtensions.Command="{Binding NodeIdTappedCommand}"
+                        IsItemClickEnabled="True"
+                        ItemsSource="{Binding QuickSearchResults}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="utilityrecords:NodeStringDecoy">
+                                <TextBlock Text="{x:Bind Text}" />
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>-->
+                </Grid>
+
+            </Border>
+
+            <Border
+                Grid.Row="0"
+                Grid.Column="1"
+                Padding="10,5"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
+                CornerRadius="9">
+                <myControls:AuxillayPanel ViewModel="{Binding AuxillaryViewModel}" />
+            </Border>
+
+            <myControls:SfCartesianChartExt
+                x:Name="financesLineChart"
+                Grid.Row="1"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Height="400"
+                Margin="0,10,15,0"
+                VerticalAlignment="Stretch"
+                IsVisible="{Binding HaveLineChartSeries, Mode=OneWay}"
+                Header="{local:Localize Key=FinancesPerMonth}"
+                SeriesTemplate="{StaticResource FinancesSfSeriesTemplate}"
+                Source="{Binding LineChartSeries, Mode=OneWay}">
+
+                <myControls:SfCartesianChartExt.TrackballBehavior>
+                    <chart:ChartTrackballBehavior />
+                </myControls:SfCartesianChartExt.TrackballBehavior>
+
+                <myControls:SfCartesianChartExt.Legend>
+                    <chart:ChartLegend
+                        Padding="7,0,7,0"
+                        IconVisibility="Visible"
+                        Placement="Bottom"
+                        ToggleSeriesVisibility="True" />
+                </myControls:SfCartesianChartExt.Legend>
+
+                <myControls:SfCartesianChartExt.XAxes>
+                    <chart:DateTimeAxis
+                        EdgeLabelsDrawingMode="Center"
+                        EdgeLabelsVisibilityMode="AlwaysVisible"
+                        EnableAutoIntervalOnZooming="True"
+                        Header="{local:Localize Key=DatetimeRange}"
+                        IntervalType="Months"
+                        LabelsIntersectAction="MultipleRows"
+                        ShowTrackballLabel="True">
+                        <chart:DateTimeAxis.HeaderStyle>
+                            <chart:LabelStyle FontFamily="El Messiri" />
+                        </chart:DateTimeAxis.HeaderStyle>
+                    </chart:DateTimeAxis>
+                </myControls:SfCartesianChartExt.XAxes>
+
+                <myControls:SfCartesianChartExt.TooltipBehavior>
+                    <chart:ChartTooltipBehavior Style="{StaticResource Tip_LabelStyle}" />
+                </myControls:SfCartesianChartExt.TooltipBehavior>
+
+                <myControls:SfCartesianChartExt.ZoomPanBehavior>
+                    <chart:ChartZoomPanBehavior
+                        EnableDirectionalZooming="True"
+                        EnableMouseWheelZooming="False"
+                        EnablePanning="True" />
+                </myControls:SfCartesianChartExt.ZoomPanBehavior>
+
+                <myControls:SfCartesianChartExt.YAxes>
+                    <chart:NumericalAxis
+                        EnableAutoIntervalOnZooming="True"
+                        Header="{local:Localize Key=Sum}"
+                        ShowTrackballLabel="True" />
+                </myControls:SfCartesianChartExt.YAxes>
+            </myControls:SfCartesianChartExt>
+
+            <myControls:Loading
+                Grid.Row="1"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Content="{Binding LoadingItem, Mode=OneWay}"
+                ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                IsLoading="{Binding IsBusy, Mode=OneWay}">
+                <myControls:Loading.Background>
+                    <myControls:AcrylicBrush
+                        BlurAmount="8"
+                        TintColor="Black"
+                        TintOpacity="0.4" />
+                </myControls:Loading.Background>
+            </myControls:Loading>
+        </Grid>
+
+    </Grid>
+    <!--<myControls:AdaptiveGridView
+        HorizontalContentAlignment="Stretch"
+        animations:Connected.ListItemElementName="itemPanel"
+        animations:Connected.ListItemKey="animationKeyContentGrid"
+        DesiredWidth="200"
+        IsItemClickEnabled="True"
+        ItemClickCommand="{Binding NavigationItemClickCommand}"
+        ItemHeight="150"
+        ItemTemplate="{StaticResource HomeNavigationItemTemplate}"
+        ItemsSource="{Binding NavigationItems}"
+        SelectionMode="None"
+        StretchContentForSingleRow="True" />-->
+</UserControl>

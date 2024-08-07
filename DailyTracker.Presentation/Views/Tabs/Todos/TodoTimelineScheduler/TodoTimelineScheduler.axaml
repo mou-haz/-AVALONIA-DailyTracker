@@ -1,0 +1,78 @@
+﻿<Grid
+    x:Class="DailyTracker.Views.TodoTimelineScheduler"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dx="using:DevExpress.WinUI.Core"
+    xmlns:dxsch="using:DevExpress.WinUI.Scheduler"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    mc:Ignorable="d">
+
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <myControls:ComparablePointSourceLine
+        Margin="20,0"
+        HorizontalAlignment="Stretch"
+        ComparablePointSource="{x:Bind ViewModel.TimelineRecords, Mode=OneWay}"
+        Orientation="Horizontal" />
+
+    <dxsch:SchedulerControl
+        x:Name="scheduler"
+        Grid.Row="1"
+        Padding="10"
+        VerticalContentAlignment="Center"
+        ActiveViewIndex="3"
+        AppointmentsDisplayMode="ShowAll"
+        FirstDayOfWeek="Saturday"
+        Start="{x:Bind ViewModel.Start, Mode=OneWay}">
+
+        <dx:Interaction.Behaviors>
+            <dx:EventToCommand
+                Command="{x:Bind ViewModel.IntervalChangedCommand}"
+                CommandParameter="{x:Bind GetDateTimeRanges(scheduler.VisibleIntervals), Mode=OneWay}"
+                EventName="VisibleIntervalsChanged" />
+
+            <dx:EventToCommand
+                Command="{x:Bind ViewModel.IntervalChangedCommand}"
+                CommandParameter="{x:Bind GetDateTimeRanges(scheduler.VisibleIntervals), Mode=OneWay}"
+                EventName="Loaded" />
+        </dx:Interaction.Behaviors>
+
+        <!--<dxsch:SchedulerControl.Views>
+            <dxsch:WorkWeekView Caption="Week View" />
+            <dxsch:WeekView Caption="Work Week View" />
+            <dxsch:MonthView Caption="Month View" />
+            <dxsch:DayView Caption="Day View">
+                <dxsch:DayView.TimeRulers>
+                    <dxsch:TimeRulerCollection>
+                        <dxsch:TimeRuler AlwaysShowTimeDesignator="True" ShowMinutes="True" />
+                    </dxsch:TimeRulerCollection>
+                </dxsch:DayView.TimeRulers>
+            </dxsch:DayView>
+
+        </dxsch:SchedulerControl.Views>-->
+
+        <dxsch:Calendar AppointmentsSource="{x:Bind ViewModel.Appointments, Mode=OneWay}" LabelsSource="{x:Bind ViewModel.Labels, Mode=OneWay}">
+            <dxsch:Calendar.AppointmentMappings>
+                <dxsch:AppointmentMappings
+                    AllDay="AllDay"
+                    Description="Description"
+                    End="End"
+                    Id="Id"
+                    LabelId="LabelId"
+                    Location="Location"
+                    RecurrenceRule="RecurrenceInfo"
+                    Start="Start"
+                    Subject="Subject" />
+            </dxsch:Calendar.AppointmentMappings>
+            <dxsch:Calendar.LabelMappings>
+                <dxsch:AppointmentLabelMappings Caption="Caption" Id="Id" />
+            </dxsch:Calendar.LabelMappings>
+        </dxsch:Calendar>
+
+    </dxsch:SchedulerControl>
+</Grid>

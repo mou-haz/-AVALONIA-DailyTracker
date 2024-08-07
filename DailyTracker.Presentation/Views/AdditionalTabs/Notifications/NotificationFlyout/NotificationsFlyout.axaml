@@ -1,0 +1,137 @@
+﻿<Grid
+    x:Class="DailyTracker.Views.NotificationsFlyout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:behaviours="using:DailyTracker.Behaviours"
+    xmlns:brushes="using:CommunityToolkit.WinUI.Media"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:interactions="using:Microsoft.Xaml.Interactions.Core"
+    xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
+    xmlns:local="using:DailyTracker.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:styles="using:DailyTracker.Styles"
+    xmlns:utilityRecords="using:DailyTracker.Base.Application.UtilityRecords"
+    FlowDirection="RightToLeft"
+    Loading="OnLoading"
+    Unloaded="OnUnloaded"
+    mc:Ignorable="d">
+
+    <Grid.Resources>
+
+        <DataTemplate x:Key="NotificationDecoyTemplate" x:DataType="utilityRecords:TooltipItemDecoy">
+            <local:ModdedTreeViewItem
+                Padding="3"
+                Content="{x:Bind Text, Mode=OneWay}"
+                FontFamily="El Messiri"
+                FontSize="16"
+                HasChildren="{x:Bind Children, Mode=OneWay, Converter={StaticResource NonEmptyListConverter}}"
+                ItemsSource="{x:Bind Children, Mode=OneWay}"
+                ToolTipService.ToolTip="{x:Bind TooltipText, Mode=OneWay}">
+                <interactivity:Interaction.Behaviors>
+                    <styles:ExpandCollapseTreeViewItemAccelerator />
+                </interactivity:Interaction.Behaviors>
+            </local:ModdedTreeViewItem>
+        </DataTemplate>
+    </Grid.Resources>
+
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Button
+        Grid.Row="0"
+        Grid.Column="0"
+        MinWidth="50"
+        Margin="3"
+        Padding="5"
+        HorizontalAlignment="Center"
+        Command="{x:Bind ViewModel.DeleteSelectionCommand}"
+        CommandParameter="{Binding ElementName=treeView, Path=CustomSelectedItems, Mode=OneWay}">
+        <SymbolIcon Foreground="Red" Symbol="Delete" />
+        <interactivity:Interaction.Behaviors>
+            <behaviours:ControlIsEnabledChangedBehaviours />
+        </interactivity:Interaction.Behaviors>
+    </Button>
+
+    <Button
+        Grid.Row="0"
+        Grid.Column="1"
+        MinWidth="50"
+        Margin="3"
+        HorizontalAlignment="Center"
+        Command="{x:Bind ViewModel.MarkSelectionDoneCommand}"
+        CommandParameter="{Binding ElementName=treeView, Path=CustomSelectedItems, Mode=OneWay}">
+        <SymbolIcon Foreground="Green" Symbol="Accept" />
+        <interactivity:Interaction.Behaviors>
+            <behaviours:ControlIsEnabledChangedBehaviours />
+        </interactivity:Interaction.Behaviors>
+    </Button>
+
+    <local:CustomTreeView
+        x:Name="treeView"
+        Grid.Row="1"
+        Grid.Column="0"
+        Grid.ColumnSpan="2"
+        MaxHeight="350"
+        BorderBrush="LightGray"
+        BorderThickness="1"
+        CanDrag="False"
+        ItemTemplate="{StaticResource NotificationDecoyTemplate}"
+        ItemsSource="{x:Bind ViewModel.TreeNodes, Mode=OneWay}"
+        SelectionMode="Multiple">
+
+        <interactivity:Interaction.Behaviors>
+            <interactions:EventTriggerBehavior EventName="SelectionChanged">
+                <interactions:InvokeCommandAction Command="{x:Bind ViewModel.SelectionChangedCommand}" />
+            </interactions:EventTriggerBehavior>
+
+            <styles:ExpandCollapseTreeViewAccelerator />
+        </interactivity:Interaction.Behaviors>
+
+    </local:CustomTreeView>
+    <!--<treeView:SfTreeView
+            x:Name="oldtreeView"
+            BorderBrush="LightGray"
+            BorderThickness="1"
+            CanDrag="False"
+            ChildPropertyName="Children"
+            ExpandActionTrigger="Node"
+            IsAnimationEnabled="True"
+            ItemHeight="45"
+            ItemTemplate="{StaticResource NotificationSfDecoy}"
+            ItemsSource="{x:Bind ViewModel.TreeNodes, Mode=OneWay}"
+            SelectionMode="Extended"
+            ShowRootLines="True">
+            <dx:Interaction.Behaviors>
+                <dx:EventToCommand Command="{x:Bind ViewModel.SelectionChangedCommand}" EventName="SelectionChanged" />
+            </dx:Interaction.Behaviors>
+        </treeView:SfTreeView>-->
+
+    <myControls:Loading
+        Grid.Row="0"
+        Grid.RowSpan="2"
+        Grid.Column="0"
+        Grid.ColumnSpan="2"
+        Canvas.ZIndex="1"
+        Content="{x:Bind ViewModel.LoadingItem, Mode=OneWay}"
+        ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+        IsLoading="{x:Bind ViewModel.IsBusy, Mode=OneWay}">
+        <myControls:Loading.Background>
+            <myControls:AcrylicBrush
+BlurAmount="8"
+TintColor="Black"
+TintOpacity="0.4" />
+            <!--<brushes:BackdropBlurBrush
+                Amount="8"
+                FallbackColor="Black"
+                Opacity="0.4" />-->
+        </myControls:Loading.Background>
+    </myControls:Loading>
+</Grid>

@@ -1,0 +1,65 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.UtilityRecords.Navigation;assembly=BuildBase.Application"
+    mc:Ignorable="d">
+
+    <DataTemplate x:Key="NavigationItemTileTemplate" DataType="navigation:NavigationItem">
+        <myControls:HeaderTile Title="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}" 
+                               Description="{Binding Description, Mode=OneWay, Converter={StaticResource FuncStringToString}}">
+            <myControls:HeaderTile.Source>
+                <fluControls:IconSourceElement
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    IconSource="{Binding IconSource, Converter={StaticResource IconSourceGenerator}}" />
+            </myControls:HeaderTile.Source>
+        </myControls:HeaderTile>
+    </DataTemplate>
+
+    <ControlTheme
+        x:Key="{x:Type myControls:TileGallery}"
+        TargetType="myControls:TileGallery">
+        
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:TileGallery">
+                    
+                    <ScrollViewer x:Name="scroller">
+                        <Grid x:Name="ContentGrid" Margin="8,0">
+
+                            <ItemsRepeater
+                                x:Name="itemsView"
+                                ItemsSource="{Binding ItemsSource, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}">
+
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate DataType="navigation:NavigationItem">
+                                        <Button Command="{Binding ItemClickCommand, RelativeSource={RelativeSource Mode=TemplatedParent},Mode=OneWay}"
+                                                CommandParameter="{Binding}">
+                                            <ContentControl Content="{Binding }" 
+                                                            ContentTemplate="{StaticResource NavigationItemTileTemplate}" />
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                
+                                <ItemsRepeater.Layout>
+                                    <UniformGridLayout
+                                        ItemsJustification="SpaceEvenly"
+                                        ItemsStretch="Fill"
+                                        MaximumRowsOrColumns="1"
+                                        MinColumnSpacing="5"
+                                        MinRowSpacing="8"
+                                        Orientation="{Binding Orientation, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}" />
+                                </ItemsRepeater.Layout>
+                            </ItemsRepeater>
+                        </Grid>
+                    </ScrollViewer>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

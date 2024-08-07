@@ -59,12 +59,12 @@ public sealed partial class Details : UserControl,INotifyPropertyChanged
     {
         get
         {
-            if (DetailsViewModel.IsEditMode)
+            if (DetailsViewModel?.IsEditMode == true)
             {
                 return DetailToolbarMode.CancelSave;
             }
 
-            return DetailsViewModel.IsItemSelected 
+            return DetailsViewModel?.IsItemSelected == true 
                 ? DetailToolbarMode.AddEditdDelete 
                 : DetailToolbarMode.Add;
         }

@@ -1,7 +1,3 @@
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
-
-
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using DailyTracker.Base.Application.Extensions;
@@ -9,7 +5,7 @@ using DailyTracker.Base.Application.UtilityRecords.Navigation;
 
 namespace DailyTracker.Controls;
 
-public sealed partial class TileGallery : UserControl
+public sealed partial class TileGallery2 : UserControl
 {
     public TileGallery()
     {

@@ -1,0 +1,43 @@
+﻿<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    mc:Ignorable="d">
+
+    <Design.PreviewWith>
+        <myControls:DateTimePicker />
+    </Design.PreviewWith>
+
+    <ControlTheme
+        x:Key="{x:Type myControls:DateTimePicker}"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="myControls:DateTimePicker">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:DateTimePicker">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock
+                            Margin="5,2.5"
+                            Text="{TemplateBinding Title}"
+                            TextAlignment="Start" />
+
+                        <StackPanel x:DataType="myControls:DateTimePicker" Orientation="Horizontal">
+                            <DatePicker SelectedDate="{Binding RelativeSource=TemplatedParent, Path=Date, Mode=TwoWay}" />
+                            <TimePicker SelectedTime="{Binding RelativeSource=TemplatedParent, Path=Time, Mode=TwoWay}" />
+                            <myControls:SymbolButton
+                                Width="45"
+                                Height="30"
+                                Foreground="Red"
+                                IsVisible="{TemplateBinding MinimumValue,
+                                                            Converter={x:Static ObjectConverters.IsNotNull}}"
+                                Symbol="Clear" />
+                        </StackPanel>
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>
