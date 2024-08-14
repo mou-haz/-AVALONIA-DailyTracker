@@ -56,7 +56,8 @@
                     </StackPanel>
                 </fluControls:TabViewItem.Header>
 
-                <fluControls:Frame x:Name="mainFrame">
+                <fluControls:Frame  x:Name="mainFrame"
+                                    Background="{DynamicResource SystemChromeMediumColor}">
                     <interactivity:Interaction.Behaviors>
                         <!--  TODO: loaded event only triggered first time tab is loaded, reloading the tab the page is blanck  -->
                         <!--  DONOT USE interactivity:Interaction.Behaviors as it doesn't trigger, DONOT CHANGE BINDING frame sent becomes null!  -->

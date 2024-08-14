@@ -1,6 +1,8 @@
-﻿using Avalonia.Controls.Templates;
+﻿using Avalonia;
+using Avalonia.Controls.Templates;
 using CommunityToolkit.Mvvm.ComponentModel;
 using DailyTracker.Base.Application.UtilityRecords.Navigation.NavigableInterfaces;
+using DailyTracker.Base.Domain.Common.Extensions;
 
 //using DailyTracker.Presentation.Views;
 
@@ -8,7 +10,9 @@ namespace DailyTracker.Infrastructure.Services;
 
 public sealed class PageService : IPageService, IDataTemplate
 {
-    private static readonly ConcurrentDictionary<Type, Type> _viewModelPagesMap = new();
+    private sealed record ViewModelResolveDetails(Type PageType, bool ResolveForDerived);
+    private static readonly ConcurrentDictionary<Type, ViewModelResolveDetails> _viewModelPagesMap = new();
+
     public Control Build(object data)
     {
         //if (data is not Type _viewModelType)
@@ -29,53 +33,59 @@ public sealed class PageService : IPageService, IDataTemplate
 
     public bool Match(object data) => data is ObservableObject;
 
-    public Type GetPageType<TViewModel>()
-    {
-        return GetPageType(typeof(TViewModel));
-    }
+    public Type GetPageType<TViewModel>() => GetPageType(typeof(TViewModel));
 
     public Type GetPageType(string key)
     {
-        var _result = _viewModelPagesMap.Where(_ => _.Key.FullName == key).Single().Value;
-        if (_result is null)
-        {
-            throw new InvalidOperationException($"View not registered for ViewModel '{key}'");
-        }
-        return _result;
+        var _result = _viewModelPagesMap.Where(_ => _.Key.FullName == key)?.SingleOrDefault().Value;
+
+        return _result is not null
+            ? _result.PageType
+            : throw new InvalidOperationException($"View not registered for ViewModel '{key}'");
     }
 
     public Type GetPageType(Type viewModelType)
     {
-        if (!_viewModelPagesMap.TryGetValue(viewModelType, out var pageType))
+        if (_viewModelPagesMap.TryGetValue(viewModelType, out var pageType))
         {
-            throw new InvalidOperationException($"View not registered for ViewModel '{viewModelType.FullName}'");
+            return pageType.PageType;
         }
-        return pageType;
+
+        var altResult = _viewModelPagesMap.FirstOrDefault(_ => viewModelType.IsDerivedFromType(_.Key) && _.Value.ResolveForDerived).Value;
+        if (altResult is not null)
+        {
+            return altResult.PageType;
+        }
+
+        throw new InvalidOperationException($"View not registered for ViewModel '{viewModelType.FullName}'");
     }
 
     public Type GetViewModelType(Type pageType)
     {
-        var type = _viewModelPagesMap.Where(r => r.Value == pageType).Select(r => r.Key).FirstOrDefault();
-        
-        return type is null 
-            ? throw new InvalidOperationException($"Page not registered for ViewModel '{pageType.FullName}'") 
-            : type;
+        var type = _viewModelPagesMap.Where(r => r.Value.PageType == pageType).Select(r => r.Key).FirstOrDefault();
+        if (type is null)
+        {
+            throw new InvalidOperationException($"Page not registered for ViewModel '{pageType.FullName}'");
+        }
+        return type;
     }
 
     public Type GetViewModelType(string Key)
     {
-        return !_viewModelPagesMap.TryGetValue(Type.GetType(Key), out var pageType)
-            ? throw new ArgumentException($"Page not found: {Key}. Did you forget to call PageService.Configure?")
-            : pageType;
+        if (!_viewModelPagesMap.TryGetValue(Type.GetType(Key), out var pageType))
+        {
+            throw new ArgumentException($"Page not found: {Key}. Did you forget to call PageService.Configure?");
+        }
+        return pageType.PageType;
     }
 
-    public static void Configure<TViewModel, TView>()
+    public static void Configure<TViewModel, TView>(bool resolveForDerived = false)
         where TViewModel : ObservableObject
-        where TView : UserControl
+        where TView : IDataContextProvider
     {
         var key = typeof(TViewModel);
         var type = typeof(TView);
-        if (!_viewModelPagesMap.TryAdd(key, type))
+        if (!_viewModelPagesMap.TryAdd(key, new ViewModelResolveDetails(type, resolveForDerived)))
         {
             throw new InvalidOperationException($"ViewModel already registered '{key.FullName}'");
         }

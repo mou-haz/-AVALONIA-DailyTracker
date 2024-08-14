@@ -6,6 +6,8 @@ global using Avalonia.Automation;
 global using Avalonia.Automation.Peers;
 global using Avalonia.Input;
 global using Avalonia.Threading;
+global using Avalonia.Controls;
+global using Avalonia.Interactivity;
 
 global using DailyTracker.Views;
 global using FluentAvalonia.UI.Controls;
@@ -19,9 +21,6 @@ global using DailyTracker.Base.Application.Services.DialogService;
 
 global using DailyTracker.Base.Domain;
 global using DailyTracker.Base.Domain.Enums;
-global using DailyTracker.Base.Domain.UnitOfWorks.DataStorage;
-global using DailyTracker.Base.Domain.UnitOfWorks.DataStorageFactory;
-global using DailyTracker.Domain.Repository;
 global using DailyTracker.Persistance.DataSourceFactory;
 global using DailyTracker.Persistance.DbSource;
 global using DailyTracker.Persistance.Helpers;

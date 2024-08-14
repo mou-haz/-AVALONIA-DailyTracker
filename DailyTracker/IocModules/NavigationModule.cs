@@ -2,10 +2,15 @@
 using DailyTracker.Application.Applogs.ApplogModel;
 using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericDataGridViewModel;
+using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericGridListViewModel;
 using DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;
 using DailyTracker.Application.Dashboard;
 using DailyTracker.Application.Dashboard.FinancesDashboard.FinanceDashboardUseCases;
 using DailyTracker.Application.Dashboard.TodosDashboard;
+using DailyTracker.Application.Finances.FinanceModel;
+using DailyTracker.Application.Finances.ViewModels;
+using DailyTracker.Application.Finances.ViewModels.FinanceDetailsViewModel;
+using DailyTracker.Application.Finances.ViewModels.FinanceListViewModel;
 using DailyTracker.Application.Login;
 using DailyTracker.Application.Settings.ViewModels;
 using DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;
@@ -13,8 +18,11 @@ using DailyTracker.Application.ViewHolders.Shell;
 using DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;
 using DailyTracker.Application.Welcome;
 using DailyTracker.Base.Application.UtilityRecords.Navigation.NavigableInterfaces;
+using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
+using DailyTracker.Controls;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Domain;
+using DailyTracker.Presentation.Views;
 using DryIoc;
 
 namespace DailyTracker.Infrastructure.AutofacModules;
@@ -50,7 +58,7 @@ internal sealed class NavigationModule : IModule
 
     private void RegisterPages()
     {
-        //PageService.Configure<ChartFlyoutViewModelBase, ChartFlyoutPage>(true);
+        PageService.Configure<ChartFlyoutViewModelBase, ChartFlyoutPage>(true);
 
         PageService.Configure<LoginViewModel, LoginView>();
         //Configure<WelcomeViewModel, WelcomeView>();
@@ -59,6 +67,16 @@ internal sealed class NavigationModule : IModule
 
         PageService.Configure<ShellViewModel, ShellView>();
         PageService.Configure<MainShellViewModel, MainShellView>();
+
+        PageService.Configure<TabHolderBaseViewModel, TabHolderPage>(true);
+
+        PageService.Configure<FinanceViewModel, FinancePage>();
+        PageService.Configure<FinanceDetailsViewModel, FinanceView>();
+        PageService.Configure<FinanceGridListViewModel, FinanceListView>();
+        PageService.Configure<FinanceDataGridListViewModel, FinanceDataGridListView>();
+        PageService.Configure<GenericDataGridViewModel<FinanceModel, FinanceEntity>, FinanceDataGridListView>();
+        PageService.Configure<GenericListViewModel<FinanceModel, FinanceEntity>, FinanceListView>();
+        PageService.Configure<GenericDetailsViewModel<FinanceModel, FinanceEntity>, FinanceView>();
 
         /*
         PageService.Configure<TodoViewModel, TodoPage>();
@@ -79,14 +97,6 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<GenericDataGridViewModel<NoteModel, NoteEntity>, NoteDataGridListView>();
         PageService.Configure<GenericListViewModel<NoteModel, NoteEntity>, NoteListView>();
         PageService.Configure<GenericDetailsViewModel<NoteModel, NoteEntity>, NoteView>();
-
-        PageService.Configure<FinanceViewModel, FinancePage>();
-        PageService.Configure<FinanceDetailsViewModel, FinanceView>();
-        PageService.Configure<FinanceGridListViewModel, FinanceListView>();
-        PageService.Configure<FinanceDataGridListViewModel, FinanceDataGridListView>();
-        PageService.Configure<GenericDataGridViewModel<FinanceModel, FinanceEntity>, FinanceDataGridListView>();
-        PageService.Configure<GenericListViewModel<FinanceModel, FinanceEntity>, FinanceListView>();
-        PageService.Configure<GenericDetailsViewModel<FinanceModel, FinanceEntity>, FinanceView>();
 
         PageService.Configure<ShortcutViewModel, ShortcutPage>();
         PageService.Configure<ShortcutDetailsViewModel, ShortcutView>();
@@ -142,8 +152,8 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<BackupSettingsViewModel, BackupSettingsPage>();
         PageService.Configure<LoginSettingsViewModel, LoginSettingsPage>();
 
-        PageService.Configure<MainTabsHolderViewModel, MainTabHolderPage>();
-        PageService.Configure<AuxTabsHolderViewModel, AuxTabHolderPage>();
+        //PageService.Configure<MainTabsHolderViewModel, MainTabHolderPage>();
+        //PageService.Configure<AuxTabsHolderViewModel, AuxTabHolderPage>();
 
         //PageService.Configure<ObservableObject, EmptyPage>();
     }

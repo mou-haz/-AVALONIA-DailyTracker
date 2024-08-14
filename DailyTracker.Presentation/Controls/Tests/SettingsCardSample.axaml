@@ -28,7 +28,7 @@
 
         <controls:SettingsCard Header="A card with custom objects as its Description">
             <controls:SettingsCard.Description>
-                <fluControls:HyperlinkButton Padding="0" Content="Learn more about Phone Link" />
+                <HyperlinkButton Padding="0" Content="Learn more about Phone Link" />
             </controls:SettingsCard.Description>
             <Button Content="Open Phone Link" />
         </controls:SettingsCard>

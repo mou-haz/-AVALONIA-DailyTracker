@@ -1,215 +1,237 @@
 ﻿<UserControl
     x:Class="DailyTracker.Views.FinanceList"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:animations="using:CommunityToolkit.WinUI.Animations"
-    xmlns:behaviors="using:CommunityToolkit.WinUI.Behaviors"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:interactions="using:Microsoft.Xaml.Interactions.Core"
-    xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:DailyTracker.Application.Models"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:styles="using:DailyTracker.Styles"
     xmlns:financeModel="using:DailyTracker.Application.Finances.FinanceModel"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    xmlns:financeListViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.FinanceListViewModel;assembly=DailyTracker.Application"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    x:DataType="financeListViewModel:FinanceGridListViewModel"
+    Name="root"
     mc:Ignorable="d">
 
     <UserControl.Resources>
 
-        <XamlUICommand
-            x:Name="editItemCommand"
-            Command="{x:Bind ViewModel.NavigateToItemCommand, Mode=OneWay}"
+        <input:XamlUICommand
+            x:Key="editItemCommand"
+            Command="{Binding NavigateToItemCommand, Mode=OneWay}"
             Description="{local:Localize Key=EditInSameTab}" />
 
-        <XamlUICommand
-            x:Name="editItemInNewTabCommand"
-            Command="{x:Bind ViewModel.OpenItemInNewTabCommand, Mode=OneWay}"
+        <input:XamlUICommand
+            x:Key="editItemInNewTabCommand"
+            Command="{Binding OpenItemInNewTabCommand, Mode=OneWay}"
             Description="{local:Localize Key=EditInNewTab}">
-            <XamlUICommand.KeyboardAccelerators>
-                <KeyboardAccelerator Key="E" Modifiers="Shift" />
-            </XamlUICommand.KeyboardAccelerators>
-        </XamlUICommand>
+            <!--<input:XamlUICommand.HotKey>
+                <KeyGesture Key="E" KeyModifiers="Shift" />
+            </input:XamlUICommand.HotKey>-->
+        </input:XamlUICommand>
 
-        <XamlUICommand
-            x:Name="editItemInNewWindowCommand"
-            Command="{x:Bind ViewModel.OpenItemInNewWindowCommand, Mode=OneWay}"
+        <input:XamlUICommand
+            x:Key="editItemInNewWindowCommand"
+            Command="{Binding OpenItemInNewWindowCommand, Mode=OneWay}"
             Description="{local:Localize Key=EditInNewWindow}">
-            <XamlUICommand.KeyboardAccelerators>
-                <KeyboardAccelerator Key="E" Modifiers="Control" />
-            </XamlUICommand.KeyboardAccelerators>
-        </XamlUICommand>
+            <!--<input:XamlUICommand.HotKey>
+                <KeyGesture Key="E" KeyModifiers="Control" />
+            </input:XamlUICommand.HotKey>-->
+        </input:XamlUICommand>
 
         <DataTemplate x:Key="FinanceItemTemplate" x:DataType="financeModel:FinanceModel">
-            <Grid
-                x:Name="itemGrid"
-                Padding="5,3,5,10"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                BorderBrush="{x:Bind CompletionState, Mode=OneWay, Converter={StaticResource CompletionStateToBrushConverter}}"
-                BorderThickness="2"
-                CornerRadius="20">
+            <Border Padding="5,3,5,10"
+                    BorderBrush="{Binding CompletionState, Mode=OneWay, Converter={StaticResource CompletionStateToBrushConverter}}"
+                    BorderThickness="2"
+                    CornerRadius="20">
+                <Grid
+                    x:Name="itemGrid"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch">
 
-                <styles:AttachedBehaviorsEx.AttachedBehaviors>
-                    <DataTemplate>
-                        <interactivity:BehaviorCollection>
-                            <interactions:EventTriggerBehavior EventName="PointerEntered">
-                                <behaviors:StartAnimationAction Animation="{Binding ElementName=EditButtonAppearAnimation}" />
-                            </interactions:EventTriggerBehavior>
-                            <interactions:EventTriggerBehavior EventName="PointerExited">
-                                <behaviors:StartAnimationAction Animation="{Binding ElementName=EditButtonFadeAnimation}" />
-                            </interactions:EventTriggerBehavior>
-                        </interactivity:BehaviorCollection>
-                    </DataTemplate>
-                </styles:AttachedBehaviorsEx.AttachedBehaviors>
+                    <styles:AttachedBehaviorsEx.AttachedBehaviors>
+                        <DataTemplate>
+                            <BehaviorCollection>
+                                <!--<EventTriggerBehavior EventName="PointerEntered">
+                                    <AddClassAction ClassName="PointerOver" StyledElement="editItemButton" RemoveIfExists="True"/>
+                                </EventTriggerBehavior>
+                                <EventTriggerBehavior EventName="PointerExited">
+                                    <RemoveClassAction ClassName="PointerOver" StyledElement="{Binding}"/>
+                                </EventTriggerBehavior>-->
+                            </BehaviorCollection>
+                        </DataTemplate>
+                    </styles:AttachedBehaviorsEx.AttachedBehaviors>
 
-                <DropDownButton
-                    Margin="5,5,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Canvas.ZIndex="1"
-                    Opacity="0"
-                    ToolTipService.ToolTip="{local:Localize Key=EditItem}">
+                    <DropDownButton
+                        x:Name="editItemButton"
+                        Name="editItemButton"
+                        Margin="5,5,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Opacity="0">
+                        <!--ToolTipService.ToolTip="{local:Localize Key=EditItem}"-->
+                        
+                        <!--
+                        <DropDownButton.Styles>
+                            <Style Selector="^.PointerOver">
+                                <Style.Animations>
+                                    <Animation Duration="0:0:0.333">
+                                        <KeyFrame Cue="0%">
+                                            <Setter Property="TranslateTransform.Y" Value="0" />
+                                        </KeyFrame>
+                                        <KeyFrame Cue="100%">
+                                            <Setter Property="TranslateTransform.Y" Value="{Binding $self.Bounds.Height}" />
+                                        </KeyFrame>
+                                    </Animation>
 
-                    <animations:Explicit.Animations>
-                        <animations:AnimationSet x:Name="EditButtonFadeAnimation">
-                            <animations:OpacityAnimation
-                                Delay="0"
-                                EasingMode="EaseOut"
-                                EasingType="Linear"
-                                From="1"
-                                To="0"
-                                Duration="0:0:0.5" />
-                        </animations:AnimationSet>
+                                </Style.Animations>
+                            </Style>
+                        </DropDownButton.Styles>-->
+                        
+                        <!--
+                        <animations:Explicit.Animations>
+                            <animations:AnimationSet x:Name="EditButtonFadeAnimation">
+                                <animations:OpacityAnimation
+                                    Delay="0"
+                                    EasingMode="EaseOut"
+                                    EasingType="Linear"
+                                    From="1"
+                                    To="0"
+                                    Duration="0:0:0.5" />
+                            </animations:AnimationSet>
 
-                        <animations:AnimationSet x:Name="EditButtonAppearAnimation">
-                            <animations:OpacityAnimation
-                                Delay="0"
-                                EasingMode="EaseOut"
-                                EasingType="Linear"
-                                From="0"
-                                To="1"
-                                Duration="0:0:0.5" />
-                        </animations:AnimationSet>
-                    </animations:Explicit.Animations>
+                            <animations:AnimationSet x:Name="EditButtonAppearAnimation">
+                                <animations:OpacityAnimation
+                                    Delay="0"
+                                    EasingMode="EaseOut"
+                                    EasingType="Linear"
+                                    From="0"
+                                    To="1"
+                                    Duration="0:0:0.5" />
+                            </animations:AnimationSet>
+                        </animations:Explicit.Animations>
+                        -->
 
-                    <DropDownButton.Content>
-                        <SymbolIcon Symbol="Edit" />
-                    </DropDownButton.Content>
+                        <DropDownButton.Content>
+                            <controls:SymbolIcon Symbol="Edit" />
+                        </DropDownButton.Content>
 
-                    <DropDownButton.Flyout>
-                        <MenuFlyout Placement="Bottom">
-                            <MenuFlyoutItem
-                                Command="{StaticResource editItemCommand}"
-                                CommandParameter="{x:Bind (financeModel:FinanceModel)}"
-                                Text="{local:Localize Key=EditInSameTab}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE72A;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem
-                                Command="{StaticResource editItemInNewTabCommand}"
-                                CommandParameter="{x:Bind (financeModel:FinanceModel)}"
-                                Text="{local:Localize Key=EditInNewTab}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE7FD;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem
-                                Command="{StaticResource editItemInNewWindowCommand}"
-                                CommandParameter="{x:Bind (financeModel:FinanceModel)}"
-                                Text="{local:Localize Key=EditInNewWindow}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE8A7;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                        </MenuFlyout>
-                    </DropDownButton.Flyout>
+                        <DropDownButton.Flyout>
+                            <MenuFlyout Placement="Bottom">
+                                <controls:MenuFlyoutItem
+                                    Command="{StaticResource editItemCommand}"
+                                    CommandParameter="{Binding (financeModel:FinanceModel)}"
+                                    Text="{local:Localize Key=EditInSameTab}">
+                                    <controls:MenuFlyoutItem.IconSource>
+                                        <controls:FontIconSource Glyph="&#xE72A;" />
+                                    </controls:MenuFlyoutItem.IconSource>
+                                </controls:MenuFlyoutItem>
+                                <controls:MenuFlyoutItem
+                                    Command="{StaticResource editItemInNewTabCommand}"
+                                    CommandParameter="{Binding (financeModel:FinanceModel)}"
+                                    Text="{local:Localize Key=EditInNewTab}">
+                                    <controls:MenuFlyoutItem.IconSource>
+                                        <controls:FontIconSource Glyph="&#xE7FD;" />
+                                    </controls:MenuFlyoutItem.IconSource>
+                                </controls:MenuFlyoutItem>
+                                <controls:MenuFlyoutItem
+                                    Command="{StaticResource editItemInNewWindowCommand}"
+                                    CommandParameter="{Binding (financeModel:FinanceModel)}"
+                                    Text="{local:Localize Key=EditInNewWindow}">
+                                    <controls:MenuFlyoutItem.IconSource>
+                                        <controls:FontIconSource Glyph="&#xE8A7;" />
+                                    </controls:MenuFlyoutItem.IconSource>
+                                </controls:MenuFlyoutItem>
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
 
-                </DropDownButton>
+                    </DropDownButton>
 
-                <StackPanel
-                    x:Name="itemPanel"
-                    Margin="10,4"
-                    Canvas.ZIndex="0"
-                    Orientation="Vertical"
-                    Spacing="10"
-                    ToolTipService.ToolTip="{x:Bind Notes, Mode=OneWay}">
+                    <StackPanel
+                        x:Name="itemPanel"
+                        Margin="10,4"
+                        ZIndex="0"
+                        Orientation="Vertical"
+                        Spacing="10">
+                        <!--ToolTipService.ToolTip="{Binding Notes, Mode=OneWay}"-->
+                        
+                        <TextBlock
+                            TextAlignment="Center"
+                            IsHitTestVisible="True"
+                            Theme="{StaticResource PageTitleStyle}"
+                            Text="{Binding Category, Mode=OneWay}"
+                            TextWrapping="WrapWithOverflow" />
 
-                    <TextBlock
-                        HorizontalTextAlignment="Center"
-                        IsHitTestVisible="True"
-                        Style="{StaticResource PageTitleStyle}"
-                        Text="{x:Bind Category, Mode=OneWay}"
-                        TextWrapping="WrapWholeWords" />
+                        <TextBlock
+                            TextAlignment="Center"
+                            Theme="{StaticResource PageSubTitleStyle}"
+                            Text="{Binding WalletName, Mode=OneWay}"
+                            TextWrapping="WrapWithOverflow" />
 
-                    <TextBlock
-                        HorizontalTextAlignment="Center"
-                        Style="{StaticResource PageSubTitleStyle}"
-                        Text="{x:Bind WalletName, Mode=OneWay}"
-                        TextWrapping="WrapWholeWords" />
+                        <TextBlock
+                            TextAlignment="Left"
+                            Theme="{StaticResource BodyTextStyle}"
+                            TextWrapping="WrapWithOverflow">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=Dueto}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding Relatedentity, Mode=OneWay}" />
+                            <Run Text="{Binding Id, Mode=OneWay}" />
+                            <LineBreak />
+                        </TextBlock>
 
-                    <TextBlock
-                        HorizontalTextAlignment="Left"
-                        Style="{StaticResource BodyTextStyle}"
-                        TextWrapping="WrapWholeWords">
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text="{local:Localize Key=Dueto}" />
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text=" : " />
-                        <Run Text="{x:Bind Relatedentity, Mode=OneWay}" />
-                        <Run Text="{x:Bind Id, Mode=OneWay}" />
-                        <LineBreak />
-                    </TextBlock>
+                        <TextBlock
+                            TextAlignment="Left"
+                            Theme="{StaticResource BodyTextStyle}"
+                            TextWrapping="WrapWithOverflow">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=FinanceType}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding Type.Name, Mode=OneWay}" />
+                        </TextBlock>
 
-                    <TextBlock
-                        HorizontalTextAlignment="Left"
-                        Style="{StaticResource BodyTextStyle}"
-                        TextWrapping="WrapWholeWords">
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text="{local:Localize Key=FinanceType}" />
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text=" : " />
-                        <Run Text="{x:Bind Type.Name, Mode=OneWay}" />
-                    </TextBlock>
+                        <TextBlock
+                            TextAlignment="Left"
+                            Theme="{StaticResource BodyTextStyle}"
+                            TextWrapping="WrapWithOverflow">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=LastModified}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding LastModified, Mode=OneWay}" />
+                            <LineBreak />
+                        </TextBlock>
 
-                    <TextBlock
-                        HorizontalTextAlignment="Left"
-                        Style="{StaticResource BodyTextStyle}"
-                        TextWrapping="WrapWholeWords">
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text="{local:Localize Key=LastModified}" />
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text=" : " />
-                        <Run Text="{x:Bind LastModified, Mode=OneWay}" />
-                        <LineBreak />
-                    </TextBlock>
+                        <myControls:ComparablePointSourceLine
+                            Margin="0,0,10,0"
+                            HorizontalAlignment="Stretch"
+                            ComparablePointSource="{Binding GetProgressTimelinePoints.ComparableViewRecords, Mode=OneWay}" />
 
-                    <myControls:ComparablePointSourceLine
-                        Margin="0,0,10,0"
-                        HorizontalAlignment="Stretch"
-                        ComparablePointSource="{x:Bind GetProgressTimelinePoints.ComparableViewRecords, Mode=OneWay}" />
+                    </StackPanel>
 
-                </StackPanel>
-
-            </Grid>
+                </Grid>
+            </Border>
         </DataTemplate>
 
     </UserControl.Resources>
 
-    <myControls:GridListSection ItemTemplate="{StaticResource FinanceItemTemplate}" ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+    <myControls:GridListSection ItemTemplate="{StaticResource FinanceItemTemplate}" 
+                                ViewModel="{Binding ., Mode=OneWay}" />
 
 </UserControl>

@@ -2,7 +2,9 @@
 // Licensed under the MIT License.
 
 using Avalonia.Threading;
+using DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;
 using DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;
+using DailyTracker.Base.Application.Extensions;
 
 namespace DailyTracker.Views;
 
@@ -29,5 +31,15 @@ public partial class MainTabHolderPage : UserControl, IPageWithViewModel<MainTab
         DataContext = viewModel;
 
         return Task.CompletedTask;
+    }
+
+    private async void MainFrameLoaded(object? sender, RoutedEventArgs e)
+    {
+        Debug.WriteLine("main Frame Loaded");
+
+        if (sender is IDataContextProvider { DataContext: BaseTabViewModel vm })
+        {
+            await vm.InitializeNavigationCommand.TryExecuteAsync(sender);
+        }
     }
 }

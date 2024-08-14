@@ -2,16 +2,16 @@
 
 namespace DailyTracker.Styles;
 
-public sealed class AutoSuggestBoxIsTextFromSuggestionsBehavior : Behavior<AutoSuggestBox>
+public sealed class AutoSuggestBoxIsTextFromSuggestionsBehavior : Behavior<AutoCompleteBox>
 {
     #region SetIsTextFromSuggestionCommand
     public IRelayCommand<bool> SetIsTextFromSuggestionCommand
     {
-        get => (IRelayCommand<bool>)GetValue(SetIsTextFromSuggestionCommandProperty);
+        get => GetValue(SetIsTextFromSuggestionCommandProperty);
         set => SetValue(SetIsTextFromSuggestionCommandProperty, value);
     }
 
-    public static readonly DependencyProperty SetIsTextFromSuggestionCommandProperty = DependencyProperty.Register(nameof(SetIsTextFromSuggestionCommand), typeof(IRelayCommand<bool>), typeof(AutoSuggestBoxIsTextFromSuggestionsConverter), new PropertyMetadata(null));
+    public static readonly StyledProperty<IRelayCommand<bool>> SetIsTextFromSuggestionCommandProperty = AvaloniaProperty.Register<AutoSuggestBoxIsTextFromSuggestionsBehavior,IRelayCommand<bool>>(nameof(SetIsTextFromSuggestionCommand));
     #endregion
 
     protected override void OnAttached()
@@ -26,8 +26,8 @@ public sealed class AutoSuggestBoxIsTextFromSuggestionsBehavior : Behavior<AutoS
         AssociatedObject.TextChanged -= OnTextChanged;
     }
 
-    private void OnTextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
+    private void OnTextChanged(object sender, TextChangedEventArgs args)
     {
-        SetIsTextFromSuggestionCommand.TryExecute(sender.ItemsSource is IList source && source.Contains(sender.Text));
+        SetIsTextFromSuggestionCommand.TryExecute(AssociatedObject?.ItemsSource is IList source && source.Contains(AssociatedObject.Text));
     }
 }

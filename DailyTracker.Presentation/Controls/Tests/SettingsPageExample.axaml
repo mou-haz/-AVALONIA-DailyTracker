@@ -69,14 +69,14 @@
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard HorizontalContentAlignment="Left" ContentAlignment="Left">
                             <StackPanel Margin="-12,0,0,0" Orientation="Vertical">
-                                <muxc:HyperlinkButton Content="Link 1" />
-                                <muxc:HyperlinkButton Content="Link 2" />
-                                <muxc:HyperlinkButton Content="Link 3" />
+                                <HyperlinkButton Content="Link 1" />
+                                <HyperlinkButton Content="Link 2" />
+                                <HyperlinkButton Content="Link 3" />
                             </StackPanel>
                         </controls:SettingsCard>
                     </controls:SettingsExpander.Items>
                 </controls:SettingsExpander>
-                <muxc:HyperlinkButton Margin="0,8,0,0" Content="Send feedback" />
+                <HyperlinkButton Margin="0,8,0,0" Content="Send feedback" />
             </StackPanel>
         </Grid>
     </ScrollViewer>

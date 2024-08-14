@@ -16,14 +16,24 @@
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/ControlStyles/DevExpress.Grid/GridColumns.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/ControlStyles/DevExpress.Grid/GridFilters.axaml" />
 
-                <MergeResourceInclude Source="avares://DailyTracker.Presentation/General/CustomDateTimePicker.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/General/StapleTabItem.axaml" />
                 -->
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/TabHolderPage/TabHolderPage.axaml" />
+                
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/HeaderedContentControl/HeaderedContentControl.axaml" />
+                
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/DateTimePicker/CustomDateTimePicker.axaml" />
+                
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Details/Details.axaml" />
+
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Charts/LivePieChartExt.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Charts/LiveCartesianChartExt.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Charts/CustomLegendControl.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Section/Section.axaml" />
+
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/TileGallery/TileGallery.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/HeaderTile/HeaderTile.axaml" />
 
                 <!--
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/ControlTemplates/DevExpress.Grid.Filters/SpinEditFilter.axaml" />

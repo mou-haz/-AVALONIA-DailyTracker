@@ -1,20 +1,24 @@
 ﻿using DailyTracker.Application.Dashboard;
 using DailyTracker.Application.Dashboard.FinancesDashboard.FinanceDashboardUseCases;
 using DailyTracker.Application.Dashboard.TodosDashboard;
+using DailyTracker.Application.Finances.ViewModels.FinanceDetailsViewModel;
 using DailyTracker.Base.Application.Services.CommonServices;
 using DailyTracker.Base.Application.UtilityRecords.Charting.ChartingView;
 using DailyTracker.Base.Application.UtilityRecords.Enums;
+using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
 
 namespace DailyTracker.Presentation.Utilities.Decoys;
 
 internal static class Decoys
 {
-    internal static ICommonServices DecoyCommonServices = new CommonServices(null, null, null, null);
+    internal static ICommonServices DecoyCommonServices = new CommonServices(null, null, null, null,null);
     internal static DashboardViewModel DecoyDashboardViewModel = new DashboardViewModel(
         DecoyTodoDashboardViewModel,
         DecoyFinanceDashboardViewModel,
         DecoyCommonServices);
-
+    
+    internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new FinanceDetailsViewModel(DecoyCommonServices);
+    
     internal static TodosDashboardViewModel DecoyTodoDashboardViewModel =
         new TodosDashboardViewModel(DecoyCommonServices)
         {

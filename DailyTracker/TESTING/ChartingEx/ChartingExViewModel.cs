@@ -12,7 +12,12 @@ using DailyTracker.Base.Application.UtilityRecords.Enums;
 using DailyTracker.Base.Application.UtilityRecords.Navigation.NavigableInterfaces;
 using DailyTracker.Base.Application.ViewModels.Base.ViewModelBase;
 using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
+using DailyTracker.Base.Domain.Attributes.Aggregator;
+using DailyTracker.Base.Domain.Common.AsyncEnumerableHelpers;
+using DailyTracker.Base.Domain.Common.Extensions;
+using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
 using DailyTracker.Base.Domain.Entities;
+using DailyTracker.Base.Domain.Entities.BaseEntity;
 using DailyTracker.Base.Domain.Enums;
 using DailyTracker.Domain;
 using LiveChartsCore;
@@ -51,7 +56,7 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
     
     protected async ValueTask LoadFinancesDashboardSeries(CancellationToken cancellationToken = default)
     {
-        var lineChartSeriesStream = _mediator.CreateStream<GetForSeriesQuery<FinanceEntity>, ChartLineSeries>(
+        var lineChartSeriesStream = Mediator.CreateStream<GetForSeriesQuery<FinanceEntity>, ChartLineSeries>(
             new GetForSeriesQuery<FinanceEntity>(
                 new SeriesChartRequestConfig(
                     (Expression<Func<FinanceEntity,bool>>)(finance => finance.DoneDate.Value.Year == 2024),
@@ -92,8 +97,7 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
                 cancellationToken),
             ActionToUITask,
             false,
-            cancellationToken,
-            new ChartSeriesEqualityByDisplayNameComparer()).ConfigureAwait(false);
+            new ChartSeriesEqualityByDisplayNameComparer(), cancellationToken).ConfigureAwait(false);
 
         if (FinancesLineChartSeries.Count > 0)
         {
@@ -148,8 +152,7 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
                 cancellationToken),
             ActionToUiTask,
             false,
-            cancellationToken,
-            new ChartSeriesEqualityByDisplayNameComparer());
+            new ChartSeriesEqualityByDisplayNameComparer(), cancellationToken);
         
         async Task ActionToUiTask(Action action)
         {
@@ -173,7 +176,7 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
             ? null
             : ChartDataPoint.LimitAggregateConfiguration(maxCount.Value);
 
-        var piePointStream = _mediator.CreateStream<DailyTracker.Application.Common.CommonViewModels.GenericChartFlyoutViewModel.EntityChartUseCases.GetForPie.GetForPieQuery<TodoEntity>, ChartDataPoint>(
+        var piePointStream = Mediator.CreateStream<DailyTracker.Application.Common.CommonViewModels.GenericChartFlyoutViewModel.EntityChartUseCases.GetForPie.GetForPieQuery<TodoEntity>, ChartDataPoint>(
             new DailyTracker.Application.Common.CommonViewModels.GenericChartFlyoutViewModel.EntityChartUseCases.GetForPie.GetForPieQuery<TodoEntity>(
                 new PieChartRequestConfig(
                     filter,
@@ -211,7 +214,7 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
         int? maxCount = 20,
         CancellationToken cancellationToken = default) where TEntity : class,IBaseEntity
     {
-        var lineChartSeriesStream = _mediator.CreateStream<GetForSeriesQuery<TEntity>, ChartLineSeries>(
+        var lineChartSeriesStream = Mediator.CreateStream<GetForSeriesQuery<TEntity>, ChartLineSeries>(
                 new GetForSeriesQuery<TEntity>(
                     new SeriesChartRequestConfig(
                         queryFilter,

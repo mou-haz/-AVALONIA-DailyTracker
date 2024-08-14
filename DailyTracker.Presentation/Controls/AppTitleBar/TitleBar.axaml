@@ -12,16 +12,8 @@
     x:DataType="titleBar:TitlebarViewModel"
     mc:Ignorable="d">
 
-    <Grid Height="{Binding ElementName=layoutRoot, Path=BarHeight, Mode=OneWay}" VerticalAlignment="Top">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="0" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="0" />
-        </Grid.ColumnDefinitions>
+    <Grid Height="{Binding ElementName=layoutRoot, Path=BarHeight, Mode=OneWay}" VerticalAlignment="Top"
+          ColumnDefinitions="0,Auto,*,Auto,Auto,Auto,0">
 
         <StackPanel
             Grid.Column="1"
@@ -37,7 +29,7 @@
                 Grid.Column="1"
                 Margin="0,0,0,0"
                 VerticalAlignment="Center"
-                Classes="CaptionTextBlockStyle"
+                Theme="{StaticResource CaptionTextBlockStyle}"
                 Text="{Binding ElementName=layoutRoot, Path=AppTitleText, Mode=OneWay}"
                 TextWrapping="NoWrap" />
 

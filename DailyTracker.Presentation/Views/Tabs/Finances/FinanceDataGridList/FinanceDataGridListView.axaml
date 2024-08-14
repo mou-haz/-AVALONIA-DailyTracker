@@ -1,31 +1,32 @@
-﻿<Page
+﻿<UserControl
     x:Class="DailyTracker.Views.FinanceDataGridListView"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:view="using:DailyTracker.Views"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    xmlns:financeListViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.FinanceListViewModel;assembly=DailyTracker.Application"
+    x:DataType="financeListViewModel:FinanceDataGridListViewModel"
     mc:Ignorable="d">
 
-    <Page.Resources>
+    <UserControl.Resources>
 
         <DataTemplate x:Key="ListHeaderTemplate" x:DataType="x:String">
             <TextBlock Margin="6,4,0,0" FontSize="18">
                 <Run Text="{local:Localize Key=FinancesCount}" />
-                <Run Foreground="Gray" Text="{x:Bind (x:String)}" />
+                <Run Foreground="Gray" Text="{Binding .}" />
             </TextBlock>
         </DataTemplate>
-    </Page.Resources>
+    </UserControl.Resources>
 
     <controls:Section
         x:Name="listSection"
-        Header="{x:Bind ViewModel.Title, Mode=OneWay}"
+        Header="{Binding Title, Mode=OneWay}"
         HeaderTemplate="{StaticResource ListHeaderTemplate}"
-        IsBusy="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
-        LoadingItem="{x:Bind ViewModel.LoadingItem, Mode=OneWay}">
-        <view:FinanceDataGridList ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+        IsBusy="{Binding IsBusy, Mode=OneWay}"
+        LoadingItem="{Binding LoadingItem, Mode=OneWay}">
+        <view:FinanceDataGridList DataContext="{Binding ., Mode=OneWay}" />
     </controls:Section>
-</Page>
+</UserControl>

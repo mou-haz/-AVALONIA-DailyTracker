@@ -6,23 +6,23 @@
     <!--
     <ControlTheme x:Key="{x:Type myControls:ModdedTreeViewItem}" TargetType="myControls:ModdedTreeViewItem">
         <Setter Property="Padding" Value="0" />
-        <Setter Property="Background" Value="{ThemeResource TreeViewItemBackground}" />
-        <Setter Property="BorderBrush" Value="{ThemeResource TreeViewItemBorderBrush}" />
-        <Setter Property="BorderThickness" Value="{ThemeResource TreeViewItemBorderThemeThickness}" />
-        <Setter Property="GlyphBrush" Value="{ThemeResource TreeViewItemForeground}" />
-        <Setter Property="MinHeight" Value="{ThemeResource TreeViewItemMinHeight}" />
+        <Setter Property="Background" Value="{DynamicResource TreeViewItemBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource TreeViewItemBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource TreeViewItemBorderThemeThickness}" />
+        <Setter Property="GlyphBrush" Value="{DynamicResource TreeViewItemForeground}" />
+        <Setter Property="MinHeight" Value="{DynamicResource TreeViewItemMinHeight}" />
         <Setter Property="CornerRadius" Value="4,4,4,4" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:ModdedTreeViewItem">
                     <Border
-                        Padding="{ThemeResource TreeViewItemPresenterPadding}"
+                        Padding="{DynamicResource TreeViewItemPresenterPadding}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}">
                         <Grid
                             x:Name="ContentPresenterGrid"
-                            Margin="{ThemeResource TreeViewItemPresenterMargin}"
+                            Margin="{DynamicResource TreeViewItemPresenterMargin}"
                             Background="{TemplateBinding Background}">
                             <Rectangle
                                 x:Name="SelectionIndicator"
@@ -30,13 +30,13 @@
                                 Height="16"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
-                                Fill="{ThemeResource TreeViewItemSelectionIndicatorForeground}"
+                                Fill="{DynamicResource TreeViewItemSelectionIndicatorForeground}"
                                 Opacity="0"
                                 RadiusX="2"
                                 RadiusY="2" />
                             
-                            <Grid x:Name="MultiSelectGrid" 
-                                  Padding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TreeViewItemTemplateSettings.Indentation}"
+                            <Border Padding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TreeViewItemTemplateSettings.Indentation}">
+                                <Grid x:Name="MultiSelectGrid" 
                                   ColumnDefinitions="Auto,Auto,*">
 
                                 <Grid Grid.Column="0">
@@ -44,7 +44,7 @@
                                         x:Name="MultiSelectCheckBox"
                                         Width="32"
                                         MinWidth="32"
-                                        MinHeight="{ThemeResource TreeViewItemMultiSelectCheckBoxMinHeight}"
+                                        MinHeight="{DynamicResource TreeViewItemMultiSelectCheckBoxMinHeight}"
                                         Margin="10,0,0,0"
                                         VerticalAlignment="Center"
                                         AutomationProperties.AccessibilityView="Raw"
@@ -57,20 +57,20 @@
                                         MinWidth="20"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        Background="{ThemeResource SystemControlBackgroundAccentBrush}"
-                                        BorderBrush="{ThemeResource SystemControlBackgroundChromeWhiteBrush}"
+                                        Background="{DynamicResource SystemControlBackgroundAccentBrush}"
+                                        BorderBrush="{DynamicResource SystemControlBackgroundChromeWhiteBrush}"
                                         BorderThickness="1"
-                                        CornerRadius="{ThemeResource ControlCornerRadius}"
+                                        CornerRadius="{DynamicResource ControlCornerRadius}"
                                         IsHitTestVisible="False"
-                                        Visibility="Collapsed">
+                                        IsVisible="False">
                                         <TextBlock
                                             x:Name="MultiArrangeOverlayText"
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             AutomationProperties.AccessibilityView="Raw"
-                                            Foreground="{ThemeResource SystemControlForegroundChromeWhiteBrush}"
+                                            Foreground="{DynamicResource SystemControlForegroundChromeWhiteBrush}"
                                             IsHitTestVisible="False"
-                                            Style="{ThemeResource CaptionTextBlockStyle}"
+                                            Theme="{DynamicResource CaptionTextBlockStyle}"
                                             Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TreeViewItemTemplateSettings.DragItemsCount}" />
                                     </Border>
                                 </Grid>
@@ -83,85 +83,84 @@
                                     VerticalAlignment="Center"
                                     AutomationProperties.AccessibilityView="Raw"
                                     IsHitTestVisible="False"
-                                    IsTextScaleFactorEnabled="False"
-                                    Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=HasChildren, Converter={StaticResource NegativeConverter}, Mode=OneWay}" />
+                                    IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=HasChildren, Converter={StaticResource NegativeConverter}, Mode=OneWay}" />
 
-                                <Grid
-                                    x:Name="ExpandCollapseChevron"
+                                <Border
                                     Grid.Column="1"
-                                    Width="Auto"
                                     Padding="14,0"
+                                    Width="Auto"
                                     Background="Transparent"
                                     Opacity="{TemplateBinding GlyphOpacity}"
-                                    Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=HasChildren, Mode=OneWay}">
+                                    IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=HasChildren, Mode=OneWay}">
+                                    <Grid x:Name="ExpandCollapseChevron">
 
-                                    <TextBlock
-                                        Width="12"
-                                        Height="12"
-                                        Padding="2"
-                                        VerticalAlignment="Center"
-                                        AutomationProperties.AccessibilityView="Raw"
-                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                        FontSize="{TemplateBinding GlyphSize}"
-                                        Foreground="{TemplateBinding GlyphBrush}"
-                                        IsHitTestVisible="False"
-                                        IsTextScaleFactorEnabled="False"
-                                        Text="{TemplateBinding CollapsedGlyph}"
-                                        Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TreeViewItemTemplateSettings.CollapsedGlyphVisibility}" />
-                                    <TextBlock
-                                        Width="12"
-                                        Height="12"
-                                        Padding="2"
-                                        VerticalAlignment="Center"
-                                        AutomationProperties.AccessibilityView="Raw"
-                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                        FontSize="{TemplateBinding GlyphSize}"
-                                        Foreground="{TemplateBinding GlyphBrush}"
-                                        IsHitTestVisible="False"
-                                        IsTextScaleFactorEnabled="False"
-                                        Text="{TemplateBinding ExpandedGlyph}"
-                                        Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TreeViewItemTemplateSettings.ExpandedGlyphVisibility}" />
-                                </Grid>
+                                        <TextBlock
+                                            Width="12"
+                                            Height="12"
+                                            Padding="2"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.AccessibilityView="Raw"
+                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                            FontSize="{TemplateBinding GlyphSize}"
+                                            Foreground="{TemplateBinding GlyphBrush}"
+                                            IsHitTestVisible="False"
+                                            Text="{TemplateBinding CollapsedGlyph}"
+                                            IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TreeViewItemTemplateSettings.CollapsedGlyphVisibility}" />
+                                        <TextBlock
+                                            Width="12"
+                                            Height="12"
+                                            Padding="2"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.AccessibilityView="Raw"
+                                            FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                            FontSize="{TemplateBinding GlyphSize}"
+                                            Foreground="{TemplateBinding GlyphBrush}"
+                                            IsHitTestVisible="False"
+                                            Text="{TemplateBinding ExpandedGlyph}"
+                                            IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TreeViewItemTemplateSettings.ExpandedGlyphVisibility}" />
+                                    </Grid>
+                                </Border>
+                                
                                 <ContentPresenter
                                     x:Name="ContentPresenter"
                                     Grid.Column="2"
-                                    MinHeight="{ThemeResource TreeViewItemContentHeight}"
+                                    MinHeight="{DynamicResource TreeViewItemContentHeight}"
                                     Margin="{TemplateBinding Padding}"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                     Content="{TemplateBinding Content}"
-                                    ContentTemplate="{TemplateBinding ContentTemplate}"
-                                    ContentTransitions="{TemplateBinding ContentTransitions}" />
+                                    ContentTemplate="{TemplateBinding ContentTemplate}" />
 
                             </Grid>
-
+                            </Border>
+                            
                             <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualState x:Name="Normal" />
 
                                     <VisualState x:Name="PointerOver">
                                         <VisualState.Setters>
-                                            <Setter Target="ContentPresenterGrid.Background" Value="{ThemeResource TreeViewItemBackgroundPointerOver}" />
-                                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TreeViewItemForegroundPointerOver}" />
-                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{ThemeResource TreeViewItemBorderBrushPointerOver}" />
+                                            <Setter Target="ContentPresenterGrid.Background" Value="{DynamicResource TreeViewItemBackgroundPointerOver}" />
+                                            <Setter Target="ContentPresenter.Foreground" Value="{DynamicResource TreeViewItemForegroundPointerOver}" />
+                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{DynamicResource TreeViewItemBorderBrushPointerOver}" />
 
                                         </VisualState.Setters>
                                     </VisualState>
 
                                     <VisualState x:Name="Pressed">
                                         <VisualState.Setters>
-                                            <Setter Target="ContentPresenterGrid.Background" Value="{ThemeResource TreeViewItemBackgroundPressed}" />
-                                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TreeViewItemForegroundPressed}" />
-                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{ThemeResource TreeViewItemBorderBrushPressed}" />
+                                            <Setter Target="ContentPresenterGrid.Background" Value="{DynamicResource TreeViewItemBackgroundPressed}" />
+                                            <Setter Target="ContentPresenter.Foreground" Value="{DynamicResource TreeViewItemForegroundPressed}" />
+                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{DynamicResource TreeViewItemBorderBrushPressed}" />
 
                                         </VisualState.Setters>
                                     </VisualState>
 
                                     <VisualState x:Name="Selected">
                                         <VisualState.Setters>
-                                            <Setter Target="ContentPresenterGrid.Background" Value="{ThemeResource TreeViewItemBackgroundSelected}" />
-                                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TreeViewItemForegroundSelected}" />
-                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{ThemeResource TreeViewItemBorderBrushSelected}" />
+                                            <Setter Target="ContentPresenterGrid.Background" Value="{DynamicResource TreeViewItemBackgroundSelected}" />
+                                            <Setter Target="ContentPresenter.Foreground" Value="{DynamicResource TreeViewItemForegroundSelected}" />
+                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{DynamicResource TreeViewItemBorderBrushSelected}" />
                                             <Setter Target="SelectionIndicator.Opacity" Value="1" />
 
                                         </VisualState.Setters>
@@ -169,18 +168,18 @@
 
                                     <VisualState x:Name="Disabled">
                                         <VisualState.Setters>
-                                            <Setter Target="ContentPresenterGrid.Background" Value="{ThemeResource TreeViewItemBackgroundDisabled}" />
-                                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TreeViewItemForegroundDisabled}" />
-                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{ThemeResource TreeViewItemBorderBrushDisabled}" />
+                                            <Setter Target="ContentPresenterGrid.Background" Value="{DynamicResource TreeViewItemBackgroundDisabled}" />
+                                            <Setter Target="ContentPresenter.Foreground" Value="{DynamicResource TreeViewItemForegroundDisabled}" />
+                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{DynamicResource TreeViewItemBorderBrushDisabled}" />
 
                                         </VisualState.Setters>
                                     </VisualState>
 
                                     <VisualState x:Name="PointerOverSelected">
                                         <VisualState.Setters>
-                                            <Setter Target="ContentPresenterGrid.Background" Value="{ThemeResource TreeViewItemBackgroundSelectedPointerOver}" />
-                                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TreeViewItemForegroundSelectedPointerOver}" />
-                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{ThemeResource TreeViewItemBorderBrushSelectedPointerOver}" />
+                                            <Setter Target="ContentPresenterGrid.Background" Value="{DynamicResource TreeViewItemBackgroundSelectedPointerOver}" />
+                                            <Setter Target="ContentPresenter.Foreground" Value="{DynamicResource TreeViewItemForegroundSelectedPointerOver}" />
+                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{DynamicResource TreeViewItemBorderBrushSelectedPointerOver}" />
                                             <Setter Target="SelectionIndicator.Opacity" Value="1" />
 
                                         </VisualState.Setters>
@@ -188,18 +187,18 @@
 
                                     <VisualState x:Name="PressedSelected">
                                         <VisualState.Setters>
-                                            <Setter Target="ContentPresenterGrid.Background" Value="{ThemeResource TreeViewItemBackgroundSelectedPressed}" />
-                                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TreeViewItemForegroundSelectedPressed}" />
-                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{ThemeResource TreeViewItemBorderBrushSelectedPressed}" />
+                                            <Setter Target="ContentPresenterGrid.Background" Value="{DynamicResource TreeViewItemBackgroundSelectedPressed}" />
+                                            <Setter Target="ContentPresenter.Foreground" Value="{DynamicResource TreeViewItemForegroundSelectedPressed}" />
+                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{DynamicResource TreeViewItemBorderBrushSelectedPressed}" />
                                             <Setter Target="SelectionIndicator.Opacity" Value="1" />
 
                                         </VisualState.Setters>
                                     </VisualState>
                                     <VisualState x:Name="SelectedDisabled">
                                         <VisualState.Setters>
-                                            <Setter Target="ContentPresenterGrid.Background" Value="{ThemeResource TreeViewItemBackgroundSelectedDisabled}" />
-                                            <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TreeViewItemForegroundSelectedDisabled}" />
-                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{ThemeResource TreeViewItemBorderBrushSelectedDisabled}" />
+                                            <Setter Target="ContentPresenterGrid.Background" Value="{DynamicResource TreeViewItemBackgroundSelectedDisabled}" />
+                                            <Setter Target="ContentPresenter.Foreground" Value="{DynamicResource TreeViewItemForegroundSelectedDisabled}" />
+                                            <Setter Target="ContentPresenterGrid.BorderBrush" Value="{DynamicResource TreeViewItemBorderBrushSelectedDisabled}" />
 
                                         </VisualState.Setters>
                                     </VisualState>
@@ -216,18 +215,18 @@
                                     <VisualState x:Name="TreeViewMultiSelectDisabled" />
                                     <VisualState x:Name="TreeViewMultiSelectEnabledUnselected">
                                         <VisualState.Setters>
-                                            ~1~<Setter Target="MultiSelectCheckBox.Visibility" Value="Visible" />@1@
-                                            ~1~<Setter Target="ExpandCollapseChevron.Padding" Value="0,0,14,0" />@1@
-                                            ~1~<Setter Target="ContentPresenterGrid.Padding" Value="0" />@1@
+                                            ~2~<Setter Target="MultiSelectCheckBox.Visibility" Value="Visible" />@2@
+                                            ~2~<Setter Target="ExpandCollapseChevron.Padding" Value="0,0,14,0" />@2@
+                                            ~2~<Setter Target="ContentPresenterGrid.Padding" Value="0" />@2@
 
                                         </VisualState.Setters>
                                     </VisualState>
                                     <VisualState x:Name="TreeViewMultiSelectEnabledSelected">
                                         <VisualState.Setters>
-                                            ~1~<Setter Target="MultiSelectCheckBox.Visibility" Value="Visible" />@1@
-                                            ~1~<Setter Target="MultiSelectGrid.Background" Value="{ThemeResource TreeViewItemBackgroundSelected}" />@1@
-                                            ~1~<Setter Target="ExpandCollapseChevron.Padding" Value="0,0,14,0" />@1@
-                                            ~1~<Setter Target="ContentPresenterGrid.Padding" Value="0" />@1@
+                                            ~2~<Setter Target="MultiSelectCheckBox.Visibility" Value="Visible" />@2@
+                                            ~2~<Setter Target="MultiSelectGrid.Background" Value="{DynamicResource TreeViewItemBackgroundSelected}" />@2@
+                                            ~2~<Setter Target="ExpandCollapseChevron.Padding" Value="0,0,14,0" />@2@
+                                            ~2~<Setter Target="ContentPresenterGrid.Padding" Value="0" />@2@
 
                                         </VisualState.Setters>
                                     </VisualState>

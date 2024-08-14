@@ -4,7 +4,6 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Collections.Specialized;
-using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;

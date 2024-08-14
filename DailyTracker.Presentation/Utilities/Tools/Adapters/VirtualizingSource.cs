@@ -5,9 +5,13 @@ using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Controls.Selection;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
+using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
 using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Base.Application.UtilityRecords;
+using DailyTracker.Base.Domain.Attributes;
+using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Base.Domain.Entities;
+using DailyTracker.Base.Domain.Entities.BaseEntity;
 
 namespace DailyTracker;
 public sealed class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSource<TModel, TEntity>

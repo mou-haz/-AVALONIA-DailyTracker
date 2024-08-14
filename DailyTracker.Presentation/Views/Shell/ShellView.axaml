@@ -37,7 +37,7 @@
                     HorizontalAlignment="Center"
                     FontSize="18"
                     Text="Application is locked" />
-                <fluControls:HyperlinkButton
+                <HyperlinkButton
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Click="OnUnlockClick"

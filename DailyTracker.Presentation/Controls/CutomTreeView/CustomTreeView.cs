@@ -5,6 +5,8 @@ namespace DailyTracker.Controls;
 
 public sealed class CustomTreeView : TreeView
 {
+    protected override Type StyleKeyOverride => typeof(TreeView);
+
     private ItemsPresenter _listView;
     //public new event SelectionChangedEventHandler SelectionChanged;
 
@@ -18,7 +20,7 @@ public sealed class CustomTreeView : TreeView
         set => SetValue(CustomSelectedItemsProperty, value);
     }
 
-    public static StyledProperty<IList<object>> CustomSelectedItemsProperty =
+    public static readonly StyledProperty<IList<object>> CustomSelectedItemsProperty =
         AvaloniaProperty.Register<CustomTreeView, IList<object>>(
             nameof(CustomSelectedItems));
 
@@ -32,7 +34,7 @@ public sealed class CustomTreeView : TreeView
         set => SetValue(LoadAsyncCommandProperty, value);
     }
 
-    public static StyledProperty<ICommand> LoadAsyncCommandProperty =
+    public static readonly StyledProperty<ICommand> LoadAsyncCommandProperty =
         AvaloniaProperty.Register<CustomTreeView, ICommand>(
             nameof(CustomSelectedItems));
 
@@ -46,7 +48,7 @@ public sealed class CustomTreeView : TreeView
         set => SetValue(NodeTappedCommandProperty, value);
     }
 
-    public static StyledProperty<ICommand> NodeTappedCommandProperty =
+    public static readonly StyledProperty<ICommand> NodeTappedCommandProperty =
         AvaloniaProperty.Register<CustomTreeView, ICommand>(
             nameof(CustomSelectedItems));
 
@@ -60,7 +62,7 @@ public sealed class CustomTreeView : TreeView
         set => SetValue(PopulationModeProperty, value);
     }
 
-    public static StyledProperty<LoadType> PopulationModeProperty =
+    public static readonly StyledProperty<LoadType> PopulationModeProperty =
         AvaloniaProperty.Register<CustomTreeView, LoadType>(
             nameof(CustomSelectedItems));
 
@@ -69,6 +71,6 @@ public sealed class CustomTreeView : TreeView
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
-        _listView = e.NameScope.Find("PART_ItemsPresenter") as ItemsPresenter;
+        //_listView = e.NameScope.Find("PART_ItemsPresenter") as ItemsPresenter;
     }
 }

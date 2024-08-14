@@ -7,17 +7,12 @@
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    Margin="0,8"
+    Margin="0"
     FontFamily="Cairo"
     mc:Ignorable="d">
-    <Grid VerticalAlignment="Stretch">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+    <Grid VerticalAlignment="Stretch" RowDefinitions="Auto,Auto,*">
 
-        <myControls:TitleBar
+	    <myControls:TitleBar
             x:Name="titleBar"
             VerticalAlignment="Top"
             AppTitleText="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[AppName], Mode=OneWay}" />
@@ -26,8 +21,11 @@
             x:Name="mainFrame"
             Grid.Row="2"
             VerticalAlignment="Stretch"
+            Background="{DynamicResource SystemChromeMediumColor}"
             VerticalContentAlignment="Stretch">
-            <fluControls:Frame.Content>
+	        <!--Background="{DynamicResource SystemChromeMediumColor}"-->
+	        <!--Background="#FF202020"-->
+	        <fluControls:Frame.Content>
                 <Grid>
 
                     <Image

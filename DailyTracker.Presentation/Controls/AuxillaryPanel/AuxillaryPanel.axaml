@@ -16,17 +16,26 @@
 
     <UserControl.Resources>
         <DataTemplate x:Key="NodeDecoyStringTemplate" x:DataType="utilityRecords:NodeStringDecoy">
-            <myControls:ModdedTreeViewItem HasChildren="{Binding Children, Mode=OneWay, Converter={StaticResource NonEmptyListConverter}}" ItemsSource="{Binding Children, Mode=OneWay}">
-                <myControls:ModdedTreeViewItem>
-                    <TextBlock Text="{Binding Text, Mode=OneWay}">
-                        <interactivity:Interaction.Behaviors>
-                            <interactions:EventTriggerBehavior EventName="DoubleTapped">
-                                <interactions:InvokeCommandAction Command="{Binding ClickCommand, Mode=OneWay}" CommandParameter="{Binding (utilityRecords:NodeStringDecoy)}" />
-                            </interactions:EventTriggerBehavior>
-                        </interactivity:Interaction.Behaviors>
-                    </TextBlock>
-                </myControls:ModdedTreeViewItem>
-            </myControls:ModdedTreeViewItem>
+                <TreeViewItem
+                    ItemsSource="{Binding Children, Mode=OneWay}">
+                    <!--HasChildren="{Binding Children, Mode=OneWay, Converter={StaticResource NonEmptyListConverter}}" 
+                    -->
+
+                    <TreeViewItem.ItemTemplate>
+                        <DataTemplate x:DataType="utilityRecords:NodeStringDecoy">
+                            <Button Command="{Binding ClickCommand, Mode=OneWay}" 
+                                    CommandParameter="{Binding .}"
+                                    Background="Transparent"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    Padding="0"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="0">
+                                <TextBlock Text="{Binding Text, Mode=OneWay}"/>
+                            </Button>
+                        </DataTemplate>
+                    </TreeViewItem.ItemTemplate>
+                </TreeViewItem>
         </DataTemplate>
     </UserControl.Resources>
 

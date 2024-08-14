@@ -1,4 +1,6 @@
-﻿namespace DailyTracker;
+﻿using DailyTracker.Base.Domain.Common.Extensions;
+
+namespace DailyTracker;
 
 internal class TargetTypeAsserterConverter : IValueConverter
 {

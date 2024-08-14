@@ -63,7 +63,7 @@
                     IsVisible="{Binding #RootDateTimePicker.AllowNullInput, Mode=OneWay}"
                     Command="{Binding #RootDateTimePicker.NullifyDatetimeCommand}"
                     Theme="{StaticResource TransparentButton}"
-                    IsEnabled="{Binding #RootDateTimePicker.SelectedValue, Mode=OneWay, Converter={StaticResource NonnullToVisibilityConverter}}">
+                    IsEnabled="{Binding #RootDateTimePicker.SelectedValue, Mode=OneWay}">
                     <controls:SymbolIcon Foreground="Red" Symbol="Clear" />
                 </Button>
 

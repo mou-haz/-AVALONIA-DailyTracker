@@ -50,8 +50,8 @@ public sealed partial class CustomDateTimePicker : HeaderedContentControl
         set => SetValue(SelectedDateProperty, value);
     }
     
-    public static readonly StyledProperty<DateTimeOffset> SelectedDateProperty = AvaloniaProperty
-        .Register<CustomDateTimePicker, DateTimeOffset>(nameof(SelectedDate),
+    public static readonly StyledProperty<DateTimeOffset?> SelectedDateProperty = AvaloniaProperty
+        .Register<CustomDateTimePicker, DateTimeOffset?>(nameof(SelectedDate),
             defaultValue: DateTimeOffset.Now);
     
     private void OnDateChanged(DateTimeOffset? NewValue)

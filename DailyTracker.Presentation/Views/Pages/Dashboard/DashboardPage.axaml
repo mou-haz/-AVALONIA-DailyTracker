@@ -24,8 +24,8 @@
     <Grid
         HorizontalAlignment="Stretch"
         VerticalAlignment="Stretch"
-        ColumnDefinitions="*,*"
-        RowDefinitions="7*,3*">
+        ColumnDefinitions="*,10,*"
+        RowDefinitions="7*,10,3*">
 
         <views:TodosDashboardPage
             Grid.Row="0"
@@ -34,23 +34,19 @@
 
         <views:FinancesDashboardPage
             Grid.Row="0"
-            Grid.Column="1"
+            Grid.Column="2"
             DataContext="{Binding FinancesDashboardViewModel, Mode=OneWay}" />
 
         <Border
-            Grid.Row="1"
+            Grid.Row="2"
             Grid.Column="0"
-            Grid.ColumnSpan="2"
+            Grid.ColumnSpan="3"
             Padding="10,5"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
+            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
             CornerRadius="9">
-            <Grid>
-
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
+            <Grid RowDefinitions="Auto,*">
 
                 <TextBlock
                     Grid.Row="0"

@@ -27,7 +27,8 @@ public partial class App : Avalonia.Application, IStartupControl
         LiveCharts.Configure(config => 
                 config
                     // you can override the theme 
-                    .AddDarkTheme()  
+                    .AddDarkTheme()
+                    //.HasGlobalSKTypeface(SKTypeface.FromFamilyName("Noto"))
                     .HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))
                     // In case you need a non-Latin based font, you must register a typeface for SkiaSharp
                     //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('汉')) // <- Chinese 
@@ -57,7 +58,7 @@ public partial class App : Avalonia.Application, IStartupControl
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);
         
-#if false
+#if true
         
         PrepareAppHost(serilogIOutputTemplate);
 

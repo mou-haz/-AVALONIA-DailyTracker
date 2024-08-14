@@ -46,7 +46,9 @@
 
             <Grid RowDefinitions="*,Auto">
 
-                <fluControls:Frame x:Name="rootFrame" IsEnabled="{Binding IsEnabled, Mode=OneWay}" />
+                <fluControls:Frame x:Name="rootFrame" 
+                                   Background="{DynamicResource SystemChromeMediumColor}"
+                                   IsEnabled="{Binding IsEnabled, Mode=OneWay}" />
                 
                 <Grid Grid.Row="1" Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToBackColorConverter}}">
                     <TextBlock

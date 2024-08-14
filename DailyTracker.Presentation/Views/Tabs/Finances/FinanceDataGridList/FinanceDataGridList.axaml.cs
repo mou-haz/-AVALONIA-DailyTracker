@@ -8,14 +8,4 @@ public sealed partial class FinanceDataGridList : UserControl
     {
         this.InitializeComponent();
     }
-
-    #region ViewModel
-    public FinanceDataGridListViewModel ViewModel
-    {
-        get => (FinanceDataGridListViewModel)GetValue(ViewModelProperty);
-        set => SetValue(ViewModelProperty, value);
-    }
-    public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register("ViewModel", typeof(FinanceDataGridListViewModel), typeof(FinanceDataGridList), new PropertyMetadata(null));
-    #endregion
-
 }

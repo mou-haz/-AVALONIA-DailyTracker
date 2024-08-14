@@ -1,5 +1,7 @@
 ﻿
 using Avalonia.Layout;
+using StackLayout = Avalonia.Layout.StackLayout;
+using VirtualizingLayoutContext = Avalonia.Layout.VirtualizingLayoutContext;
 
 namespace DailyTracker.Controls;
 

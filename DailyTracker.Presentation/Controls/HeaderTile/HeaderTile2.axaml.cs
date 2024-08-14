@@ -3,7 +3,7 @@
 
 namespace DailyTracker.Controls;
 
-public sealed partial class HeaderTile : UserControl
+public sealed partial class HeaderTile2 : UserControl
 {
     public string Title
     {
@@ -32,7 +32,7 @@ public sealed partial class HeaderTile : UserControl
     public static readonly StyledProperty<object> SourceProperty = AvaloniaProperty
         .Register<HeaderTile, object>(nameof(Source));
 
-    public HeaderTile()
+    public HeaderTile2()
     {
         InitializeComponent();
     }

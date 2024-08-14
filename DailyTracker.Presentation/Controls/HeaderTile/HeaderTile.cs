@@ -1,10 +1,11 @@
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+using Avalonia.Controls.Primitives;
 
 namespace DailyTracker.Controls;
 
-public sealed partial class HeaderTile : UserControl
+public sealed partial class HeaderTile : Button
 {
+    protected override Type StyleKeyOverride => typeof(HeaderTile);
+
     public string Title
     {
         get => GetValue(TitleProperty);
@@ -31,9 +32,4 @@ public sealed partial class HeaderTile : UserControl
 
     public static readonly StyledProperty<object> SourceProperty = AvaloniaProperty
         .Register<HeaderTile, object>(nameof(Source));
-
-    public HeaderTile()
-    {
-        InitializeComponent();
-    }
 }

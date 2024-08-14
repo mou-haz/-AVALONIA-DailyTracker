@@ -1,624 +1,398 @@
 ﻿<UserControl
     x:Class="DailyTracker.Views.FinanceDetails"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:behaviours="using:DailyTracker.Behaviours"
-    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
-    xmlns:core="using:Microsoft.Xaml.Interactions.Core"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:editors="using:DevExpress.WinUI.Editors"
     xmlns:financeDetailsViewModel="using:DailyTracker.Application.Finances.ViewModels.FinanceDetailsViewModel"
     xmlns:fintype="using:DailyTracker.Base.Domain.Enums"
-    xmlns:grid="using:DevExpress.WinUI.Grid"
-    xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:models="using:DailyTracker.Application.Models"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:productmodel="using:DailyTracker.Application.Finances.Models.ProductModel"
     xmlns:styles="using:DailyTracker.Styles"
-    xmlns:tools="using:DailyTracker"
-    xmlns:ui="using:CommunityToolkit.WinUI"
-    xmlns:viewmodels="using:DailyTracker.Application.ViewModels"
     xmlns:walletModel="using:DailyTracker.Application.Wallet.WalletModel"
-    mc:Ignorable="d">
-
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:views="clr-namespace:DailyTracker.Views"
+    xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
+    x:DataType="financeDetailsViewModel:FinanceDetailsViewModel"
+    mc:Ignorable="d"
+    Name="root">
+    
+    <Design.PreviewWith>
+        <views:FinanceDetails DataContext="{x:Static decoys:Decoys.DecoyFinanceDetailsViewModel}"/>
+    </Design.PreviewWith>
+    
     <UserControl.Resources>
+        
+        <DataTemplate x:Key="NameColumn" x:DataType="productmodel:ProductModelWrapper">
+            <AutoCompleteBox
+                IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
+                HorizontalAlignment="Stretch"
+                Theme="{StaticResource DefaultAutoSuggestBoxStyle}"
+                Text="{Binding Name, Mode=TwoWay}">
+                <!--ToolTipService.ToolTip="{Binding Row.(productmodel:ProductModelWrapper.StateTooltip), Mode=OneWay}"-->
+                <Interaction.Behaviors>
+                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource BoundPropertyName="Name" SuggestionSource="{Binding #root.((financeDetailsViewModel:FinanceDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}" />
+                    <styles:AutoSuggestBoxIsTextFromSuggestionsBehavior SetIsTextFromSuggestionCommand="{Binding SetNameHasHistoryCommand, Mode=OneWay}" />
+                </Interaction.Behaviors>
+            </AutoCompleteBox>
+        </DataTemplate>
+        
+        <DataTemplate x:Key="ProductDueColumn" x:DataType="productmodel:ProductModelWrapper">
+            <controls:NumberBox
+                IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
+                LargeChange="10"
+                Minimum="0"
+                SimpleNumberFormat="F"
+                PlaceholderText="1.00"
+                SmallChange="1"
+                SpinButtonPlacementMode="Inline"
+                Value="{Binding ProductDue, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
+            <!--ToolTipService.ToolTip="{Binding Row.(productmodel:ProductModelWrapper.StateTooltip), Mode=OneWay}"-->
+        </DataTemplate>
 
-        <Style TargetType="AutoSuggestBox">
-            <Setter Property="HorizontalAlignment" Value="Stretch" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-        </Style>
+        <DataTemplate x:Key="ProductPaidColumn" x:DataType="productmodel:ProductModelWrapper">
+            <controls:NumberBox
+                Background="{Binding ProductState, Mode=OneWay, Converter={StaticResource ProductStateTaskToBrushConverter}}"
+                IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
+                LargeChange="10"
+                Minimum="0"
+                SimpleNumberFormat="F"
+                PlaceholderText="1.00"
+                SmallChange="1"
+                SpinButtonPlacementMode="Inline"
+                Value="{Binding ProductPaid, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
+            <!--ToolTipService.ToolTip="{Binding Row.(productmodel:ProductModelWrapper.StateTooltip), Mode=OneWay}"-->
+        </DataTemplate>
 
         <DataTemplate x:Key="DetailsTemplate" x:DataType="financeDetailsViewModel:FinanceDetailsViewModel">
 
             <Grid
                 x:Name="detailsTemplateContentGrid"
                 HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                ColumnSpacing="10"
-                RowSpacing="10">
-
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="45" />
-                </Grid.ColumnDefinitions>
-
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
-
-                <!--<Border
-                    Grid.Row="0"
-                    Grid.Column="0"
-                    Padding="10,5,10,10"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9">
-                    <StackPanel>
-                        <TextBlock
-                            Margin="0,5,0,15"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
-                            Text="{local:Localize Key=RelatedEntities}"
-                            TextAlignment="Start" />
-
-                        <ComboBox
-                            x:Name="financeTypeBox"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            Background="{x:Bind EditableItem.Type, Mode=OneWay, Converter={StaticResource FinanceTypeToBrushConverter}}"
-                            DisplayMemberPath="Name"
-                            Header="{local:Localize Key=FinanceType}"
-                            ItemsSource="{tools:SmartEnum SmartEnumType=fintype:FinanceType}"
-                            PlaceholderText="{local:Localize Key=FinanceType}"
-                            SelectedItem="{x:Bind EditableItem.Type, Mode=TwoWay}" />
-
-                        <ComboBox
-                            x:Name="walletCombobox"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            DisplayMemberPath="Name"
-                            Header="{local:Localize Key=Wallet}"
-                            ItemsSource="{x:Bind SuggestedWallets, Mode=OneWay}"
-                            PlaceholderText="{local:Localize Key=Wallet}"
-                            SelectedValue="{x:Bind EditableItem.WalletId, Mode=TwoWay, Converter={StaticResource NullableToNonnullableReplaceConverter}}"
-                            SelectedValuePath="Id" />
-
-                        <TextBlock HorizontalAlignment="Center" Foreground="LightGreen">
-                            <Run Text="{local:Localize Key=WalletCredit}" />
-                            <Run Text=" : " />
-                            <Run Text="{x:Bind walletCombobox.SelectedItem.(walletModel:WalletModel.Credit), Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
-                        </TextBlock>
-
-                        <AutoSuggestBox
-                            x:Name="relatedEntityBox"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            Header="{local:Localize Key=RelatedEntity}"
-                            PlaceholderText="{local:Localize Key=RelatedEntity}"
-                            Text="{Binding EditableItem.Relatedentity, Mode=TwoWay}"
-                            Visibility="{x:Bind EditableItem.NotTransferOperation, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Relatedentity"
-                                    SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
-
-                        <ComboBox
-                            x:Name="transferWalletCombobox"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            DisplayMemberPath="Name"
-                            Header="{local:Localize Key=TransferWallet}"
-                            ItemsSource="{x:Bind SuggestedWallets, Mode=OneWay}"
-                            PlaceholderText="{local:Localize Key=TransferWallet}"
-                            SelectedValue="{x:Bind EditableItem.TransferWalletId, Mode=TwoWay}"
-                            SelectedValuePath="Id"
-                            Visibility="{x:Bind EditableItem.NotTransferOperation, Mode=OneWay, Converter={StaticResource NegativeBoolToVisibilityConverter}}" />
-
-                        <TextBlock
-                            x:Name="transferWalletCredit"
-                            HorizontalAlignment="Center"
-                            Foreground="LightGreen"
-                            Visibility="{x:Bind EditableItem.NotTransferOperation, Mode=OneWay, Converter={StaticResource NegativeBoolToVisibilityConverter}}">
-                            <Run Text="{local:Localize Key=WalletCredit}" />
-                            <Run Text=" : " />
-                            <Run Text="{x:Bind transferWalletCombobox.SelectedItem.(walletModel:WalletModel.Credit), Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
-                        </TextBlock>
-
-                    </StackPanel>
-                </Border>-->
+                VerticalAlignment="Stretch" ColumnDefinitions="*,10,*,10,45" RowDefinitions="Auto,10,*">
 
                 <Border
                     Grid.Row="0"
-                    Grid.RowSpan="2"
+                    Grid.RowSpan="3"
                     Grid.Column="0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                     Padding="10,7"
-                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
                     CornerRadius="9">
 
                     <!--<StackPanel HorizontalAlignment="Stretch" Spacing="8">-->
-                    <controls:DockPanel LastChildFill="True" VerticalSpacing="5">
+                    <DockPanel LastChildFill="True"
+                               HorizontalAlignment="Stretch"
+                               VerticalAlignment="Stretch">
                         <TextBlock
                             Margin="0,5,0,15"
-                            controls:DockPanel.Dock="Top"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
+                            DockPanel.Dock="Top"
+                            Theme="{StaticResource SubtitleTextBlockStyle}"
                             Text="{local:Localize Key=FinanceInformation}"
                             TextAlignment="Start" />
 
-                        <ComboBox
-                            x:Name="financeTypeBox"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            controls:DockPanel.Dock="Top"
-                            Background="{x:Bind EditableItem.Type, Mode=OneWay, Converter={StaticResource FinanceTypeToBrushConverter}}"
-                            DisplayMemberPath="Name"
-                            Header="{local:Localize Key=FinanceType}"
-                            ItemsSource="{tools:SmartEnum SmartEnumType=fintype:FinanceType}"
-                            PlaceholderText="{local:Localize Key=FinanceType}"
-                            SelectedItem="{x:Bind EditableItem.Type, Mode=TwoWay}" />
-
-                        <ComboBox
-                            x:Name="walletCombobox"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            controls:DockPanel.Dock="Top"
-                            DisplayMemberPath="Name"
-                            Header="{local:Localize Key=Wallet}"
-                            ItemsSource="{x:Bind SuggestedWallets, Mode=OneWay}"
-                            PlaceholderText="{local:Localize Key=Wallet}"
-                            SelectedValue="{x:Bind EditableItem.WalletId, Mode=TwoWay, Converter={StaticResource NullableToNonnullableReplaceConverter}}"
-                            SelectedValuePath="Id" />
+                        <HeaderedContentControl  DockPanel.Dock="Top" Header="{local:Localize Key=FinanceType}">
+                            <ComboBox
+                                x:Name="financeTypeBox"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Background="{Binding EditableItem.Type, Mode=OneWay, Converter={StaticResource FinanceTypeToBrushConverter}}"
+                                DisplayMemberBinding="{Binding Name}"
+                                ItemsSource="{x:Static fintype:FinanceType.List}"
+                                PlaceholderText="{local:Localize Key=FinanceType}"
+                                SelectedItem="{Binding EditableItem.Type, Mode=TwoWay}" />
+                        </HeaderedContentControl>
+                        
+                        <HeaderedContentControl DockPanel.Dock="Top"  Header="{local:Localize Key=Wallet}">
+                            <ComboBox
+                                x:Name="walletCombobox"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                DisplayMemberBinding="{Binding Name}"
+                                ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
+                                PlaceholderText="{local:Localize Key=Wallet}"
+                                SelectedValue="{Binding EditableItem.WalletId, Mode=TwoWay, Converter={StaticResource NullableToNonnullableReplaceConverter}}"
+                                SelectedValueBinding="{Binding Id}" />
+                        </HeaderedContentControl>
 
                         <TextBlock
                             HorizontalAlignment="Center"
-                            controls:DockPanel.Dock="Top"
+                            DockPanel.Dock="Top"
                             Foreground="LightGreen">
                             <Run Text="{local:Localize Key=WalletCredit}" />
                             <Run Text=" : " />
-                            <Run Text="{x:Bind walletCombobox.SelectedItem.(walletModel:WalletModel.Credit), Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
+                            <Run Text="{Binding #walletCombobox.((walletModel:WalletModel)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
                         </TextBlock>
 
-                        <AutoSuggestBox
-                            x:Name="relatedEntityBox"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            controls:DockPanel.Dock="Top"
-                            Header="{local:Localize Key=RelatedEntity}"
-                            PlaceholderText="{local:Localize Key=RelatedEntity}"
-                            Text="{Binding EditableItem.Relatedentity, Mode=TwoWay}"
-                            Visibility="{x:Bind EditableItem.NotTransferOperation, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Relatedentity"
-                                    SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
+                        <HeaderedContentControl  DockPanel.Dock="Top" Header="{local:Localize Key=RelatedEntity}">
+                            <AutoCompleteBox
+                                x:Name="relatedEntityBox"
+                                HorizontalAlignment="Stretch"
+                                Watermark="{local:Localize Key=RelatedEntity}"
+                                Text="{Binding EditableItem.Relatedentity, Mode=TwoWay}"
+                                IsVisible="{Binding EditableItem.NotTransferOperation, Mode=OneWay}">
+                                <Interaction.Behaviors>
+                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Relatedentity"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </AutoCompleteBox>
+                        </HeaderedContentControl>
 
-                        <ComboBox
-                            x:Name="transferWalletCombobox"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            controls:DockPanel.Dock="Top"
-                            DisplayMemberPath="Name"
-                            Header="{local:Localize Key=TransferWallet}"
-                            ItemsSource="{x:Bind SuggestedWallets, Mode=OneWay}"
-                            PlaceholderText="{local:Localize Key=TransferWallet}"
-                            SelectedValue="{x:Bind EditableItem.TransferWalletId, Mode=TwoWay}"
-                            SelectedValuePath="Id"
-                            Visibility="{x:Bind EditableItem.NotTransferOperation, Mode=OneWay, Converter={StaticResource NegativeBoolToVisibilityConverter}}" />
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=TransferWallet}">
+                            <ComboBox
+                                x:Name="transferWalletCombobox"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                DisplayMemberBinding="{Binding Name}"
+                                ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
+                                PlaceholderText="{local:Localize Key=TransferWallet}"
+                                SelectedValue="{Binding EditableItem.TransferWalletId, Mode=TwoWay}"
+                                SelectedValueBinding="{Binding Id}"
+                                IsVisible="{Binding EditableItem.NotTransferOperation, Mode=OneWay}" />
+                        </HeaderedContentControl>
 
                         <TextBlock
                             x:Name="transferWalletCredit"
                             HorizontalAlignment="Center"
-                            controls:DockPanel.Dock="Top"
+                            DockPanel.Dock="Top"
                             Foreground="LightGreen"
-                            Visibility="{x:Bind EditableItem.NotTransferOperation, Mode=OneWay, Converter={StaticResource NegativeBoolToVisibilityConverter}}">
+                            IsVisible="{Binding EditableItem.NotTransferOperation, Mode=OneWay}">
                             <Run Text="{local:Localize Key=WalletCredit}" />
                             <Run Text=" : " />
-                            <Run Text="{x:Bind transferWalletCombobox.SelectedItem.(walletModel:WalletModel.Credit), Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
+                            <Run Text="{Binding #transferWalletCombobox.((walletModel:WalletModel)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
                         </TextBlock>
 
-                        <AutoSuggestBox
-                            controls:DockPanel.Dock="Top"
-                            Header="{local:Localize Key=Category}"
-                            PlaceholderText="{local:Localize Key=Category}"
-                            Text="{x:Bind EditableItem.Category, Mode=TwoWay}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Category"
-                                    SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=Category}">
+                            <AutoCompleteBox
+                                Watermark="{local:Localize Key=Category}"
+                                Text="{Binding EditableItem.Category, Mode=TwoWay}">
+                                <Interaction.Behaviors>
+                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Category"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </AutoCompleteBox>
+                        </HeaderedContentControl>
 
-                        <AutoSuggestBox
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Stretch"
-                            VerticalContentAlignment="Stretch"
-                            controls:DockPanel.Dock="Top"
-                            Header="{local:Localize Key=Notes}"
-                            PlaceholderText="{local:Localize Key=Notes}"
-                            Style="{StaticResource WrappingAutoSuggestBoxStyle}"
-                            Text="{Binding EditableItem.Notes, Mode=TwoWay}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Notes"
-                                    SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
-                    </controls:DockPanel>
+                        <HeaderedContentControl Header="{local:Localize Key=Notes}"
+                                                VerticalContentAlignment="Stretch"
+                                                VerticalAlignment="Stretch"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Stretch">
+                            <AutoCompleteBox
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Watermark="{local:Localize Key=Notes}"
+                                Theme="{StaticResource WrappingAutoSuggestBoxStyle}"
+                                Text="{Binding EditableItem.Notes, Mode=TwoWay}">
+                                <Interaction.Behaviors>
+                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Notes"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </AutoCompleteBox>
+                        </HeaderedContentControl>
+
+                    </DockPanel>
                     <!--</StackPanel>-->
                 </Border>
 
-                <!--<Border
-                    Grid.Row="2"
-                    Grid.Column="0"
-                    Padding="10,7"
-                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9">
-                    <controls:DockPanel LastChildFill="True">
-
-                        <TextBlock
-                            Margin="0,5,0,15"
-                            controls:DockPanel.Dock="Top"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
-                            Text="{local:Localize Key=Notes}"
-                            TextAlignment="Start" />
-
-                        <AutoSuggestBox
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Stretch"
-                            VerticalContentAlignment="Stretch"
-                            controls:DockPanel.Dock="Top"
-                            Header="{local:Localize Key=Notes}"
-                            PlaceholderText="{local:Localize Key=Notes}"
-                            Style="{StaticResource WrappingAutoSuggestBoxStyle}"
-                            Text="{Binding EditableItem.Notes, Mode=TwoWay}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Notes"
-                                    SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
-
-                    </controls:DockPanel>
-                </Border>-->
-
                 <Border
                     Grid.Row="0"
-                    Grid.Column="1"
+                    Grid.Column="2"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                     Padding="10,7,10,10"
-                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
                     CornerRadius="9">
                     <StackPanel>
 
                         <TextBlock
                             Margin="0,5,0,15"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
+                            Theme="{StaticResource SubtitleTextBlockStyle}"
                             Text="{local:Localize Key=ScheduleAmounts}"
                             TextAlignment="Start" />
 
                         <myControls:CustomDateTimePicker
                             x:Name="duedateDateEdit"
-                            Grid.Row="5"
-                            Grid.Column="2"
                             Header="{local:Localize Key=Duedate}"
-                            SelectedValue="{x:Bind EditableItem.DueDate, Mode=TwoWay}" />
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            SelectedValue="{Binding EditableItem.DueDate, Mode=TwoWay}" />
 
                         <myControls:CustomDateTimePicker
                             x:Name="donedateDateEdit"
-                            Grid.Row="6"
-                            Grid.Column="2"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
                             AllowNullInput="True"
                             Header="{local:Localize Key=Donedate}"
-                            SelectedValue="{x:Bind EditableItem.DoneDate, Mode=TwoWay}" />
+                            SelectedValue="{Binding EditableItem.DoneDate, Mode=TwoWay}" />
 
-                        <NumberBox
-                            controls:DockPanel.Dock="Top"
+                        <controls:NumberBox
+                            DockPanel.Dock="Top"
                             Header="{local:Localize Key=Due}"
                             LargeChange="10"
                             Minimum="0"
-                            NumberFormatter="{StaticResource TwoDigitsFormatter}"
+                            HorizontalAlignment="Stretch"
+                            SimpleNumberFormat="F"
                             PlaceholderText="1.00"
                             SmallChange="1"
                             SpinButtonPlacementMode="Inline"
-                            Value="{x:Bind EditableItem.Due, Mode=TwoWay}" />
+                            Value="{Binding EditableItem.Due, Mode=TwoWay}" />
 
-                        <NumberBox
-                            controls:DockPanel.Dock="Top"
+                        <controls:NumberBox
+                            DockPanel.Dock="Top"
                             Header="{local:Localize Key=Paid}"
                             LargeChange="10"
                             Minimum="0"
-                            NumberFormatter="{StaticResource TwoDigitsFormatter}"
+                            HorizontalAlignment="Stretch"
+                            SimpleNumberFormat="F"
                             PlaceholderText="1.00"
                             SmallChange="1"
                             SpinButtonPlacementMode="Inline"
-                            Value="{x:Bind EditableItem.Paid, Mode=TwoWay}" />
+                            Value="{Binding EditableItem.Paid, Mode=TwoWay}" />
                     </StackPanel>
                 </Border>
 
                 <Border
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    MinHeight="75"
-                    Padding="10,7,10,2"
+                    Grid.Row="2"
+                    Grid.Column="2"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
-                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    MinHeight="75"
+                    Padding="10,7,10,2"
                     CornerRadius="9">
                     <StackPanel>
 
                         <TextBlock
                             Margin="0,5,0,15"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
+                            Theme="{StaticResource SubtitleTextBlockStyle}"
                             TextAlignment="Start">
                             <!--  FontFamily="El Messiri"  -->
                             <Run Text="{local:Localize Key=Products}" />
                             <Run Text=" : " />
-                            <Run Text="{x:Bind EditableItem.Products.Count, Mode=OneWay}" />
+                            <Run Text="{Binding EditableItem.Products.Count, Mode=OneWay}" />
                             <Run />
                         </TextBlock>
 
-                        <Grid
-                            Height="40"
-                            Padding="5"
-                            ColumnSpacing="3">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="40" />
-                                <ColumnDefinition Width="40" />
-                                <ColumnDefinition Width="40" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="40" />
-                            </Grid.ColumnDefinitions>
+                        <Border Padding="5">
+                            <Grid Height="40" ColumnDefinitions="40,3,40,3,40,3,*,3,40">
 
-                            <Button
-                                Padding="2"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
-                                Command="{x:Bind AddProductCommand}">
-                                <FontIcon
-                                    HorizontalAlignment="Center"
-                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                    Foreground="Green"
-                                    Glyph="&#xECC8;" />
-                            </Button>
+                                <Button
+                                    Padding="2"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Command="{Binding AddProductCommand}">
+                                    <controls:FontIcon
+                                        HorizontalAlignment="Center"
+                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                        Foreground="Green"
+                                        Glyph="&#xECC8;" />
+                                </Button>
 
-                            <ToggleButton
-                                x:Name="toggleEdit"
-                                Grid.Column="1"
-                                Padding="2"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch">
-                                <FontIcon
-                                    HorizontalAlignment="Center"
-                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                    Foreground="Red"
-                                    Glyph="&#xEB7E;" />
-                            </ToggleButton>
+                                <ToggleButton
+                                    x:Name="toggleEdit"
+                                    Grid.Column="2"
+                                    Padding="2"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch">
+                                    <controls:FontIcon
+                                        HorizontalAlignment="Center"
+                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                        Foreground="Red"
+                                        Glyph="&#xEB7E;" />
+                                </ToggleButton>
 
-                            <Button
-                                x:Name="deleteButton"
-                                Grid.Column="2"
-                                Padding="2"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
-                                Command="{x:Bind DeleteProductCommand}"
-                                CommandParameter="{x:Bind detailsGrid.SelectedItems, Mode=OneWay}">
-                                <FontIcon
-                                    HorizontalAlignment="Center"
-                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                    Foreground="Red"
-                                    Glyph="&#xE74D;" />
-                                <interactivity:Interaction.Behaviors>
-                                    <behaviours:ControlIsEnabledChangedBehaviours />
-                                </interactivity:Interaction.Behaviors>
-                            </Button>
+                                <Button
+                                    x:Name="deleteButton"
+                                    Grid.Column="4"
+                                    Padding="2"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Command="{Binding DeleteProductCommand}"
+                                    CommandParameter="{Binding #detailsGrid.RowSelection.SelectedItems, Mode=OneWay}">
+                                    <controls:FontIcon
+                                        HorizontalAlignment="Center"
+                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                        Foreground="Red"
+                                        Glyph="&#xE74D;" />
+                                    <Interaction.Behaviors>
+                                        <behaviours:ControlIsEnabledChangedBehaviours />
+                                    </Interaction.Behaviors>
+                                </Button>
 
-                            <editors:TextEdit
-                                x:Name="productGridSearch"
-                                Grid.Column="3"
-                                HorizontalAlignment="Stretch"
-                                HeaderTemplate="{x:Null}"
-                                NullText="{local:Localize Key=Search}" />
+                                <TextBox
+                                    x:Name="productGridSearch"
+                                    Grid.Column="6"
+                                    HorizontalAlignment="Stretch"
+                                    Watermark="{local:Localize Key=Search}" />
 
-                            <Button
-                                x:Name="clearButton"
-                                Grid.Column="4"
-                                Padding="2"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
-                                Command="{x:Bind ClearProductsCommand}">
-                                <FontIcon
-                                    HorizontalAlignment="Center"
-                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                    Glyph="&#xE894;" />
-                                <interactivity:Interaction.Behaviors>
-                                    <behaviours:ControlIsEnabledChangedBehaviours />
-                                </interactivity:Interaction.Behaviors>
-                            </Button>
-                        </Grid>
-
-                        <grid:GridControl
+                                <Button
+                                    x:Name="clearButton"
+                                    Grid.Column="8"
+                                    Padding="2"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Command="{Binding ClearProductsCommand}">
+                                    <controls:FontIcon
+                                        HorizontalAlignment="Center"
+                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                        Glyph="&#xE894;" />
+                                    <Interaction.Behaviors>
+                                        <behaviours:ControlIsEnabledChangedBehaviours />
+                                    </Interaction.Behaviors>
+                                </Button>
+                            </Grid>
+                        </Border>
+                        
+                        <TreeDataGrid
                             x:Name="detailsGrid"
-                            Grid.Row="8"
-                            Grid.Column="2"
                             MinHeight="170"
                             MaxHeight="170"
                             VerticalAlignment="Top"
-                            CustomCellAppearance="OnCustomCellAppearance"
-                            ItemsSource="{x:Bind EditableItemProducts, Mode=TwoWay}"
-                            SearchString="{x:Bind productGridSearch.Text, Mode=OneWay}"
-                            ShowFixedTotalSummary="True"
-                            ShowRowIndicator="True"
-                            TopRowIndex="1">
+                            Margin="3,0,3,0"
+                            CanUserSortColumns="true"
+                            Source="{Binding EditableItemProducts, Mode=TwoWay}">
 
-                            <grid:GridControl.RowIndicatorTemplate>
-                                <DataTemplate x:DataType="grid:RowDataBase">
-                                    <TextBlock
-                                        VerticalAlignment="Center"
-                                        FontFamily="El Messiri"
-                                        HorizontalTextAlignment="Center"
-                                        Text="{x:Bind RowHandle, Converter={StaticResource AddConverter}, ConverterParameter=1, Mode=OneWay}" />
-                                </DataTemplate>
-                            </grid:GridControl.RowIndicatorTemplate>
+                            <!--
+                            <Interaction.Behaviors>
+                                <EventTriggerBehavior SourceObject="detailsGrid" EventName="SelectionChanging">
+                                    <InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding #detailsGrid.RowSelection.SelectedItems, Mode=OneWay}" />
+                                </EventTriggerBehavior>
+                            </Interaction.Behaviors>
+                            -->
 
-                            <interactivity:Interaction.Behaviors>
-                                <core:EventTriggerBehavior EventName="SelectionChanged">
-                                    <core:InvokeCommandAction Command="{x:Bind SelectionChangedCommand}" CommandParameter="{x:Bind detailsGrid.SelectedItems, Mode=OneWay}" />
-                                </core:EventTriggerBehavior>
-                            </interactivity:Interaction.Behaviors>
+                        </TreeDataGrid>
 
-                            <grid:GridControl.Columns>
-
-                                <grid:GridTemplateColumn
-                                    AllowEditing="{x:Bind toggleEdit.IsChecked, Mode=OneWay, Converter={StaticResource NullReplaceConverter}, ConverterParameter='false'}"
-                                    AllowResizing="False"
-                                    FieldName="Name"
-                                    Header="{local:Localize Key=Product}">
-                                    <grid:GridTemplateColumn.CellTemplate>
-                                        <DataTemplate x:DataType="grid:CellData">
-                                            <AutoSuggestBox
-                                                HorizontalAlignment="Stretch"
-                                                HorizontalContentAlignment="Center"
-                                                IsEnabled="{x:Bind Column.AllowEditing, Mode=OneWay}"
-                                                ItemsSource="{x:Bind Path=Column.Tag, Mode=OneWay}"
-                                                Style="{StaticResource DefaultAutoSuggestBoxStyle}"
-                                                Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                TextChanged="OnProductNameChanged"
-                                                ToolTipService.ToolTip="{x:Bind Row.(productmodel:ProductModelWrapper.StateTooltip), Mode=OneWay}">
-                                                <interactivity:Interaction.Behaviors>
-                                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource BoundPropertyName="Name" SuggestionSource="{x:Bind Column.DataContext.(financeDetailsViewModel:FinanceDetailsViewModel.SuggestionSource), Mode=OneWay}" />
-                                                    <styles:AutoSuggestBoxIsTextFromSuggestionsBehavior SetIsTextFromSuggestionCommand="{x:Bind Row.(productmodel:ProductModelWrapper.SetNameHasHistoryCommand), Mode=OneWay}" />
-                                                    <!--<core:EventTriggerBehavior EventName="SuggestionChosen">
-                                                        <core:InvokeCommandAction Command="{x:Bind Row.(productmodel:ProductModelWrapper.SetNameHasHistoryCommand), Mode=OneWay}" />
-                                                    </core:EventTriggerBehavior>
-                                                    <core:EventTriggerBehavior EventName="TextChanged">
-                                                        <core:InvokeCommandAction Command="{x:Bind Row.(productmodel:ProductModelWrapper.SetNameHasHistoryCommand), Mode=OneWay}" InputConverter="{StaticResource AutoSuggestBoxIsTextFromSuggestionsConverter}" />
-                                                    </core:EventTriggerBehavior>-->
-                                                </interactivity:Interaction.Behaviors>
-                                            </AutoSuggestBox>
-                                        </DataTemplate>
-                                    </grid:GridTemplateColumn.CellTemplate>
-                                </grid:GridTemplateColumn>
-
-                                <grid:GridTemplateColumn
-                                    AllowEditing="{x:Bind toggleEdit.IsChecked, Mode=OneWay, Converter={StaticResource NullReplaceConverter}, ConverterParameter='false'}"
-                                    AllowResizing="False"
-                                    AllowSorting="True"
-                                    CellHorizontalContentAlignment="Stretch"
-                                    FieldName="ProductDue"
-                                    Header="{local:Localize Key=ProductsDue}"
-                                    SortMode="Value"
-                                    SortOrder="Descending">
-
-                                    <grid:GridTemplateColumn.CellTemplate>
-                                        <DataTemplate x:DataType="grid:CellData">
-                                            <NumberBox
-                                                IsEnabled="{x:Bind Column.AllowEditing, Mode=OneWay}"
-                                                LargeChange="10"
-                                                Minimum="0"
-                                                NumberFormatter="{StaticResource TwoDigitsFormatter}"
-                                                PlaceholderText="1.00"
-                                                SmallChange="1"
-                                                SpinButtonPlacementMode="Inline"
-                                                ToolTipService.ToolTip="{x:Bind Row.(productmodel:ProductModelWrapper.StateTooltip), Mode=OneWay}"
-                                                Value="{x:Bind Value, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
-                                        </DataTemplate>
-                                    </grid:GridTemplateColumn.CellTemplate>
-                                </grid:GridTemplateColumn>
-
-                                <grid:GridTemplateColumn
-                                    AllowEditing="{x:Bind toggleEdit.IsChecked, Mode=OneWay, Converter={StaticResource NullReplaceConverter}, ConverterParameter='false'}"
-                                    AllowResizing="False"
-                                    AllowSorting="True"
-                                    FieldName="ProductPaid"
-                                    Header="{local:Localize Key=ProductPaid}">
-                                    <grid:GridTemplateColumn.CellTemplate>
-                                        <DataTemplate x:DataType="grid:CellData">
-                                            <NumberBox
-                                                Background="{x:Bind Row.(productmodel:ProductModelWrapper.ProductState), Mode=OneWay, Converter={StaticResource ProductStateTaskToBrushConverter}}"
-                                                IsEnabled="{x:Bind Column.AllowEditing, Mode=OneWay}"
-                                                LargeChange="10"
-                                                Minimum="0"
-                                                NumberFormatter="{StaticResource TwoDigitsFormatter}"
-                                                PlaceholderText="1.00"
-                                                SmallChange="1"
-                                                SpinButtonPlacementMode="Inline"
-                                                ToolTipService.ToolTip="{x:Bind Row.(productmodel:ProductModelWrapper.StateTooltip), Mode=OneWay}"
-                                                Value="{x:Bind Value, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
-                                        </DataTemplate>
-                                    </grid:GridTemplateColumn.CellTemplate>
-                                </grid:GridTemplateColumn>
-
-                            </grid:GridControl.Columns>
-
-                            <grid:GridControl.TotalSummary>
-
-                                <grid:GridTotalSummaryItem
-                                    Alignment="Left"
-                                    Caption="{local:Localize Key=TotalDue}"
-                                    FieldName="ProductDue"
-                                    FixedTotalSummaryItemTemplate="{StaticResource TotalSummaryTemplate}"
-                                    SummaryType="Sum" />
-
-                                <grid:GridTotalSummaryItem
-                                    Alignment="Right"
-                                    Caption="{local:Localize Key=TotalPaid}"
-                                    FieldName="ProductPaid"
-                                    FixedTotalSummaryItemTemplate="{StaticResource TotalSummaryTemplate}"
-                                    SummaryType="Sum" />
-
-                            </grid:GridControl.TotalSummary>
-
-                        </grid:GridControl>
                     </StackPanel>
                 </Border>
 
-                <!--<ProgressBar
-                    Grid.Row="1"
-                    Grid.RowSpan="2"
-                    Grid.Column="2"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    VerticalContentAlignment="Stretch"
-                    styles:ProgressBarExtensions.ChangeFromMaximum="{x:Bind EditableItem.AdjustedPaid, Mode=OneWay}"
-                    Foreground="{x:Bind EditableItem.Type, Mode=OneWay, Converter={StaticResource FinanceTypeToBrushConverter}}"
-                    Maximum="{x:Bind walletCombobox.SelectedItem.(models:WalletModel.Credit), Mode=OneWay, FallbackValue='0'}">
-                    <ProgressBar.RenderTransform>
-                        <RotateTransform Angle="-90" />
-                    </ProgressBar.RenderTransform>
-                </ProgressBar>-->
-
                 <Button
                     Grid.Row="0"
-                    Grid.Column="2"
+                    Grid.Column="4"
                     Width="47"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
                     HorizontalContentAlignment="Center"
                     Click="OnShowAuxillary"
-                    Content="{ui:SymbolIcon Symbol=More}"
-                    ToolTipService.ToolTip="{local:Localize Key=EditItem}" />
-
+                    Content="{local:SymbolIcon More}"/>
+                <!--ToolTipService.ToolTip="{local:Localize Key=EditItem}"-->
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
 
     <myControls:Details
         x:Name="details"
-        Grid.Column="1"
         Margin="6,0,0,0"
         DetailsTemplate="{StaticResource DetailsTemplate}"
-        DetailsViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+        DetailsViewModel="{Binding ., Mode=OneWay}" />
 
 </UserControl>

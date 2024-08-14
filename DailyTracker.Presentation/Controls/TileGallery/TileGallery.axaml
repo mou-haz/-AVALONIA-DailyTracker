@@ -1,3 +1,4 @@
+<!--
 <UserControl
     x:Class="DailyTracker.Controls.TileGallery"
     xmlns="https://github.com/avaloniaui"
@@ -24,35 +25,37 @@
         </DataTemplate>
         
     </UserControl.Resources>
-    <Grid>
-        <ScrollViewer x:Name="scroller">
-            <Grid x:Name="ContentGrid" Margin="8,0">
 
-                <ItemsRepeater
-                    x:Name="itemsView"
-                    ItemsSource="{Binding #RootControl.ItemsSource, Mode=OneWay}">
+    <ScrollViewer x:Name="scroller">
+        <Grid x:Name="ContentGrid" Margin="8,0">
 
-                    <ItemsRepeater.ItemTemplate>
-                        <DataTemplate DataType="navigation:NavigationItem">
-                            <Button Command="{Binding #RootControl.ItemClickCommand,Mode=OneWay}"
-                                    CommandParameter="{Binding}">
-                                <ContentControl Content="{Binding }" 
-                                                ContentTemplate="{StaticResource NavigationItemTileTemplate}" />
-                            </Button>
-                        </DataTemplate>
-                    </ItemsRepeater.ItemTemplate>
-                    
-                    <ItemsRepeater.Layout>
-                        <UniformGridLayout
-                            ItemsJustification="SpaceEvenly"
-                            ItemsStretch="Fill"
-                            MaximumRowsOrColumns="1"
-                            MinColumnSpacing="5"
-                            MinRowSpacing="8"
-                            Orientation="{Binding #RootControl.Orientation, Mode=OneWay}" />
-                    </ItemsRepeater.Layout>
-                </ItemsRepeater>
-            </Grid>
-        </ScrollViewer>
-    </Grid>
+            <ItemsRepeater
+                x:Name="itemsView"
+                ItemsSource="{Binding #RootControl.ItemsSource, Mode=OneWay}">
+
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate DataType="navigation:NavigationItem">
+                        <Button Command="{Binding #RootControl.ItemClickCommand,Mode=OneWay}"
+                                CommandParameter="{Binding}">
+                            <ContentControl Content="{Binding }" 
+                                            ContentTemplate="{StaticResource NavigationItemTileTemplate}" />
+                        </Button>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+                
+                <ItemsRepeater.Layout>
+                    <UniformGridLayout
+                        ItemsJustification="SpaceEvenly"
+                        ItemsStretch="Fill"
+                        MaximumRowsOrColumns="1"
+                        MinColumnSpacing="5"
+                        MinRowSpacing="8"
+                        Orientation="{Binding #RootControl.Orientation, Mode=OneWay}" />
+                </ItemsRepeater.Layout>
+            </ItemsRepeater>
+        </Grid>
+    </ScrollViewer>
+    
 </UserControl>
+-->
+<UserControl xmlns="https://github.com/avaloniaui"/>

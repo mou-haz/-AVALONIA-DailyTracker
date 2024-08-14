@@ -1,4 +1,6 @@
-﻿namespace DailyTracker;
+﻿using DailyTracker.Base.Domain.Common.Extensions;
+
+namespace DailyTracker;
 
 public sealed class FinanceTypeConverter : IValueConverter
 {

@@ -1,43 +1,155 @@
-﻿<ResourceDictionary
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:myControls="using:DailyTracker.Controls"
-    mc:Ignorable="d">
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:DailyTracker.Controls"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+                    xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
+                    xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia">
+    
+    <DataTemplate x:Key="DefaultHeaderTemplate" x:DataType="system:Object">
+        <ContentControl
+            Margin="0,0,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Content="{Binding}"
+            Foreground="{DynamicResource TextControlHeaderForeground}"/>
+    </DataTemplate>
 
-    <Design.PreviewWith>
-        <myControls:DateTimePicker />
-    </Design.PreviewWith>
-
-    <ControlTheme
-        x:Key="{x:Type myControls:DateTimePicker}"
-        BasedOn="{StaticResource {x:Type Button}}"
-        TargetType="myControls:DateTimePicker">
-
+    <ControlTheme x:Key="{x:Type controls:CustomDateTimePicker}"
+                  TargetType="controls:CustomDateTimePicker">
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="myControls:DateTimePicker">
-                    <StackPanel Orientation="Vertical">
-                        <TextBlock
-                            Margin="5,2.5"
-                            Text="{TemplateBinding Title}"
-                            TextAlignment="Start" />
-
-                        <StackPanel x:DataType="myControls:DateTimePicker" Orientation="Horizontal">
-                            <DatePicker SelectedDate="{Binding RelativeSource=TemplatedParent, Path=Date, Mode=TwoWay}" />
-                            <TimePicker SelectedTime="{Binding RelativeSource=TemplatedParent, Path=Time, Mode=TwoWay}" />
-                            <myControls:SymbolButton
-                                Width="45"
-                                Height="30"
-                                Foreground="Red"
-                                IsVisible="{TemplateBinding MinimumValue,
-                                                            Converter={x:Static ObjectConverters.IsNotNull}}"
-                                Symbol="Clear" />
-                        </StackPanel>
-                    </StackPanel>
+                <ControlTemplate TargetType="controls:CustomDateTimePicker">
+                    <HeaderedContentControl Header="{Binding RelativeSource={RelativeSource TemplatedParent},Path=Header}"
+                                            HeaderTemplate="{Binding RelativeSource={RelativeSource TemplatedParent},Path=HeaderTemplate}">
+                        <Border Padding="5">
+                            
+                            <StackPanel HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Top"
+                                        Orientation="Horizontal">
+                                
+                                <StackPanel HorizontalAlignment="Stretch"
+                                            Orientation="{Binding RelativeSource={RelativeSource TemplatedParent},Path=ContentOrientation}">
+                                    
+                                    <DatePicker
+                                        Margin="3,0"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedDate="{Binding RelativeSource={RelativeSource TemplatedParent},Path=SelectedDate}">
+                                        <Interaction.Behaviors>
+                                            <behaviours:DatePickerKeyboardInputBehavior/>
+                                        </Interaction.Behaviors>
+                                    </DatePicker>
+                                    
+                                    <TimePicker
+                                        Margin="3,0"
+                                        HorizontalAlignment="Stretch"
+                                        MinuteIncrement="1"
+                                        SelectedTime="{Binding RelativeSource={RelativeSource TemplatedParent},Path=SelectedTime}">
+                                        <Interaction.Behaviors>
+                                            <behaviours:TimePickerKeyboardInputBehavior/>
+                                        </Interaction.Behaviors>
+                                    </TimePicker>
+                                </StackPanel>
+                                
+                                <StackPanel HorizontalAlignment="Right"
+                                            Orientation="{Binding RelativeSource={RelativeSource TemplatedParent},Path=ContentOrientation}">
+                                    <Button
+                                        Theme="{StaticResource TransparentButton}"
+                                        IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent},Path=AllowNullInput}"
+                                        Command="{Binding RelativeSource={RelativeSource TemplatedParent},Path=NullifyDatetimeCommand}">
+                                        <controls1:SymbolIcon Symbol="Clear" Foreground="Red"/>
+                                    </Button>
+                                    
+                                    <Button
+                                        Theme="{StaticResource TransparentButton}"
+                                        Command="{Binding RelativeSource={RelativeSource TemplatedParent},Path=SelectNowCommand}">
+                                        <PathIcon Data="M15.25 13.5h-4a.75.75 0 0 1-.75-.75v-6a.75.75 0 0 1 1.5 0V12h3.25a.75.75 0 0 1 0 1.5ZM12 2C6.478 2 2 6.478 2 12s4.478 10 10 10 10-4.478 10-10S17.522 2 12 2Z" Foreground="Green"/>
+                                    </Button>
+                                    
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </HeaderedContentControl>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </ControlTheme>
 </ResourceDictionary>
+
+
+    <!--
+    <DataTemplate x:Key="DefaultHeaderTemplate" x:DataType="system:Object">
+        <ContentControl
+            Margin="0,0,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Content="{Binding}"
+            Foreground="{DynamicResource TextControlHeaderForeground}" />
+    </DataTemplate>
+    
+    <Design.PreviewWith>
+        <controls:CustomDateTimePicker />
+    </Design.PreviewWith>
+
+    <ControlTheme
+        x:Key="{x:Type controls:CustomDateTimePicker}"
+        TargetType="controls:CustomDateTimePicker">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:CustomDateTimePicker">
+                    
+                    <HeaderedContentControl Header="{Binding  RelativeSource={RelativeSource Mode=TemplatedParent},Path=Header}"
+                                            HeaderTemplate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent},Path= HeaderTemplate,TargetNullValue={StaticResource DefaultHeaderTemplate}}">
+                        <Border Padding="5">
+                            <StackPanel
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Top"
+                                Orientation="Horizontal">
+
+                                <StackPanel HorizontalAlignment="Stretch" 
+                                            Orientation="{Binding  RelativeSource={RelativeSource Mode=TemplatedParent},Path=ContentOrientation=, Mode=OneWay}">
+                                    
+                                    <DatePicker
+                                        Margin="3,0"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedDate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent},Path= SelectedDate, Mode=TwoWay}">
+                                        <Interaction.Behaviors>
+                                           <behaviours:DatePickerKeyboardInputBehavior />
+                                        </Interaction.Behaviors>
+                                    </DatePicker>
+                                    
+                                    <TimePicker
+                                        x:Name="PART_timePicker"
+                                        Margin="3,0"
+                                        HorizontalAlignment="Stretch"
+                                        MinuteIncrement="1"
+                                        SelectedTime="{Binding   RelativeSource={RelativeSource Mode=TemplatedParent},Path= SelectedTime, Mode=TwoWay}">
+                                        <Interaction.Behaviors>
+                                            <behaviours:TimePickerKeyboardInputBehavior />
+                                        </Interaction.Behaviors>
+                                    </TimePicker>
+                                </StackPanel>
+
+                                <StackPanel HorizontalAlignment="Right" Orientation="{Binding   RelativeSource={RelativeSource Mode=TemplatedParent},Path= ContentOrientation, Mode=OneWay}">
+                                    <Button
+                                        IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent},Path= AllowNullInput, Mode=OneWay}"
+                                        Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent},Path= NullifyDatetimeCommand}"
+                                        Theme="{StaticResource TransparentButton}">                
+                                        <controls1:SymbolIcon Foreground="Red" Symbol="Clear" />
+                                    </Button>
+
+                                    <Button
+                                        Command="{Binding   RelativeSource={RelativeSource Mode=TemplatedParent},Path= SelectNowCommand}"
+                                        Theme="{StaticResource TransparentButton}">
+                                        <PathIcon Data="M15.25 13.5h-4a.75.75 0 0 1-.75-.75v-6a.75.75 0 0 1 1.5 0V12h3.25a.75.75 0 0 1 0 1.5ZM12 2C6.478 2 2 6.478 2 12s4.478 10 10 10 10-4.478 10-10S17.522 2 12 2Z" Foreground="Green" />
+                                    </Button>
+                                </StackPanel>
+
+                            </StackPanel>
+                        </Border>
+                    </HeaderedContentControl>                                            
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>-->

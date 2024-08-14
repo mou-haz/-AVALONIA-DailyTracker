@@ -85,12 +85,7 @@
                                 IsHitTestVisible="False" />
                         </Expander.Header>
                         <Expander.Content>
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="*" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
+                            <Grid RowDefinitions="Auto,*,Auto">
                                 <ContentPresenter Content="{TemplateBinding ItemsHeader}" />
                                 <ItemsRepeater
                                     x:Name="PART_ItemsRepeater"
@@ -135,11 +130,7 @@
                     <Grid
                         Name="RootGrid"
                         MinWidth="{TemplateBinding MinWidth}"
-                        MaxWidth="{TemplateBinding MaxWidth}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
+                        MaxWidth="{TemplateBinding MaxWidth}" RowDefinitions="Auto,*">
                         <ToggleButton
                             x:Name="ExpanderHeader"
                             MinHeight="{TemplateBinding MinHeight}"

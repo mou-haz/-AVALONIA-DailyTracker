@@ -1,9 +1,15 @@
-﻿using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
+﻿using Avalonia.Controls.Models.TreeDataGrid;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
+using Avalonia.Interactivity;
+using Avalonia.Markup.Xaml.MarkupExtensions;
+using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
 using DailyTracker.Application.Finances.FinanceModel;
 using DailyTracker.Application.Finances.Models.ProductModel;
 using DailyTracker.Application.Finances.ViewModels.FinanceDetailsViewModel;
+using DailyTracker.Base.Application.Extensions;
+using DailyTracker.Base.Application.UtilityRecords;
 using DailyTracker.Domain;
-using DevExpress.WinUI.Grid;
 
 namespace DailyTracker.Views;
 
@@ -14,36 +20,93 @@ public sealed partial class FinanceDetails : UserControl
         InitializeComponent();
     }
 
-    #region ViewModel
-    public FinanceDetailsViewModel ViewModel
-    {
-        get => (FinanceDetailsViewModel)GetValue(ViewModelProperty);
-        set => SetValue(ViewModelProperty, value);
-    }
+    #region CanEdit
+    public static readonly StyledProperty<bool> CanEditProducts =
+        AvaloniaProperty.Register<FinanceDetails, bool>(nameof(CanEdit));
 
-    public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(nameof(ViewModel), typeof(FinanceDetailsViewModel), typeof(FinanceDetails), new PropertyMetadata(null));
+    public bool CanEdit
+    {
+        get => GetValue(CanEditProducts);
+        set => SetValue(CanEditProducts, value);
+    }
+    #endregion
+    
+    #region EditableItemProducts
+    public static readonly StyledProperty<FlatTreeDataGridSource<ProductModelWrapper>> EditableItemProductsProperty =
+        AvaloniaProperty.Register<FinanceDetails, FlatTreeDataGridSource<ProductModelWrapper>>(nameof(EditableItemProducts));
+
+    public FlatTreeDataGridSource<ProductModelWrapper> EditableItemProducts
+    {
+        get => GetValue(EditableItemProductsProperty);
+        set => SetValue(EditableItemProductsProperty, value);
+    }
     #endregion
 
-    public async void OnShowAuxillary(object sender, RoutedEventArgs e)
+    protected override void OnDataContextChanged(EventArgs e)
     {
-        if (sender is FrameworkElement button)
+        base.OnDataContextChanged(e);
+        
+        var weakLoadedListener = new WeakEventListener<FinanceDetails, object, PropertyChangedEventArgs>(this)
         {
-            auxillaryFlyout ??= new Flyout()
+            OnEventAction = (instance, sender, args) =>
             {
-                Content = new AuxillayPanel()
+                if (args.PropertyName != nameof(FinanceDetailsViewModel.EditableItemProducts))
                 {
-                    ViewModel = await GetViewModelAsync()
+                    return;
                 }
-            };
 
-            auxillaryFlyout.ShowAt(button, new FlyoutShowOptions()
-            {
-                Placement = FlyoutPlacementMode.LeftEdgeAlignedTop,
-            });
+                EditableItemProducts =
+                    new FlatTreeDataGridSource<ProductModelWrapper>(((FinanceDetailsViewModel)DataContext)
+                        .EditableItemProducts);
+
+                EditableItemProducts.Columns.AddRange(
+                [
+                    new TemplateColumn<ProductModelWrapper>(
+                        LocalizationManager.Instance["Product"],
+                        "NameColumn"),
+
+                    new TemplateColumn<ProductModelWrapper>(
+                        LocalizationManager.Instance["ProductsDue"],
+                        "ProductDueColumn"),
+
+                    new TemplateColumn<ProductModelWrapper>(
+                        LocalizationManager.Instance["ProductPaid"],
+                        "ProductPaidColumn"),
+                ]);
+                
+            },
+
+            OnDetachAction = (listener) => ((FinanceDetailsViewModel)DataContext).PropertyChanged -= listener.OnEvent
+        };
+
+        if (DataContext is FinanceDetailsViewModel viewModel)
+        {
+            viewModel.PropertyChanged += weakLoadedListener.OnEvent;
         }
     }
 
-    private Flyout auxillaryFlyout = null;
+    public async void OnShowAuxillary(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Control button)
+        {
+            return;
+        }
+
+        _auxillaryFlyout ??= new Flyout()
+        {
+            Content = new AuxillaryPanel()
+            {
+                ViewModel = await GetViewModelAsync()
+            }
+        };
+
+        _auxillaryFlyout.ShowAt(button, true /*new FlyoutShowOptions()
+            {
+                Placement = FlyoutPlacementMode.LeftEdgeAlignedTop,
+            }*/);
+    }
+
+    private Flyout? _auxillaryFlyout = null;
 
     private static GenericAuxillaryViewModel<FinanceModel, FinanceEntity> auxillaryViewModel;
 
@@ -55,14 +118,14 @@ public sealed partial class FinanceDetails : UserControl
         }
 
         auxillaryViewModel = Ioc.Default.GetService<GenericAuxillaryViewModel<FinanceModel, FinanceEntity>>();
-        auxillaryViewModel.UpdateUnitChannelId(ViewModel.GetCommonMessageChannelId);
+        auxillaryViewModel.UpdateUnitChannelId(((FinanceDetailsViewModel)DataContext).GetCommonMessageChannelId);
 
         await auxillaryViewModel.LoadAsync();
 
         return auxillaryViewModel;
     }
 
-    private void OnCustomCellAppearance(object sender, CustomCellAppearanceEventArgs e)
+    /*private void OnCustomCellAppearance(object sender, CustomCellAppearanceEventArgs e)
     {
         if (sender is not GridControl gridControl || gridControl.GetRow(e.RowHandle) is not ProductModelWrapper product)
         {
@@ -88,13 +151,18 @@ public sealed partial class FinanceDetails : UserControl
         {
             e.RowConditionalFormat.Background = newRowBackground;
         }
+    }*/
+}
+
+public sealed class ProductModelColumn : TemplateColumn<ProductModelWrapper>
+{
+    public ProductModelColumn(object? header, IDataTemplate cellTemplate, IDataTemplate? cellEditingTemplate = null, GridLength? width = null, TemplateColumnOptions<ProductModelWrapper>? options = null) 
+        : base(header, cellTemplate, cellEditingTemplate, width, options)
+    {
     }
 
-    private void OnProductNameChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
+    public ProductModelColumn(object? header, object cellTemplateResourceKey, object? cellEditingTemplateResourceKey = null, GridLength? width = null, TemplateColumnOptions<ProductModelWrapper>? options = null)
+        : base(header, cellTemplateResourceKey, cellEditingTemplateResourceKey, width, options)
     {
-        if (sender.ItemsSource is IList<string> source && source.Contains(sender.Text))
-        {
-
-        }
     }
 }

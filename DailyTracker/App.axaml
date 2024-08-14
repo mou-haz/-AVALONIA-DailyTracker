@@ -11,10 +11,12 @@
     <!--  "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options.  -->
 
     <Application.Resources>
+        
         <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
+            <FontFamily x:Key="Segoe MDL2 Custom Assets">avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons</FontFamily>
+            <!--<ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="avares://DailyTracker.Presentation/Styles/ConvertersRegistration.axaml" />
-            </ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary.MergedDictionaries>-->
             <SolidColorBrush x:Key="Warning">Yellow</SolidColorBrush>
         </ResourceDictionary>
     </Application.Resources>
@@ -26,6 +28,7 @@
     <!--<StyleInclude Source="avares://OxyPlot.Avalonia/Themes/Default.axaml" />-->
     <Application.Styles>
         <StyleInclude Source="avares://OxyPlot.Avalonia/Themes/Default.axaml" />
+        <localStyles:ConvertersRegistration/>
         <localStyles:StylesRegistration />
         <localStyles:TemplatesRegistration />
         <FluentTheme />

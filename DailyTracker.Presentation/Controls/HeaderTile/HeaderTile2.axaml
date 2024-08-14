@@ -1,5 +1,5 @@
 <UserControl
-    x:Class="DailyTracker.Controls.HeaderTile"
+    x:Class="DailyTracker.Controls.HeaderTile2"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -45,7 +45,7 @@
         </Grid.Resources>
         -->
         
-        <controls:HyperlinkButton
+        <HyperlinkButton
             x:DataType="system:Object"
             Padding="-1"
             HorizontalAlignment="Stretch"
@@ -67,11 +67,12 @@
                         FontSize="16"
                         Foreground="{StaticResource TextFillColorPrimaryBrush}"
                         Glyph="&#xE8A7;" />
+                    
                     <ContentPresenter
                         Grid.Row="0"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Top"
-                        Content="{Binding #RootTile. Source, Mode=OneWay}" />
+                        Content="{Binding #RootTile.Source, Mode=OneWay}" />
 
                     <StackPanel
                         Grid.Row="1"
@@ -82,14 +83,14 @@
                             FontSize="18"
                             Foreground="{StaticResource TextFillColorPrimaryBrush}"
                             Theme="{StaticResource BodyTextBlockStyle}"
-                            Text="{Binding #RootTile. Title, Mode=OneWay}" />
+                            Text="{Binding #RootTile.Title, Mode=OneWay}" />
                         <TextBlock
                             Foreground="{StaticResource TextFillColorSecondaryBrush}"
                             Theme="{StaticResource CaptionTextBlockStyle}"
-                            Text="{Binding #RootTile. Description, Mode=OneWay}" />
+                            Text="{Binding #RootTile.Description, Mode=OneWay}" />
                     </StackPanel>
                 </Grid></Border>
-        </controls:HyperlinkButton>
+        </HyperlinkButton>
     </Grid>
         </Border>
 </UserControl>

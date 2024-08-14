@@ -5,61 +5,135 @@
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.UtilityRecords.Navigation;assembly=BuildBase.Application"
     mc:Ignorable="d">
 
-    <DataTemplate x:Key="NavigationItemTileTemplate" DataType="navigation:NavigationItem">
-        <myControls:HeaderTile Title="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}" 
-                               Description="{Binding Description, Mode=OneWay, Converter={StaticResource FuncStringToString}}">
-            <myControls:HeaderTile.Source>
-                <fluControls:IconSourceElement
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    IconSource="{Binding IconSource, Converter={StaticResource IconSourceGenerator}}" />
-            </myControls:HeaderTile.Source>
-        </myControls:HeaderTile>
-    </DataTemplate>
-
     <ControlTheme
-        x:Key="{x:Type myControls:TileGallery}"
-        TargetType="myControls:TileGallery">
+        x:Key="{x:Type myControls:HeaderTile}"
+        TargetType="myControls:HeaderTile">
         
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="myControls:TileGallery">
+                <ControlTemplate TargetType="myControls:HeaderTile">
                     
-                    <ScrollViewer x:Name="scroller">
-                        <Grid x:Name="ContentGrid" Margin="8,0">
+                    <Border HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            CornerRadius="8">
+                        <Grid
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+                            
+                            <Grid.Resources>
+                                <ResourceDictionary>
+                                    <ResourceDictionary.ThemeDictionaries>
+                                        <ResourceDictionary x:Key="Light">
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="{DynamicResource ControlStrokeColorSecondary}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBackground" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBackgroundPointerOver" Color="{DynamicResource ControlStrokeColorSecondary}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBackgroundPressed" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBackgroundDisabled" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                        </ResourceDictionary>
+                                        <ResourceDictionary x:Key="Dark">
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="{DynamicResource ControlStrokeColorSecondary}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBackground" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBackgroundPointerOver" Color="{DynamicResource ControlStrokeColorSecondary}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBackgroundPressed" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBackgroundDisabled" Color="{DynamicResource ControlStrokeColorDefault}" />
+                                        </ResourceDictionary>
+                                        <!--<ResourceDictionary x:Key="HighContrast">
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="{DynamicResource SystemColorButtonTextColor}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="{DynamicResource SystemColorButtonTextColor}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="{DynamicResource SystemColorButtonTextColor}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="{DynamicResource SystemColorButtonTextColor}" />
+                                        </ResourceDictionary>-->
+                                    </ResourceDictionary.ThemeDictionaries>
+                                </ResourceDictionary>
+                            </Grid.Resources>
+                            
+                            <HyperlinkButton
+                                Name="PART_Main"
+                                Padding="-1"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                Foreground="{DynamicResource ButtonForeground}"
+                                VerticalContentAlignment="Stretch"
+                                AutomationProperties.LabeledBy="{Binding ElementName=TitleText}"
+                                CornerRadius="{StaticResource OverlayCornerRadius}"
+                                Command="{TemplateBinding Command}"
+                                CommandParameter="{TemplateBinding CommandParameter}"
+                                ClickMode="{TemplateBinding ClickMode}">
+                                
+                                <!--
+                                Background="{DynamicResource ButtonBackground}"
+                                <fluControls:HyperlinkButton.Styles>
+                                    <Style Selector="fluControls|HyperlinkButton[IsPointerOver=True] ContentPresenter">
+                                        <Style.Setters>
+                                            <Setter Property="Background" Value="Transparent"/>
+                                        </Style.Setters>
+                                    </Style>
+                                </fluControls:HyperlinkButton.Styles>
+                                -->
+                               
+                                <Border Padding="24"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch"
+                                        CornerRadius="8">
+                                    <Grid
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch" RowDefinitions="56,16,*">
 
-                            <ItemsRepeater
-                                x:Name="itemsView"
-                                ItemsSource="{Binding ItemsSource, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}">
+                                        <fluControls:FontIcon
+                                            Name="headerTileFontIcon"
+                                            Grid.RowSpan="3"
+                                            Margin="-12"
+                                            VerticalAlignment="Bottom"
+                                            Glyph="&#xE8A7;" />
+                                        
+                                        <ContentPresenter
+                                            Grid.Row="0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top"
+                                            Content="{Binding Source,RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}" />
 
-                                <ItemsRepeater.ItemTemplate>
-                                    <DataTemplate DataType="navigation:NavigationItem">
-                                        <Button Command="{Binding ItemClickCommand, RelativeSource={RelativeSource Mode=TemplatedParent},Mode=OneWay}"
-                                                CommandParameter="{Binding}">
-                                            <ContentControl Content="{Binding }" 
-                                                            ContentTemplate="{StaticResource NavigationItemTileTemplate}" />
-                                        </Button>
-                                    </DataTemplate>
-                                </ItemsRepeater.ItemTemplate>
-                
-                                <ItemsRepeater.Layout>
-                                    <UniformGridLayout
-                                        ItemsJustification="SpaceEvenly"
-                                        ItemsStretch="Fill"
-                                        MaximumRowsOrColumns="1"
-                                        MinColumnSpacing="5"
-                                        MinRowSpacing="8"
-                                        Orientation="{Binding Orientation, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}" />
-                                </ItemsRepeater.Layout>
-                            </ItemsRepeater>
-                        </Grid>
-                    </ScrollViewer>
+                                        <StackPanel
+                                            Grid.Row="2"
+                                            Orientation="Vertical"
+                                            Spacing="4">
+                                            <TextBlock
+                                                x:Name="TitleText"
+                                                FontSize="18"
+                                                TextAlignment="Start"
+                                                Theme="{StaticResource BodyTextBlockStyle}"
+                                                Text="{Binding Title,RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}" />
+                                            <TextBlock
+                                                TextAlignment="Start"
+                                                Theme="{StaticResource CaptionTextBlockStyle}"
+                                                Text="{Binding Description,RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </HyperlinkButton>
+                    </Grid>
+                        
+                    </Border>
 
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        
+        <Style Selector="^[FlowDirection=RightToLeft] /template/ fluControls|FontIcon#headerTileFontIcon">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+        
+        <Style Selector="^[FlowDirection=LeftToRight] /template/ fluControls|FontIcon#headerTileFontIcon">
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        
     </ControlTheme>
 </ResourceDictionary>

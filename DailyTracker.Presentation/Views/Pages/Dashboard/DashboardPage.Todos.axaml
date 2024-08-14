@@ -18,7 +18,10 @@
     xmlns:todosDashboard="clr-namespace:DailyTracker.Application.Dashboard.TodosDashboard;assembly=DailyTracker.Application"
     xmlns:utilityRecords="using:DailyTracker.Base.Application.UtilityRecords"
     xmlns:painting="clr-namespace:LiveChartsCore.SkiaSharpView.Painting;assembly=LiveChartsCore.SkiaSharpView"
+    xmlns:avalonia1="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     x:DataType="todosDashboard:TodosDashboardViewModel"
+    CornerRadius="9"
+    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
     Name="root"
     mc:Ignorable="d">
 
@@ -33,34 +36,6 @@
                 LineLegendPosition="Start"
                 MarkerType="Diamond" />
         </DataTemplate>
-
-        <!--
-        <DataTemplate x:Key="SplineTooltipTemplate" x:DataType="chart:ChartSegment">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    FontSize="12"
-                    FontWeight="Medium"
-                    Foreground="Black"
-                    Text="{Binding Series.Label, Mode=OneWay}" />
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    FontSize="12"
-                    FontWeight="Medium"
-                    Foreground="Black"
-                    Text=" : " />
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    FontSize="12"
-                    FontWeight="Medium"
-                    Foreground="Black"
-                    Text="{Binding Item.(chartingView:ChartDataPoint.Value), Mode=OneWay, Converter={StaticResource DatetimeConverter}}" />
-            </StackPanel>
-        </DataTemplate>
-        -->
 
         <DataTemplate x:Key="RepDashboardLabelsTemplate" DataType="collections:IEnumerable">
             <ItemsRepeater
@@ -97,9 +72,10 @@
                             Orientation="Horizontal">
                             <TextBlock
                                 HorizontalAlignment="Center"
-                                FontFamily="Helvetica"
+                                FontFamily="Noto"
                                 FontSize="14"
-                                FontWeight="ExtraBold"
+                                Margin="3,0"
+                                FontWeight="Bold"
                                 Foreground="#202020"
                                 IsVisible="{Binding Value, Mode=OneWay, Converter={StaticResource StringToBoolConverter}}"
                                 Text="{Binding Value, Mode=OneWay}"
@@ -107,9 +83,9 @@
                             <TextBlock
                                 Margin="10,0,0,0"
                                 HorizontalAlignment="Center"
-                                FontFamily="Helvetica"
+                                FontFamily="Noto"
                                 FontSize="14"
-                                FontWeight="ExtraBold"
+                                FontWeight="Bold"
                                 Foreground="{Binding SecValueBrush, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
                                 IsVisible="{Binding CommentValue, Mode=OneWay, Converter={StaticResource StringToBoolConverter}}"
                                 Text="{Binding SecValue, Mode=OneWay}"
@@ -148,26 +124,21 @@
                 Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                 TextAlignment="Center" />
 
-            <!--
-                syncfusion will throw null refernce exception if points are empty, so if empty make load false
-                ActualArea.PlotArea [null].ShouldPopulateLegendItems = true;
-            -->
-
-            <custom:LivePieChartExt
+            <custom:LiveChartWrapper
                 Grid.Row="0"
                 Grid.RowSpan="3"
                 Grid.Column="1"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
                 IsVisible="{Binding HavePiePoints, Mode=OneWay}"
                 FontFamily="El Messiri"
                 FontSize="10"
                 Source="{Binding PieChartPoints, Mode=OneWay}"
-                Title="{local:Localize Key=DurationByCategoryLabel}"
-                SeriesGetter="{Binding #root.SeriesGetter}"
-                TooltipTextPaint="{Binding #root.SeriesColorPaint}">
+                SeriesGetter="{Binding #root.SeriesGetter}">
                 
-            </custom:LivePieChartExt>
+                <avalonia1:PieChart
+                    TooltipTextPaint="{Binding #root.SeriesColorPaint}"
+                    Title="{local:Localize Key=DurationByCategoryLabel}"/>
+                
+            </custom:LiveChartWrapper>
 
             <!--
             <custom:SfCartesianChartExt
@@ -271,7 +242,7 @@
                         <behaviours:ControlIsEnabledChangedBehaviours />
                     </interactivity:Interaction.Behaviors>
 
-                    <controls:SymbolIcon Foreground="Green" Symbol="Accept" />
+                    <controls:SymbolIcon Foreground="Green" Symbol="Accept" FontSize="24" />
                 </Button>
             </Grid>
 

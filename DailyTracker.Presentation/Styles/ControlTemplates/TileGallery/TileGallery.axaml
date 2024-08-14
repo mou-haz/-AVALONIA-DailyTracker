@@ -5,37 +5,79 @@
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.UtilityRecords.Navigation;assembly=BuildBase.Application"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     mc:Ignorable="d">
 
     <ControlTheme
         x:Key="{x:Type myControls:TileGallery}"
-        BasedOn="{StaticResource {x:Type Button}}"
         TargetType="myControls:TileGallery">
-        <Setter Property="Width" Value="50" />
-        <Setter Property="Height" Value="35" />
-
-        <Setter Property="FontSize" Value="22" />
-
+        
+        <Setter Property="Foreground" Value="White"/>
+        
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:TileGallery">
-                    <Button
-                        Width="{TemplateBinding Width}"
-                        Height="{TemplateBinding Height}"
-                        Padding="0"
-                        HorizontalContentAlignment="Center"
-                        VerticalContentAlignment="Center"
-                        BorderBrush="#00000000"
-                        BorderThickness="0"
-                        Command="{TemplateBinding Command}"
-                        CommandParameter="{TemplateBinding CommandParameter}">
-                        <fluControls:SymbolIcon
-                            FontSize="{TemplateBinding FontSize}"
-                            Foreground="{TemplateBinding Foreground}"
-                            Symbol="{TemplateBinding Symbol}" />
-                    </Button>
+                    
+                    <ScrollViewer Name="scroller">
+                        
+                        <Grid x:Name="ContentGrid" Margin="8,0">
+
+                            <ItemsRepeater
+                                x:Name="itemsView"
+                                ItemsSource="{Binding ItemsSource, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}">
+                                
+                                <ItemsRepeater.Resources>
+                                    <input:XamlUICommand
+                                        x:Key="openItemCommand"
+                                        Command="{Binding RelativeSource={RelativeSource TemplatedParent},Path=ItemClickCommand,Mode=OneWay}"/>
+    
+                                </ItemsRepeater.Resources>
+
+                                <ItemsRepeater.ItemTemplate>
+                                    
+                                    <DataTemplate x:DataType="navigation:NavigationItem">
+                                        <myControls:HeaderTile Title="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}" 
+                                                               Description="{Binding Description, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
+                                                               Command="{StaticResource openItemCommand}"
+                                                               CommandParameter="{Binding . ,Mode=OneWay}">
+                                            <myControls:HeaderTile.Source>
+                                                <fluControls:IconSourceElement
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    IconSource="{Binding IconSource, Converter={StaticResource IconSourceGenerator}}" />
+                                            </myControls:HeaderTile.Source>
+                                        </myControls:HeaderTile>
+                                    </DataTemplate>
+
+                                </ItemsRepeater.ItemTemplate>
+                                
+                                <ItemsRepeater.Layout>
+                                    <UniformGridLayout
+                                        ItemsJustification="SpaceEvenly"
+                                        ItemsStretch="Fill"
+                                        MaximumRowsOrColumns="1"
+                                        MinColumnSpacing="5"
+                                        MinRowSpacing="8"
+                                        Orientation="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Orientation,Mode=OneWay}" />
+                                </ItemsRepeater.Layout>
+                            </ItemsRepeater>
+                        </Grid>
+                    </ScrollViewer>
+
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        
+        <Style Selector="^[Orientation=Vertical] /template/ ScrollViewer#scroller">
+            <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+            <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        </Style>
+
+        <Style Selector="^[Orientation=Horizontal] /template/ ScrollViewer#scroller">
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+            <Setter Property="HorizontalScrollBarVisibility" Value="Hidden" />
+        </Style>
+
     </ControlTheme>
 </ResourceDictionary>

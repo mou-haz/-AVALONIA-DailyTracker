@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using FluentAvalonia.Core;
+using ItemsRepeaterElementPreparedEventArgs = Avalonia.Controls.ItemsRepeaterElementPreparedEventArgs;
 
 namespace DailyTracker.Controls;
 
@@ -57,11 +58,12 @@ public partial class SettingsExpander
     private void ItemsRepeater_ElementPrepared(object sender, ItemsRepeaterElementPreparedEventArgs args)
     {
         if (ItemContainerStyleSelector != null &&
-            args.Element is StyledElement element)
+            args.Element is StyledElement element  &&
+            _itemsRepeater.ItemsSource is IEnumerable source)
         {
             if (element.GetValue(ThemeProperty) == AvaloniaProperty.UnsetValue)
             {
-                var _item = _itemsRepeater.ItemsSource.ElementAt(args.Index);
+                var _item = source.ElementAt(args.Index);
                 element.Theme = ItemContainerStyleSelector.SelectControlTheme(_item, element);
             }
         }

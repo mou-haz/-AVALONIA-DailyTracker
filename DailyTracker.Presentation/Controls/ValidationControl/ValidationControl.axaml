@@ -13,7 +13,7 @@
         x:Name="SuccessInfoBar"
         Title="{local:Localize Key='SuccessfulOperation'}"
         Grid.Row="0"
-        IsOpen="{Binding #RootControl. ViewModel.IsSubmissionSuccess, Mode=OneWay}"
+        IsOpen="{Binding #RootControl.ViewModel.IsSubmissionSuccess, Mode=OneWay}"
         Message="{local:Localize Key='CorrectFilling'}"
         Severity="Success" />
 
@@ -21,7 +21,7 @@
         x:Name="FailureInfoBar"
         Title="{local:Localize Key='FailedOperation'}"
         Grid.Row="0"
-        IsOpen="{Binding #RootControl. ViewModel.IsSubmissionFail, Mode=OneWay}"
+        IsOpen="{Binding #RootControl.ViewModel.IsSubmissionFail, Mode=OneWay}"
         Message="{local:Localize Key='IncorrectFilling'}"
         Severity="Error">
         <controls:InfoBar.ActionButton>
@@ -31,11 +31,11 @@
                 Content="{local:Localize Key='IncorrectFillingShowErrors'}" />
         </controls:InfoBar.ActionButton>
 
-        <ItemsRepeater
+        <ItemsControl
             MaxHeight="100"
-            ItemsSource="{Binding #RootControl. ViewModel.ValidationResults, Mode=OneWay}"
+            ItemsSource="{Binding #RootControl.ViewModel.ValidationResults, Mode=OneWay}"
             IsVisible="{Binding #showErrorsButton.IsChecked, Mode=OneWay}">
-            <ItemsRepeater.ItemTemplate>
+            <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="x:String">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{Binding }">
@@ -45,8 +45,8 @@
                         </TextBlock>
                     </StackPanel>
                 </DataTemplate>
-            </ItemsRepeater.ItemTemplate>
-        </ItemsRepeater>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
     </controls:InfoBar>
 
 </Grid>

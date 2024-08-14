@@ -9,24 +9,29 @@
   
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Remove="Views\AdditionalTabs\**" />
+    <AvaloniaResource Remove="Views\Tabs\Notes\**" />
+    <AvaloniaResource Remove="Views\Tabs\Todos\**" />
+    <AvaloniaResource Remove="Controls\InputControls\DatetimePicker\**" />
   </ItemGroup>
   
   <ItemGroup>
-	<PackageReference Include="Avalonia" Version="11.0.10" />
-	<PackageReference Include="Avalonia.Skia" Version="11.0.10" />
+	<PackageReference Include="Avalonia" Version="11.1.0-rc1" />
+	<PackageReference Include="Avalonia.Skia" Version="11.1.0-rc1" />
     <PackageReference Include="Avalonia.Controls.TreeDataGrid" Version="11.0.10" />
     <PackageReference Include="Avalonia.Labs.Controls" Version="11.0.10.1" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.0.10" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.0.10" />
-	<PackageReference Include="Avalonia.Xaml.Behaviors" Version="11.0.10.9" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.1.0-rc1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.1.0-rc1" />
+    <PackageReference Include="Avalonia.Win32" Version="11.1.0-rc1" />
+	<PackageReference Include="Avalonia.Xaml.Behaviors" Version="11.1.0-rc1" />
 
 	<!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
-	<PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.0.10" />
-	<PackageReference Include="Avalonia.Xaml.Interactions" Version="11.0.10.9" />
-	<PackageReference Include="Avalonia.Xaml.Interactions.Custom" Version="11.0.10.9" />
-	<PackageReference Include="Avalonia.Xaml.Interactivity" Version="11.0.10.9" />
+	<PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.1.0-rc1" />
+	<PackageReference Include="Avalonia.Xaml.Interactions" Version="11.1.0-rc1" />
+	<PackageReference Include="Avalonia.Xaml.Interactions.Custom" Version="11.1.0-rc1" />
+	<PackageReference Include="Avalonia.Xaml.Interactivity" Version="11.1.0-rc1" />
 
-	<PackageReference Include="FluentAvaloniaUI" Version="2.0.5" />
+	<PackageReference Include="FluentAvaloniaUI" Version="2.1.0-preview6" />
 
 	<PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" Version="2.0.0-rc2" />
 
@@ -50,6 +55,50 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <Compile Remove="Views\AdditionalTabs\**" />
+    <EmbeddedResource Remove="Views\AdditionalTabs\**" />
+    <Compile Remove="Views\Tabs\Notes\**" />
+    <EmbeddedResource Remove="Views\Tabs\Notes\**" />
+    <Compile Remove="Views\Tabs\Todos\**" />
+    <EmbeddedResource Remove="Views\Tabs\Todos\**" />
+    <Compile Update="Controls\CustomDateTimePicker\CustomDateTimePicker.cs">
+      <DependentUpon>CustomDateTimePicker.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Remove="Controls\InputControls\DatetimePicker\**" />
+    <EmbeddedResource Remove="Controls\InputControls\DatetimePicker\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaXaml Remove="Views\AdditionalTabs\**" />
+    <AvaloniaXaml Remove="Views\Tabs\Notes\**" />
+    <AvaloniaXaml Remove="Views\Tabs\Todos\**" />
+    <AvaloniaXaml Remove="Controls\InputControls\DatetimePicker\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Remove="Views\AdditionalTabs\**" />
+    <AdditionalFiles Remove="Views\Tabs\Notes\**" />
+    <AdditionalFiles Remove="Views\Tabs\Todos\**" />
+    <AdditionalFiles Include="Styles\ControlTemplates\HeaderTile\HeaderTile.axaml" />
+    <AdditionalFiles Remove="Controls\InputControls\DatetimePicker\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Views\AdditionalTabs\**" />
+    <None Remove="Views\Tabs\Notes\**" />
+    <None Remove="Views\Tabs\Todos\**" />
+    <None Remove="Controls\InputControls\DatetimePicker\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Controls\InputControls\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Avalonia.Controls.ItemsRepeater">
+      <HintPath>..\..\..\..\packages\avalonia.controls.itemsrepeater\11.0.4\lib\net6.0\Avalonia.Controls.ItemsRepeater.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>

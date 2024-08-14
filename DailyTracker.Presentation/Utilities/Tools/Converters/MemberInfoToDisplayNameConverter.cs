@@ -1,4 +1,6 @@
-﻿namespace DailyTracker;
+﻿using DailyTracker.Base.Domain.Attributes;
+
+namespace DailyTracker;
 
 internal sealed class MemberInfoToDisplayNameConverter : IValueConverter
 {

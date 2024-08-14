@@ -1,34 +1,27 @@
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
-using DailyTracker.Base.Application.Extensions;
-using DailyTracker.Base.Application.UtilityRecords.Navigation;
 
 namespace DailyTracker.Controls;
 
-public sealed partial class TileGallery2 : UserControl
+public sealed partial class TileGallery : TemplatedControl
 {
-    public TileGallery()
-    {
-        InitializeComponent();
-    }
-
     public ICommand ItemClickCommand
     {
         get => GetValue(ItemClickCommandProperty);
         set => SetValue(ItemClickCommandProperty, value);
     }
-    
-    public static readonly StyledProperty<ICommand> ItemClickCommandProperty =
-           AvaloniaProperty.Register<TileGallery,ICommand>(nameof(ItemClickCommand));
 
-    public object ItemsSource
+    public static readonly StyledProperty<ICommand> ItemClickCommandProperty =
+        AvaloniaProperty.Register<TileGallery, ICommand>(nameof(ItemClickCommand));
+
+    public IEnumerable ItemsSource
     {
         get => GetValue(ItemsSourceProperty);
         set => SetValue(ItemsSourceProperty, value);
     }
-    
-    public static readonly StyledProperty<object> ItemsSourceProperty =
-        AvaloniaProperty.Register<TileGallery,object>(nameof(ItemsSource));
+
+    public static readonly StyledProperty<IEnumerable> ItemsSourceProperty =
+        AvaloniaProperty.Register<TileGallery, IEnumerable>(nameof(ItemsSource));
 
     public Orientation Orientation
     {
@@ -37,50 +30,5 @@ public sealed partial class TileGallery2 : UserControl
     }
 
     public static readonly StyledProperty<Orientation> OrientationProperty =
-        AvaloniaProperty.Register<TileGallery,Orientation>(nameof(Orientation));
-
-    private void OnOrientationChanged(Orientation? newValue)
-    {
-        if (newValue is not { } orientation)
-        {
-            return;
-        }
-
-        if (orientation == Orientation.Vertical)
-        {
-            scroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
-            scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
-        }
-        else
-        {
-            scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
-            scroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden;
-        }
-    }
-
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    {
-        CheckIfOrientationChanged(change.Property, change.NewValue as Orientation?);
-        base.OnPropertyChanged(change);
-    }
-
-    private void CheckIfOrientationChanged(AvaloniaProperty property, Orientation? newValue)
-    {
-        if (property != OrientationProperty)
-        {
-            return;
-        }
-        
-        OnOrientationChanged(newValue);
-    }
-    
-    // private void OnItemInvoked(object sender, ItemsViewItemInvokedEventArgs args)
-    // {
-    //     if (args.InvokedItem is not NavigationItem item)
-    //     {
-    //         return;
-    //     }
-    //
-    //     ItemClickCommand.TryExecute(item);
-    // }
+        AvaloniaProperty.Register<TileGallery, Orientation>(nameof(Orientation));
 }

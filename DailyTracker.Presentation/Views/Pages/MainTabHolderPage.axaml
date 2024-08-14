@@ -4,17 +4,24 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:interactions="using:Avalonia.Xaml.Interactions.Core"
-    xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:tabHolderViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;assembly=DailyTracker.Application"
     xmlns:genericTabViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;assembly=DailyTracker.Application"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     x:DataType="tabHolderViewModel:MainTabsHolderViewModel"
     mc:Ignorable="d">
 
     <UserControl.Resources>
         <DataTemplate x:Key="TabTemplate" x:DataType="genericTabViewModel:BaseTabViewModel">
-            <fluControls:TabViewItem IconSource="{Binding Icon, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}">
+            <fluControls:TabViewItem
+                Padding="0,5,0,0"
+                IconSource="{Binding Icon, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}">
+                <fluControls:TabViewItem.Resources>
+                    <input:XamlUICommand
+                        x:Key="initializeNavigationCommand"
+                        Command="{Binding InitializeNavigationCommand}"/>    
+                </fluControls:TabViewItem.Resources>
+                
                 <fluControls:TabViewItem.Header>
                     <StackPanel Orientation="Horizontal">
                         <Button
@@ -56,16 +63,17 @@
                     </StackPanel>
                 </fluControls:TabViewItem.Header>
 
-                <fluControls:Frame x:Name="mainFrame">
-                    <interactivity:Interaction.Behaviors>
+                <fluControls:Frame  x:Name="mainFrame"
+                                    Background="{DynamicResource SystemChromeMediumColor}">
+                    <Interaction.Behaviors>
                         <!--  TODO: loaded event only triggered first time tab is loaded, reloading the tab the page is blanck  -->
-                        <!--  DONOT USE interactivity:Interaction.Behaviors as it doesn't trigger, DONOT CHANGE BINDING frame sent becomes null!  -->
-                        <interactions:EventTriggerBehavior EventName="Loaded">
-                            <interactions:InvokeCommandAction Command="{Binding InitializeNavigationCommand}" CommandParameter="{Binding $self, Mode=OneWay}" />
-                        </interactions:EventTriggerBehavior>
-                    </interactivity:Interaction.Behaviors>
+                        <!--  DONOT USE Interaction.Behaviors as it doesn't trigger, DONOT CHANGE BINDING frame sent becomes null!  -->
+                        <EventTriggerBehavior EventName="Loaded">
+                            <InvokeCommandAction Command="{StaticResource initializeNavigationCommand}" CommandParameter="{Binding #mainFrame, Mode=OneWay}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
                 </fluControls:Frame>
-
+                
             </fluControls:TabViewItem>
         </DataTemplate>
     </UserControl.Resources>
@@ -75,15 +83,14 @@
         Margin="0,0,0,35"
         VerticalAlignment="Stretch"
         AddTabButtonCommand="{Binding AddTabCommand}"
-        FlowDirection="RightToLeft"
         SelectedItem="{Binding SelectedTab, Mode=TwoWay}"
         TabItemTemplate="{StaticResource TabTemplate}"
         TabItems="{Binding TabsList, Mode=OneWay}"
         TabWidthMode="SizeToContent">
-        <interactivity:Interaction.Behaviors>
-            <interactions:EventTriggerBehavior EventName="TabCloseRequested">
-                <interactions:InvokeCommandAction Command="{Binding CloseTabCommand}" InputConverter="{StaticResource TabCloseRequestedArgsConverter}" />
-            </interactions:EventTriggerBehavior>
-        </interactivity:Interaction.Behaviors>
+        <Interaction.Behaviors>
+            <EventTriggerBehavior EventName="TabCloseRequested">
+                <InvokeCommandAction Command="{Binding CloseTabCommand}" InputConverter="{StaticResource TabCloseRequestedArgsConverter}" />
+            </EventTriggerBehavior>
+        </Interaction.Behaviors>
     </fluControls:TabView>
 </UserControl>

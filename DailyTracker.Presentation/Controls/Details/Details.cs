@@ -1,28 +1,12 @@
 ﻿using System.Runtime.CompilerServices;
+using Avalonia.Controls.Primitives;
 using Avalonia.Markup.Xaml.Templates;
 using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel.Abstractions;
 
 namespace DailyTracker.Controls;
 
-public sealed partial class Details : UserControl,INotifyPropertyChanged
+public sealed partial class Details : TemplatedControl
 {
-    private PropertyChangedEventHandler? _propChanged;
-    public void OnPropertyChanged(object sender, [CallerMemberName] string? propertyName = null)
-    {
-        _propChanged?.Invoke(sender, new PropertyChangedEventArgs(propertyName));
-    }
-
-    event PropertyChangedEventHandler? INotifyPropertyChanged.PropertyChanged
-    {
-        add => _propChanged += value;
-        remove => _propChanged -= value;
-    }
-
-    public Details()
-    {
-        InitializeComponent();
-    }
-
     #region DetailsViewModel
     public BaseEntityDetailsViewModel DetailsViewModel
     {
@@ -38,7 +22,7 @@ public sealed partial class Details : UserControl,INotifyPropertyChanged
         {
             if (ToolbarModeDependantOnProperty(args.PropertyName))
             {
-                OnPropertyChanged(this, nameof(ToolbarMode));
+                RaisePropertyChanged(ToolbarModeProperty, null, ToolbarMode);
             }
         };
     }
@@ -55,6 +39,10 @@ public sealed partial class Details : UserControl,INotifyPropertyChanged
         .Register<Details,DataTemplate>(nameof(DetailsTemplate));
     #endregion
 
+    public static readonly DirectProperty<Details, DetailToolbarMode?> ToolbarModeProperty =
+        AvaloniaProperty.RegisterDirect<Details, DetailToolbarMode?>(nameof(ToolbarMode),
+            owner => owner.ToolbarMode);
+    
     public DetailToolbarMode ToolbarMode
     {
         get

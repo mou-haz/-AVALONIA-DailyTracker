@@ -1,13 +1,31 @@
 ﻿using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using Avalonia.Layout;
-using DailyTracker.Base.Application.UtilityRecords;
 using DateTimeOffset = System.DateTimeOffset;
 
 namespace DailyTracker.Controls;
 
-public sealed partial class CustomDateTimePicker : HeaderedContentControl
+public sealed partial class CustomDateTimePicker : TemplatedControl
 {
     protected override Type StyleKeyOverride => typeof(CustomDateTimePicker);
+    
+    public static readonly StyledProperty<object?> HeaderProperty =
+        AvaloniaProperty.Register<HeaderedContentControl, object?>(nameof(Header));
+
+    public static readonly StyledProperty<IDataTemplate?> HeaderTemplateProperty =
+        AvaloniaProperty.Register<HeaderedContentControl, IDataTemplate?>(nameof(HeaderTemplate));
+    
+    public object? Header
+    {
+        get => GetValue(HeaderProperty);
+        set => SetValue(HeaderProperty, value);
+    }
+    
+    public IDataTemplate? HeaderTemplate
+    {
+        get => GetValue(HeaderTemplateProperty);
+        set => SetValue(HeaderTemplateProperty, value);
+    }
 
     public CustomDateTimePicker()
     {

@@ -1,6 +1,4 @@
-﻿using Windows.System;
-
-namespace DailyTracker.Behaviours;
+﻿namespace DailyTracker.Behaviours;
 
 internal sealed class DatePickerKeyboardInputBehavior : Behavior<DatePicker>
 {
@@ -23,9 +21,9 @@ internal sealed class DatePickerKeyboardInputBehavior : Behavior<DatePicker>
         AssociatedObject.KeyDown += OnKeyDown;
     }
 
-    private void OnPointerEntered(object sender, PointerRoutedEventArgs e)
+    private void OnPointerEntered(object sender, PointerEventArgs e)
     {
-        AssociatedObject.Focus(FocusState.Programmatic);
+        AssociatedObject.Focus();
     }
 
     protected override void OnDetaching()
@@ -92,20 +90,20 @@ internal sealed class DatePickerKeyboardInputBehavior : Behavior<DatePicker>
         }
     }
 
-    private void OnKeyDown(object sender, KeyRoutedEventArgs e)
+    private void OnKeyDown(object sender, KeyEventArgs e)
     {
         switch (e.Key)
         {
-            case VirtualKey.Right:
+            case Key.Right:
                 MoveToNextEven(AssociatedObject.FlowDirection == FlowDirection.RightToLeft);
                 break;
-            case VirtualKey.Left:
+            case Key.Left:
                 MoveToNextEven(AssociatedObject.FlowDirection == FlowDirection.LeftToRight);
                 break;
-            case VirtualKey.Up:
+            case Key.Up:
                 AddToCurrentPosition(false);
                 break;
-            case VirtualKey.Down:
+            case Key.Down:
                 AddToCurrentPosition(true);
                 break;
             default:
@@ -120,7 +118,7 @@ internal sealed class DatePickerKeyboardInputBehavior : Behavior<DatePicker>
 
         bool UpdateTempDateInput()
         {
-            var _intInput = GetIntForVirtualKey(e.OriginalKey);
+            var _intInput = GetIntForVirtualKey(e.Key);
 
             if (_intInput is null)
             {
@@ -293,16 +291,16 @@ internal sealed class DatePickerKeyboardInputBehavior : Behavior<DatePicker>
         }
     }
 
-    private static int? GetIntForVirtualKey(VirtualKey key)
+    private static int? GetIntForVirtualKey(Key key)
     {
-        if (key >= VirtualKey.Number0 && key <= VirtualKey.Number9)
+        if (key >= Key.D0 && key <= Key.D9)
         {
-            return (int)key - (int)VirtualKey.Number0;
+            return (int)key - (int)Key.D0;
         }
 
-        if (key >= VirtualKey.NumberPad0 && key <= VirtualKey.NumberPad9)
+        if (key >= Key.NumPad0 && key <= Key.NumPad9)
         {
-            return (int)key - (int)VirtualKey.NumberPad0;
+            return (int)key - (int)Key.NumPad0;
         }
 
         return null;

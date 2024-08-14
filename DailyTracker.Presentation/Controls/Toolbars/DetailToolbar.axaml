@@ -104,7 +104,7 @@
             VerticalAlignment="Top"
             DockPanel.Dock="Right"
             Command="{Binding #RootControl.EntityDetailsToolbarHandler.OpenInNewWindowCommand, Mode=OneWay}"
-            IsVisible="{Binding #RootControl.EntityDetailsToolbarHandler.OpenInNewWindowCommand, Converter={StaticResource NonnullToIsVisibleConverter}}">
+            IsVisible="{Binding #RootControl.EntityDetailsToolbarHandler.OpenInNewWindowCommand, Converter={StaticResource NonNullConverter}}">
             <controls:SymbolIcon Symbol="NewWindow" />
         </Button>
 

@@ -7,35 +7,40 @@
     mc:Ignorable="d">
 
     <Design.PreviewWith>
-        <myControls:DateTimePicker />
+        <myControls:Details />
     </Design.PreviewWith>
 
     <ControlTheme
-        x:Key="{x:Type myControls:DateTimePicker}"
-        BasedOn="{StaticResource {x:Type Button}}"
-        TargetType="myControls:DateTimePicker">
+        x:Key="{x:Type myControls:Details}"
+        TargetType="myControls:Details">
 
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="myControls:DateTimePicker">
-                    <StackPanel Orientation="Vertical">
-                        <TextBlock
-                            Margin="5,2.5"
-                            Text="{TemplateBinding Title}"
-                            TextAlignment="Start" />
+                <ControlTemplate TargetType="myControls:Details">
+                                    
+                    <myControls:Section
+                        IsBusy="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.IsBusy, Mode=OneWay}"
+                        IsEnabled="{Binding  RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.IsEnabled, Mode=OneWay}"
+                        LoadingItem="{Binding  RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.LoadingItem, Mode=OneWay}">
+                        <DockPanel LastChildFill="True">
 
-                        <StackPanel x:DataType="myControls:DateTimePicker" Orientation="Horizontal">
-                            <DatePicker SelectedDate="{Binding RelativeSource=TemplatedParent, Path=Date, Mode=TwoWay}" />
-                            <TimePicker SelectedTime="{Binding RelativeSource=TemplatedParent, Path=Time, Mode=TwoWay}" />
-                            <myControls:SymbolButton
-                                Width="45"
-                                Height="30"
-                                Foreground="Red"
-                                IsVisible="{TemplateBinding MinimumValue,
-                                                            Converter={x:Static ObjectConverters.IsNotNull}}"
-                                Symbol="Clear" />
-                        </StackPanel>
-                    </StackPanel>
+                            <myControls:DetailToolbar
+                                DockPanel.Dock="Top"
+                                EntityDetailsToolbarHandler="{Binding  RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel, Mode=OneWay}"
+                                ToolbarMode="{Binding  RelativeSource={RelativeSource TemplatedParent}, Path=ToolbarMode, Mode=OneWay}" />
+
+                            <ContentControl
+                                x:Name="container"
+                                Padding="0,0,0,7"
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch"
+                                DockPanel.Dock="Top"
+                                Content="{Binding  RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel, Mode=TwoWay}"
+                                ContentTemplate="{Binding  RelativeSource={RelativeSource TemplatedParent}, Path=DetailsTemplate, Mode=OneWay}" />
+
+                        </DockPanel>
+                    </myControls:Section>
+
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

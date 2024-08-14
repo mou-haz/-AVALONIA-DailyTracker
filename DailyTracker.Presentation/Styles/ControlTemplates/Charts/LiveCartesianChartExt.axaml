@@ -4,222 +4,21 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:liveChartsCore="clr-namespace:LiveChartsCore;assembly=LiveChartsCore"
-    xmlns:sketches="clr-namespace:LiveChartsCore.Kernel.Sketches;assembly=LiveChartsCore">
+    xmlns:sketches="clr-namespace:LiveChartsCore.Kernel.Sketches;assembly=LiveChartsCore"
+    xmlns:painting="clr-namespace:LiveChartsCore.SkiaSharpView.Painting;assembly=LiveChartsCore.SkiaSharpView"
+    xmlns:skiaSharp="clr-namespace:SkiaSharp;assembly=SkiaSharp">
 
     <DataTemplate x:Key="DefaultSeriesLegendTemplate" x:DataType="liveChartsCore:ISeries">
         <myControls:CustomLegendControl SeriesContext="{Binding }"/>
     </DataTemplate>
     
-    <ControlTheme x:Key="{x:Type myControls:LiveCartesianChartExt}" TargetType="myControls:LiveCartesianChartExt">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="myControls:LiveCartesianChartExt">
-                    <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True">
-                        <ScrollViewer
-                            HorizontalContentAlignment="Center" 
-                            HorizontalAlignment="Center" 
-                            VerticalAlignment="Center"
-                            VerticalContentAlignment="Center"
-                            HorizontalScrollBarVisibility="Auto"
-                            VerticalScrollBarVisibility="Auto"
-                            DockPanel.Dock="{Binding LegendPositionAdjusted, RelativeSource={RelativeSource TemplatedParent}}">
-                            <ItemsControl 
-                                Name="legendsPanel"
-                                ItemsSource="{Binding ElementName=PART_ColumnChart,Path=Series}"
-                                ItemTemplate="{Binding LegendTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DefaultSeriesLegendTemplate}}"/>
-                        </ScrollViewer>
-                        
-                        <avalonia:CartesianChart 
-                            x:Name="PART_ColumnChart"
-                            Name="PART_ColumnChart"
-                            LegendPosition="Hidden"
-                            XAxes="{Binding XAxes, RelativeSource={RelativeSource TemplatedParent}}"
-                            YAxes="{Binding YAxes, RelativeSource={RelativeSource TemplatedParent}}"
-                            Series="{TemplateBinding Series}"
-                            TooltipPosition="{Binding TooltipPosition, RelativeSource={RelativeSource TemplatedParent}}"
-                            TooltipTextPaint="{Binding TooltipTextPaint, RelativeSource={RelativeSource TemplatedParent}}"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            TooltipFindingStrategy="{TemplateBinding TooltipFindingStrategy}"
-                            IsVisible="{Binding IsVisible, RelativeSource={RelativeSource TemplatedParent}}"
-                            FontFamily="{Binding FontFamily, RelativeSource={RelativeSource TemplatedParent}}"
-                            FontSize="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}}"
-                            Title="{Binding Title, RelativeSource={RelativeSource TemplatedParent}}"
-                            ZoomMode="{TemplateBinding ZoomMode}">
-                            <!--ZoomMode="{Binding ZoomMode, RelativeSource={RelativeSource TemplatedParent}}"
-                            TooltipFindingStrategy="{Binding TooltipFindingStrategy, RelativeSource={RelativeSource TemplatedParent}}"-->
-                            <!--
-                            <avalonia:CartesianChart.Legend>
-                                <myControls:CustomLegend/>
-                            </avalonia:CartesianChart.Legend>-->
-                        </avalonia:CartesianChart>
-                    </DockPanel>
-                    
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        
-        <Style Selector="^[LegendPositionAdjusted=Top] /template/ ItemsControl#legendsPanel">
-            <Setter Property="ItemsPanel">
-                <Setter.Value>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal"/>
-                    </ItemsPanelTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style Selector="^[LegendPositionAdjusted=Bottom] /template/ ItemsControl#legendsPanel">
-            <Setter Property="ItemsPanel">
-                <Setter.Value>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal"/>
-                    </ItemsPanelTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style Selector="^[LegendPositionAdjusted=Right] /template/ ItemsControl#legendsPanel">
-            <Setter Property="ItemsPanel">
-                <Setter.Value>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical"/>
-                    </ItemsPanelTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style Selector="^[LegendPositionAdjusted=Left] /template/ ItemsControl#legendsPanel">
-            <Setter Property="ItemsPanel">
-                <Setter.Value>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical"/>
-                    </ItemsPanelTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-    </ControlTheme>
-    
-    <ControlTheme x:Key="{x:Type myControls:CustomLiveCartesian}" TargetType="myControls:CustomLiveCartesian">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="myControls:CustomLiveCartesian">
-                    <StackPanel Orientation="Vertical">
-                        <Label Content="Label 1"/>
-                        <Label Content="Label 2"/>
-                        <Label Content="Label 3"/>
-                        <Label Content="Label 4"/>
-                        <Label Content="Label 5"/>
-                    </StackPanel>
-                    <!--<DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True">
-                        <ScrollViewer
-                            Name="legendsViewer"
-                            HorizontalContentAlignment="Center" 
-                            HorizontalAlignment="Center" 
-                            VerticalAlignment="Center"
-                            VerticalContentAlignment="Center"
-                            HorizontalScrollBarVisibility="Auto"
-                            VerticalScrollBarVisibility="Auto">
-                            <ItemsControl 
-                                Name="legendsPanel"
-                                ItemsSource="{Binding ElementName=PART_ColumnChart,Path=Series}"
-                                ItemTemplate="{StaticResource DefaultSeriesLegendTemplate}"/>
-                        </ScrollViewer>
-                        
-                        <avalonia:CartesianChart 
-                            x:Name="PART_ColumnChart"
-                            Name="PART_ColumnChart"
-                            LegendPosition="Hidden"
-                            Theme="{TemplateBinding ChartTheme}">
-                            ~2~XAxes="{Binding XAxes, RelativeSource={RelativeSource TemplatedParent}}"
-                            YAxes="{Binding YAxes, RelativeSource={RelativeSource TemplatedParent}}"
-                            Series="{TemplateBinding Series}"
-                            TooltipPosition="{Binding TooltipPosition, RelativeSource={RelativeSource TemplatedParent}}"
-                            TooltipTextPaint="{Binding TooltipTextPaint, RelativeSource={RelativeSource TemplatedParent}}"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            TooltipFindingStrategy="{TemplateBinding TooltipFindingStrategy}"
-                            IsVisible="{Binding IsVisible, RelativeSource={RelativeSource TemplatedParent}}"
-                            FontFamily="{Binding FontFamily, RelativeSource={RelativeSource TemplatedParent}}"
-                            FontSize="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}}"
-                            Title="{Binding Title, RelativeSource={RelativeSource TemplatedParent}}"
-                            ZoomMode="{TemplateBinding ZoomMode}"@2@
-                            ~2~ZoomMode="{Binding ZoomMode, RelativeSource={RelativeSource TemplatedParent}}"
-                            TooltipFindingStrategy="{Binding TooltipFindingStrategy, RelativeSource={RelativeSource TemplatedParent}}">
-                           
-                        </avalonia:CartesianChart>
-                    </DockPanel>-->
-                    
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        
-        <!--
-        <Style Selector="^[LegendPosition=Top] /template/ ScrollViewer#legendsViewer">
-            <Setter Property="(DockPanel.Dock)" Value="Top"/>
-        </Style>
-
-        <Style Selector="^[LegendPosition=Bottom] /template/ ScrollViewer#legendsViewer">
-            <Setter Property="(DockPanel.Dock)" Value="Bottom"/>
-        </Style>
-
-        <Style Selector="^[LegendPosition=Left] /template/ ScrollViewer#legendsViewer">
-            <Setter Property="(DockPanel.Dock)" Value="Left"/>
-        </Style>
-
-        <Style Selector="^[LegendPosition=Right] /template/ ScrollViewer#legendsViewer">
-            <Setter Property="(DockPanel.Dock)" Value="Right"/>
-        </Style>
-
-        <Style Selector="^[LegendPosition=Hidden] /template/ ScrollViewer#legendsViewer">
-            <Setter Property="IsVisible" Value="False"/>
-        </Style>
-
-        <Style Selector="^[LegendPosition=Top] /template/ ItemsControl#legendsPanel">
-            <Setter Property="ItemsPanel">
-                <Setter.Value>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal"/>
-                    </ItemsPanelTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style Selector="^[LegendPosition=Bottom] /template/ ItemsControl#legendsPanel">
-            <Setter Property="ItemsPanel">
-                <Setter.Value>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal"/>
-                    </ItemsPanelTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style Selector="^[LegendPosition=Right] /template/ ItemsControl#legendsPanel">
-            <Setter Property="ItemsPanel">
-                <Setter.Value>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical"/>
-                    </ItemsPanelTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style Selector="^[LegendPosition=Left] /template/ ItemsControl#legendsPanel">
-            <Setter Property="ItemsPanel">
-                <Setter.Value>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical"/>
-                    </ItemsPanelTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        -->
-
-    </ControlTheme>
-    
     <ControlTheme x:Key="{x:Type myControls:LiveChartWrapper}" TargetType="myControls:LiveChartWrapper">
+        <Setter Property="FontFamily" Value="El Messiri"/>
+        <Setter Property="FontSize" Value="10"/>
+        
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:LiveChartWrapper">
@@ -231,6 +30,7 @@
                             VerticalContentAlignment="Center"
                             HorizontalScrollBarVisibility="Auto"
                             VerticalScrollBarVisibility="Auto"
+                            Padding="5"
                             DockPanel.Dock="{Binding LegendPositionAdjusted, RelativeSource={RelativeSource TemplatedParent}}">
                             <ItemsControl 
                                 Name="legendsPanel"
@@ -252,6 +52,19 @@
             <Setter Property="TooltipPosition" Value="Auto"/>
             <Setter Property="ZoomMode" Value="Both"/>
             <Setter Property="TooltipFindingStrategy" Value="CompareAllTakeClosest"/>
+            <Setter Property="TooltipBackgroundPaint">
+                <Setter.Value>
+                    <painting:SolidColorPaint StrokeThickness="3"
+                                              Color="{x:Static skiaSharp:SKColors.Black}"
+                                              IsStroke="True"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="TooltipTextPaint">
+                <Setter.Value>
+                    <painting:SolidColorPaint Color="{x:Static skiaSharp:SKColors.LightGreen}"
+                                              IsFill="True"/>
+                </Setter.Value>
+            </Setter>
         </Style>
         
         <Style Selector="^ /template/ avalonia|PieChart">
@@ -259,6 +72,20 @@
             <Setter Property="VerticalAlignment" Value="Stretch"/>
             <Setter Property="LegendPosition" Value="Hidden"/>
             <Setter Property="TooltipPosition" Value="Auto"/>
+            <Setter Property="TooltipBackgroundPaint">
+                <Setter.Value>
+                    <painting:SolidColorPaint StrokeThickness="3"
+                                              Color="{x:Static skiaSharp:SKColors.Black}"
+                                              IsStroke="True"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="TooltipTextPaint">
+                <Setter.Value>
+                    <painting:SolidColorPaint StrokeThickness="3"
+                                              Color="{x:Static skiaSharp:SKColors.LightGreen}"
+                                              IsFill="True"/>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <Style Selector="^[LegendPositionAdjusted=Top] /template/ ItemsControl#legendsPanel">

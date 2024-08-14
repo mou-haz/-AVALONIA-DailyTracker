@@ -14,7 +14,7 @@ using LiveChartsCore.SkiaSharpView.Drawing;
 using LiveChartsCore.SkiaSharpView.Painting;
 using OxyPlot;
 using SkiaSharp;
-using Extensions = DailyTracker.Base.Domain.Extensions;
+using Extensions = DailyTracker.Base.Domain.Common.Extensions.Extensions;
 
 namespace DailyTracker.Infrastructure.TESTING;
 
@@ -37,9 +37,11 @@ public sealed partial class ChartingExample : UserControl
         await ((ChartingExViewModel)DataContext).OnNavigatedTo(null);
     }
     
-    public Func<object, IPieSeries<SkiaSharpDrawingContext>> SeriesGetter => TodoPieSeriesGetter;
+    public Func<object, IPieSeries<SkiaSharpDrawingContext>> SeriesGetter => TodoMainPieSeriesGetter;
     public Func<object, ICartesianSeries<SkiaSharpDrawingContext>> FinanceSeriesGetter => FinanceColumnSeriesGetter;
     public Func<object, ICartesianSeries<SkiaSharpDrawingContext>> TodoLineSeriesGetter => GetTodoLineSeries;
+    public Func<object, ICartesianSeries<SkiaSharpDrawingContext>> TodoCategorySeriesGetter => TodoCategorySeriesGetterImpl;
+    public Func<object, IPieSeries<SkiaSharpDrawingContext>> TodoPieSeriesGetter => TodoPieSeriesGetterImpl;
 
     public SolidColorPaint SeriesColorPaint => _seriesColorPaint; 
     private SolidColorPaint _seriesColorPaint = new SolidColorPaint()
@@ -48,7 +50,7 @@ public sealed partial class ChartingExample : UserControl
         Color = new SKColor(Colors.Red.R,Colors.Red.G,Colors.Red.B)
     };
 
-    public static PieSeries<double> TodoPieSeriesGetter(object obj)
+    public static PieSeries<double> TodoMainPieSeriesGetter(object obj)
     {
         if (obj is not ChartDataPoint chartPoint)
         {
@@ -71,13 +73,14 @@ public sealed partial class ChartingExample : UserControl
             }
         };
 
-        string GetAngleAsPiePercent(double angle)
-        {
-            var result = angle / 360;
-            return result.ToString("P2");
-        }
     }
 
+    static string GetAngleAsPiePercent(double angle)
+    {
+        var result = angle / 360;
+        return result.ToString("P2");
+    }
+    
     public Axis[] TodoYAxis => todosYAxes;
     private Axis[] todosYAxes = 
     [
@@ -111,6 +114,116 @@ public sealed partial class ChartingExample : UserControl
         }
     ];
 
+    private static readonly IList<string> todosXAxes2LabelsList = new List<string>();
+    public Axis[] TodoXAxis2 => todosXAxes2;
+    private Axis[] todosXAxes2 = 
+    [
+        new Axis
+        {
+            Labeler = index => index > todosXAxes2LabelsList.Count || index < 0 ? string.Empty : todosXAxes2LabelsList[(int)index],
+            LabelsPaint = new SolidColorPaint(SKColors.Wheat,8),
+            Name = "Category Axis",
+            CrosshairLabelsBackground = SKColors.DarkOrange.AsLvcColor(),
+            LabelsAlignment = Align.Start,
+            CrosshairLabelsPaint = new SolidColorPaint(SKColors.DarkRed, 1),
+            CrosshairPaint = new SolidColorPaint(SKColors.DarkOrange, 1),
+            Position = AxisPosition.Start,
+            Padding = new Padding(5,0)
+            // MinLimit = DateTime.Now.AddYears(-1).Ticks,
+            // MaxLimit = DateTime.Now.AddYears(1).Ticks,
+        }
+    ];
+
+    public static ICartesianSeries<SkiaSharpDrawingContext> TodoCategorySeriesGetterImpl(object obj)
+    {
+        if (obj is not ChartLineSeries chartSeries)
+        {
+            return null;
+        }
+        
+        var fillColor = Extensions.StringToColor(chartSeries.DisplayName);
+        var fillPaint = new SolidColorPaint(fillColor.AsSKColor());
+
+        return new ColumnSeries<ChartDataPoint>
+        {
+            Stroke = new SolidColorPaint(SKColors.White,7),
+
+            Values = chartSeries.Points,
+
+            Name = chartSeries.DisplayName,
+            
+            Mapping = (point, index) =>
+            {
+                var strName = point.Name.ToString();
+                var categoryIndex = todosXAxes2LabelsList.IndexOf(strName);
+
+                if (categoryIndex >= 0)
+                {
+                    return new Coordinate(categoryIndex, point.Value);
+                }
+
+                categoryIndex = todosXAxes2LabelsList.Count;
+                todosXAxes2LabelsList.Add(strName);
+
+                return new Coordinate(categoryIndex, point.Value);
+            },
+            
+            Fill = fillPaint,
+        };
+    }
+    
+    public static IPieSeries<SkiaSharpDrawingContext> TodoPieSeriesGetterImpl(object obj)
+    {
+        if (obj is not ChartLineSeries chartSeries)
+        {
+            return null;
+        }
+        
+        var fillColor = Extensions.StringToColor(chartSeries.DisplayName);
+        var fillPaint = new SolidColorPaint(fillColor.AsSKColor());
+
+        return  new PieSeries<ChartDataPoint>
+            {
+                Values = chartSeries.Points,
+            
+                Name = chartSeries.DisplayName,
+            
+                Fill = fillPaint,
+            
+                Mapping = (point , index) => new Coordinate(index,point.Value),
+                
+                ToolTipLabelFormatter = point => point.Model.Name + ": { " + GetAngleAsPiePercent(point.Visual.SweepAngle) + " }" +
+                                                 Environment.NewLine +
+                                                 point.Model.Value
+            }
+            /*new PieSeries<ChartDataPoint>
+        {
+            Stroke = new SolidColorPaint(SKColors.White,7),
+
+            Values = chartSeries.Points,
+
+            Name = chartSeries.DisplayName,
+            
+            Mapping = (point, index) =>
+            {
+                var strName = point.Name.ToString();
+                var categoryIndex = todosXAxes2LabelsList.IndexOf(strName);
+
+                if (categoryIndex >= 0)
+                {
+                    return new Coordinate(categoryIndex, point.Value);
+                }
+
+                categoryIndex = todosXAxes2LabelsList.Count;
+                todosXAxes2LabelsList.Add(strName);
+
+                return new Coordinate(categoryIndex, point.Value);
+            },
+            
+            Fill = fillPaint,
+        }*/;
+    }
+    
     public Axis[] FinanceYAxis => YAxes;
     private Axis[] YAxes = 
     [

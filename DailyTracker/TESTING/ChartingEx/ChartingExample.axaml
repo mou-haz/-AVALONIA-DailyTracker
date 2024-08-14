@@ -37,21 +37,17 @@
             
             <Grid ColumnDefinitions="*,*">
 
-                <controls:LivePieChartExt
-                        Grid.Column="0"
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Stretch"
-                        FontFamily="El Messiri"
-                        FontSize="10"
-                        Source="{Binding PieChartPoints, Mode=OneWay}"
-                        SeriesGetter="{Binding #root.SeriesGetter}"
-                        TooltipTextPaint="{Binding #root.SeriesColorPaint}">
-                        
-                        <controls:LivePieChartExt.Title>
+                <controls:LiveChartWrapper
+                    Grid.Column="0"
+                    Source="{Binding PieChartPoints, Mode=OneWay}"
+                    SeriesGetter="{Binding #root.SeriesGetter}">
+                    <avalonia1:PieChart TooltipTextPaint="{Binding #root.SeriesColorPaint}">
+                        <avalonia1:PieChart.Title>
                             <visualElements:LabelVisual Text="[Charting Ex] Title: LivePieChartExt"/>
-                        </controls:LivePieChartExt.Title>
+                        </avalonia1:PieChart.Title>
                     
-                    </controls:LivePieChartExt>
+                    </avalonia1:PieChart>
+                </controls:LiveChartWrapper>
                 
                 <controls:SfCartesianChartExt
                         Name="todoCircleChart"
@@ -113,7 +109,7 @@
         
         <TabItem Header="Line Compare">
             
-                <Grid RowDefinitions="*,*">
+            <Grid RowDefinitions="*,*">
                 
                 <controls:LiveChartWrapper
                     x:Name="todoLineChart2"
@@ -191,25 +187,22 @@
         <TabItem Header="Column Compare">
             <Grid RowDefinitions="*,*">
                 
-                <controls:LiveCartesianChartExt
+                <controls:LiveChartWrapper
                     Grid.Row="0"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    FontFamily="El Messiri"
-                    FontSize="10"
-                    LegendPosition="Left"
                     Source="{Binding FinancesLineChartSeries, Mode=OneWay}"
-                    XAxes="{Binding #root.FinanceXAxis}"
-                    YAxes="{Binding #root.FinanceYAxis}"
-                    SeriesGetter="{Binding #root.FinanceSeriesGetter}"
-                    TooltipTextPaint="{Binding #root.SeriesColorPaint}"
-                    TooltipFindingStrategy="Automatic">
-            
-                    <controls:LiveCartesianChartExt.Title>
-                        <visualElements:LabelVisual Text="[Charting Ex] Title: FianceLivePieChartExt"/>
-                    </controls:LiveCartesianChartExt.Title>
-            
-                </controls:LiveCartesianChartExt>
+                    LegendPositionAdjusted="Left"
+                    SeriesGetter="{Binding #root.FinanceSeriesGetter}">
+                    
+                    <avalonia1:CartesianChart
+                        XAxes="{Binding #root.FinanceXAxis}"
+                        YAxes="{Binding #root.FinanceYAxis}"
+                        TooltipTextPaint="{Binding #root.SeriesColorPaint}"
+                        TooltipFindingStrategy="Automatic">
+                        <avalonia1:CartesianChart.Title>
+                            <visualElements:LabelVisual Text="[Charting Ex] Title: FianceLivePieChartExt"/>
+                        </avalonia1:CartesianChart.Title>
+                    </avalonia1:CartesianChart>
+                </controls:LiveChartWrapper>
 
                 <controls:SfCartesianChartExt
                     Name="financeColumnChart"
@@ -273,6 +266,34 @@
                             </ControlTemplate>
                         </controls:SfCartesianChartExt.DefaultTrackerTemplate>
                     </controls:SfCartesianChartExt>
+            </Grid>
+        </TabItem>
+        
+        <TabItem Header="Category Compare">
+            
+            <Grid RowDefinitions="*,*">
+                
+                <controls:LiveChartWrapper
+                    x:Name="categorySeries"
+                    Grid.Row="0"
+                    Grid.RowSpan="2"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Padding="0"
+                    FontFamily="El Messiri"
+                    FontSize="10"
+                    Source="{Binding TodosLineChartSeries, Mode=OneWay}"
+                    LegendPositionAdjusted="Bottom"
+                    SeriesGetter="{Binding #root.TodoPieSeriesGetter}">
+                    
+                    <avalonia1:PieChart
+                        TooltipTextPaint="{Binding #root.SeriesColorPaint}">
+                        <avalonia1:PieChart.Title>
+                            <visualElements:LabelVisual Text="[Charting Ex] Title: categorySeries"/>
+                        </avalonia1:PieChart.Title>
+                    </avalonia1:PieChart>
+                </controls:LiveChartWrapper>
+
             </Grid>
         </TabItem>
         

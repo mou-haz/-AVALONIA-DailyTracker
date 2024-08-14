@@ -7,15 +7,16 @@
     xmlns:views="using:DailyTracker.Views"
     Title="DailyTracker"
     ExtendClientAreaChromeHints="PreferSystemChrome"
-    ExtendClientAreaTitleBarHeightHint="-1"
-    ExtendClientAreaToDecorationsHint="True"
+    ExtendClientAreaToDecorationsHint="False"
+    ExtendClientAreaTitleBarHeightHint="0"
+    SystemDecorations="None"
     Icon="/Assets/avalonia-logo.ico"
     TransparencyLevelHint="AcrylicBlur"
     WindowState="Maximized"
     mc:Ignorable="d">
+    
     <views:MainView
         Name="mainView"
-        Margin="0,7,0,0"
         VerticalAlignment="Stretch"
         VerticalContentAlignment="Stretch" />
 </Window>
