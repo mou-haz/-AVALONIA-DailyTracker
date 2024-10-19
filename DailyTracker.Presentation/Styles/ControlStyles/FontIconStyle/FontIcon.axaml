@@ -1,0 +1,12 @@
+<Style
+    Selector="controls|FontIcon"
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="using:FluentAvalonia.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Setter Property="FontFamily" Value="{StaticResource IconsFont}" />
+    <Setter Property="FontSize" Value="24" />
+</Style>

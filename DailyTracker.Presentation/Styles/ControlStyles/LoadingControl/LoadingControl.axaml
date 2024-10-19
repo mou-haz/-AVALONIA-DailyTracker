@@ -1,15 +1,15 @@
 ﻿<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:DailyTracker"
-    xmlns:utilityRecords="clr-namespace:DailyTracker.Base.Application.UtilityRecords;assembly=BuildBase.Application">
+    xmlns:operation="clr-namespace:DailyTracker.Base.Application.Utilities.Operation;assembly=BuildBase.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <DataTemplate x:Key="ProgressBarProgressionTemplate" DataType="utilityRecords:LoadingItem">
+    <DataTemplate DataType="operation:LoadingItem" x:Key="ProgressBarProgressionTemplate">
         <StackPanel Orientation="Vertical">
             <TextBlock
-                VerticalAlignment="Center"
                 Foreground="White"
-                Text="{Binding Message, Mode=OneWay}" />
+                Text="{Binding Message, Mode=OneWay}"
+                VerticalAlignment="Center" />
             <ProgressBar
                 Foreground="#FFDDDDDD"
                 IsIndeterminate="{Binding Indeterminate, Mode=OneWay}"
@@ -17,49 +17,47 @@
                 Value="{Binding Progress, Mode=OneWay}" />
             <StackPanel Orientation="Horizontal">
                 <TextBlock
-                    Margin="3,0,3,0"
                     HorizontalAlignment="Left"
-                    IsVisible="{Binding Indeterminate, Mode=OneWay, Converter={StaticResource NegativeConverter}}">
+                    IsVisible="{Binding Indeterminate, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+                    Margin="3,0,3,0">
                     <Run Text="{local:Localize Key=Progress}" />
                     <Run Text="{Binding Percent, Mode=OneWay}" />
                 </TextBlock>
                 <Button
-                    Margin="3,0,3,0"
-                    HorizontalAlignment="Right"
                     Command="{Binding CancellationCommand, Mode=OneWay}"
                     Content="{local:Localize Key=CancelAction}"
-                    IsVisible="{Binding CancellationCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}" />
+                    HorizontalAlignment="Right"
+                    IsVisible="{Binding CancellationCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
+                    Margin="3,0,3,0" />
             </StackPanel>
         </StackPanel>
     </DataTemplate>
 
-    <DataTemplate x:Key="ProgressRingProgressionTemplate" DataType="utilityRecords:LoadingItem">
+    <DataTemplate DataType="operation:LoadingItem" x:Key="ProgressRingProgressionTemplate">
         <StackPanel Orientation="Vertical">
             <TextBlock
-                VerticalAlignment="Center"
                 Foreground="White"
-                Text="{Binding Message, Mode=OneWay}" />
+                Text="{Binding Message, Mode=OneWay}"
+                VerticalAlignment="Center" />
             <!--<ProgressRing
                 Foreground="#FF0078D7"
                 IsIndeterminate="{Binding Indeterminate, Mode=OneWay}"
                 Maximum="{Binding Maximum, Mode=OneWay}"
                 Value="{Binding Progress, Mode=OneWay}" />-->
-            <StackPanel
-                HorizontalAlignment="Center"
-                Orientation="Horizontal">
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                 <TextBlock
-                    Margin="3,0,3,0"
                     HorizontalAlignment="Left"
-                    IsVisible="{Binding Indeterminate, Mode=OneWay, Converter={StaticResource NegativeConverter}}">
+                    IsVisible="{Binding Indeterminate, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+                    Margin="3,0,3,0">
                     <Run Text="{local:Localize Key=Progress}" />
                     <Run Text="{Binding Percent, Mode=OneWay}" />
                 </TextBlock>
                 <Button
-                    Margin="3,0,3,0"
-                    HorizontalAlignment="Center"
                     Command="{Binding CancellationCommand, Mode=OneWay}"
                     Content="{local:Localize Key=CancelAction}"
-                    IsVisible="{Binding CancellationCommand, Mode=OneWay, Converter={StaticResource TopLeftCornerRadiusDoubleValueConverter}}" />
+                    HorizontalAlignment="Center"
+                    IsVisible="{Binding CancellationCommand, Mode=OneWay, Converter={StaticResource TopLeftCornerRadiusDoubleValueConverter}}"
+                    Margin="3,0,3,0" />
             </StackPanel>
         </StackPanel>
     </DataTemplate>

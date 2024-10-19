@@ -1,9 +1,8 @@
-using Avalonia.Interactivity;
-using DailyTracker.Application.ViewHolders.TitleBar;
-using DailyTracker.Base.Application.UtilityRecords;
+using DailyTracker.Application.TitleBar;
 using FluentAvalonia.UI.Windowing;
 
 namespace DailyTracker.Controls;
+
 public partial class TitleBar : UserControl
 {
     public TitleBar()
@@ -13,21 +12,29 @@ public partial class TitleBar : UserControl
     }
 
     #region BarHeight
+
     public int BarHeight
     {
         get => GetValue(BarHeightProperty);
         set => SetValue(BarHeightProperty, value);
     }
-    public static readonly StyledProperty<int> BarHeightProperty = AvaloniaProperty.Register<TitleBar, int>(nameof(BarHeight), 48);
+
+    public static readonly StyledProperty<int> BarHeightProperty =
+        AvaloniaProperty.Register<TitleBar, int>(nameof(BarHeight), 48);
+
     #endregion
 
     #region AppTitleText
+
     public string AppTitleText
     {
         get => GetValue(AppTitleTextProperty);
         set => SetValue(AppTitleTextProperty, value);
     }
-    public static readonly StyledProperty<string> AppTitleTextProperty = AvaloniaProperty.Register<TitleBar, string>(nameof(AppTitleText), string.Empty);
+
+    public static readonly StyledProperty<string> AppTitleTextProperty =
+        AvaloniaProperty.Register<TitleBar, string>(nameof(AppTitleText), string.Empty);
+
     #endregion
 
     private TitlebarViewModel ViewModel => DataContext as TitlebarViewModel;
@@ -49,7 +56,7 @@ public partial class TitleBar : UserControl
         };
 
         ViewModel.PropertyChanged += _weakListener.OnEvent;
-        
+
         UpdateTitleBar(titleBar);
     }
 
@@ -149,36 +156,26 @@ public partial class TitleBar : UserControl
         button.Flyout.ShowAt(button);
     }
 
-    //#region Dpi related
-    ////https://learn.microsoft.com/en-us/windows/apps/develop/title-bar?tabs=wasdk
-    //[DllImport("Shcore.dll", SetLastError = true)]
-    //internal static extern int GetDpiForMonitor(IntPtr hmonitor, Monitor_DPI_Type dpiType, out uint dpiX, out uint dpiY);
+    private void TitlebarFillerRect_OnPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        var window = TopLevel.GetTopLevel(this) as Window;
+        window?.BeginMoveDrag(e);
+    }
 
-    //internal enum Monitor_DPI_Type : int
-    //{
-    //    MDT_Effective_DPI = 0,
-    //    MDT_Angular_DPI = 1,
-    //    MDT_Raw_DPI = 2,
-    //    MDT_Default = MDT_Effective_DPI
-    //}
+    private static readonly SolidColorBrush Warning = new(Colors.Red);
+    private static readonly SolidColorBrush Good = new(Colors.Green);
+    private static readonly SolidColorBrush Alert = new(Colors.Yellow);
+    private static readonly SolidColorBrush AlertWarning = new(Colors.OrangeRed);
+    private static readonly SolidColorBrush Information = new(Colors.DarkGray);
 
-    //private double GetScaleAdjustment()
-    //{
-    //    //var hWnd = Ioc.Default.GetService<IWindowHandleService>().GetWindowHandle();
-    //    //var wndId = Win32Interop.GetWindowIdFromWindow(hWnd);
-    //    //var displayArea = DisplayArea.GetFromWindowId(wndId, DisplayAreaFallback.Primary);
-    //    //var hMonitor = Win32Interop.GetMonitorFromDisplayId(displayArea.DisplayId);
-
-    //    //// Get DPI.
-    //    //var result = GetDpiForMonitor(hMonitor, Monitor_DPI_Type.MDT_Default, out var dpiX, out var _);
-    //    //if (result != 0)
-    //    //{
-    //    //    throw new Exception("Could not get DPI for monitor.");
-    //    //}
-
-    //    //var scaleFactorPercent = (uint)(((long)dpiX * 100 + (96 >> 1)) / 96);
-    //    //return scaleFactorPercent / 100.0;
-    //    return 1.1;
-    //}
-    //#endregion
+    public static FuncValueConverter<NotificationState, Brush> NotificationStateToBackgroundConverter = new(
+        value => value switch
+        {
+            null => Information,
+            _ when value.Equals(NotificationState.Good) => Good,
+            _ when value.Equals(NotificationState.Warning) => Warning,
+            _ when value.Equals(NotificationState.Alert) => Alert,
+            _ when value.Equals(NotificationState.WarningAndAlert) => AlertWarning,
+            _ => Information
+        });
 }

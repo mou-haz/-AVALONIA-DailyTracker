@@ -162,6 +162,7 @@ public class SfCartesianChartExt : Plot
         OnTemplateChanged();
     }
 
+    private ObservableCollection<Series> ObservableSeries => (ObservableCollection<Series>)Series;
     private async Task GenerateSeries()
     {
         if (!Dispatcher.UIThread.CheckAccess())
@@ -170,7 +171,7 @@ public class SfCartesianChartExt : Plot
             return;
         }
 
-        Series.Clear();
+        ObservableSeries.Clear();
         if (Source is null || SeriesTemplate is null)
         {
             return;
@@ -196,12 +197,14 @@ public class SfCartesianChartExt : Plot
         }
 
         _series.DataContext = item;
-        Series.Add(_series);
+        ObservableSeries.Add(_series);
 
+        InvalidateFlag++;
+        
         return Task.CompletedTask;
     }
 
-    private bool RemoveSeriesForItem(object item) => Series.Remove(Series.FirstOrDefault(_ => _.DataContext == item));
+    private bool RemoveSeriesForItem(object item) => ObservableSeries.Remove(Series.FirstOrDefault(_ => _.DataContext == item));
 }
 
 /*using System.Collections.Specialized;

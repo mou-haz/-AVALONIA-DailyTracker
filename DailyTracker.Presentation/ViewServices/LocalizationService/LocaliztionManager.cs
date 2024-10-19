@@ -1,4 +1,4 @@
-﻿using DailyTracker.Presentation.Assets;
+﻿using DailyTracker.Presentation.Strings;
 
 namespace DailyTracker;
 
@@ -11,7 +11,19 @@ public sealed class LocalizationManager : INotifyPropertyChanged
 
     public static LocalizationManager Instance => _instance.Value;
 
-    public object this[string resourceKey] => Resources.ResourceManager.GetString(resourceKey, Resources.Culture) ?? string.Empty;
+    public object this[string resourceKey]
+    {
+        get
+        {
+            if (resourceKey == "Quantity")
+            {
+                
+            }
+
+            var result = Resources.ResourceManager.GetString(resourceKey) ?? string.Empty;
+            return result;
+        }
+    }
 
     public void SetCulture(CultureInfo culture)
     {

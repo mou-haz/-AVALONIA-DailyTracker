@@ -1,5 +1,5 @@
 ﻿using Avalonia.Markup.Xaml.Templates;
-using DailyTracker.Base.Application.UtilityRecords;
+using DailyTracker.Base.Application.Utilities.Operation;
 
 namespace DailyTracker.Controls;
 

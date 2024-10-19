@@ -1,0 +1,104 @@
+﻿<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:genericTabViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;assembly=DailyTracker.Application"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
+    xmlns:myControls="clr-namespace:DailyTracker.Controls"
+    xmlns:tabHolderViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;assembly=DailyTracker.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  Add Resources Here  -->
+
+    <!--
+    <ControlTheme x:Key="TabHolderNavButtonsStyle" TargetType="Button">
+        <Setter Property="Margin" Value="2,0"/>
+        <Setter Property="Padding" Value="3,2" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+
+        <Style Selector="^ controls|FontIcon">
+            <Setter Property="Margin" Value="3,0"/>
+            <Setter Property="MaxWidth" Value="30"/>
+            <Setter Property="MaxHeight" Value="20"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        ~1~ not needed @1@
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </ControlTheme>
+
+    <DataTemplate x:Key="TabTemplate" x:DataType="genericTabViewModel:BaseTabViewModel">
+        <controls:TabViewItem
+            IconSource="{Binding Icon, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}">
+
+            <controls:TabViewItem.Resources>
+                <input:XamlUICommand
+                    x:Key="initializeNavigationCommand"
+                    Command="{Binding InitializeNavigationCommand}"/>
+            </controls:TabViewItem.Resources>
+
+            <controls:TabViewItem.Header>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <Button
+                        Theme="{StaticResource TabHolderNavButtonsStyle}"
+                        Command="{Binding GoForwardCommand}">
+                        <controls:FontIcon Glyph="&#xE72A;" />
+                    </Button>
+
+                    <Button
+                        Theme="{StaticResource TabHolderNavButtonsStyle}"
+                        Command="{Binding GoBackCommand}">
+                        <controls:FontIcon Glyph="&#xE72B;" />
+                    </Button>
+
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        MaxLines="1"
+                        Text="{Binding Title, Mode=OneWay}"
+                        TextAlignment="Center" />
+                </StackPanel>
+            </controls:TabViewItem.Header>
+
+            <controls:Frame  x:Name="mainFrame"
+                             Background="{DynamicResource SystemChromeMediumColor}">
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="Loaded">
+                        <InvokeCommandAction Command="{StaticResource initializeNavigationCommand}" CommandParameter="{Binding #mainFrame, Mode=OneWay}" />
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+            </controls:Frame>
+
+        </controls:TabViewItem>
+    </DataTemplate>
+
+    <ControlTheme x:Key="{x:Type myControls:TabHolderPage}" TargetType="myControls:TabHolderPage">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:TabHolderPage" x:DataType="tabHolderViewModel:TabHolderBaseViewModel">
+
+                    <controls:TabView
+                        x:Name="tabView"
+                        Margin="0,0,0,35"
+                        VerticalAlignment="Stretch"
+                        AddTabButtonCommand="{Binding AddTabCommand}"
+                        SelectedItem="{Binding SelectedTab, Mode=TwoWay}"
+                        TabItemTemplate="{StaticResource TabTemplate}"
+                        TabItems="{Binding TabsList, Mode=OneWay}"
+                        TabWidthMode="SizeToContent">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="TabCloseRequested">
+                                <InvokeCommandAction Command="{Binding CloseTabCommand}" InputConverter="{StaticResource TabCloseRequestedArgsConverter}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                    </controls:TabView>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+    </ControlTheme>-->
+</ResourceDictionary>

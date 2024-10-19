@@ -1,5 +1,6 @@
 ﻿using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Common.Services.Activation;
+using DailyTracker.Base.Domain.Helpers.ResultRecords;
 
 namespace DailyTracker.Application.Services;
 internal sealed class RestartService : IApplicationLifeTimeService

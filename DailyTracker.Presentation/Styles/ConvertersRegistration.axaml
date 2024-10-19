@@ -1,62 +1,72 @@
-<ResourceDictionary
+<Styles
+    mc:Ignorable="d"
     x:Class="DailyTracker.Styles.ConvertersRegistration"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
-    
-    <local:SeriesIdToColorConverter x:Key="SeriesIdToColorConverter" />
-    <local:PasswordToLoginArgs x:Key="PasswordToLoginArgs" />
-    <local:FuncStringToString x:Key="FuncStringToString" />
-    <local:ColorToBrushConverter x:Key="ColorToBrushConverter" />
-    <local:TabCloseRequestedArgsConverter x:Key="TabCloseRequestedArgsConverter" />
-    <local:IconSourceGenerator x:Key="IconSourceGenerator" />
-    <local:ToNullConverter x:Key="ToNullConverter" />
-    <local:MessageTypeToBackColorConverter x:Key="MessageTypeToBackColorConverter" />
-    <local:MessageTypeToForeColorConverter x:Key="MessageTypeToForeColorConverter" />
-    <local:NullableToNonNullableConverter x:Key="NullableToNonNullableConverter" />
-    <local:TimeSpanConverter x:Key="TimeSpanConverter" />
-    <local:CompletionStateToBrushConverter x:Key="CompletionStateToBrushConverter" />
-    <local:DateTimePickerToDateTime x:Key="DateTimePickerToDateTime" />
-    <local:ValueToStringConverter x:Key="ToStringConverter" />
-    <local:EnumToDisplayNameConverter x:Key="EnumDisplayName" />
-    <local:EnumToIntConverter x:Key="EnumToIntConverter" />
-    <local:NameToColorConverter x:Key="NameToColorConverter" />
-    <local:DatetimeToStringConverter x:Key="DatetimeConverter" />
-    <local:NullDateTimeConverter x:Key="NullableDateTimeConverter" />
-    <local:NegativeBoolConverter x:Key="NegativeConverter" />
-    <local:NonEmptyListConverter x:Key="NonEmptyListConverter" />
-    <local:NonNullConverter x:Key="NonNullConverter" />
-    <local:LogTypeConverter x:Key="LogTypeConverter" />
-    <local:FinanceTypeConverter x:Key="FinanceTypeConverter" />
-    <local:NotifFrequencyConverter x:Key="NotifFrequencyConverter" />
-    <local:NotifRepeatConverter x:Key="NotifRepeatConverter" />
-    <local:NotifStateConverter x:Key="NotifStateConverter" />
-    <local:NullReplaceConverter x:Key="NullReplaceConverter" />
-    <local:StringToBoolConverter x:Key="StringToBoolConverter" />
-    <local:MultiplyConverter x:Key="MultiplyConverter" />
-    <local:EqualConverter x:Key="EqualConverter" />
-    <local:SubtractConverter x:Key="SubtractConverter" />
-    <local:AddConverter x:Key="AddConverter" />
-    <local:ListModelToObjectConverter x:Key="listToObjectConverter" />
-    <local:PropertyToDisplayNameConverter x:Key="PropertyToDisplayName" />
-    <local:MethodToDisplayNameConverter x:Key="MethodToDisplayNameConverter" />
-    <local:DashboardLabelToStringConverter x:Key="DashboardLabelToStringConverter" />
-    <local:DashboardLabelToBrushConverter x:Key="DashboardLabelToBrushConverter" />
-    <local:ListToAdvancedCollection x:Key="ListToAdvancedCollection" />
-    <local:TargetTypeAsserterConverter x:Key="TargetTypeAsserterConverter" />
-    <local:ObjectToEnumerableObjectConverter x:Key="ObjectToEnumerableObjectConverter" />
-    <local:BoolToColorConverter x:Key="BoolToColorConverter" />
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <local:CombiningConverter
-        x:Key="MultiplyToDateTimeConverter"
-        Converter1="{StaticResource MultiplyConverter}"
-        Converter2="{StaticResource DatetimeConverter}" />
-    <local:CombiningConverter
-        x:Key="NegativeNonEmptyListConverter"
-        Converter1="{StaticResource NonEmptyListConverter}"
-        Converter2="{StaticResource NegativeConverter}" />
+    <Styles.Resources>
+        <ResourceDictionary>
+            <local:NullableToNonnullableReplaceConverter x:Key="NullableToNonnullableReplaceConverter" />
+            <local:NonnullToGridLengthConverter x:Key="NonnullToGridLengthConverter" />
+            <local:FinanceTypeToBrushConverter x:Key="FinanceTypeToBrushConverter" />
+            <local:FinanceTypeToStringConverter x:Key="FinanceTypeToStringConverter" />
+            <local:MemberInfoToDisplayNameConverter x:Key="MemberInfoToDisplayNameConverter" />
+            <local:SeriesIdToColorConverter x:Key="SeriesIdToColorConverter" />
+            <local:PasswordToLoginArgs x:Key="PasswordToLoginArgs" />
+            <local:FuncStringToString x:Key="FuncStringToString" />
+            <local:ColorToBrushConverter x:Key="ColorToBrushConverter" />
+            <local:TabCloseRequestedArgsConverter x:Key="TabCloseRequestedArgsConverter" />
+            <local:IconSourceGenerator x:Key="IconSourceGenerator" />
+            <local:ToNullConverter x:Key="ToNullConverter" />
+            <local:MessageTypeToBackColorConverter x:Key="MessageTypeToBackColorConverter" />
+            <local:MessageTypeToForeColorConverter x:Key="MessageTypeToForeColorConverter" />
+            <local:NullableToNonNullableConverter x:Key="NullableToNonNullableConverter" />
+            <local:TimeSpanConverter x:Key="TimeSpanConverter" />
+            <local:CompletionStateToBrushConverter x:Key="CompletionStateToBrushConverter" />
+            <local:DateTimePickerToDateTime x:Key="DateTimePickerToDateTime" />
+            <local:ValueToStringConverter x:Key="ToStringConverter" />
+            <local:EnumToDisplayNameConverter x:Key="EnumDisplayName" />
+            <local:EnumToIntConverter x:Key="EnumToIntConverter" />
+            <local:NameToColorConverter x:Key="NameToColorConverter" />
+            <local:DatetimeToStringConverter x:Key="DatetimeConverter" />
+            <local:NullDateTimeConverter x:Key="NullableDateTimeConverter" />
+            <local:NegativeBoolConverter x:Key="NegativeConverter" />
+            <local:NonEmptyListConverter x:Key="NonEmptyListConverter" />
+            <local:NonNullConverter x:Key="NonNullConverter" />
+            <local:LogTypeToBrushConverter x:Key="LogTypeToBrushConverter" />
+            <local:LogTypeToGlyphConverter x:Key="LogTypeToGlyphConverter" />
+            <local:FinanceTypeConverter x:Key="FinanceTypeConverter" />
+            <local:NotifFrequencyConverter x:Key="NotifFrequencyConverter" />
+            <local:NotifRepeatConverter x:Key="NotifRepeatConverter" />
+            <local:NotifStateConverter x:Key="NotifStateConverter" />
+            <local:NullReplaceConverter x:Key="NullReplaceConverter" />
+            <local:StringToBoolConverter x:Key="StringToBoolConverter" />
+            <local:MultiplyConverter x:Key="MultiplyConverter" />
+            <local:EqualConverter x:Key="EqualConverter" />
+            <local:SubtractConverter x:Key="SubtractConverter" />
+            <local:AddConverter x:Key="AddConverter" />
+            <local:ListModelToObjectConverter x:Key="listToObjectConverter" />
+            <local:PropertyToDisplayNameConverter x:Key="PropertyToDisplayName" />
+            <local:MethodToDisplayNameConverter x:Key="MethodToDisplayNameConverter" />
+            <local:DashboardLabelToStringConverter x:Key="DashboardLabelToStringConverter" />
+            <local:DashboardLabelToBrushConverter x:Key="DashboardLabelToBrushConverter" />
+            <local:ListToAdvancedCollection x:Key="ListToAdvancedCollection" />
+            <local:TargetTypeAsserterConverter x:Key="TargetTypeAsserterConverter" />
+            <local:ObjectToEnumerableObjectConverter x:Key="ObjectToEnumerableObjectConverter" />
+            <local:BoolToColorConverter x:Key="BoolToColorConverter" />
 
-</ResourceDictionary>
+            <local:CombiningConverter
+                Converter1="{StaticResource MultiplyConverter}"
+                Converter2="{StaticResource DatetimeConverter}"
+                x:Key="MultiplyToDateTimeConverter" />
+            <local:CombiningConverter
+                Converter1="{StaticResource NonEmptyListConverter}"
+                Converter2="{StaticResource NegativeConverter}"
+                x:Key="NegativeNonEmptyListConverter" />
+
+        </ResourceDictionary>
+    </Styles.Resources>
+</Styles>

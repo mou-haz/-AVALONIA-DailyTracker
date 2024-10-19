@@ -1,6 +1,4 @@
-﻿using Avalonia.Controls.Primitives;
-
-namespace DailyTracker.Controls;
+﻿namespace DailyTracker.Controls;
 
 public class DebugBuild : ContentControl
 {

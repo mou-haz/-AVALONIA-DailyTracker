@@ -1,0 +1,13 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.TodoView"
+    x:DataType="detailsViewModel:TodoDetailsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Todos.ViewModels.DetailsViewModel;assembly=DailyTracker.Application"
+    xmlns:local="using:DailyTracker.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <local:TodoDetails DataContext="{Binding ., Mode=OneWay}" x:Name="detailsSection" />
+</UserControl>

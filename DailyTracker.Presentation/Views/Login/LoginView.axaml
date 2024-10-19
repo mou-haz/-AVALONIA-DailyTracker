@@ -1,13 +1,14 @@
 ﻿<UserControl
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.LoginView"
+    x:DataType="login:LoginViewModel"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:login="clr-namespace:DailyTracker.Application.Login;assembly=DailyTracker.Application"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:login="clr-namespace:DailyTracker.Application.Login;assembly=DailyTracker.Application"
-    x:DataType="login:LoginViewModel"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid RowDefinitions="2*,1*">
 
@@ -16,69 +17,47 @@
         <TextBox
             Grid.Row="0"
             Grid.RowSpan="2"
-            Opacity="0" />
+            Opacity="0"
+            x:Name="outsideTextbox" />
 
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="1*" />
-                <RowDefinition Height="1*" />
-            </Grid.RowDefinitions>
+        <Grid Grid.Row="0" RowDefinitions="1*,1*">
             <StackPanel
-                x:Name="foreground"
                 Grid.Row="1"
-                VerticalAlignment="Center">
+                VerticalAlignment="Center"
+                x:Name="foreground">
 
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
+                <Grid RowDefinitions="Auto,Auto,Auto">
 
-                    <views:NamePasswordControl
-                        x:Name="passwordView"
+                    <views:DefaultLoginHandlerView
+                        DataContext="{Binding ., Mode=OneWay}"
                         HorizontalAlignment="Center"
-                        LoginState="{Binding LoginState, Mode=OneWay}"
-                        LoginWithPasswordCommand="{Binding LoginCommand}" />
+                        x:Name="passwordView" />
 
                 </Grid>
 
             </StackPanel>
         </Grid>
 
-        <Grid Grid.Row="1" IsHitTestVisible="False" />
-
-        <Grid Grid.Row="1">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="1*" />
-                <RowDefinition Height="3*" />
-            </Grid.RowDefinitions>
+        <Grid Grid.Row="1" RowDefinitions="1*,3*">
 
             <Image
                 Grid.Row="1"
                 Height="320"
                 HorizontalAlignment="Center"
-                VerticalAlignment="Center"
                 Source="avares://DailyTracker.Presentation/Assets/AppLogo.png"
-                Stretch="Uniform" />
+                Stretch="Uniform"
+                VerticalAlignment="Center" />
 
         </Grid>
 
-        <!--<myControls:Loading
-            Grid.Row="0"
-            Grid.RowSpan="4"
-            Grid.Column="0"
-            Grid.ColumnSpan="2"
-            Canvas.ZIndex="1"
+        <controls:Loading
             Content="{Binding LoadingItem, Mode=OneWay}"
             ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
-            IsLoading="{Binding IsBusy, Mode=OneWay}">
-            <myControls:Loading.Background>
-                <media:AcrylicBrush
-                    BlurAmount="5"
-                    TintColor="#131313"
-                    TintOpacity="0.25" />
-            </myControls:Loading.Background>
-        </myControls:Loading>-->
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            IsLoading="{Binding IsBusy, Mode=OneWay}"
+            TintColor="#131313"
+            TintOpacity="0.25"
+            ZIndex="1" />
     </Grid>
 </UserControl>

@@ -1,6 +1,4 @@
-﻿using Avalonia.Input;
-
-namespace DailyTracker.Styles;
+﻿namespace DailyTracker.Styles;
 
 public sealed class ExpandCollapseTreeViewAccelerator : Behavior<TreeView>
 {
@@ -18,15 +16,16 @@ public sealed class ExpandCollapseTreeViewAccelerator : Behavior<TreeView>
 
     private void OnKeyboardAccelerator(object? sender, KeyEventArgs args)
     {
-        if (args.Key == Key.E && args.KeyModifiers == KeyModifiers.Control)
+        switch (args)
         {
-            AssociatedObject.ExpandAll();
-            args.Handled = true;
-        }
-        else if (args.Key == Key.C && args.KeyModifiers == KeyModifiers.Control)
-        {
-            AssociatedObject.CollapseAll();
-            args.Handled = true;
+            case { Key: Key.E, KeyModifiers: KeyModifiers.Control }:
+                AssociatedObject.ExpandAll();
+                args.Handled = true;
+                break;
+            case { Key: Key.C, KeyModifiers: KeyModifiers.Control }:
+                AssociatedObject.CollapseAll();
+                args.Handled = true;
+                break;
         }
     }
 }

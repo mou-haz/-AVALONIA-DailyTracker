@@ -1,6 +1,6 @@
 ﻿using Avalonia.Media.Imaging;
 using DailyTracker.Application.Common.Helpers;
-using DailyTracker.Base.Application.UtilityRecords.BaseTypes.IconHelpers;
+using DailyTracker.Base.Application.Utilities.IconHelpers;
 
 namespace DailyTracker;
 internal class IconSourceGenerator : IValueConverter
@@ -13,7 +13,7 @@ internal class IconSourceGenerator : IValueConverter
             {
                 Glyph = char.ConvertFromUtf32(_fontIcon.Glyph),
                 FontSize = _fontIcon.FontSize,
-                FontFamily = "Segoe MDL2 Assets"
+                FontFamily = FontFamily.Parse("Segoe MDL2 Assets", new Uri("avares://DailyTracker/Assets/Fonts/segmdl2.ttf"))
             },
             var e when e is PathIconVariant _pathIcon => new PathIconSource()
             {

@@ -1,0 +1,35 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.ApplogDataGridList"
+    x:DataType="applogs:AppLogsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:applogModel="clr-namespace:DailyTracker.Application.Applogs.ApplogModel;assembly=DailyTracker.Application"
+    xmlns:applogs="clr-namespace:DailyTracker.Application.Applogs;assembly=DailyTracker.Application"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <DataTemplate x:DataType="applogModel:ApplogModel" x:Key="{x:Static dailyTracker:ApplogFlatTreeGridSource.applogTypeColumnTemplateResourceKey}">
+            <StackPanel Orientation="Horizontal">
+                <controls:FontIcon Foreground="{Binding Type, Mode=OneWay, Converter={StaticResource LogTypeToBrushConverter}}" Glyph="{Binding Type, Mode=OneWay, Converter={StaticResource LogTypeToGlyphConverter}}" />
+                <TextBlock Margin="10,0,5,0" Text="{Binding Type, Mode=OneWay}" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <myControls:DataGridListControl
+        SelectedItems="{Binding #listGrid.RowSelection.SelectedItem, Mode=OneWay}"
+        ViewModel="{Binding Mode=OneWay}"
+        x:Name="dataGridListSection">
+        <TreeDataGrid
+            CanUserSortColumns="true"
+            Margin="3,0,3,0"
+            Name="listGrid"
+            Source="{Binding Items, Mode=OneWay}" />
+    </myControls:DataGridListControl>
+
+</UserControl>

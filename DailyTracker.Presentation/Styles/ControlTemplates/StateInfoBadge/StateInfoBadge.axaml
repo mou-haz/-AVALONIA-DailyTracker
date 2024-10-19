@@ -1,0 +1,81 @@
+﻿<ResourceDictionary
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:StateInfoBadge" x:Key="{x:Type myControls:StateInfoBadge}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:StateInfoBadge">
+                    <Grid
+                        Background="{TemplateBinding Background}"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        x:Name="ContentRoot">
+                        <TextBlock
+                            AutomationProperties.AccessibilityView="Raw"
+                            FontFamily="Segoe MDL2 Assets"
+                            FontSize="{StaticResource InfoBarIconFontSize}"
+                            HorizontalAlignment="Center"
+                            Margin="{StaticResource InfoBarIconMargin}"
+                            Text="{StaticResource InfoBarIconBackgroundGlyph}"
+                            VerticalAlignment="Top"
+                            x:Name="IconBackground" />
+                        <TextBlock
+                            FontFamily="Segoe MDL2 Assets"
+                            FontSize="{StaticResource InfoBarIconFontSize}"
+                            Grid.Column="0"
+                            HorizontalAlignment="Center"
+                            Margin="{StaticResource InfoBarIconMargin}"
+                            VerticalAlignment="Top"
+                            x:Name="StandardIcon" />
+                    </Grid>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style Selector="^[Severity=Success] /template/ TextBlock#StandardIcon">
+            <Setter Property="Text" Value="{DynamicResource InfoBarSuccessIconGlyph}" />
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarSuccessSeverityIconForeground}" />
+        </Style>
+
+        <Style Selector="^[Severity=Success] /template/ TextBlock#IconBackground">
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarSuccessSeverityIconBackground}" />
+        </Style>
+
+
+        <Style Selector="^[Severity=Warning] /template/ TextBlock#StandardIcon">
+            <Setter Property="Text" Value="{DynamicResource InfoBarWarningIconGlyph}" />
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarWarningSeverityIconForeground}" />
+        </Style>
+
+        <Style Selector="^[Severity=Warning] /template/ TextBlock#IconBackground">
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarWarningSeverityIconBackground}" />
+        </Style>
+
+
+        <Style Selector="^[Severity=Error] /template/ TextBlock#StandardIcon">
+            <Setter Property="Text" Value="{DynamicResource InfoBarErrorIconGlyph}" />
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarErrorSeverityIconForeground}" />
+        </Style>
+
+        <Style Selector="^[Severity=Error] /template/ TextBlock#IconBackground">
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarErrorSeverityIconBackground}" />
+        </Style>
+
+
+        <Style Selector="^[Severity=Information] /template/ TextBlock#StandardIcon">
+            <Setter Property="Text" Value="{DynamicResource InfoBarInformationalIconGlyph}" />
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarInformationalSeverityIconForeground}" />
+        </Style>
+
+        <Style Selector="^[Severity=Information] /template/ TextBlock#IconBackground">
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

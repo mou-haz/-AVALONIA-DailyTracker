@@ -1,0 +1,14 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.NoteView"
+    x:DataType="detailsViewModel:NoteDetailsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="using:DailyTracker.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Notes.ViewModels.DetailsViewModel;assembly=DailyTracker.Application"
+    xmlns:local="using:DailyTracker.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <local:NoteDetails DataContext="{Binding ., Mode=OneWay}" x:Name="detailsSection" />
+</UserControl>

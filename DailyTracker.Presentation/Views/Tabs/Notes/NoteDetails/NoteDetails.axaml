@@ -1,0 +1,336 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.NoteDetails"
+    x:DataType="detailsViewModel:NoteDetailsViewModel"
+    x:Name="root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+    xmlns:behaviours="using:DailyTracker.Behaviours"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:detailsViewModel="using:DailyTracker.Application.Notes.ViewModels.DetailsViewModel"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:DailyTracker.Application.Notes.Models"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:styles="using:DailyTracker.Styles"
+    xmlns:views="clr-namespace:DailyTracker.Views"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+
+        <DataTemplate x:DataType="models:NotepointModel" x:Key="DescriptionColumn">
+            <AutoCompleteBox
+                HorizontalAlignment="Stretch"
+                IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
+                Text="{Binding Description, Mode=TwoWay}">
+                <Interaction.Behaviors>
+                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource BoundPropertyName="Description" SuggestionSource="{Binding #root.((detailsViewModel:NoteDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}" />
+                </Interaction.Behaviors>
+            </AutoCompleteBox>
+        </DataTemplate>
+
+        <DataTemplate x:DataType="models:NotepointModel" x:Key="DatetimeColumn">
+            <myControls:DateTimePicker
+                AllowNullInput="False"
+                DisplayFormat="yyyy-MMMM-dd hh:mm tt"
+                HorizontalAlignment="Stretch"
+                IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
+                SelectedValue="{Binding Datetime, Mode=TwoWay}" />
+        </DataTemplate>
+
+        <DataTemplate x:DataType="models:NotepointModel" x:Key="ValueColumn">
+            <controls:NumberBox
+                HorizontalAlignment="Stretch"
+                IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
+                LargeChange="10"
+                Minimum="0"
+                PlaceholderText="1.00"
+                SmallChange="1"
+                SpinButtonPlacementMode="Compact"
+                Value="{Binding Value, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
+        </DataTemplate>
+
+        <DataTemplate x:DataType="detailsViewModel:NoteDetailsViewModel" x:Key="DetailsTemplate">
+
+            <Grid
+                ColumnDefinitions="*,10,42"
+                HorizontalAlignment="Stretch"
+                RowDefinitions="Auto,10,*"
+                VerticalAlignment="Stretch"
+                x:Name="detailsTemplateContentGrid">
+
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    HorizontalAlignment="Stretch"
+                    Padding="10,5"
+                    VerticalAlignment="Stretch">
+
+                    <HeaderedContentControl Header="{local:Localize Key=NoteTitle}">
+                        <AutoCompleteBox Text="{Binding EditableItem.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=NoteTitle}">
+                            <Interaction.Behaviors>
+                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                    BoundPropertyName="Title"
+                                    SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                    SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                            </Interaction.Behaviors>
+                        </AutoCompleteBox>
+                    </HeaderedContentControl>
+                </Border>
+
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
+                    Grid.Column="0"
+                    Grid.Row="1"
+                    HorizontalAlignment="Stretch"
+                    Padding="10,7,10,2"
+                    VerticalAlignment="Stretch">
+                    <TabControl>
+                        <TabControl.Items>
+                            <TabItem Header="{local:Localize Key=Notes}" IsSelected="True">
+
+                                <DockPanel LastChildFill="True">
+                                    <Border
+                                        DockPanel.Dock="Bottom"
+                                        HorizontalAlignment="Right"
+                                        Padding="0,5,5,0"
+                                        VerticalAlignment="Bottom">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Command="{Binding EncryptCommand, Mode=OneWay}" Margin="3">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <PathIcon
+                                                        Data="M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z"
+                                                        Foreground="Green"
+                                                        Height="25"
+                                                        HorizontalAlignment="Left"
+                                                        Margin="0,3,0,0"
+                                                        VerticalAlignment="Center"
+                                                        Width="25" />
+
+                                                    <TextBlock
+                                                        FontFamily="El Messiri"
+                                                        Foreground="Green"
+                                                        Margin="10,3,0,0"
+                                                        Text="{local:Localize Key=Encrypt}"
+                                                        VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Button>
+
+                                            <Button Command="{Binding DecryptCommand, Mode=OneWay}" Margin="3">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <PathIcon
+                                                        Data="M18 1C15.24 1 13 3.24 13 6V8H4C2.9 8 2 8.89 2 10V20C2 21.11 2.9 22 4 22H16C17.11 22 18 21.11 18 20V10C18 8.9 17.11 8 16 8H15V6C15 4.34 16.34 3 18 3C19.66 3 21 4.34 21 6V8H23V6C23 3.24 20.76 1 18 1M10 13C11.1 13 12 13.89 12 15C12 16.11 11.11 17 10 17C8.9 17 8 16.11 8 15C8 13.9 8.9 13 10 13Z"
+                                                        Foreground="Red"
+                                                        Height="25"
+                                                        HorizontalAlignment="Left"
+                                                        Margin="0,3,0,0"
+                                                        VerticalAlignment="Center"
+                                                        Width="25" />
+
+                                                    <TextBlock
+                                                        FontFamily="El Messiri"
+                                                        Foreground="Red"
+                                                        Margin="10,3,0,0"
+                                                        Text="{local:Localize Key=Decrypt}"
+                                                        VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <HeaderedContentControl Header="{local:Localize Key=Note}">
+                                        <TextBox
+                                            AcceptsReturn="True"
+                                            HorizontalContentAlignment="Stretch"
+                                            Margin="10,0,10,0"
+                                            Text="{Binding EditableItem.Note, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            TextWrapping="Wrap"
+                                            VerticalAlignment="Stretch"
+                                            VerticalContentAlignment="Stretch"
+                                            Watermark="{local:Localize Key=Note}" />
+                                    </HeaderedContentControl>
+
+                                </DockPanel>
+                            </TabItem>
+
+                            <TabItem Header="{local:Localize Key=Notepoints}">
+                                <Border Padding="0,20,0,0">
+                                    <DockPanel LastChildFill="True">
+                                        <Border
+                                            DockPanel.Dock="Top"
+                                            HorizontalAlignment="Stretch"
+                                            Padding="5">
+
+                                            <Grid
+                                                ColumnDefinitions="40,3,40,3,40,3,*,3,40"
+                                                Height="40"
+                                                HorizontalAlignment="Stretch">
+
+                                                <Button
+                                                    Command="{Binding NotepointsHelper.AddCommand}"
+                                                    HorizontalAlignment="Stretch"
+                                                    Padding="2"
+                                                    VerticalAlignment="Stretch">
+                                                    <controls:FontIcon
+                                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                                        Foreground="Green"
+                                                        Glyph="&#xECC8;"
+                                                        HorizontalAlignment="Center" />
+                                                </Button>
+
+                                                <ToggleButton
+                                                    Grid.Column="2"
+                                                    HorizontalAlignment="Stretch"
+                                                    Padding="2"
+                                                    VerticalAlignment="Stretch"
+                                                    x:Name="toggleEdit">
+                                                    <controls:FontIcon
+                                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                                        Foreground="Red"
+                                                        Glyph="&#xEB7E;"
+                                                        HorizontalAlignment="Center" />
+                                                </ToggleButton>
+
+                                                <Button
+                                                    Command="{Binding NotepointsHelper.DeleteCommand}"
+                                                    Grid.Column="4"
+                                                    HorizontalAlignment="Stretch"
+                                                    Padding="2"
+                                                    VerticalAlignment="Stretch"
+                                                    x:Name="deleteButton">
+                                                    <controls:FontIcon
+                                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                                        Foreground="Red"
+                                                        Glyph="&#xE74D;"
+                                                        HorizontalAlignment="Center" />
+                                                    <Interaction.Behaviors>
+                                                        <behaviours:ControlIsEnabledChangedBehaviours />
+                                                    </Interaction.Behaviors>
+                                                </Button>
+
+                                                <TextBox
+                                                    Grid.Column="6"
+                                                    HorizontalAlignment="Stretch"
+                                                    Watermark="{local:Localize Key=Search}"
+                                                    x:Name="NotepointsGridSearch" />
+
+                                                <Button
+                                                    Command="{Binding NotepointsHelper.ClearCommand}"
+                                                    Grid.Column="8"
+                                                    HorizontalAlignment="Stretch"
+                                                    Padding="2"
+                                                    VerticalAlignment="Stretch"
+                                                    x:Name="clearButton">
+                                                    <controls:FontIcon
+                                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                                        Glyph="&#xE894;"
+                                                        HorizontalAlignment="Center" />
+                                                    <Interaction.Behaviors>
+                                                        <behaviours:ControlIsEnabledChangedBehaviours />
+                                                    </Interaction.Behaviors>
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="{Binding EditableItem.Notepoints.Count, Mode=OneWay, Converter={x:Static views:NoteDetails.CountToGridLengthConverter}}" />
+                                            </Grid.RowDefinitions>
+
+                                            <TreeDataGrid
+                                                CanUserSortColumns="true"
+                                                DockPanel.Dock="Top"
+                                                HorizontalAlignment="Stretch"
+                                                Margin="3,0,3,0"
+                                                Source="{Binding EditableItem.Notepoints, Mode=OneWay, Converter={x:Static views:NoteDetails.ObservableNotepointsToTreeListConverter}}"
+                                                VerticalAlignment="Stretch"
+                                                x:Name="detailsGrid">
+                                                <TreeDataGrid.Styles>
+                                                    <Style Selector="TreeDataGridColumnHeader">
+                                                        <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                        <Setter Property="Margin" Value="5,3" />
+                                                        <Setter Property="FontFamily" Value="Cairo" />
+                                                    </Style>
+                                                </TreeDataGrid.Styles>
+                                            </TreeDataGrid>
+
+                                            <myControls:LiveChartWrapper
+                                                FontFamily="El Messiri"
+                                                Grid.Column="0"
+                                                Grid.Row="1"
+                                                IsVisible="{Binding EditableItem.Notepoints.Count, Mode=OneWay, Converter={x:Static views:NoteDetails.CountToBoolVisibleConverter}}"
+                                                LegendPositionAdjusted="Bottom"
+                                                Margin="0,10,15,0"
+                                                SeriesGetter="{Binding #root.SeriesGetter}"
+                                                Source="{Binding EditableItem, Mode=OneWay}"
+                                                VerticalAlignment="Stretch">
+
+                                                <avalonia:CartesianChart
+                                                    LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                                                    Title="{Binding #root.TitleElement}"
+                                                    TooltipFindingStrategy="Automatic"
+                                                    TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                                                    XAxes="{Binding #root.XAxis}"
+                                                    YAxes="{Binding #root.XAxis}"
+                                                    ZoomMode="X" />
+                                            </myControls:LiveChartWrapper>
+
+                                        </Grid>
+                                    </DockPanel>
+                                </Border>
+
+                            </TabItem>
+                        </TabControl.Items>
+                    </TabControl>
+
+                </Border>
+
+                <StackPanel
+                    Grid.Column="2"
+                    Grid.Row="0"
+                    Orientation="Vertical"
+                    Spacing="7">
+
+                    <Button
+                        Click="OnShowAuxillary"
+                        Content="{local:SymbolIcon Symbol=More}"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        VerticalAlignment="Top"
+                        Width="47" />
+
+                    <Button
+                        Command="{Binding NavigateToListCommand, Mode=OneWay}"
+                        Content="{local:FontIcon Glyph=&#xEA37;}"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        VerticalAlignment="Top"
+                        Width="47" />
+
+                    <Button
+                        Command="{Binding NavigateToChartingCommand, Mode=OneWay}"
+                        Content="{local:FontIcon Glyph=&#xE9D2;}"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        ToolTip.Tip="{local:Localize Key=Charting}"
+                        VerticalAlignment="Top"
+                        Width="47" />
+
+                </StackPanel>
+
+            </Grid>
+
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <myControls:Details
+        DetailsTemplate="{StaticResource DetailsTemplate}"
+        DetailsViewModel="{Binding ., Mode=OneWay}"
+        Margin="6,0,0,0"
+        x:Name="details" />
+
+</UserControl>

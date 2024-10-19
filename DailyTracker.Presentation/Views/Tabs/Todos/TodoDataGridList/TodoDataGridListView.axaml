@@ -1,0 +1,33 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.TodoDataGridListView"
+    x:DataType="listViewModels:TodoDataGridListViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="using:DailyTracker.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Todos.ViewModels.ListViewModels;assembly=DailyTracker.Application"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:views="using:DailyTracker.Views"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+
+        <DataTemplate x:DataType="x:String" x:Key="ListHeaderTemplate">
+            <TextBlock FontSize="18" Margin="6,4,0,0">
+                <Run Text="{local:Localize Key=TodosCount}" />
+                <Run Foreground="Gray" Text="{Binding (x:String)}" />
+            </TextBlock>
+        </DataTemplate>
+
+    </UserControl.Resources>
+
+    <controls:Section
+        Header="{Binding Title, Mode=OneWay}"
+        HeaderTemplate="{StaticResource ListHeaderTemplate}"
+        IsBusy="{Binding IsBusy, Mode=OneWay}"
+        LoadingItem="{Binding LoadingItem, Mode=OneWay}"
+        x:Name="listSection">
+        <views:TodoDataGridList DataContext="{Binding ., Mode=OneWay}" />
+    </controls:Section>
+</UserControl>

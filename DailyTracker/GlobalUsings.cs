@@ -6,8 +6,6 @@ global using Avalonia.Markup.Xaml;
 global using DailyTracker.Views;
 
 global using DailyTracker.Application.Services;
-
-global using DailyTracker.Base.Domain;
 global using DailyTracker.Infrastructure.Services;
 global using DailyTracker.Base.Application.Services.DialogService;
 global using DailyTracker.Base.Application.Services.DispatcherService;

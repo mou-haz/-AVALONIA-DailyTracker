@@ -1,310 +1,207 @@
 ﻿using System.Collections.Specialized;
-using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+using Avalonia.Metadata;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
 using LiveChartsCore;
-using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel.Sketches;
-using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView.Avalonia;
-using LiveChartsCore.SkiaSharpView.Drawing;
-using LiveChartsCore.VisualElements;
 
 namespace DailyTracker.Controls;
 
-public class LiveColumnChartExt : TemplatedControl
+public partial class LiveChartWrapper : TemplatedControl
 {
-    private CartesianChart? _chart;
-    //protected override Type StyleKeyOverride { get; } = typeof(ColumnChart);
-
-    protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
-        base.OnApplyTemplate(e);
-
-        _chart = e.NameScope.Find<CartesianChart?>("PART_ColumnChart");
-        _chart.PropertyChanged += OnChartPropertyChanged;
+        base.OnPropertyChanged(change);
+        
+        OnWrappedChartChanged(change);
+        
+        HandleSourceChanged(change);
+        HandleSeriesTemplateChanged(change.Property);
+        HandleIsVisibleChanged(change);
     }
 
-    private void OnChartPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    private async void HandleIsVisibleChanged(AvaloniaPropertyChangedEventArgs change)
     {
-        HandleChartSeriesChanged(e);
-    }
-
-    private void HandleChartSeriesChanged(AvaloniaPropertyChangedEventArgs e)
-    {
-        if (e.Property != CartesianChart.SeriesProperty)
+        if (change.Property != IsVisibleProperty)
         {
             return;
         }
 
-        if (_chart.Series is INotifyCollectionChanged notifyCollectionChanged)
+        if (IsVisible)
         {
-            notifyCollectionChanged.CollectionChanged += (sender,args) => UpdateLegends();
-        }
-        
-        UpdateLegends();
-    }
-
-    private void UpdateLegends()
-    {
-        foreach (var series in _chart.Series)
-        {
-            AddLegendForSeries(series);
+            await GenerateSeries().ConfigureAwait(false);
         }
     }
 
-    private void AddLegendForSeries(ISeries series)
-    {
-        throw new NotImplementedException();
-    }
+    #region LegendTemplate
     
-    public static readonly StyledProperty<IDataTemplate> LegendTemplateProperty = AvaloniaProperty.Register<LiveColumnChartExt, IDataTemplate>(nameof (LegendTemplate), null);
+    public static readonly StyledProperty<IDataTemplate> LegendTemplateProperty = AvaloniaProperty.Register<LiveChartWrapper, IDataTemplate>(nameof (LegendTemplate));
     
     public IDataTemplate LegendTemplate
     {
         get => GetValue(LegendTemplateProperty);
         set => SetValue(LegendTemplateProperty, value);
     }
-
-    public static readonly StyledProperty<IEnumerable<ICartesianAxis>> XAxesProperty = AvaloniaProperty.Register<LiveColumnChartExt, IEnumerable<ICartesianAxis>>(nameof (XAxes), []);
-    /// <summary>The y axes property</summary>
-    public static readonly StyledProperty<IEnumerable<ICartesianAxis>> YAxesProperty = AvaloniaProperty.Register<LiveColumnChartExt, IEnumerable<ICartesianAxis>>(nameof (YAxes), []);
     
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.ICartesianChartView`1.XAxes" />
-    public IEnumerable<ICartesianAxis> XAxes
-    {
-        get => GetValue(XAxesProperty);
-        set => SetValue(XAxesProperty, value);
-    }
-
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.ICartesianChartView`1.YAxes" />
-    public IEnumerable<ICartesianAxis> YAxes
-    {
-        get => GetValue(YAxesProperty);
-        set => SetValue(YAxesProperty, value);
-    }
-
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView.TooltipPosition" />
-    public TooltipPosition TooltipPosition
-    {
-        get => (TooltipPosition) GetValue(TooltipPositionProperty);
-        set => SetValue(TooltipPositionProperty, value);
-    }
-
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.TooltipBackgroundPaint" />
-    public IPaint<SkiaSharpDrawingContext>? TooltipBackgroundPaint
-    {
-        get => (IPaint<SkiaSharpDrawingContext>) GetValue(TooltipBackgroundPaintProperty);
-        set => SetValue(TooltipBackgroundPaintProperty, (object) value);
-    }
-
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.TooltipTextPaint" />
-    public IPaint<SkiaSharpDrawingContext>? TooltipTextPaint
-    {
-        get => (IPaint<SkiaSharpDrawingContext>) GetValue(TooltipTextPaintProperty);
-        set => SetValue(TooltipTextPaintProperty, (object) value);
-    }
-
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.TooltipTextSize" />
-    public double? TooltipTextSize
-    {
-        get => (double?) GetValue(TooltipTextSizeProperty);
-        set => SetValue(TooltipTextSizeProperty, value);
-    }
-
-    protected IChartTooltip<SkiaSharpDrawingContext>? tooltip;
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.Tooltip" />
-    public IChartTooltip<SkiaSharpDrawingContext>? Tooltip
-    {
-        get => tooltip;
-        set => tooltip = value;
-    }
+    #endregion
     
-    public static readonly AvaloniaProperty<VisualElement<SkiaSharpDrawingContext>?> TitleProperty = AvaloniaProperty.Register<LiveColumnChartExt, VisualElement<SkiaSharpDrawingContext>>(nameof (Title), inherits: true);
-    /// <summary>The series property</summary>
-    public static readonly AvaloniaProperty<IEnumerable<ISeries>> SeriesProperty = AvaloniaProperty.Register<LiveColumnChartExt, IEnumerable<ISeries>>(nameof (Series), new List<ISeries>(), true);
-    /// <summary>The visual elements property</summary>
+    #region AdjustedLegendPosition
     
+    public static readonly StyledProperty<Dock> LegendPositionAdjustedProperty = AvaloniaProperty.Register<LiveChartWrapper, Dock>(nameof(LegendPositionAdjusted));
     
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.Title" />
-    public VisualElement<SkiaSharpDrawingContext>? Title
+    public Dock LegendPositionAdjusted
     {
-        get => (VisualElement<SkiaSharpDrawingContext>) GetValue(TitleProperty);
-        set => SetValue(TitleProperty, (object) value);
+        get => GetValue(LegendPositionAdjustedProperty);
+        set => SetValue(LegendPositionAdjustedProperty, value);
     }
 
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IColumnChartView`1.Series" />
-    public IEnumerable<ISeries> Series
+    #endregion
+    
+    #region Series
+    public static readonly DirectProperty<LiveChartWrapper, IEnumerable<ISeries>> SeriesProperty =
+        AvaloniaProperty.RegisterDirect<LiveChartWrapper, IEnumerable<ISeries>>(nameof(Series),
+            owner => owner.Series);
+    
+    public IEnumerable<ISeries> Series { get; set; }
+    
+    private void HandleSeriesChanged(string property)
     {
-        get => (IEnumerable<ISeries>) GetValue(SeriesProperty);
-        set => SetValue(SeriesProperty, value);
+        if (property != nameof(CartesianChart.Series))
+        {
+            return;
+        }
+
+        switch (WrappedChart)
+        {
+            case CartesianChart cartesianChart:
+                Series = cartesianChart.Series;
+                break;
+            case PieChart pieChart:
+                Series = pieChart.Series;
+                break;
+            case PolarChart polarChart:
+                Series = polarChart.Series;
+                break;
+            default:
+                Debug.WriteLine($"[{GetType().Name}]: Non handled chart of type: {WrappedChart?.GetType().Name}");
+                break;
+        }
     }
+
+    #endregion
+    
+    #region WrappedChart
+    public static readonly StyledProperty<IChartView<SkiaSharpDrawingContext>?> WrappedChartProperty = AvaloniaProperty.Register<LiveChartWrapper, IChartView<SkiaSharpDrawingContext>?>(nameof(WrappedChart));
+
+    [Content]
+    public IChartView<SkiaSharpDrawingContext>? WrappedChart
+    {
+        get => GetValue(WrappedChartProperty);
+        set => SetValue(WrappedChartProperty, value);
+    }
+
+    private void OnWrappedChartChanged(AvaloniaPropertyChangedEventArgs args)
+    {
+        if (args.OldValue is INotifyPropertyChanged oldInpc)
+        {
+            oldInpc.PropertyChanged -= MonitorWrappedChart;
+        }
+        
+        if (WrappedChart is INotifyPropertyChanged inpc)
+        {
+            inpc.PropertyChanged += MonitorWrappedChart;
+        }
+    }
+
+    private void MonitorWrappedChart(object? sender, PropertyChangedEventArgs e)
+    {
+        HandleSeriesChanged(e.PropertyName);
+        //HandleLegendPositionChanged(e.PropertyName);
+    }
+    #endregion
 
     #region Source
-    public IEnumerable Source
+    public IEnumerable? Source
     {
         get => GetValue(SourceProperty);
         set => SetValue(SourceProperty, value);
     }
 
-    public static readonly StyledProperty<IEnumerable> SourceProperty = AvaloniaProperty.Register<LiveColumnChartExt,IEnumerable>(nameof(Source));
-
-    private async void OnSourceChanged()
+    public static readonly StyledProperty<IEnumerable?> SourceProperty = AvaloniaProperty.Register<LiveChartWrapper,IEnumerable?>(nameof(Source));
+    
+    private void HandleSourceChanged(AvaloniaPropertyChangedEventArgs args)
     {
+        if (args.Property != SourceProperty)
+        {
+            return;
+        }
+
+        OnSourceChanged(args);
+    }
+
+    private void OnSourceChanged(AvaloniaPropertyChangedEventArgs args)
+    {
+        if (args.OldValue is INotifyCollectionChanged oldCollection)
+        {
+            oldCollection.CollectionChanged -= OnSourceCollectionChanged;
+        }
+        
         if (Source is INotifyCollectionChanged collection)
         {
-            collection.CollectionChanged += async (s, o) =>
-            {
-                switch (o.Action)
-                {
-                    case NotifyCollectionChangedAction.Add:
-                        var enumerator = o.NewItems.GetEnumerator();
-                        while (enumerator.MoveNext())
-                        {
-                            await AddSeriesForItem(enumerator.Current).ConfigureAwait(false);
-                        }
-                        break;
-                    case NotifyCollectionChangedAction.Remove:
-                        enumerator = o.OldItems.GetEnumerator();
-                        while (enumerator.MoveNext())
-                        {
-                            RemoveSeriesForItem(enumerator.Current);
-                        }
-                        break;
-                    default:
-                        await GenerateSeries().ConfigureAwait(false);
-                        break;
-                }
-            };
+            collection.CollectionChanged += OnSourceCollectionChanged;
         }
 
-        if (_chart != null)
+        UpdateInternalSeries();
+        return;
+
+        async void OnSourceCollectionChanged(object? s, NotifyCollectionChangedEventArgs o)
         {
-            _chart.Series = new List<ISeries>();
-        }
+            switch (o.Action)
+            {
+                case NotifyCollectionChangedAction.Add:
+                    var enumerator = o.NewItems.GetEnumerator();
+                    while (enumerator.MoveNext())
+                    {
+                        await AddSeriesForItem(enumerator.Current).ConfigureAwait(false);
+                    }
 
-        await GenerateSeries().ConfigureAwait(false);
+                    break;
+                case NotifyCollectionChangedAction.Remove:
+                    enumerator = o.OldItems.GetEnumerator();
+                    while (enumerator.MoveNext())
+                    {
+                        RemoveSeriesForItem(enumerator.Current);
+                    }
+
+                    break;
+                default:
+                    await GenerateSeries().ConfigureAwait(false);
+                    break;
+            }
+        }
     }
     
+    private async void UpdateInternalSeries()
+    {
+        if (WrappedChart is null)
+        {
+            return;
+        }
+        
+        await GenerateSeries().ConfigureAwait(false);
+    }
     #endregion
 
-    #region SeriesTemplate
-    public Func<object, ICartesianSeries<SkiaSharpDrawingContext>> SeriesGetter
+    #region SeriesGetter
+    public Func<object, IChartSeries<SkiaSharpDrawingContext>[]> SeriesGetter
     {
         get => GetValue(SeriesGetterProperty);
         set => SetValue(SeriesGetterProperty, value);
     }
 
-    public static readonly StyledProperty<Func<object, ICartesianSeries<SkiaSharpDrawingContext>>> SeriesGetterProperty = AvaloniaProperty.Register<LiveColumnChartExt,Func<object, ICartesianSeries<SkiaSharpDrawingContext>>>(nameof(SeriesGetter));
-
-    private async void OnSeriesGetterChanged()
-    {
-        await GenerateSeries().ConfigureAwait(false);
-    }
-    #endregion
-
-    public static readonly DirectProperty<LiveColumnChartExt, Dock> LegendPositionAdjustedProperty =
-        AvaloniaProperty.RegisterDirect<LiveColumnChartExt, Dock>(nameof(LegendPosition),
-            owner => owner.LegendPositionAdjusted);
+    public static readonly StyledProperty<Func<object, IChartSeries<SkiaSharpDrawingContext>[]>> SeriesGetterProperty = AvaloniaProperty.Register<LiveChartWrapper,Func<object, IChartSeries<SkiaSharpDrawingContext>[]>>(nameof(SeriesGetter));
     
-    public Dock LegendPositionAdjusted { get; set; }
-    
-    // public Dock LegendPositionAdjusted => LegendPosition switch
-    // {
-    //     LegendPosition.Hidden => Dock.Top,
-    //     LegendPosition.Top => Dock.Top,
-    //     LegendPosition.Left => Dock.Left,
-    //     LegendPosition.Right => Dock.Right,
-    //     LegendPosition.Bottom => Dock.Bottom,
-    //     _ => throw new ArgumentOutOfRangeException()
-    // };
-    /// <summary>The tool tip position property</summary>
-    public static readonly AvaloniaProperty<TooltipPosition> TooltipPositionProperty = AvaloniaProperty.Register<LiveColumnChartExt, TooltipPosition>(nameof (TooltipPosition), LiveCharts.DefaultSettings.TooltipPosition, true);
-    /// <summary>The tooltip background paint property</summary>
-    public static readonly AvaloniaProperty<IPaint<SkiaSharpDrawingContext>?> TooltipBackgroundPaintProperty = AvaloniaProperty.Register<LiveColumnChartExt, IPaint<SkiaSharpDrawingContext>>(nameof (TooltipBackgroundPaint), (IPaint<SkiaSharpDrawingContext>) LiveCharts.DefaultSettings.TooltipBackgroundPaint, true);
-    /// <summary>The tooltip text paint property</summary>
-    public static readonly AvaloniaProperty<IPaint<SkiaSharpDrawingContext>?> TooltipTextPaintProperty = AvaloniaProperty.Register<LiveColumnChartExt, IPaint<SkiaSharpDrawingContext>>(nameof (TooltipTextPaint), (IPaint<SkiaSharpDrawingContext>) LiveCharts.DefaultSettings.TooltipTextPaint, true);
-    /// <summary>The tooltip text size property</summary>
-    public static readonly AvaloniaProperty<double?> TooltipTextSizeProperty = AvaloniaProperty.Register<LiveColumnChartExt, double?>(nameof (TooltipTextSize), LiveCharts.DefaultSettings.TooltipTextSize, true);
-    /// <summary>The legend position property</summary>
-    public static readonly AvaloniaProperty<LegendPosition> LegendPositionProperty = AvaloniaProperty.Register<LiveColumnChartExt, LegendPosition>(nameof (LegendPosition), LiveCharts.DefaultSettings.LegendPosition, true);
-    /// <summary>The legend background paint property</summary>
-    public static readonly AvaloniaProperty<IPaint<SkiaSharpDrawingContext>?> LegendBackgroundPaintProperty = AvaloniaProperty.Register<LiveColumnChartExt, IPaint<SkiaSharpDrawingContext>>(nameof (LegendBackgroundPaint), (IPaint<SkiaSharpDrawingContext>) LiveCharts.DefaultSettings.LegendBackgroundPaint, true);
-    /// <summary>The legend text paint property</summary>
-    public static readonly AvaloniaProperty<IPaint<SkiaSharpDrawingContext>?> LegendTextPaintProperty = AvaloniaProperty.Register<LiveColumnChartExt, IPaint<SkiaSharpDrawingContext>>(nameof (LegendTextPaint), (IPaint<SkiaSharpDrawingContext>) LiveCharts.DefaultSettings.LegendTextPaint, true);
-    /// <summary>The legend text size property</summary>
-    public static readonly AvaloniaProperty<double?> LegendTextSizeProperty = AvaloniaProperty.Register<LiveColumnChartExt, double?>(nameof (LegendTextSize), LiveCharts.DefaultSettings.LegendTextSize, true);
-    
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView.LegendPosition" />
-    public LegendPosition LegendPosition
-    {
-        get => (LegendPosition) GetValue(LegendPositionProperty);
-        set => SetValue(LegendPositionProperty, value);
-    }
-
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.LegendBackgroundPaint" />
-    public IPaint<SkiaSharpDrawingContext>? LegendBackgroundPaint
-    {
-        get => (IPaint<SkiaSharpDrawingContext>) GetValue(LegendBackgroundPaintProperty);
-        set => SetValue(LegendBackgroundPaintProperty, (object) value);
-    }
-
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.LegendTextPaint" />
-    public IPaint<SkiaSharpDrawingContext>? LegendTextPaint
-    {
-        get => (IPaint<SkiaSharpDrawingContext>) GetValue(LegendTextPaintProperty);
-        set => SetValue(LegendTextPaintProperty, (object) value);
-    }
-
-    /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.LegendTextSize" />
-    public double? LegendTextSize
-    {
-        get => (double?) GetValue(LegendTextSizeProperty);
-        set => SetValue(LegendTextSizeProperty, value);
-    }
-
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    {
-        base.OnPropertyChanged(change);
-        HandleLegendPositionChanged(change.Property);
-        HandleSourceChanged(change.Property);
-        HandleSeriesTemplateChanged(change.Property);
-    }
-
-    private void HandleLegendPositionChanged(AvaloniaProperty property)
-    {
-        if (property != CartesianChart.LegendPositionProperty)
-        {
-            return;
-        }
-        
-        LegendPositionAdjusted = _chart?.LegendPosition switch
-        {
-            LegendPosition.Hidden => Dock.Top,
-            LegendPosition.Top => Dock.Top,
-            LegendPosition.Left => Dock.Left,
-            LegendPosition.Right => Dock.Right,
-            LegendPosition.Bottom => Dock.Bottom,
-            _ => throw new ArgumentOutOfRangeException()
-        };
-
-        if (_chart != null)
-        {
-            _chart.LegendPosition = LegendPosition.Hidden;
-        }
-
-        RaisePropertyChanged(LegendPositionAdjustedProperty, default,LegendPositionAdjusted);
-    }
-
-    private void HandleSourceChanged(AvaloniaProperty property)
-    {
-        if (property != SourceProperty)
-        {
-            return;
-        }
-
-        OnSourceChanged();
-    }
-
     private void HandleSeriesTemplateChanged(AvaloniaProperty property)
     {
         if (property != SeriesGetterProperty)
@@ -315,6 +212,12 @@ public class LiveColumnChartExt : TemplatedControl
         OnSeriesGetterChanged();
     }
 
+    private async void OnSeriesGetterChanged()
+    {
+        await GenerateSeries().ConfigureAwait(false);
+    }
+    #endregion
+    
     private async Task GenerateSeries()
     {
         if (!Dispatcher.UIThread.CheckAccess())
@@ -323,10 +226,25 @@ public class LiveColumnChartExt : TemplatedControl
             return;
         }
 
-        Series = new List<ISeries>();
-        if (Source is null || SeriesGetter is null)
+        if (WrappedChart is null || Source is null || SeriesGetter is null)
         {
             return;
+        }
+        
+        switch (WrappedChart)
+        {
+            case CartesianChart cartesianChart:
+                cartesianChart.Series = new ObservableCollection<ISeries>();
+                break;
+            case PieChart pieChart:
+                pieChart.Series = new ObservableCollection<ISeries>();
+                break;
+            case PolarChart polarChart:
+                polarChart.Series = new ObservableCollection<ISeries>();
+                break;
+            default:
+                Debug.WriteLine($"[{GetType().Name}]: Non handled chart of type: {WrappedChart?.GetType().Name}");
+                break;
         }
 
         var commonItemsSource = Source.GetEnumerator();
@@ -343,26 +261,67 @@ public class LiveColumnChartExt : TemplatedControl
             return Dispatcher.UIThread.InvokeAsync(() => AddSeriesForItem(item));
         }
 
-        var _series = SeriesGetter(item);
-        if (_chart?.Series is ICollection<ISeries> seriesList)
+        if (!IsVisible || WrappedChart is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        if (item is ChartLineSeries chartLineSeries)
+        {
+            chartLineSeries.Points.CollectionChanged += async (sender, args) =>
+            {
+                var res = RemoveSeriesForItem(chartLineSeries);
+                await AddSeriesForItem(chartLineSeries).ConfigureAwait(false);
+            };
+        }
+        
+        var series = SeriesGetter(item);
+        foreach (var _series in series)
+        {
+            _series.Tag = item;
+        }
+
+        //series.PropertyChanged += HandleSeriesIsVisibleChanged;
+        var chartSeries = WrappedChart switch
+        {
+            CartesianChart cartesianChart => Series = cartesianChart.Series,
+            PieChart pieChart => Series = pieChart.Series,
+            PolarChart polarChart => Series = polarChart.Series,
+            _ => null
+        };
+
+        if (chartSeries is not ICollection<ISeries> seriesList)
+        {
+            return Task.CompletedTask;
+        }
+
+        foreach (var _series in series)
         {
             seriesList.Add(_series);
         }
 
-        //TODO: handle if series not list
         return Task.CompletedTask;
     }
 
     private bool RemoveSeriesForItem(object item)
     {
-        var series = SeriesGetter(item);
-        
-        if (_chart?.Series is ICollection<ISeries> seriesList)
+        var chartSeries = WrappedChart switch
         {
-            return seriesList.Remove(seriesList.FirstOrDefault(_ => _.Equals(series)));
+            CartesianChart cartesianChart => Series = cartesianChart.Series,
+            PieChart pieChart => Series = pieChart.Series,
+            PolarChart polarChart => Series = polarChart.Series,
+            _ => null
+        };
+        
+        if (chartSeries is not ICollection<ISeries> seriesList)
+        {
+            return false;
         }
 
-        //TODO: handle if series not list
-        return false;
+        var toRemove = seriesList.FirstOrDefault(s =>
+            (s is IChartSeries<SkiaSharpDrawingContext> cartesianSeries && cartesianSeries.Tag == item) ||
+            s.Equals(SeriesGetter(item)));
+
+        return toRemove is not null && seriesList.Remove(toRemove);
     }
 }

@@ -8,34 +8,84 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:LivePieChartExt">
-                    <DockPanel Background="Green" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True">
-                        
-                        <StackPanel DockPanel.Dock="{TemplateBinding LegendPositionAdjusted}">
-                            <TextBlock Text="Text Block 1"/>
-                            <TextBlock Text="Text Block 2"/>
-                            <TextBlock Text="Text Block 4"/>
-                            <TextBlock Text="Text Block 5"/>
-                            <TextBlock Text="Text Block 6"/>
-                            <TextBlock Text="Text Block 7"/>
-                            <TextBlock Text="Text Block 8"/>
-                            <TextBlock Text="Text Block 10"/>
-                        </StackPanel>
+                    <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True">
+                        <ScrollViewer
+                            HorizontalContentAlignment="Center" 
+                            HorizontalAlignment="Center" 
+                            VerticalAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            HorizontalScrollBarVisibility="Auto"
+                            VerticalScrollBarVisibility="Auto"
+                            DockPanel.Dock="{Binding LegendPositionAdjusted, RelativeSource={RelativeSource TemplatedParent}}">
+                            <ItemsControl 
+                                Name="legendsPanel"
+                                ItemsSource="{Binding ElementName=PART_PieChart,Path=Series}"
+                                ItemTemplate="{Binding LegendTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DefaultSeriesLegendTemplate}}"/>
+                        </ScrollViewer>
                         
                         <avalonia:PieChart 
+                            x:Name="PART_PieChart"
                             Name="PART_PieChart"
                             LegendPosition="Hidden"
-                                           Series="{TemplateBinding Series}"
-                                           TooltipPosition="{TemplateBinding TooltipPosition}"
-                                           TooltipTextPaint="{TemplateBinding TooltipTextPaint}"
-                                           HorizontalAlignment="Stretch"
-                                           VerticalAlignment="Stretch"
-                                           IsVisible="{TemplateBinding IsVisible}"
-                                           FontFamily="{TemplateBinding FontFamily}"
-                                           FontSize="{TemplateBinding FontSize}"
-                                           Title="{TemplateBinding Title}"/>
+                            Series="{TemplateBinding Series}"
+                            TooltipPosition="{TemplateBinding TooltipPosition}"
+                            TooltipTextPaint="{TemplateBinding TooltipTextPaint}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            IsVisible="{TemplateBinding IsVisible}"
+                            FontFamily="{TemplateBinding FontFamily}"
+                            FontSize="{TemplateBinding FontSize}"
+                            Title="{TemplateBinding Title}">
+                            <avalonia:PieChart.Legend>
+                                <myControls:CustomLegend/>
+                            </avalonia:PieChart.Legend>
+                        </avalonia:PieChart>
+                        
                     </DockPanel>
+                    
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        
+        <Style Selector="^[LegendPositionAdjusted=Top] /template/ ItemsControl#legendsPanel">
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style Selector="^[LegendPositionAdjusted=Bottom] /template/ ItemsControl#legendsPanel">
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style Selector="^[LegendPositionAdjusted=Right] /template/ ItemsControl#legendsPanel">
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Vertical"/>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style Selector="^[LegendPositionAdjusted=Left] /template/ ItemsControl#legendsPanel">
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Vertical"/>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
     </ControlTheme>
 </ResourceDictionary>

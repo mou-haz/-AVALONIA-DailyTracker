@@ -1,28 +1,11 @@
 ﻿using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
+using DailyTracker.Base.Application.Extensions;
 
 namespace DailyTracker.Controls;
 
 public sealed class CustomTreeView : TreeView
 {
-    private ItemsPresenter _listView;
-    //public new event SelectionChangedEventHandler SelectionChanged;
-
-    #region CustomSelectedItems
-
-    // Selected items doesn't trigger on update, this a dependancy property wrapper to overcome this
-    // Alternativly, you can assign a command to selection changed command and do whatever u want
-    public IList<object> CustomSelectedItems
-    {
-        get => GetValue(CustomSelectedItemsProperty);
-        set => SetValue(CustomSelectedItemsProperty, value);
-    }
-
-    public static StyledProperty<IList<object>> CustomSelectedItemsProperty =
-        AvaloniaProperty.Register<CustomTreeView, IList<object>>(
-            nameof(CustomSelectedItems));
-
-    #endregion
+    protected override Type StyleKeyOverride => typeof(TreeView);
 
     #region LoadAsyncCommand
 
@@ -32,9 +15,9 @@ public sealed class CustomTreeView : TreeView
         set => SetValue(LoadAsyncCommandProperty, value);
     }
 
-    public static StyledProperty<ICommand> LoadAsyncCommandProperty =
+    public static readonly StyledProperty<ICommand> LoadAsyncCommandProperty =
         AvaloniaProperty.Register<CustomTreeView, ICommand>(
-            nameof(CustomSelectedItems));
+            nameof(LoadAsyncCommand));
 
     #endregion
 
@@ -46,9 +29,9 @@ public sealed class CustomTreeView : TreeView
         set => SetValue(NodeTappedCommandProperty, value);
     }
 
-    public static StyledProperty<ICommand> NodeTappedCommandProperty =
+    public static readonly StyledProperty<ICommand> NodeTappedCommandProperty =
         AvaloniaProperty.Register<CustomTreeView, ICommand>(
-            nameof(CustomSelectedItems));
+            nameof(NodeTappedCommand));
 
     #endregion
 
@@ -60,15 +43,75 @@ public sealed class CustomTreeView : TreeView
         set => SetValue(PopulationModeProperty, value);
     }
 
-    public static StyledProperty<LoadType> PopulationModeProperty =
+    public static readonly StyledProperty<LoadType> PopulationModeProperty =
         AvaloniaProperty.Register<CustomTreeView, LoadType>(
-            nameof(CustomSelectedItems));
+            nameof(PopulationMode));
 
     #endregion
 
-    protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+    #region IsExpandedAtStart
+
+    public bool IsExpandedAtStart
     {
-        base.OnApplyTemplate(e);
-        _listView = e.NameScope.Find("PART_ItemsPresenter") as ItemsPresenter;
+        get => GetValue(IsExpandedAtStartProperty);
+        set => SetValue(IsExpandedAtStartProperty, value);
+    }
+
+    public static readonly StyledProperty<bool> IsExpandedAtStartProperty =
+        AvaloniaProperty.Register<CustomTreeView, bool>(
+            nameof(IsExpandedAtStart));
+
+    #endregion
+
+    protected override Control CreateContainerForItemOverride(object? item, int index, object? recycleKey)
+    {
+        var container = base.CreateContainerForItemOverride(item, index, recycleKey);
+
+        if (container is not TreeViewItem treeItem)
+        {
+            return container;
+        }
+
+        treeItem.GetPropertyChangedObservable(TreeViewItem.IsExpandedProperty).Subscribe(
+            args =>
+            {
+                HandleIsExpandedProperty(args.Sender as TreeViewItem);
+            });
+
+        treeItem.DoubleTapped += OnTreeItemTapped;
+        treeItem.IsExpanded = IsExpandedAtStart;
+
+        return container;
+    }
+
+    private async void HandleIsExpandedProperty(TreeViewItem? sender)
+    {
+        if (sender is null)
+        {
+            return;
+        }
+
+        if (PopulationMode != LoadType.OnDemand)
+        {
+            return;
+        }
+
+        if (LoadAsyncCommand is not IAsyncRelayCommand asyncCommand)
+        {
+            LoadAsyncCommand.TryExecute(sender.DataContext);
+            return;
+        }
+
+        await asyncCommand.TryExecuteAsync(sender.DataContext).ConfigureAwait(false);
+    }
+
+    private void OnTreeItemTapped(object? sender, TappedEventArgs e)
+    {
+        if (sender is not TreeViewItem treeItem)
+        {
+            return;
+        }
+
+        NodeTappedCommand.TryExecute(treeItem.DataContext);
     }
 }

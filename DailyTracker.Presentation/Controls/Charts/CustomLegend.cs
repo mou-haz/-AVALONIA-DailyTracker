@@ -4,10 +4,8 @@ using LiveChartsCore.Kernel.Events;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView;
-using LiveChartsCore.SkiaSharpView.Drawing;
 using LiveChartsCore.SkiaSharpView.Drawing.Geometries;
 using LiveChartsCore.SkiaSharpView.Painting;
-using LiveChartsCore.SkiaSharpView.SKCharts;
 using LiveChartsCore.SkiaSharpView.VisualElements;
 using LiveChartsCore.VisualElements;
 using SkiaSharp;
@@ -28,7 +26,7 @@ public class CustomLegend : IChartLegend<SkiaSharpDrawingContext>
 
     public void Draw(Chart<SkiaSharpDrawingContext> chart)
     {
-        var legendPosition = chart.GetLegendPosition();
+      var legendPosition = chart.GetLegendPosition();
 
         _stackPanel.X = legendPosition.X;
         _stackPanel.Y = legendPosition.Y;

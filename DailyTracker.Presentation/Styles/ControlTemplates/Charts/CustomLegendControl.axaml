@@ -7,24 +7,29 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:CustomLegendControl">
-                    <StackPanel Orientation="Horizontal">
-                        
-                        <Border CornerRadius="50" Background="White" BorderThickness="9">
-                            <PathIcon 
-                                        Width="9" Height="9" Foreground="{Binding SeriesContext.SeriesId, RelativeSource={RelativeSource TemplatedParent},Converter={StaticResource SeriesIdToColorConverter}}" 
-                                        Data="{Binding DefaultIcon, RelativeSource={RelativeSource TemplatedParent},Mode=OneTime}"/>
-                        </Border>
-                        
-                        <Label 
-                                     Padding="8,0,0,0"
-                                     FontSize="15"
-                                     FontFamily="El Messiri"
-                                     FontWeight="Bold"
-                                     Foreground="Beige"
-                                     VerticalAlignment="Center"
-                                     VerticalContentAlignment="Center"
-                                     Content="{Binding SeriesContext.Name, RelativeSource={RelativeSource TemplatedParent}}"/>
-                    </StackPanel>
+                    <Button BorderThickness="0"
+                            BorderBrush="Transparent"
+                            Command="{Binding LegendClickedCommand, RelativeSource={RelativeSource TemplatedParent}}" Background="Transparent" Padding="0" Foreground="Transparent">
+                        <StackPanel Margin="5,0" Background="{TemplateBinding Background}" Orientation="Horizontal">
+                            
+                            <Border CornerRadius="50" Background="{Binding Stroke, RelativeSource={RelativeSource TemplatedParent}}" BorderThickness="9">
+                                <PathIcon 
+                                    Width="9" Height="9" 
+                                    Foreground="{Binding Fill, RelativeSource={RelativeSource TemplatedParent}}" 
+                                    Data="{Binding DefaultIcon, RelativeSource={RelativeSource TemplatedParent},Mode=OneTime}"/>
+                            </Border>
+                            
+                            <Label 
+                                 Padding="8,0,0,0"
+                                 FontSize="15"
+                                 FontFamily="El Messiri"
+                                 FontWeight="Bold"
+                                 Foreground="Beige"
+                                 VerticalAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 Content="{Binding SeriesContext.Name, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </StackPanel>
+                    </Button>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

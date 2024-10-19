@@ -1,6 +1,6 @@
 ﻿namespace DailyTracker;
 
-public static partial class ControlsExtensions
+public static class ControlsExtensions
 {
     public static void CollapseAll(this TreeViewItem treeViewItem)
     {

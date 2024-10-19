@@ -1,11 +1,10 @@
 ﻿using System.Collections.Specialized;
-using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using LiveChartsCore;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView.Avalonia;
-using LiveChartsCore.SkiaSharpView.Drawing;
 using LiveChartsCore.VisualElements;
 
 namespace DailyTracker.Controls;
@@ -20,6 +19,14 @@ public class LivePieChartExt : TemplatedControl
         base.OnApplyTemplate(e);
 
         _chart = e.NameScope.Find<PieChart?>("PART_PieChart");
+    }
+
+    public static readonly StyledProperty<IDataTemplate> LegendTemplateProperty = AvaloniaProperty.Register<LivePieChartExt, IDataTemplate>(nameof (LegendTemplate));
+    
+    public IDataTemplate LegendTemplate
+    {
+        get => GetValue(LegendTemplateProperty);
+        set => SetValue(LegendTemplateProperty, value);
     }
 
     /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView.TooltipPosition" />

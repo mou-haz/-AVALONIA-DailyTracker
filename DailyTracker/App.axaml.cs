@@ -1,6 +1,11 @@
-﻿using CommunityToolkit.Mvvm.Messaging;
+﻿using System.IO;
+using System.Runtime.InteropServices;
+using Avalonia;
+using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Common.Services.Activation;
+using DailyTracker.Application.Common.Services.SettingService;
+using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
 using DailyTracker.IocModules;
@@ -23,55 +28,58 @@ public partial class App : Avalonia.Application, IStartupControl
     {
         AvaloniaXamlLoader.Load(this);
         
-        LiveCharts.Configure(config => 
+        LiveCharts.Configure(config =>
                 config
                     // you can override the theme 
-                    .AddDarkTheme()  
+                    .AddDarkTheme()
+                    //.HasGlobalSKTypeface(SKTypeface.FromFamilyName("Noto"))
                     .HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))
-                    // In case you need a non-Latin based font, you must register a typeface for SkiaSharp
-                    //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('汉')) // <- Chinese 
-                    //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('あ')) // <- Japanese 
-                    //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('헬')) // <- Korean 
-                    //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('Ж'))  // <- Russian 
+            // In case you need a non-Latin based font, you must register a typeface for SkiaSharp
+            //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('汉')) // <- Chinese 
+            //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('あ')) // <- Japanese 
+            //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('헬')) // <- Korean 
+            //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('Ж'))  // <- Russian 
 
-                    //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))  // <- Arabic 
-                    //.UseRightToLeftSettings() // Enables right to left tooltips 
+            //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))  // <- Arabic 
+            //.UseRightToLeftSettings() // Enables right to left tooltips 
 
-                    // finally register your own mappers
-                    // you can learn more about mappers at:
-                    // https://livecharts.dev/docs/avalonia/2.0.0-rc2/Overview.Mappers
+            // finally register your own mappers
+            // you can learn more about mappers at:
+            // https://livecharts.dev/docs/avalonia/2.0.0-rc2/Overview.Mappers
 
-                    // here we use the index as X, and the population as Y 
-                    //.HasMap<City>((city, index) => new(index, city.Population)) 
+            // here we use the index as X, and the population as Y 
+            //.HasMap<City>((city, index) => new(index, city.Population)) 
             // .HasMap<Foo>( .... ) 
             // .HasMap<Bar>( .... ) 
         );
     }
-    
-    const string serilogIOutputTemplate = "[{Timestamp:HH:mm:ss} {Level:u3}] [{Context}] {Message:lj}{NewLine}{Exception}";
+
+    const string serilogIOutputTemplate =
+        "[{Timestamp:HH:mm:ss} {Level:u3}] [{Context}] {Message:lj}{NewLine}{Exception}";
 
     public async override void OnFrameworkInitializationCompleted()
     {
         // Line below is needed to remove Avalonia data validation.
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);
-        
-#if false
-        
+
+#if true
+
         PrepareAppHost(serilogIOutputTemplate);
 
         try
         {
-            var _args = new DefaultActivationArguments(ApplicationLifetime is IClassicDesktopStyleApplicationLifetime _desktop
-                ? Json.ToObject<object>(_desktop.Args?.FirstOrDefault() ?? string.Empty)
-                : null);
+            var _args = new DefaultActivationArguments(
+                ApplicationLifetime is IClassicDesktopStyleApplicationLifetime _desktop
+                    ? Json.ToObject<object>(_desktop.Args?.FirstOrDefault() ?? string.Empty)
+                    : null);
 
             var activationService = Ioc.Default.GetRequiredService<IActivationService>();
             await activationService.ActivateAsync(_args).ConfigureAwait(false);
         }
         catch (Exception e)
         {
-
+            Debug.WriteLine($"[APP] :: {e.GetExceptionDescription()}");
         }
 
 #else
@@ -83,91 +91,107 @@ LaunchDecoy();
         base.OnFrameworkInitializationCompleted();
     }
 
+    private static IHost _host;
     private static void PrepareAppHost(string serilogIOutputTemplate)
     {
-        var host = new HostBuilder()
+        _host = new HostBuilder()
             .UseContentRoot(AppContext.BaseDirectory)
             .UseServiceProviderFactory(new DryIocServiceProviderFactory())
-            .ConfigureContainer<Container>(_ => _.SetupDailyTrackerCoreModule().SetupAvaloniaHead())
+            .ConfigureContainer<Container>(container => container.SetupDailyTrackerCoreModule().SetupAvaloniaHead())
             .UseSerilog((_, loggerConfiguration) =>
             {
                 loggerConfiguration
                     .Enrich.FromLogContext()
                     .WriteTo.Async(_ => _.Debug(
                         restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
-                        outputTemplate: serilogIOutputTemplate))
-                    /*.WriteTo.Async(_ => _.File(
-                        $"Logging.txt".GetFullPath(),
-                        restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
-                        rollingInterval: RollingInterval.Day,
-                        outputTemplate: serilogIOutputTemplate,
-                        fileSizeLimitBytes: 10 * 1024 * 1024,
-                        rollOnFileSizeLimit: true,
-                        retainedFileCountLimit: 5))*/
-                    //.WriteTo.AppCenter(Serilog.Events.LogEventLevel.Verbose)
-                    .WriteTo.Async(_ => _.UseDbLogService(
+                        outputTemplate: serilogIOutputTemplate));
+                /*.WriteTo.Async(_ => _.File(
+                    $"Logging.txt".GetFullPath(),
+                    restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
+                    rollingInterval: RollingInterval.Day,
+                    outputTemplate: serilogIOutputTemplate,
+                    fileSizeLimitBytes: 10 * 1024 * 1024,
+                    rollOnFileSizeLimit: true,
+                    retainedFileCountLimit: 5))*/
+                //.WriteTo.AppCenter(Serilog.Events.LogEventLevel.Verbose)
+
+                if (!Design.IsDesignMode && !RuntimeInformation.FrameworkDescription.Contains("WebAssembly"))
+                {
+                    loggerConfiguration.WriteTo.Async(_ => _.UseDbLogService(
                         WeakReferenceMessenger.Default,
+                        Path.Combine(Environment.CurrentDirectory, "LoggingDb.db"),
                         restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
                         outputTemplate: serilogIOutputTemplate,
                         maxDatabaseSizeinBytes: 15 * 1024 * 1024));
+                }
             })
             //.UseSerilog((_, loggerConfiguration) => loggerConfiguration
             //    .Enrich.FromLogContext()
             //    .WriteTo.Async(_ => _.Debug(
             //            restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
             //            outputTemplate: serilogIOutputTemplate)))
-            .ConfigureAppConfiguration((_, configurationBuilder) => configurationBuilder.AddJsonFile("appsettings.json", optional: true))
+            .ConfigureAppConfiguration((_, configurationBuilder) =>
+                configurationBuilder.AddJsonFile("appsettings.json", optional: true))
             .ConfigureServices((_, services) => services.AddMinimalMediator(
-                _ => true, true, ServiceLifetime.Singleton, [ExternalAssemblies.CoreModule, ExternalAssemblies.ApplicationLayer]))
+                _ => true, true, ServiceLifetime.Transient,
+                [ExternalAssemblies.CoreModule, ExternalAssemblies.ApplicationLayer]))
             .Build();
 
-        Ioc.Default.ConfigureServices(host.Services);
+        Ioc.Default.ConfigureServices(_host.Services);
     }
 
     private void LaunchDecoy()
     {
         PrepareAppHost(serilogIOutputTemplate);
-
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        
+        switch (ApplicationLifetime)
         {
-            desktop.MainWindow = new Window()
+            case IClassicDesktopStyleApplicationLifetime desktop:
             {
-                WindowState = WindowState.Maximized,
+                var mainWindow = new Window
+                {
+                    WindowState = WindowState.Maximized,
+                    Content = new DecoyWindow(),
+                };
+
+                desktop.MainWindow = mainWindow;
+#if DEBUG
+                mainWindow.AttachDevTools();
+#endif
+                break;
+            }
                 
-                Content = new DecoyWindow(),
-            };
-            
-        }
-        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
-        {
-            singleViewPlatform.MainView = new DecoyWindow();
+            case ISingleViewApplicationLifetime singleViewPlatform:
+                singleViewPlatform.MainView = new DecoyWindow();
+                break;
         }
     }
 
-    public static TopLevel GetTopLevel()
+    public static TopLevel? GetTopLevel()
     {
-        if (Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        return Current?.ApplicationLifetime switch
         {
-            return desktop.MainWindow!;
-        }
-        else if (Current?.ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
-        {
-            var _value = TopLevel.GetTopLevel(singleViewPlatform.MainView);
-            return _value!;
-        }
-
-        return null;
+            IClassicDesktopStyleApplicationLifetime desktop => desktop.MainWindow!,
+            ISingleViewApplicationLifetime singleViewPlatform => TopLevel.GetTopLevel(singleViewPlatform.MainView),
+            _ => null
+        };
     }
 
     ValueTask IStartupControl.PrepareForDisplay()
     {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        switch (ApplicationLifetime)
         {
-            desktop.MainWindow = new MainWindow();
-        }
-        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
-        {
-            singleViewPlatform.MainView = new MainView();
+            case IClassicDesktopStyleApplicationLifetime desktop:
+                desktop.MainWindow = new MainWindow();
+                desktop.Exit += async (_, _) =>
+                {
+                    await _host.StopAsync();
+                    _host.Dispose();
+                };
+                break;
+            case ISingleViewApplicationLifetime singleViewPlatform:
+                singleViewPlatform.MainView = new MainView();
+                break;
         }
 
         return ValueTask.CompletedTask;
@@ -193,8 +217,8 @@ LaunchDecoy();
 
     private MainView? GetMainView() => ApplicationLifetime switch
     {
-        IClassicDesktopStyleApplicationLifetime desktop when desktop.MainWindow?.Content is MainView _mainView => _mainView,
-        ISingleViewApplicationLifetime singleViewPlatform when singleViewPlatform.MainView is MainView mainView => mainView,
+        IClassicDesktopStyleApplicationLifetime { MainWindow: MainWindow mainWindow } => mainWindow.GetMainView(),
+        ISingleViewApplicationLifetime { MainView: MainView mainView } => mainView,
         _ => null,
     };
 }

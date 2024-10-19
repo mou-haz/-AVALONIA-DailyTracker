@@ -1,0 +1,51 @@
+﻿<UserControl
+    FlowDirection="RightToLeft"
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.SettingsPage"
+    x:DataType="homeViewModel:SettingsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Settings.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <fluControls:NavigationView
+        IsBackButtonVisible="False"
+        IsPaneOpen="True"
+        IsPaneToggleButtonVisible="True"
+        IsSettingsVisible="False"
+        MenuItemTemplateSelector="{StaticResource NavigationItemTemplateSelector}"
+        MenuItemsSource="{Binding NavigationItems, Mode=OneWay}"
+        SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+        x:Name="navView">
+
+        <fluControls:NavigationView.PaneHeader>
+            <Image
+                Height="150"
+                HorizontalAlignment="Right"
+                Source="avares://DailyTracker.Presentation/Assets/AppLogo.png"
+                Stretch="Fill"
+                Width="320" />
+        </fluControls:NavigationView.PaneHeader>
+
+        <fluControls:NavigationView.PaneFooter>
+            <StackPanel Orientation="Vertical">
+                <TextBlock
+                    Text="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[AppName], Mode=OneWay}"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    HorizontalAlignment="Stretch"
+                    TextAlignment="Center"
+                    TextWrapping="WrapWithOverflow">
+                    "https://github.com/mouhamedhazem149/WINUI3.DailyCompanion">https://github.com/mouhamedhazem149/WINUI3.DailyCompanion
+                </TextBlock>
+            </StackPanel>
+        </fluControls:NavigationView.PaneFooter>
+
+        <fluControls:Frame FlowDirection="LeftToRight" x:Name="rootFrame" />
+
+    </fluControls:NavigationView>
+</UserControl>

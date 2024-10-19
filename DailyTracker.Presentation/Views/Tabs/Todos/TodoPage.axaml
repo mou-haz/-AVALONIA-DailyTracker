@@ -1,0 +1,159 @@
+﻿<UserControl
+    x:Class="DailyTracker.Views.TodoPage"
+    x:DataType="homeViewModel:TodoViewModel"
+    x:Name="root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Todos.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
+    xmlns:local="using:DailyTracker"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <input:StandardUICommand Command="{Binding NodeIdTappedCommand, Mode=OneWay}" x:Key="nodeTappedCommand" />
+    </UserControl.Resources>
+
+    <Border
+        HorizontalAlignment="Stretch"
+        Padding="5,3"
+        VerticalAlignment="Stretch">
+
+        <Grid
+            ColumnDefinitions="*,Auto"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch">
+
+            <myControls:TileGallery
+                Grid.Column="1"
+                ItemClickCommand="{Binding NavigationItemClickCommand, Mode=OneWay}"
+                ItemsSource="{Binding NavigationItems, Mode=OneWay}"
+                Orientation="Horizontal" />
+
+            <Grid
+                ColumnDefinitions="*,7,*"
+                Grid.Column="0"
+                HorizontalAlignment="Stretch"
+                RowDefinitions="2*,7,3*"
+                VerticalAlignment="Stretch">
+
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    HorizontalAlignment="Stretch"
+                    Padding="10,5"
+                    VerticalAlignment="Stretch">
+
+                    <Grid ColumnDefinitions="*,3,Auto" RowDefinitions="Auto,7,*">
+
+                        <TextBox
+                            Grid.Column="0"
+                            Grid.Row="0"
+                            HorizontalAlignment="Stretch"
+                            Watermark="{local:Localize Key=Search}"
+                            x:Name="quickSearchTerm" />
+
+                        <Button
+                            Command="{Binding LoadQuickSearchResultsCommand}"
+                            CommandParameter="{Binding #quickSearchTerm.Text, Mode=OneWay}"
+                            Content="{local:SymbolIcon Symbol=Find,
+                                                       FontSize=22}"
+                            Grid.Column="2"
+                            Grid.Row="0" />
+
+                        <myControls:OperationBusyContentSwitcher
+                            BaseOperation="{Binding LoadQuickSearchResultsOperation}"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Grid.Row="2"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+
+                            <myControls:OperationBusyContentSwitcher.LoadingControl>
+                                <myControls:Shimmer
+                                    Count="5"
+                                    IsLoading="{Binding LoadQuickSearchResultsOperation.InProgress, Mode=OneWay}"
+                                    ItemTemplate="{StaticResource GenericLabelShimmer}"
+                                    Padding="5,0" />
+                            </myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                            <ListBox ItemsSource="{Binding QuickSearchResults}">
+
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="stringDecoy:NodeStringDecoy">
+                                        <Button
+                                            Command="{StaticResource nodeTappedCommand}"
+                                            CommandParameter="{Binding .}"
+                                            Content="{Binding Text, Mode=OneWay}"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Stretch"
+                                            Padding="0"
+                                            Theme="{StaticResource SimpleButtonStyleWithNoAdditions}"
+                                            VerticalAlignment="Stretch"
+                                            VerticalContentAlignment="Stretch" />
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </myControls:OperationBusyContentSwitcher>
+
+                    </Grid>
+
+                </Border>
+
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
+                    Grid.Column="2"
+                    Grid.Row="0"
+                    HorizontalAlignment="Stretch"
+                    Padding="10,5"
+                    VerticalAlignment="Stretch">
+                    <myControls:AuxillaryPanel ViewModel="{Binding AuxillaryViewModel}" />
+                </Border>
+
+                <myControls:LiveChartWrapper
+                    FontFamily="El Messiri"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    Grid.Row="2"
+                    IsVisible="{Binding HaveLineChartSeries, Mode=OneWay}"
+                    LegendPositionAdjusted="Bottom"
+                    Margin="0,10,15,0"
+                    SeriesGetter="{x:Static local:DefaultLiveChart.DefaultLineSeriesGetter}"
+                    Source="{Binding LineChartSeries, Mode=OneWay}"
+                    VerticalAlignment="Stretch"
+                    x:Name="financesLineChart">
+
+                    <avalonia:CartesianChart
+                        LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                        Name="financeChart"
+                        Title="{Binding #root.TitleElement}"
+                        TooltipFindingStrategy="Automatic"
+                        TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                        XAxes="{Binding #root.XAxis}"
+                        YAxes="{Binding #root.YAxis}"
+                        ZoomMode="X" />
+                </myControls:LiveChartWrapper>
+
+                <myControls:Loading
+                    Content="{Binding LoadingItem, Mode=OneWay}"
+                    ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Grid.Row="1"
+                    IsLoading="{Binding IsBusy, Mode=OneWay}">
+                    <!--<myControls:Loading.Background>
+                    <myControls:AcrylicBrush
+                        BlurAmount="8"
+                        TintColor="Black"
+                        TintOpacity="0.4" />
+                </myControls:Loading.Background>-->
+                </myControls:Loading>
+            </Grid>
+
+        </Grid>
+    </Border>
+</UserControl>

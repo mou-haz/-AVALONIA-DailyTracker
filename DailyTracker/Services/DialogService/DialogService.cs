@@ -1,6 +1,8 @@
 ﻿using System.Text;
 using Avalonia.Data;
 using Avalonia.Threading;
+using DailyTracker.Base.Domain.Common.Extensions;
+using DailyTracker.Base.Domain.Helpers.ResultRecords;
 using FluentAvalonia.UI.Controls;
 
 namespace DailyTracker.Application.Services;

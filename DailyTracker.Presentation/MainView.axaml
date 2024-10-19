@@ -1,42 +1,59 @@
 <UserControl
+    Margin="0"
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.MainView"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    Margin="0,8"
-    FontFamily="Cairo"
-    mc:Ignorable="d">
-    <Grid VerticalAlignment="Stretch">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Styles>
+
+        <Style Selector="HeaderedContentControl ContentPresenter#PART_HeaderPresenter">
+            <Style.Setters>
+                <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundAccentBrush}" />
+            </Style.Setters>
+        </Style>
+
+        <Style Selector="TreeDataGridColumnHeader">
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="Margin" Value="5,3" />
+            <Setter Property="FontFamily" Value="Cairo" />
+        </Style>
+
+        <Style Selector="TreeDataGrid">
+            <Setter Property="ElementFactory" Value="{x:Static myControls:CustomTreeDataGridElementFactory.Instance}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,*" VerticalAlignment="Stretch">
 
         <myControls:TitleBar
-            x:Name="titleBar"
+            AppTitleText="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[AppName], Mode=OneWay}"
             VerticalAlignment="Top"
-            AppTitleText="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[AppName], Mode=OneWay}" />
+            x:Name="titleBar" />
 
         <fluControls:Frame
-            x:Name="mainFrame"
+            Background="{DynamicResource SystemChromeMediumColor}"
             Grid.Row="2"
             VerticalAlignment="Stretch"
-            VerticalContentAlignment="Stretch">
+            VerticalContentAlignment="Stretch"
+            x:Name="mainFrame">
+            <!--  Background="{DynamicResource SystemChromeMediumColor}"  -->
+            <!--  Background="#FF202020"  -->
             <fluControls:Frame.Content>
                 <Grid>
 
                     <Image
-                        x:Name="backImage"
                         HorizontalAlignment="Center"
-                        VerticalAlignment="Bottom"
                         Opacity="0.9"
                         Source="avares://DailyTracker.Presentation/Assets/logo3.png"
-                        Stretch="Uniform" />
+                        Stretch="Uniform"
+                        VerticalAlignment="Bottom"
+                        x:Name="backImage" />
 
                     <!--<controls:Loading
 					FontFamily="El Messiri"

@@ -1,0 +1,137 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+    xmlns:liveChartsCore="clr-namespace:LiveChartsCore;assembly=LiveChartsCore"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:painting="clr-namespace:LiveChartsCore.SkiaSharpView.Painting;assembly=LiveChartsCore.SkiaSharpView"
+    xmlns:skiaSharp="clr-namespace:SkiaSharp;assembly=SkiaSharp"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <DataTemplate x:DataType="liveChartsCore:ISeries" x:Key="DefaultSeriesLegendTemplate">
+        <myControls:CustomLegendControl SeriesContext="{Binding}" />
+    </DataTemplate>
+
+    <ControlTheme TargetType="myControls:LiveChartWrapper" x:Key="{x:Type myControls:LiveChartWrapper}">
+        <Setter Property="FontFamily" Value="El Messiri" />
+        <Setter Property="FontSize" Value="10" />
+
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:LiveChartWrapper">
+                    <DockPanel
+                        HorizontalAlignment="Stretch"
+                        LastChildFill="True"
+                        VerticalAlignment="Stretch">
+                        <ScrollViewer
+                            DockPanel.Dock="{Binding LegendPositionAdjusted, RelativeSource={RelativeSource TemplatedParent}}"
+                            HorizontalAlignment="Center"
+                            HorizontalContentAlignment="Center"
+                            HorizontalScrollBarVisibility="Auto"
+                            Padding="5"
+                            VerticalAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            VerticalScrollBarVisibility="Auto">
+                            <ItemsControl
+                                ItemTemplate="{Binding LegendTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DefaultSeriesLegendTemplate}}"
+                                ItemsSource="{Binding Series, RelativeSource={RelativeSource TemplatedParent}}"
+                                Name="legendsPanel" />
+                        </ScrollViewer>
+
+                        <ContentControl Content="{TemplateBinding WrappedChart}" />
+                    </DockPanel>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style Selector="^ /template/ avalonia|CartesianChart">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="LegendPosition" Value="Hidden" />
+            <Setter Property="TooltipPosition" Value="Auto" />
+            <Setter Property="ZoomMode" Value="Both" />
+            <Setter Property="TooltipFindingStrategy" Value="CompareAllTakeClosest" />
+            <Setter Property="TooltipBackgroundPaint">
+                <Setter.Value>
+                    <painting:SolidColorPaint
+                        Color="{x:Static skiaSharp:SKColors.Black}"
+                        IsStroke="True"
+                        StrokeThickness="3" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="TooltipTextPaint">
+                <Setter.Value>
+                    <painting:SolidColorPaint Color="{x:Static skiaSharp:SKColors.LightGreen}" IsFill="True" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style Selector="^ /template/ avalonia|PieChart">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="LegendPosition" Value="Hidden" />
+            <Setter Property="TooltipPosition" Value="Auto" />
+            <Setter Property="TooltipBackgroundPaint">
+                <Setter.Value>
+                    <painting:SolidColorPaint
+                        Color="{x:Static skiaSharp:SKColors.Black}"
+                        IsStroke="True"
+                        StrokeThickness="3" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="TooltipTextPaint">
+                <Setter.Value>
+                    <painting:SolidColorPaint
+                        Color="{x:Static skiaSharp:SKColors.LightGreen}"
+                        IsFill="True"
+                        StrokeThickness="3" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style Selector="^[LegendPositionAdjusted=Top] /template/ ItemsControl#legendsPanel">
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style Selector="^[LegendPositionAdjusted=Bottom] /template/ ItemsControl#legendsPanel">
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style Selector="^[LegendPositionAdjusted=Right] /template/ ItemsControl#legendsPanel">
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Vertical" />
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style Selector="^[LegendPositionAdjusted=Left] /template/ ItemsControl#legendsPanel">
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Vertical" />
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

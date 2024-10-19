@@ -1,0 +1,119 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.NotePage"
+    x:DataType="homeViewModel:NoteViewModel"
+    x:Name="root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+    xmlns:controls="using:DailyTracker.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
+    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Notes.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <input:StandardUICommand Command="{Binding NodeIdTappedCommand, Mode=OneWay}" x:Key="nodeTappedCommand" />
+    </UserControl.Resources>
+
+    <Grid
+        ColumnDefinitions="*,Auto"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch">
+
+        <controls:TileGallery
+            Grid.Column="1"
+            ItemClickCommand="{Binding NavigationItemClickCommand, Mode=OneWay}"
+            ItemsSource="{Binding NavigationItems, Mode=OneWay}"
+            Orientation="Horizontal" />
+
+        <Grid
+            ColumnDefinitions="*,*"
+            Grid.Column="0"
+            HorizontalAlignment="Stretch"
+            RowDefinitions="2*,3*"
+            VerticalAlignment="Stretch">
+
+            <Border
+                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                CornerRadius="9"
+                Grid.Column="0"
+                Grid.Row="0"
+                HorizontalAlignment="Stretch"
+                Padding="10,5"
+                VerticalAlignment="Stretch">
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,*">
+
+                    <TextBox
+                        Grid.Column="0"
+                        Grid.Row="0"
+                        HorizontalAlignment="Stretch"
+                        Watermark="{dailyTracker:Localize Key=Search}"
+                        x:Name="quickSearchTerm" />
+
+                    <Button
+                        Command="{Binding LoadQuickSearchResultsCommand}"
+                        CommandParameter="{Binding #quickSearchTerm.Text, Mode=OneWay}"
+                        Content="{dailyTracker:SymbolIcon Symbol=Find,
+                                                          FontSize=22}"
+                        Grid.Column="1"
+                        Grid.Row="0" />
+
+                    <ListBox
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Grid.Row="1"
+                        ItemsSource="{Binding QuickSearchResults}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="stringDecoy:NodeStringDecoy">
+                                <Button
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="0"
+                                    Command="{StaticResource nodeTappedCommand}"
+                                    CommandParameter="{Binding .}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    Padding="0"
+                                    VerticalAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch">
+                                    <TextBlock Text="{Binding Text, Mode=OneWay}" />
+                                </Button>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+
+            </Border>
+
+            <controls:LiveChartWrapper
+                FontFamily="El Messiri"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Grid.Row="1"
+                IsVisible="{Binding HaveLineChartSeries, Mode=OneWay}"
+                LegendPositionAdjusted="Bottom"
+                Margin="0,10,15,0"
+                SeriesGetter="{x:Static dailyTracker:DefaultLiveChart.DefaultColumnSeriesGetter}"
+                Source="{Binding LineChartSeries, Mode=OneWay}"
+                VerticalAlignment="Stretch"
+                x:Name="financesLineChart">
+
+                <avalonia:CartesianChart
+                    LegendTextPaint="{x:Static dailyTracker:DefaultLiveChart.DefaultSeriesColorPaint}"
+                    Name="financeChart"
+                    Title="{Binding #root.TitleElement}"
+                    TooltipFindingStrategy="Automatic"
+                    TooltipTextPaint="{x:Static dailyTracker:DefaultLiveChart.DefaultSeriesColorPaint}"
+                    XAxes="{Binding #root.XAxis}"
+                    YAxes="{Binding #root.XAxis}"
+                    ZoomMode="X" />
+            </controls:LiveChartWrapper>
+
+        </Grid>
+
+    </Grid>
+</UserControl>

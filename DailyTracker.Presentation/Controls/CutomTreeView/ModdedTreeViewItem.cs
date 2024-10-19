@@ -1,12 +1,12 @@
-﻿using Avalonia.Controls.Primitives;
-using Avalonia.Interactivity;
-using Avalonia.VisualTree;
+﻿using Avalonia.VisualTree;
 using DailyTracker.Base.Application.Extensions;
 
 namespace DailyTracker.Controls;
 
 public sealed class ModdedTreeViewItem : TreeViewItem
 {
+    protected override Type StyleKeyOverride => typeof(TreeViewItem);
+
     public ModdedTreeViewItem()
     {
         Loaded += OnLoaded;
@@ -82,6 +82,10 @@ public sealed class ModdedTreeViewItem : TreeViewItem
 
     protected async override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
+        if (change.Property == ItemsSourceProperty)
+        {
+            
+        }
         base.OnPropertyChanged(change);
 
         await MonitorExpandedChanged(change);

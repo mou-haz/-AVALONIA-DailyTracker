@@ -1,0 +1,141 @@
+<ResourceDictionary
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:HeaderTile" x:Key="{x:Type myControls:HeaderTile}">
+
+        <Setter Property="Width" Value="180" />
+        <Setter Property="Height" Value="200" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:HeaderTile">
+
+                    <Border
+                        CornerRadius="8"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch">
+                        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+
+                            <Grid.Resources>
+                                <ResourceDictionary>
+                                    <ResourceDictionary.ThemeDictionaries>
+                                        <ResourceDictionary x:Key="Light">
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrush" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}" x:Key="HyperlinkButtonBorderBrushPointerOver" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrushPressed" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrushDisabled" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackground" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}" x:Key="HyperlinkButtonBackgroundPointerOver" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackgroundPressed" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackgroundDisabled" />
+                                        </ResourceDictionary>
+                                        <ResourceDictionary x:Key="Dark">
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrush" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}" x:Key="HyperlinkButtonBorderBrushPointerOver" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrushPressed" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrushDisabled" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackground" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}" x:Key="HyperlinkButtonBackgroundPointerOver" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackgroundPressed" />
+                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackgroundDisabled" />
+                                        </ResourceDictionary>
+                                        <!--<ResourceDictionary x:Key="HighContrast">
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="{DynamicResource SystemColorButtonTextColor}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="{DynamicResource SystemColorButtonTextColor}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="{DynamicResource SystemColorButtonTextColor}" />
+                                            <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="{DynamicResource SystemColorButtonTextColor}" />
+                                        </ResourceDictionary>-->
+                                    </ResourceDictionary.ThemeDictionaries>
+                                </ResourceDictionary>
+                            </Grid.Resources>
+
+                            <HyperlinkButton
+                                AutomationProperties.LabeledBy="{Binding ElementName=TitleText}"
+                                ClickMode="{TemplateBinding ClickMode}"
+                                Command="{TemplateBinding Command}"
+                                CommandParameter="{TemplateBinding CommandParameter}"
+                                CornerRadius="{StaticResource OverlayCornerRadius}"
+                                Foreground="{DynamicResource ButtonForeground}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                Name="PART_Main"
+                                Padding="-1"
+                                VerticalAlignment="Stretch"
+                                VerticalContentAlignment="Stretch">
+
+                                <!--
+                                Background="{DynamicResource ButtonBackground}"
+                                <fluControls:HyperlinkButton.Styles>
+                                    <Style Selector="fluControls|HyperlinkButton[IsPointerOver=True] ContentPresenter">
+                                        <Style.Setters>
+                                            <Setter Property="Background" Value="Transparent"/>
+                                        </Style.Setters>
+                                    </Style>
+                                </fluControls:HyperlinkButton.Styles>
+                                -->
+
+                                <Border
+                                    CornerRadius="8"
+                                    HorizontalAlignment="Stretch"
+                                    Padding="24"
+                                    VerticalAlignment="Stretch">
+                                    <Grid
+                                        HorizontalAlignment="Stretch"
+                                        RowDefinitions="56,16,*"
+                                        VerticalAlignment="Stretch">
+
+                                        <fluControls:FontIcon
+                                            Glyph="&#xE8A7;"
+                                            Grid.RowSpan="3"
+                                            Margin="-12"
+                                            Name="headerTileFontIcon"
+                                            VerticalAlignment="Bottom" />
+
+                                        <ContentPresenter
+                                            Content="{Binding Source, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}"
+                                            Grid.Row="0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top" />
+
+                                        <StackPanel
+                                            Grid.Row="2"
+                                            Orientation="Vertical"
+                                            Spacing="4">
+                                            <TextBlock
+                                                FontSize="18"
+                                                Text="{Binding Title, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}"
+                                                TextAlignment="Start"
+                                                Theme="{StaticResource BodyTextBlockStyle}"
+                                                x:Name="TitleText" />
+                                            <TextBlock
+                                                Text="{Binding Description, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}"
+                                                TextAlignment="Start"
+                                                Theme="{StaticResource CaptionTextBlockStyle}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </HyperlinkButton>
+                        </Grid>
+
+                    </Border>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style Selector="^[FlowDirection=RightToLeft] /template/ fluControls|FontIcon#headerTileFontIcon">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+
+        <Style Selector="^[FlowDirection=LeftToRight] /template/ fluControls|FontIcon#headerTileFontIcon">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+
+    </ControlTheme>
+</ResourceDictionary>

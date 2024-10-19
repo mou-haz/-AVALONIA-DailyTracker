@@ -1,5 +1,5 @@
 ﻿using Avalonia.Threading;
-using DailyTracker.Base.Application.UtilityRecords.Navigation.NavigableInterfaces;
+using DailyTracker.Base.Application.Utilities.Navigation.NavigableInterfaces;
 using FluentAvalonia.UI.Controls;
 using FluentAvalonia.UI.Media.Animation;
 using Microsoft.Extensions.DependencyInjection;

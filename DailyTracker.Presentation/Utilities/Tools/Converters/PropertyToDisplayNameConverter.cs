@@ -1,12 +1,14 @@
-﻿namespace DailyTracker;
+﻿using DailyTracker.Base.Domain.Attributes;
+
+namespace DailyTracker;
 
 public sealed class PropertyToDisplayNameConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        if (value is PropertyInfo prop)
+        if (value is MemberInfo member)
         {
-            return prop.GetPropertyDisplayName();
+            return member.GetPropertyDisplayName();
         }
         return value;
     } 

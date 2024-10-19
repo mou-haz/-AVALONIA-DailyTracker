@@ -1,0 +1,37 @@
+<ResourceDictionary
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:TreeDataGridDateTimeCell" x:Key="{x:Type myControls:TreeDataGridDateTimeCell}">
+        <Setter Property="Padding" Value="4 2" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    HorizontalAlignment="Stretch"
+                    IsEnabled="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=!IsReadOnly, Mode=OneWay}"
+                    Padding="{TemplateBinding Padding}"
+                    VerticalAlignment="Stretch"
+                    x:Name="CellBorder">
+                    <myControls:DateTimePicker
+                        AllowNullInput="{TemplateBinding AllowNullInput}"
+                        DisplayFormat="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DisplayFormat, Mode=OneWay}"
+                        EmptyPlaceholder="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=NullText, Mode=OneWay}"
+                        HorizontalAlignment="Stretch"
+                        IsEnabled="{Binding !IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
+                        SelectedValue="{TemplateBinding Value,
+                                                        Mode=TwoWay}"
+                        VerticalAlignment="Stretch" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

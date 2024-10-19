@@ -1,13 +1,33 @@
 ﻿using System.Runtime.InteropServices;
 using Avalonia.Threading;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
+using DailyTracker.Application.Applogs.ApplogModel;
+using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
 using DailyTracker.Application.Common.Services.Activation;
+using DailyTracker.Application.Common.Services.FilePickerService;
 using DailyTracker.Application.Common.Services.LocalizationService;
 using DailyTracker.Application.Common.Services.SettingService;
 using DailyTracker.Application.Common.Services.ThemeSelectorService;
-using DailyTracker.Base.Application.UtilityRecords.ListViewModelHelpers;
+using DailyTracker.Application.Finances.Models.FinanceModels;
+using DailyTracker.Application.Notes.Models;
+using DailyTracker.Application.Notifications.Models.NotificationModel;
+using DailyTracker.Application.Process.ProcessModels;
+using DailyTracker.Application.Shortcut.Models.ShortcutModels;
+using DailyTracker.Application.Todos.Models.TodoModels;
+using DailyTracker.Application.Wallet.WalletModels;
+using DailyTracker.Base.Application.Services.NotificationService;
+using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
 using DailyTracker.Core.IocModules;
+using DailyTracker.Domain.Entities.ApplogEntity;
+using DailyTracker.Domain.Entities.FinanceEntity;
+using DailyTracker.Domain.Entities.NoteEntity;
+using DailyTracker.Domain.Entities.NotificationEntity;
+using DailyTracker.Domain.Entities.ProcessEntity;
+using DailyTracker.Domain.Entities.ShortcutEntity;
+using DailyTracker.Domain.Entities.TodoEntity;
+using DailyTracker.Domain.Entities.WalletEntity;
+using DailyTracker.Infrastructure.Services.FilePickerService;
 using DailyTracker.Services;
+using DailyTracker.Services.NotificationService;
 using DryIoc;
 
 namespace DailyTracker.Infrastructure.AutofacModules;
@@ -21,23 +41,35 @@ internal sealed class ServicesModule : IModule
         //builder.RegisterMany<DialogServiceInitializationTask>();
         if (IsWasmRuntime())
         {
-            builder.Register<ILocalSettingsService, TempLocalSettingsService>(Reuse.Singleton, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
+            builder.Register<ILocalSettingsService, TempLocalSettingsService>(Reuse.Singleton,
+                ifAlreadyRegistered: IfAlreadyRegistered.Replace);
         }
 
+        builder.Register<INotificationService, NotificationService>(reuse: Reuse.Singleton);
         builder.Register<IDispatcherService, DispatcherService>(Reuse.Singleton);
         builder.Register<ILocalizationService, LocalizationService>(Reuse.Singleton);
         builder.Register<IDialogService, DialogService>(Reuse.Singleton);
         builder.Register<IThemeSelectorService, ThemeSelectorService>(Reuse.Singleton);
+        builder.Register<IFileFolderPickerService, FileFolderPickerService>(Reuse.Singleton);
 
         builder.Register<IApplicationLifeTimeService, RestartService>(Reuse.Transient);
 
-        builder.Register(typeof(IAsyncSourceAdapter<,>), typeof(VirtualizingSource<,>), Reuse.Transient);
-        //builder.Register(typeof(IAsyncSourceAdapter<,>), typeof(DefaultAsyncIncrementalSource<,>), Reuse.Transient);
+        //builder.Register(typeof(IAsyncSourceAdapter<,>), typeof(VirtualizingSource<,>), Reuse.Transient);
+        builder.Register<IAsyncSourceAdapter<ApplogModel, ApplogEntity>, ApplogVirtualizingSource>(Reuse.Transient);
+        builder.Register<IAsyncSourceAdapter<TodoModel, TodoEntity>, TodoVirtualizingSource>(Reuse.Transient);
+        builder.Register<IAsyncSourceAdapter<FinanceModel, FinanceEntity>, FinanceVirtualizingSource>(Reuse.Transient);
+        builder.Register<IAsyncSourceAdapter<NoteModel, NoteEntity>, NoteVirtualizingSource>(Reuse.Transient);
+        builder.Register<IAsyncSourceAdapter<ProcessModel, ProcessEntity>, ProcessVirtualizingSource>(Reuse.Transient);
+        builder.Register<IAsyncSourceAdapter<ShortcutModel, ShortcutEntity>, ShortcutVirtualizingSource>(
+            Reuse.Transient);
+        builder.Register<IAsyncSourceAdapter<WalletModel, WalletEntity>, WalletVirtualizingSource>(Reuse.Transient);
+        builder.Register<IAsyncSourceAdapter<NotificationModel, NotificationEntity>, NotificationVirtualizingSource>(
+            Reuse.Transient);
 
-        builder.Register(typeof(ModelItemsSource<,>), Reuse.Transient);
+        //builder.Register(typeof(IAsyncSourceAdapter<,>), typeof(DefaultAsyncIncrementalSource<,>), Reuse.Transient);
     }
 
-    public bool IsWasmRuntime()
+    public static bool IsWasmRuntime()
     {
         return RuntimeInformation.FrameworkDescription.Contains("WebAssembly");
     }

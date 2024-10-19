@@ -1,36 +1,43 @@
 <Application
+    RequestedThemeVariant="Default"
     x:Class="DailyTracker.App"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:labs="using:Avalonia.Labs.Controls"
     xmlns:localStyles="using:DailyTracker.Styles"
-    xmlns:oxyAva="using:OxyPlot.Avalonia"
     xmlns:services="using:DailyTracker.Infrastructure.Services"
     xmlns:sty="using:FluentAvalonia.Styling"
-    RequestedThemeVariant="Default">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!--  "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options.  -->
 
     <Application.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
+
+        <FontFamily x:Key="IconsFont">avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons</FontFamily>
+        <StaticResource ResourceKey="IconsFont" x:Key="SymbolThemeFontFamily" />
+        <!--<ResourceDictionary>
+            ~1~<ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="avares://DailyTracker.Presentation/Styles/ConvertersRegistration.axaml" />
-            </ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary.MergedDictionaries>@1@
             <SolidColorBrush x:Key="Warning">Yellow</SolidColorBrush>
-        </ResourceDictionary>
+        </ResourceDictionary>-->
     </Application.Resources>
 
     <Application.DataTemplates>
         <services:PageService />
     </Application.DataTemplates>
 
-    <!--<StyleInclude Source="avares://OxyPlot.Avalonia/Themes/Default.axaml" />-->
+    <!--<StyleInclude Source="avares://OxyPlot.Avalonia/Themes/Default.axaml"
+
+        <semi:SemiTheme Locale="zh-CN" />
+        <u-semi:SemiTheme Locale="zh-CN" />
+         />-->
     <Application.Styles>
         <StyleInclude Source="avares://OxyPlot.Avalonia/Themes/Default.axaml" />
-        <localStyles:StylesRegistration />
+        <localStyles:ConvertersRegistration />
         <localStyles:TemplatesRegistration />
         <FluentTheme />
         <labs:ControlThemes />
         <StyleInclude Source="avares://Avalonia.Controls.TreeDataGrid/Themes/Fluent.axaml" />
         <sty:FluentAvaloniaTheme TextVerticalAlignmentOverrideBehavior="AlwaysEnabled" />
+        <localStyles:StylesRegistration />
     </Application.Styles>
 </Application>

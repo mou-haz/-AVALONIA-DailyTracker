@@ -258,7 +258,7 @@
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
 
-        <Style Selector="^ /template/ ContentPresenter#PART_DescriptionPresenter fluControls|HyperlinkButton">
+        <Style Selector="^ /template/ ContentPresenter#PART_DescriptionPresenter HyperlinkButton">
             <Setter Property="FontSize" Value="{DynamicResource SettingsCardDescriptionFontSize}" />
             <Setter Property="Padding" Value="0,0,0,-1" />
             <Setter Property="FontWeight" Value="SemiBold" />
@@ -408,11 +408,7 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}">
-                        <Grid VerticalAlignment="Stretch">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="*" />
-                            </Grid.RowDefinitions>
+                        <Grid VerticalAlignment="Stretch" RowDefinitions="Auto,*">
 
                             <ContentPresenter
                                 x:Name="PART_ContentPresenter"
@@ -500,7 +496,7 @@
                                     Stroke="{DynamicResource ToggleSwitchStrokeOn}"
                                     StrokeThickness="{DynamicResource ToggleSwitchOnStrokeThickness}" />
                                 <Grid
-                                    x:Name="SwitchKnob"
+                                    x:Name="PART_MovingKnobs"
                                     Grid.Row="1"
                                     Grid.Column="2"
                                     Width="20"

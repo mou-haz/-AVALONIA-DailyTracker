@@ -1,9 +1,8 @@
 ﻿using System.Collections.Specialized;
 using Avalonia.Controls.Templates;
-using DailyTracker.Base.Application.UtilityRecords.Charting.ChartingView;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
 using OxyPlot.Avalonia;
 using OxyPlot.Axes;
-using OxyPlot.Series;
 using Axis = OxyPlot.Avalonia.Axis;
 using CategoryAxis = OxyPlot.Avalonia.CategoryAxis;
 using DateTimeAxis = OxyPlot.Avalonia.DateTimeAxis;

@@ -1,0 +1,82 @@
+<ResourceDictionary
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:ListViewModelContainer" x:Key="{x:Type myControls:ListViewModelContainer}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:ListViewModelContainer">
+
+                    <Grid RowDefinitions="Auto,*">
+
+                        <Border
+                            Grid.Row="0"
+                            HorizontalAlignment="Stretch"
+                            Padding="3,7,3,5">
+                            <Grid ColumnDefinitions="Auto,*,Auto" HorizontalAlignment="Stretch">
+
+                                <Border Grid.Column="0" Padding="5,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+
+                                        <!--<TextBlock
+                                            FontSize="18"
+                                            Foreground="Gray"
+                                            HorizontalAlignment="Center"
+                                            Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.Title, Mode=OneWay}" />
+                                        -->
+
+                                        <myControls:OperationBusyContentSwitcher
+                                            BaseOperation="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshTotalCountOperation, Mode=OneWay}"
+                                            HorizontalAlignment="Center"
+                                            LoadingMode="OnlyLoadingTemplate"
+                                            MinWidth="100"
+                                            VerticalAlignment="Center">
+
+                                            <myControls:OperationBusyContentSwitcher.LoadingControl>
+                                                <myControls:Shimmer
+                                                    IsLoading="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshTotalCountOperation.InProgress, Mode=OneWay}"
+                                                    ItemTemplate="{StaticResource GenericLabelShimmer}"
+                                                    Padding="5,0" />
+                                            </myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                                            <TextBlock
+                                                FontSize="18"
+                                                Foreground="Gray"
+                                                HorizontalAlignment="Center"
+                                                Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.Title, Mode=OneWay}" />
+                                        </myControls:OperationBusyContentSwitcher>
+
+                                        <TextBlock FontSize="18" Margin="6,6,0,0">
+                                            <Run Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=CountLabel, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+
+                                <ContentControl
+                                    Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=HeaderContent, Mode=OneWay}"
+                                    ContentTemplate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=HeaderContentTemplate, Mode=OneWay}"
+                                    Grid.Column="1" />
+
+                                <ContentControl
+                                    Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=HeaderFoot, Mode=OneWay}"
+                                    ContentTemplate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=HeaderFootTemplate, Mode=OneWay}"
+                                    Grid.Column="2" />
+                            </Grid>
+                        </Border>
+
+                        <ContentPresenter
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Grid.Row="1" />
+
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

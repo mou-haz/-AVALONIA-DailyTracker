@@ -1,100 +1,121 @@
 ﻿<ResourceDictionary
+    mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:baseApp="using:DailyTracker.Base.Application.UtilityRecords.DomainEntityFilter"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:filterItem="using:DailyTracker.Base.Application.UtilityRecords.DomainEntityFilter.FilterCriteriaItem"
+    xmlns:domainEntityFilter="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter;assembly=BuildBase.Application"
+    xmlns:filterCriteriaItem="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter.FilterCriteriaItem;assembly=BuildBase.Application"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:stylePreviewHelpers="clr-namespace:DailyTracker.Styles.StylePreviewHelpers"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
-        <myControls:FilterControl Filter="{x:Static stylePreviewHelpers:StylePreviewHelpers.ExampleDomainEntityFilter}"/>
+        <myControls:FilterControl Filter="{x:Static stylePreviewHelpers:StylePreviewHelpers.ExampleDomainEntityFilter}" />
     </Design.PreviewWith>
 
-    <ControlTheme x:Key="{x:Type myControls:FilterControl}" TargetType="myControls:FilterControl">
+    <ControlTheme TargetType="myControls:FilterControl" x:Key="{x:Type myControls:FilterControl}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:FilterControl">
 
                     <DockPanel
                         HorizontalAlignment="Stretch"
-                        VerticalAlignment="Top"
-                        LastChildFill="True">
+                        LastChildFill="True"
+                        VerticalAlignment="Top">
 
                         <ItemsRepeater DockPanel.Dock="Bottom" ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.FilterCriteriaItems}">
                             <ItemsRepeater.ItemTemplate>
-                                <DataTemplate x:DataType="filterItem:FilterCriteriaItem">
+                                <DataTemplate x:DataType="filterCriteriaItem:FilterCriteriaItem">
                                     <StackPanel Orientation="Horizontal">
                                         <fluControls:FontIcon
-                                            Margin="5,0"
                                             Glyph="&#xE94D;"
-                                            IsVisible="{Binding Invert}" />
+                                            IsVisible="{Binding Invert}"
+                                            Margin="5,0" />
                                         <TextBlock
                                             Margin="10,0,25,0"
-                                            VerticalAlignment="Center"
-                                            Text="{Binding ConcatationMethod}" />
+                                            Text="{Binding ConcatationMethod}"
+                                            VerticalAlignment="Center" />
                                         <TextBlock
                                             Margin="3,0"
-                                            VerticalAlignment="Center"
-                                            Text="{Binding PropertyWithExtensionAsString, Converter={StaticResource PropertyToDisplayName}}" />
+                                            Text="{Binding PropertyWithExtensionAsString, Converter={StaticResource PropertyToDisplayName}}"
+                                            VerticalAlignment="Center" />
                                         <Button
-                                            Margin="25,0,25,0"
                                             Command="{Binding $parent[myControls:FilterControl].Filter.DeleteFilterItemCommand, Mode=OneWay}"
                                             CommandParameter="{Binding}"
-                                            Foreground="Red">
+                                            Foreground="Red"
+                                            Margin="25,0,25,0">
                                             <fluControls:FontIcon
+                                                Glyph="&#xE894;"
                                                 HorizontalAlignment="Center"
-                                                VerticalAlignment="Center"
-                                                Glyph="&#xE894;" />
+                                                VerticalAlignment="Center" />
                                         </Button>
                                     </StackPanel>
                                 </DataTemplate>
                             </ItemsRepeater.ItemTemplate>
                         </ItemsRepeater>
 
-                        <TreeView DockPanel.Dock="Bottom" ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedPropertyExtension, Converter={StaticResource ObjectToEnumerableObjectConverter}}">
+                        <TreeView
+                            Background="Transparent"
+                            DockPanel.Dock="Bottom"
+                            ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedPropertyExtension, Converter={StaticResource ObjectToEnumerableObjectConverter}}">
+
+                            <TreeView.Resources>
+                                <SolidColorBrush Color="Transparent" x:Key="TreeViewItemForegroundPressed" />
+                                <SolidColorBrush Color="Transparent" x:Key="TreeViewItemBackgroundPressed" />
+                                <SolidColorBrush Color="Transparent" x:Key="TreeViewItemBorderBrushPressed" />
+                                <SolidColorBrush Color="Transparent" x:Key="TreeViewItemForegroundSelected" />
+                                <SolidColorBrush Color="Transparent" x:Key="TreeViewItemBackgroundSelected" />
+                                <SolidColorBrush Color="Transparent" x:Key="TreeViewItemBorderBrushSelected" />
+                            </TreeView.Resources>
+
                             <TreeView.ItemTemplate>
-                                <DataTemplate x:DataType="baseApp:PropertyExtension">
-                                    <TreeViewItem IsExpanded="True" ItemsSource="{Binding SubExtension, Mode=OneWay, Converter={StaticResource ObjectToEnumerableObjectConverter}}">
-                                        <DockPanel
-                                            HorizontalAlignment="Stretch"
-                                            VerticalAlignment="Stretch"
-                                            LastChildFill="True">
-                                            <ComboBox
-                                                Margin="10,0,5,0"
-                                                DockPanel.Dock="Left"
-                                                SelectedItem="{Binding SelectedExtension, Mode=TwoWay}" />
-                                            <myControls:FilterInputSection
-                                                DockPanel.Dock="Bottom"
-                                                Filter="{Binding SpecificFilter, Mode=OneWay}"
-                                                IsVisible="{Binding NeedsSpecificFilter, Mode=OneWay}" />
-                                        </DockPanel>
-                                    </TreeViewItem>
-                                </DataTemplate>
+                                <TreeDataTemplate ItemsSource="{Binding SubExtension, Mode=OneWay, Converter={StaticResource ObjectToEnumerableObjectConverter}}" x:DataType="domainEntityFilter:PropertyExtension">
+                                    <DockPanel
+                                        HorizontalAlignment="Stretch"
+                                        LastChildFill="True"
+                                        VerticalAlignment="Stretch">
+                                        <ComboBox
+                                            DockPanel.Dock="Left"
+                                            IsVisible="{Binding PossibleExtensions, Mode=OneWay, Converter={StaticResource NonEmptyListConverter}}"
+                                            ItemsSource="{Binding PossibleExtensions, Mode=OneWay}"
+                                            Margin="10,0,5,0"
+                                            SelectedItem="{Binding SelectedExtension, Mode=TwoWay}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding DisplayName}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <myControls:FilterInputSection
+                                            DockPanel.Dock="Bottom"
+                                            Filter="{Binding SpecificFilter, Mode=OneWay}"
+                                            IsVisible="{Binding NeedsSpecificFilter, Mode=OneWay}" />
+                                    </DockPanel>
+                                </TreeDataTemplate>
                             </TreeView.ItemTemplate>
                         </TreeView>
 
                         <Button
-                            Margin="10,0,5,0"
                             Command="{TemplateBinding SubmitFilterCommand}"
                             Content="Submit"
                             DockPanel.Dock="Right"
                             IsVisible="{TemplateBinding SubmitFilterCommand,
-                                                        Converter={StaticResource NonNullConverter}}" />
+                                                        Converter={StaticResource NonNullConverter}}"
+                            Margin="10,0,5,0"
+                            VerticalAlignment="Center" />
 
                         <Button
-                            Margin="10,0,35,0"
                             Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.AddCurrentFilterCommand}"
                             Content="Add"
-                            DockPanel.Dock="Right" />
+                            DockPanel.Dock="Right"
+                            Margin="10,0,35,0"
+                            VerticalAlignment="Center" />
 
                         <myControls:FilterInputSection
-                            HorizontalAlignment="Stretch"
                             DockPanel.Dock="Left"
-                            Filter="{TemplateBinding Filter}" />
+                            Filter="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Filter, Mode=OneWay}"
+                            HorizontalAlignment="Stretch" />
 
                     </DockPanel>
                 </ControlTemplate>

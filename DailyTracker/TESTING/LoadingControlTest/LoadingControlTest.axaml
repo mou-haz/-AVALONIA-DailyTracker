@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Infrastructure.TESTING.LoadingControlTest"
+    x:Name="root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:DailyTracker.Controls;assembly=DailyTracker.Presentation"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:DailyTracker;assembly=DailyTracker.Presentation"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Styles>
+        <Style Selector="StackPanel">
+            <Setter Property="Spacing" Value="8" />
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.Resources>
+
+        <x:Boolean x:Key="TrueRes">True</x:Boolean>
+        <x:Boolean x:Key="FalseRes">False</x:Boolean>
+
+        <DataTemplate x:Key="NotificationDecoyShimmer">
+            <StackPanel
+                Background="Transparent"
+                Margin="0,8,0,5"
+                Orientation="Vertical"
+                Spacing="5">
+                <Rectangle
+                    Fill="#7f7f7f7f"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    RadiusX="4"
+                    RadiusY="4"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.IsActive="True" />
+
+                <Rectangle
+                    Fill="#7f7f7f7f"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="27"
+                    RadiusX="4"
+                    RadiusY="4"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.IsActive="True" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ShimmeringNotificationDecoy">
+            <StackPanel
+                Background="Transparent"
+                Margin="0,8,0,5"
+                Orientation="Vertical"
+                Spacing="5">
+
+                <Rectangle
+                    Fill="Red"
+                    HorizontalAlignment="Stretch"
+                    MinHeight="20"
+                    RadiusX="4"
+                    RadiusY="4"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.Color="#7f7f7f7f"
+                    local:ShimmerExtensions.IsActive="True" />
+
+                <Rectangle
+                    Fill="Red"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    RadiusX="4"
+                    RadiusY="4"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.Color="#7f7f7f7f"
+                    local:ShimmerExtensions.IsActive="True" />
+
+                <TextBlock
+                    FontSize="24"
+                    Foreground="Orange"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    Text="Some Test Text"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.IsActive="True" />
+
+                <TextBlock
+                    FontSize="24"
+                    Foreground="Blue"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    Text="Some Test Text"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.Duration="0:0:3"
+                    local:ShimmerExtensions.IsActive="True" />
+
+                <Button
+                    Background="Red"
+                    Content="Some Test Text"
+                    CornerRadius="5,15,25,35"
+                    FontSize="24"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.IsActive="True" />
+
+                <Button
+                    Background="Red"
+                    Content="Some Test Text"
+                    CornerRadius="5,15,25,35"
+                    FontSize="24"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.IsActive="True" />
+
+                <Rectangle
+                    Fill="#7f7f7f7f"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="27"
+                    MinWidth="20"
+                    RadiusX="7"
+                    RadiusY="7"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.IsActive="True" />
+
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:DataType="system:Boolean" x:Key="ShimmeringNotificationDecoyWithBinding">
+            <StackPanel
+                Background="Transparent"
+                Margin="0,8,0,5"
+                Orientation="Vertical"
+                Spacing="5">
+
+                <Rectangle
+                    Fill="Red"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    RadiusX="4"
+                    RadiusY="4"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.IsActive="{Binding ., Mode=OneWay}" />
+
+                <TextBlock
+                    FontSize="24"
+                    Foreground="Orange"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    Text="Some Test Text"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.Color="Green"
+                    local:ShimmerExtensions.IsActive="{Binding ., Mode=OneWay}" />
+
+                <TextBlock
+                    FontSize="24"
+                    Foreground="Blue"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    Text="Some Test Text"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.Duration="0:0:3"
+                    local:ShimmerExtensions.IsActive="{Binding}" />
+
+                <Button
+                    Background="Red"
+                    Content="Some Test Text"
+                    CornerRadius="5,15,25,35"
+                    FontSize="24"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.IsActive="{Binding}" />
+
+                <Button
+                    Background="Red"
+                    Content="Some Test Text"
+                    CornerRadius="5,15,25,35"
+                    FontSize="24"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.IsActive="{Binding}" />
+
+                <Rectangle
+                    Fill="#7f7f7f7f"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="27"
+                    MinWidth="20"
+                    RadiusX="7"
+                    RadiusY="7"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.IsActive="{Binding}" />
+
+            </StackPanel>
+        </DataTemplate>
+
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <StackPanel Orientation="Vertical" Spacing="10">
+
+            <controls:ShimmerDecorator
+                Height="80"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch">
+                <Button
+                    Background="Red"
+                    Content="Some Test Text"
+                    CornerRadius="5,15,25,35"
+                    FontSize="24"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    VerticalAlignment="Center" />
+            </controls:ShimmerDecorator>
+
+            <controls:ShimmerDecorator HorizontalAlignment="Stretch">
+                <Rectangle
+                    Fill="Red"
+                    HorizontalAlignment="Stretch"
+                    MinHeight="40"
+                    VerticalAlignment="Stretch" />
+            </controls:ShimmerDecorator>
+
+            <Grid RowDefinitions="Auto,Auto,*" x:Name="LogoGrid">
+
+                <TextBlock Text="someTest Text" x:Name="testBlock" />
+
+                <Button
+                    Background="Brown"
+                    Content="Some Test Text"
+                    CornerRadius="5,15,25,35"
+                    FontSize="24"
+                    Grid.Row="1"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.Color="Gold"
+                    local:ShimmerExtensions.IsActive="True"
+                    x:Name="testButton" />
+
+                <DockPanel
+                    Grid.Row="2"
+                    HorizontalAlignment="Stretch"
+                    LastChildFill="False"
+                    VerticalAlignment="Stretch"
+                    local:ShimmerExtensions.Color="RosyBrown"
+                    local:ShimmerExtensions.IsActive="True">
+                    <Ellipse
+                        DockPanel.Dock="Left"
+                        Fill="White"
+                        VerticalAlignment="Stretch"
+                        Width="250" />
+                    <Rectangle
+                        DockPanel.Dock="Top"
+                        Fill="Red"
+                        Height="80" />
+                    <Rectangle
+                        DockPanel.Dock="Bottom"
+                        Fill="Gray"
+                        Height="80" />
+                </DockPanel>
+            </Grid>
+
+            <controls:Shimmer
+                Background="Transparent"
+                Count="2"
+                Grid.Row="2"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                ItemTemplate="{StaticResource NotificationDecoyShimmer}"
+                VerticalAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                x:Name="shimmer" />
+
+            <StackPanel
+                Grid.Row="4"
+                local:PanelExtensions.ItemTemplate="{StaticResource NotificationDecoyShimmer}"
+                local:PanelExtensions.ItemsCount="2"
+                x:Name="testShimmer">
+                <!--<StackPanel.ChildrenTransitions>
+                                <AddDeleteThemeTransition />
+                            </StackPanel.ChildrenTransitions>-->
+
+                <StackPanel.Background>
+                    <LinearGradientBrush EndPoint="1,1" StartPoint="0,0">
+                        <GradientStop Color="Transparent" Offset="0" />
+                        <GradientStop Color="Gray" Offset="0.5" />
+                        <GradientStop Color="Gray" Offset="1" />
+                    </LinearGradientBrush>
+                </StackPanel.Background>
+            </StackPanel>
+
+            <StackPanel
+                Grid.Row="6"
+                local:PanelExtensions.ItemTemplate="{StaticResource ShimmeringNotificationDecoy}"
+                local:PanelExtensions.ItemsCount="2" />
+
+            <StackPanel
+                DataContext="{StaticResource FalseRes}"
+                Grid.Row="8"
+                local:PanelExtensions.ItemTemplate="{StaticResource ShimmeringNotificationDecoyWithBinding}"
+                local:PanelExtensions.ItemsCount="2" />
+
+            <StackPanel
+                DataContext="{StaticResource TrueRes}"
+                Grid.Row="10"
+                local:PanelExtensions.ItemTemplate="{StaticResource ShimmeringNotificationDecoyWithBinding}"
+                local:PanelExtensions.ItemsCount="2" />
+        </StackPanel>
+
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,20 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Thickness x:Key="PopupContentPadding">16,15,16,17</Thickness>
+    <Thickness x:Key="PopupBorderThemeThickness">1</Thickness>
+    <Thickness x:Key="PopupBorderThemePadding">0</Thickness>
+
+    <Color x:Key="SurfaceStrokeColorDefault">#66757575</Color>
+    <!--
+    <Color x:Key="SurfaceStrokeColorFlyout">#33000000</Color>
+    -->
+
+    <!--
+    <SolidColorBrush Color="{StaticResource SurfaceStrokeColorDefault}" x:Key="SurfaceStrokeColorDefaultBrush" />
+    <SolidColorBrush Color="#33000000" x:Key="SurfaceStrokeColorFlyoutBrush" />
+    <SolidColorBrush Color="#2C2C2C" x:Key="AcrylicInAppFillColorDefaultBrush" />
+    -->
+
+    <StaticResource ResourceKey="SurfaceStrokeColorFlyoutBrush" x:Key="FlyoutBorderThemeBrush" />
+
+</ResourceDictionary>

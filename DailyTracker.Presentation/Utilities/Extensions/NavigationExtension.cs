@@ -1,6 +1,4 @@
-﻿using FluentAvalonia.UI.Controls;
-
-namespace DailyTracker.Presentation.Extensions;
+﻿namespace DailyTracker.Presentation.Extensions;
 
 // From Winui TemplateStudio
 // Extension class to set the navigation target for a NavigationViewItem.

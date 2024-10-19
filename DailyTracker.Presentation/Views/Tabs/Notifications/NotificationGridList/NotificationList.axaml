@@ -1,0 +1,262 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.NotificationList"
+    x:DataType="listViewModels:NotificationGridListViewModel"
+    x:Name="listViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
+    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Notifications.ViewModel.ListViewModels;assembly=DailyTracker.Application"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:notificationModel1="clr-namespace:DailyTracker.Application.Notifications.Models.NotificationModel;assembly=DailyTracker.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+
+        <input:XamlUICommand
+            Command="{Binding NavigateToItemCommand, Mode=OneWay}"
+            Description="{local:Localize Key=EditInSameTab}"
+            x:Key="editItemCommand" />
+
+        <input:XamlUICommand
+            Command="{Binding OpenItemInNewTabCommand, Mode=OneWay}"
+            Description="{local:Localize Key=EditInNewTab}"
+            HotKey="Shift+E"
+            x:Key="editItemInNewTabCommand" />
+
+        <input:XamlUICommand
+            Command="{Binding OpenItemInNewWindowCommand, Mode=OneWay}"
+            Description="{local:Localize Key=EditInNewWindow}"
+            HotKey="Control+E"
+            x:Key="editItemInNewWindowCommand" />
+
+        <DataTemplate x:DataType="notificationModel1:NotificationModel" x:Key="NotificationItemTemplate">
+
+            <Border
+                BorderBrush="{Binding CompletionState, Mode=OneWay, Converter={StaticResource CompletionStateToBrushConverter}}"
+                BorderThickness="2"
+                CornerRadius="20"
+                Padding="5,3,5,10">
+                <Grid
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    x:Name="itemGrid">
+
+                    <DropDownButton
+                        HorizontalAlignment="Left"
+                        Margin="5,5,0,0"
+                        Opacity="0"
+                        ToolTip.Tip="{local:Localize Key=EditItem}"
+                        VerticalAlignment="Top"
+                        ZIndex="1">
+
+                        <DropDownButton.Content>
+                            <controls:SymbolIcon Symbol="Edit" />
+                        </DropDownButton.Content>
+
+                        <DropDownButton.Flyout>
+                            <MenuFlyout Placement="Bottom">
+                                <controls:MenuFlyoutItem
+                                    Command="{StaticResource editItemCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Text="{local:Localize Key=EditInSameTab}">
+                                    <controls:MenuFlyoutItem.IconSource>
+                                        <controls:FontIconSource Glyph="&#xE72A;" />
+                                    </controls:MenuFlyoutItem.IconSource>
+                                </controls:MenuFlyoutItem>
+                                <controls:MenuFlyoutItem
+                                    Command="{StaticResource editItemInNewTabCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Text="{local:Localize Key=EditInNewTab}">
+                                    <controls:MenuFlyoutItem.IconSource>
+                                        <controls:FontIconSource Glyph="&#xE7FD;" />
+                                    </controls:MenuFlyoutItem.IconSource>
+                                </controls:MenuFlyoutItem>
+                                <controls:MenuFlyoutItem
+                                    Command="{StaticResource editItemInNewWindowCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Text="{local:Localize Key=EditInNewWindow}">
+                                    <controls:MenuFlyoutItem.IconSource>
+                                        <controls:FontIconSource Glyph="&#xE8A7;" />
+                                    </controls:MenuFlyoutItem.IconSource>
+                                </controls:MenuFlyoutItem>
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+
+                    </DropDownButton>
+
+                    <StackPanel
+                        Margin="10,4"
+                        Orientation="Vertical"
+                        Spacing="10"
+                        ToolTip.Tip="{Binding Description, Mode=OneWay}"
+                        ZIndex="0"
+                        x:Name="itemPanel">
+
+                        <TextBlock
+                            IsHitTestVisible="True"
+                            Text="{Binding Category, Mode=OneWay}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource PageTitleStyle}" />
+
+                        <TextBlock
+                            Text="{Binding Title, Mode=OneWay}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource PageSubTitleStyle}" />
+
+                        <TextBlock
+                            TextAlignment="Left"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource BodyTextStyle}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=NotificationStartDate}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding NotificationFirstDueDate, Mode=OneWay}" />
+                            <LineBreak />
+                        </TextBlock>
+
+                        <TextBlock
+                            TextAlignment="Left"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource BodyTextStyle}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=NotificationNextDate}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding NextDateString, Mode=OneWay}" />
+                        </TextBlock>
+
+                        <TextBlock
+                            TextAlignment="Left"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource BodyTextStyle}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=NotificationLastDoneDate}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding DoneDateString, Mode=OneWay}" />
+                            <LineBreak />
+                        </TextBlock>
+
+                        <TextBlock
+                            TextAlignment="Left"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource BodyTextStyle}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=NotificationRepeat}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding Repeat.Name, Mode=OneWay}" />
+                        </TextBlock>
+
+                        <TextBlock IsVisible="{Binding ShoultRepeatTillCount, Mode=OneWay}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=NotificationRepetitionCount}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding NumberOfRepititions, Mode=OneWay}" />
+                            <LineBreak />
+                        </TextBlock>
+
+                        <TextBlock IsVisible="{Binding ShoultRepeatTillDate, Mode=OneWay}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=NotificationRepetitionUnitl}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding RepetitionUntil, Mode=OneWay}" />
+                            <LineBreak />
+                        </TextBlock>
+
+                        <TextBlock
+                            TextAlignment="Left"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource BodyTextStyle}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=NotificationFrequency}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding Frequency.Name, Mode=OneWay}" />
+                        </TextBlock>
+
+                        <TextBlock IsVisible="{Binding ManualFrequency, Mode=OneWay}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=NotificationRepeat}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding FrequencyByDays, Mode=OneWay}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" " />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=Day}" />
+                            <LineBreak />
+                        </TextBlock>
+
+                        <TextBlock
+                            TextAlignment="Left"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource BodyTextStyle}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=LastModified}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding LastModified, Mode=OneWay}" />
+                            <LineBreak />
+                        </TextBlock>
+
+                    </StackPanel>
+
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+    </UserControl.Resources>
+
+    <myControls:GridListSection ItemTemplate="{StaticResource NotificationItemTemplate}" ViewModel="{Binding ., Mode=OneWay}" />
+
+</UserControl>

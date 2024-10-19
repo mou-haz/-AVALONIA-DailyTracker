@@ -1,52 +1,54 @@
 ﻿<Grid
+    Name="RootControl"
+    RowDefinitions="Auto,*"
+    mc:Ignorable="d"
     x:Class="DailyTracker.Controls.ValidationControl"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:controls1="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
-    Name="RootControl"
-    mc:Ignorable="d" RowDefinitions="Auto,*">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <controls:InfoBar
-        x:Name="SuccessInfoBar"
-        Title="{local:Localize Key='SuccessfulOperation'}"
         Grid.Row="0"
-        IsOpen="{Binding #RootControl. ViewModel.IsSubmissionSuccess, Mode=OneWay}"
+        IsOpen="{Binding #RootControl.ViewModel.ValidationResult, Mode=OneWay, Converter={x:Static controls1:ValidationControl.SuccessConverter}}"
         Message="{local:Localize Key='CorrectFilling'}"
-        Severity="Success" />
+        Severity="Success"
+        Title="{local:Localize Key='SuccessfulOperation'}"
+        x:Name="SuccessInfoBar" />
 
     <controls:InfoBar
-        x:Name="FailureInfoBar"
-        Title="{local:Localize Key='FailedOperation'}"
         Grid.Row="0"
-        IsOpen="{Binding #RootControl. ViewModel.IsSubmissionFail, Mode=OneWay}"
+        IsOpen="{Binding #RootControl.ViewModel.ValidationResult, Mode=OneWay, Converter={x:Static controls1:ValidationControl.FailConverter}}"
         Message="{local:Localize Key='IncorrectFilling'}"
-        Severity="Error">
+        Severity="Error"
+        Title="{local:Localize Key='FailedOperation'}"
+        x:Name="FailureInfoBar">
         <controls:InfoBar.ActionButton>
             <ToggleButton
-                x:Name="showErrorsButton"
+                Content="{local:Localize Key='IncorrectFillingShowErrors'}"
                 HorizontalAlignment="Right"
-                Content="{local:Localize Key='IncorrectFillingShowErrors'}" />
+                x:Name="showErrorsButton" />
         </controls:InfoBar.ActionButton>
 
-        <ItemsRepeater
-            MaxHeight="100"
-            ItemsSource="{Binding #RootControl. ViewModel.ValidationResults, Mode=OneWay}"
-            IsVisible="{Binding #showErrorsButton.IsChecked, Mode=OneWay}">
-            <ItemsRepeater.ItemTemplate>
+        <ItemsControl
+            IsVisible="{Binding #showErrorsButton.IsChecked, Mode=OneWay}"
+            ItemsSource="{Binding #RootControl.ViewModel.ValidationResults, Mode=OneWay}"
+            MaxHeight="100">
+            <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="x:String">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{Binding }">
+                        <TextBlock Text="{Binding}">
                             <!--<Run Text="{Binding #RootControl. MemberNames, Converter={StaticResource JoinConverter}, ConverterParameter=', '}" />
                             <Run Text=": " />
                             <Run Text="{Binding #RootControl. ErrorMessage}" />-->
                         </TextBlock>
                     </StackPanel>
                 </DataTemplate>
-            </ItemsRepeater.ItemTemplate>
-        </ItemsRepeater>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
     </controls:InfoBar>
 
 </Grid>

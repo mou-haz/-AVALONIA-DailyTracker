@@ -1,43 +1,118 @@
 ﻿<ResourceDictionary
+    mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
-        <myControls:DateTimePicker />
+        <Border Padding="20">
+            <StackPanel Spacing="20">
+                <myControls:DateTimePicker
+                    AllowNullInput="True"
+                    EmptyPlaceholder="Test Placeholder"
+                    Header="SomeHeader" />
+
+                <myControls:DateTimePicker AllowNullInput="False" Padding="2,0" />
+
+                <myControls:DateTimePicker IsEnabled="False" Padding="2,0" />
+
+                <myControls:DateTimePicker IsEnabled="True" Padding="2,0" />
+
+                <TextBox>Left</TextBox>
+                <TextBox
+                    FontSize="13"
+                    Height="27"
+                    MinHeight="2"
+                    TextAlignment="Center">
+                    Center
+                </TextBox>
+                <TextBox Classes="clearButton">Clear</TextBox>
+                <TextBox Classes="revealPasswordButton" PasswordChar="*">Reveal Password</TextBox>
+                <TextBox
+                    Classes="revealPasswordButton"
+                    PasswordChar="*"
+                    RevealPassword="True">
+                    Password Revealed
+                </TextBox>
+                <TextBox Watermark="Watermark" />
+                <TextBox UseFloatingWatermark="True" Watermark="Floating Watermark" />
+                <TextBox UseFloatingWatermark="True" Watermark="Floating Watermark">Content</TextBox>
+            </StackPanel>
+        </Border>
     </Design.PreviewWith>
 
-    <ControlTheme
-        x:Key="{x:Type myControls:DateTimePicker}"
-        BasedOn="{StaticResource {x:Type Button}}"
-        TargetType="myControls:DateTimePicker">
+    <ControlTheme TargetType="myControls:DateTimePicker" x:Key="{x:Type myControls:DateTimePicker}">
+        <Setter Property="Background" Value="{DynamicResource TextControlBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource TextControlBorderThemeThickness}" />
 
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:DateTimePicker">
-                    <StackPanel Orientation="Vertical">
-                        <TextBlock
-                            Margin="5,2.5"
-                            Text="{TemplateBinding Title}"
-                            TextAlignment="Start" />
+                    <HeaderedContentControl
+                        Header="{TemplateBinding Header}"
+                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        VerticalAlignment="{TemplateBinding VerticalAlignment}">
 
-                        <StackPanel x:DataType="myControls:DateTimePicker" Orientation="Horizontal">
-                            <DatePicker SelectedDate="{Binding RelativeSource=TemplatedParent, Path=Date, Mode=TwoWay}" />
-                            <TimePicker SelectedTime="{Binding RelativeSource=TemplatedParent, Path=Time, Mode=TwoWay}" />
-                            <myControls:SymbolButton
-                                Width="45"
-                                Height="30"
-                                Foreground="Red"
-                                IsVisible="{TemplateBinding MinimumValue,
-                                                            Converter={x:Static ObjectConverters.IsNotNull}}"
-                                Symbol="Clear" />
-                        </StackPanel>
-                    </StackPanel>
+                        <TextBox
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="5"
+                            FontSize="{TemplateBinding FontSize}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Margin="0"
+                            MinHeight="{TemplateBinding MinHeight}"
+                            VerticalAlignment="Stretch"
+                            VerticalContentAlignment="Center"
+                            Watermark="{TemplateBinding EmptyPlaceholder}"
+                            x:Name="PART_TextBox">
+
+                            <TextBox.InnerRightContent>
+                                <StackPanel IsHitTestVisible="True" Orientation="Horizontal">
+                                    <Button
+                                        ClipToBounds="True"
+                                        Command="{Binding $parent[TextBox].Clear}"
+                                        Theme="{StaticResource FluentTextBoxButton}"
+                                        x:Name="DeleteButton">
+                                        <Button.IsVisible>
+                                            <MultiBinding Converter="{x:Static myControls:DateTimePicker.ShouldDeleteButtonBeVisibleConverter}">
+                                                <Binding Mode="OneWay" Path="$parent[myControls:DateTimePicker].AllowNullInput" />
+                                                <!--<TemplateBinding Property="AllowNullInput" />-->
+                                                <Binding Mode="OneWay" Path="#PART_TextBox.IsFocused" />
+                                                <Binding Mode="OneWay" Path="#PART_TextBox.Text" />
+                                            </MultiBinding>
+                                        </Button.IsVisible>
+                                        <PathIcon
+                                            Data="{StaticResource TextBoxClearButtonData}"
+                                            Height="10"
+                                            Width="10" />
+                                    </Button>
+                                    <Button
+                                        ClipToBounds="True"
+                                        Command="{Binding $parent[myControls:DateTimePicker].SelectNowCommand}"
+                                        Content="{dailyTracker:PathIcon Data=M15.25 13.5h-4a.75.75 0 0 1-.75-.75v-6a.75.75 0 0 1 1.5 0V12h3.25a.75.75 0 0 1 0 1.5ZM12 2C6.478 2 2 6.478 2 12s4.478 10 10 10 10-4.478 10-10S17.522 2 12 2Z,
+                                                                        Foreground=Green}"
+                                        IsTabStop="False"
+                                        Theme="{StaticResource TransparentButton}"
+                                        Width="30" />
+                                </StackPanel>
+                            </TextBox.InnerRightContent>
+                        </TextBox>
+
+                    </HeaderedContentControl>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+
+        <Style Selector="^[IsEnabled=False] /template/ TextBox#PART_TextBox">
+            <Setter Property="InnerRightContent" Value="{x:Null}" />
+        </Style>
     </ControlTheme>
+
 </ResourceDictionary>
