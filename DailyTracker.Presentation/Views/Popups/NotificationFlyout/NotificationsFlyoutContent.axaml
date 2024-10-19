@@ -1,0 +1,150 @@
+﻿<Grid
+    Loaded="OnLoading"
+    MaxHeight="600"
+    MaxWidth="600"
+    RowDefinitions="Auto,*"
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.NotificationsFlyoutContent"
+    x:DataType="viewModel:NotificationFlyoutViewModel"
+    x:Name="root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:viewModel="clr-namespace:DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;assembly=DailyTracker.Application"
+    xmlns:views="using:DailyTracker.Views"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid.Resources>
+
+        <ControlTheme
+            BasedOn="{StaticResource {x:Type Button}}"
+            TargetType="Button"
+            x:Key="MenuButtonStyle">
+            <Setter Property="MinWidth" Value="50" />
+            <Setter Property="Margin" Value="5,2,5,2" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </ControlTheme>
+
+    </Grid.Resources>
+
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition>
+            <ColumnDefinition.Width>
+                <MultiBinding Converter="{x:Static views:NotificationsFlyoutContent.GetMarkButtonGridColumnWidth}">
+                    <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
+                    <Binding Mode="OneWay" Path="#requiredNotificationsTabItem" />
+                </MultiBinding>
+            </ColumnDefinition.Width>
+        </ColumnDefinition>
+    </Grid.ColumnDefinitions>
+
+    <Button
+        Command="{Binding DeleteSelectionCommand}"
+        Grid.Column="0"
+        Grid.Row="0"
+        Theme="{StaticResource MenuButtonStyle}"
+        x:Name="deleteSelectionButton">
+
+        <Button.IsVisible>
+            <MultiBinding Converter="{x:Static views:NotificationsFlyoutContent.GetDeleteSelectionButtonVisibility}">
+                <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
+                <Binding Mode="OneWay" Path="#requiredNotificationsTabItem" />
+                <Binding Mode="OneWay" Path="#upcomingNotificationsTabItem" />
+            </MultiBinding>
+        </Button.IsVisible>
+
+        <Button.CommandParameter>
+            <MultiBinding Converter="{x:Static views:NotificationsFlyoutContent.GetDeleteSelectionButtonParameter}">
+                <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
+                <Binding Mode="OneWay" Path="#requiredNotificationsTabItem" />
+                <Binding Mode="OneWay" Path="#requiredTreeView.SelectedItems" />
+                <Binding Mode="OneWay" Path="#upcomingNotificationsTabItem" />
+                <Binding Mode="OneWay" Path="#upcomingTreeView.SelectedItems" />
+            </MultiBinding>
+        </Button.CommandParameter>
+        <controls:SymbolIcon
+            FontSize="22"
+            Foreground="Red"
+            Symbol="Delete" />
+    </Button>
+
+    <Button
+        Command="{Binding MarkSelectionDoneCommand}"
+        CommandParameter="{Binding #requiredTreeView.SelectedItems, Mode=OneWay}"
+        Grid.Column="1"
+        Grid.Row="0"
+        Theme="{StaticResource MenuButtonStyle}"
+        x:Name="markSelectionButton">
+
+        <Button.IsVisible>
+            <MultiBinding Converter="{x:Static views:NotificationsFlyoutContent.GetMarkSelectionButtonVisibility}">
+                <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
+                <Binding Mode="OneWay" Path="#requiredNotificationsTabItem" />
+            </MultiBinding>
+        </Button.IsVisible>
+
+        <controls:SymbolIcon
+            FontSize="22"
+            Foreground="Green"
+            Symbol="Accept" />
+    </Button>
+
+    <TabControl
+        Grid.Column="0"
+        Grid.ColumnSpan="2"
+        Grid.Row="1"
+        MaxHeight="500"
+        MaxWidth="600"
+        x:Name="mainPivot">
+
+        <TabControl.Items>
+            <TabItem IsSelected="True" x:Name="requiredNotificationsTabItem">
+                <TabItem.Header>
+                    <TextBlock Text="{Binding RequiredNotificationsNode.Text, Mode=OneWay}" Theme="{StaticResource BodyStrongTextBlockStyle}" />
+                </TabItem.Header>
+
+                <myControls:NotificationTreeControl
+                    HeaderCommand="{Binding LoadRequiredNotificationsCommand}"
+                    PredictedCount="{Binding RequiredNotificationsCount, Mode=OneWay}"
+                    RefreshOperation="{Binding RefreshRequiredNotificationsOperation}"
+                    Root="{Binding RequiredNotificationsNode}"
+                    SelectionChangedCommand="{Binding SelectionChangedCommand}"
+                    x:Name="requiredTreeView" />
+
+            </TabItem>
+
+            <TabItem x:Name="upcomingNotificationsTabItem">
+                <TabItem.Header>
+                    <TextBlock Text="{Binding UpcomingNotificationsNode.Text, Mode=OneWay}" Theme="{StaticResource BodyStrongTextBlockStyle}" />
+                </TabItem.Header>
+
+                <myControls:NotificationTreeControl
+                    HeaderCommand="{Binding LoadUpcomingNotificationsCommand}"
+                    PredictedCount="{Binding UpcomingNotificationsCount, Mode=OneWay}"
+                    RefreshOperation="{Binding RefreshUpcomingNotificationsOperation}"
+                    Root="{Binding UpcomingNotificationsNode}"
+                    SelectionChangedCommand="{Binding SelectionChangedCommand}"
+                    x:Name="upcomingTreeView" />
+
+            </TabItem>
+
+            <TabItem x:Name="alertsTabItem">
+                <TabItem.Header>
+                    <TextBlock Text="{Binding AlertsNotificationsNode.Text, Mode=OneWay}" Theme="{StaticResource BodyStrongTextBlockStyle}" />
+                </TabItem.Header>
+
+                <myControls:NotificationTreeControl
+                    IsExpandedAtStart="True"
+                    RefreshOperation="{Binding RefreshRequiredNotificationsOperation}"
+                    Root="{Binding AlertsNotificationsNode}"
+                    x:Name="alertsTreeView" />
+
+            </TabItem>
+
+        </TabControl.Items>
+    </TabControl>
+</Grid>

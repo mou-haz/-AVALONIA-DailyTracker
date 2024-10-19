@@ -1,16 +1,15 @@
 <!--  Licensed to the .NET Foundation under one or more agreements. The .NET Foundation licenses this file to you under the MIT license. See the LICENSE file in the project root for more information.  -->
 <UserControl
-    x:Class="SettingsControlsExperiment.Samples.SettingsPageExample"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:controls="using:DailyTracker.Controls"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:muxc="using:FluentAvalonia.UI.Controls"
     Name="rootControl"
     d:DesignHeight="450"
     d:DesignWidth="800"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    x:Class="SettingsControlsExperiment.Samples.SettingsPageExample"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="using:DailyTracker.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <UserControl.Resources>
         <!--  These styles can be referenced to create a consistent SettingsPage layout  -->
 
@@ -22,8 +21,8 @@
     <ScrollViewer>
         <Grid>
             <StackPanel
-                MaxWidth="1000"
                 HorizontalAlignment="Stretch"
+                MaxWidth="1000"
                 Spacing="{StaticResource SettingsCardSpacing}">
                 <TextBlock Text="Section 1" />
                 <controls:SettingsCard Description="This is a default card, with the Header, HeaderIcon, Description and Content set" Header="This is the Header">
@@ -67,7 +66,7 @@
                 <controls:SettingsExpander Description="© 2023. All rights reserved." Header="Community Toolkit Gallery">
                     <TextBlock Text="Version 8.0.0" />
                     <controls:SettingsExpander.Items>
-                        <controls:SettingsCard HorizontalContentAlignment="Left" ContentAlignment="Left">
+                        <controls:SettingsCard ContentAlignment="Left" HorizontalContentAlignment="Left">
                             <StackPanel Margin="-12,0,0,0" Orientation="Vertical">
                                 <HyperlinkButton Content="Link 1" />
                                 <HyperlinkButton Content="Link 2" />
@@ -76,7 +75,7 @@
                         </controls:SettingsCard>
                     </controls:SettingsExpander.Items>
                 </controls:SettingsExpander>
-                <HyperlinkButton Margin="0,8,0,0" Content="Send feedback" />
+                <HyperlinkButton Content="Send feedback" Margin="0,8,0,0" />
             </StackPanel>
         </Grid>
     </ScrollViewer>

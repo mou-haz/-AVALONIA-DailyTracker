@@ -1,9 +1,9 @@
 ﻿<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:styles="using:DailyTracker.Styles">
+    xmlns:styles="using:DailyTracker.Styles"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <ControlTheme x:Key="DefaultComboboxTheme" TargetType="ComboBox">
+    <ControlTheme TargetType="ComboBox" x:Key="DefaultComboboxTheme">
 
         <!--
         <Setter Property="HeaderTemplate">
@@ -19,11 +19,11 @@
 
         <Setter Property="styles:AttachedBehaviorsEx.AttachedBehaviors">
             <Setter.Value>
-                <DataTemplate>
+                <BehaviorCollectionTemplate>
                     <BehaviorCollection>
                         <styles:ComboboxAffirmSelection />
                     </BehaviorCollection>
-                </DataTemplate>
+                </BehaviorCollectionTemplate>
             </Setter.Value>
         </Setter>
     </ControlTheme>

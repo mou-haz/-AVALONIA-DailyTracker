@@ -1,0 +1,24 @@
+<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Aval.TESTING.NotificationTest.NotificationControlTest"
+    x:Name="root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid ColumnDefinitions="Auto,*">
+
+        <Button Command="{Binding #root.TestNotificationCommand}" Content="Test Notification" />
+
+        <myControls:NotificationControl
+            Grid.Column="1"
+            HorizontalAlignment="Right"
+            Margin="5,0,5,7"
+            StackingBehavior="LastInFirstOut"
+            VerticalAlignment="Bottom"
+            x:Name="notificationControl" />
+    </Grid>
+
+</UserControl>

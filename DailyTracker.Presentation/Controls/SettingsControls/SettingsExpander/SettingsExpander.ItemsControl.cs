@@ -1,8 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
-// The .NET Foundation licenses this file to you under the MIT license.
-// See the LICENSE file in the project root for more information.
-
-using FluentAvalonia.Core;
+using ItemsRepeater = Avalonia.Controls.ItemsRepeater;
 using ItemsRepeaterElementPreparedEventArgs = Avalonia.Controls.ItemsRepeaterElementPreparedEventArgs;
 
 namespace DailyTracker.Controls;
@@ -16,7 +12,8 @@ public partial class SettingsExpander
         set => SetValue(ItemsProperty, value);
     }
 
-    public static readonly StyledProperty<IList<object>> ItemsProperty = AvaloniaProperty.Register<SettingsExpander, IList<object>>(nameof(Items));
+    public static readonly StyledProperty<IList<object>> ItemsProperty =
+        AvaloniaProperty.Register<SettingsExpander, IList<object>>(nameof(Items));
 
     public object ItemsSource
     {
@@ -24,7 +21,8 @@ public partial class SettingsExpander
         set => SetValue(ItemsSourceProperty, value);
     }
 
-    public static readonly StyledProperty<object> ItemsSourceProperty = AvaloniaProperty.Register<SettingsExpander, object>(nameof(ItemsSource));
+    public static readonly StyledProperty<object> ItemsSourceProperty =
+        AvaloniaProperty.Register<SettingsExpander, object>(nameof(ItemsSource));
 
     public object ItemTemplate
     {
@@ -32,7 +30,8 @@ public partial class SettingsExpander
         set => SetValue(ItemTemplateProperty, value);
     }
 
-    public static readonly StyledProperty<object> ItemTemplateProperty = AvaloniaProperty.Register<SettingsExpander, object>(nameof(ItemTemplate));
+    public static readonly StyledProperty<object> ItemTemplateProperty =
+        AvaloniaProperty.Register<SettingsExpander, object>(nameof(ItemTemplate));
 
     public IThemeSelector ItemContainerStyleSelector
     {
@@ -40,7 +39,8 @@ public partial class SettingsExpander
         set => SetValue(ItemContainerStyleSelectorProperty, value);
     }
 
-    public static readonly StyledProperty<IThemeSelector> ItemContainerStyleSelectorProperty = AvaloniaProperty.Register<SettingsExpander, IThemeSelector>(nameof(ItemContainerStyleSelector));
+    public static readonly StyledProperty<IThemeSelector> ItemContainerStyleSelectorProperty =
+        AvaloniaProperty.Register<SettingsExpander, IThemeSelector>(nameof(ItemContainerStyleSelector));
 
     private void OnItemsConnectedPropertyChanged()
     {
@@ -57,15 +57,19 @@ public partial class SettingsExpander
 
     private void ItemsRepeater_ElementPrepared(object sender, ItemsRepeaterElementPreparedEventArgs args)
     {
-        if (ItemContainerStyleSelector != null &&
-            args.Element is StyledElement element  &&
-            _itemsRepeater.ItemsSource is IEnumerable source)
+        if (ItemContainerStyleSelector == null ||
+            args.Element is not StyledElement element ||
+            _itemsRepeater.ItemsSource is not IEnumerable source)
         {
-            if (element.GetValue(ThemeProperty) == AvaloniaProperty.UnsetValue)
-            {
-                var _item = source.ElementAt(args.Index);
-                element.Theme = ItemContainerStyleSelector.SelectControlTheme(_item, element);
-            }
+            return;
         }
+
+        if (element.GetValue(ThemeProperty) != AvaloniaProperty.UnsetValue)
+        {
+            return;
+        }
+
+        var _item = source.OfType<object>().ElementAt(args.Index);
+        element.Theme = ItemContainerStyleSelector.SelectControlTheme(_item, element);
     }
 }

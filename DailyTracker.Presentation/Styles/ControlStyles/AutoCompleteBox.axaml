@@ -1,0 +1,86 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <x:Double x:Key="AutoSuggestListMaxHeight">100</x:Double>
+    <x:Double x:Key="AutoSuggestListBorderOpacity">0</x:Double>
+    <Thickness x:Key="AutoSuggestListMargin">0,2,0,2</Thickness>
+    <Thickness x:Key="AutoSuggestListPadding">-1,0,-1,0</Thickness>
+
+    <ControlTheme TargetType="AutoCompleteBox" x:Key="DefaultTheme">
+        <ControlTheme.Setters>
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="CornerRadius" Value="9" />
+        </ControlTheme.Setters>
+    </ControlTheme>
+
+    <ControlTheme
+        BasedOn="{StaticResource {x:Type AutoCompleteBox}}"
+        TargetType="AutoCompleteBox"
+        x:Key="WrappingAutoCompleteBoxStyle">
+
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Grid
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        x:Name="PART_LayoutRoot">
+
+                        <TextBox
+                            AcceptsReturn="True"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CaretIndex="{TemplateBinding CaretIndex,
+                                                         Mode=TwoWay}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            DataValidationErrors.Errors="{TemplateBinding (DataValidationErrors.Errors)}"
+                            FontFamily="{TemplateBinding FontFamily}"
+                            FontSize="{TemplateBinding FontSize}"
+                            FontStretch="{TemplateBinding FontStretch}"
+                            FontWeight="{TemplateBinding FontWeight}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalAlignment="Stretch"
+                            InnerLeftContent="{TemplateBinding InnerLeftContent}"
+                            InnerRightContent="{TemplateBinding InnerRightContent}"
+                            Margin="0"
+                            MaxLength="{TemplateBinding MaxLength}"
+                            Padding="{TemplateBinding Padding}"
+                            ScrollViewer.BringIntoViewOnFocusChange="False"
+                            TextWrapping="Wrap"
+                            VerticalAlignment="Stretch"
+                            Watermark="{TemplateBinding Watermark}"
+                            Width="{TemplateBinding Width}"
+                            x:Name="PART_TextBox" />
+
+                        <Popup
+                            IsLightDismissEnabled="True"
+                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                            PlacementTarget="{TemplateBinding}"
+                            WindowManagerAddShadowHint="True"
+                            x:Name="PART_Popup">
+                            <Border
+                                Background="{DynamicResource AutoCompleteBoxSuggestionsListBackground}"
+                                BorderBrush="{DynamicResource AutoCompleteBoxSuggestionsListBorderBrush}"
+                                BorderThickness="{DynamicResource AutoCompleteListBorderThemeThickness}"
+                                CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                Padding="{DynamicResource AutoCompleteListMargin}"
+                                x:Name="PART_SuggestionsContainer">
+                                <ListBox
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    ItemTemplate="{TemplateBinding ItemTemplate}"
+                                    Margin="{StaticResource AutoSuggestListPadding}"
+                                    MaxHeight="{StaticResource AutoSuggestListMaxHeight}"
+                                    x:Name="PART_SelectingItemsControl" />
+                            </Border>
+                        </Popup>
+                    </Grid>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

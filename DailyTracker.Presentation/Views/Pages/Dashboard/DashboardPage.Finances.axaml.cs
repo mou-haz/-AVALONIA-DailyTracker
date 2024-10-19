@@ -1,5 +1,6 @@
-﻿using DailyTracker.Application.Dashboard.FinancesDashboard.FinanceDashboardUseCases;
-using DailyTracker.Base.Application.UtilityRecords.Charting.ChartingView;
+﻿using DailyTracker.Application.Dashboard.FinancesDashboard;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
 using DailyTracker.Presentation.Utilities.Extensions;
 using LiveChartsCore;
 using LiveChartsCore.Drawing;
@@ -7,7 +8,6 @@ using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView;
-using LiveChartsCore.SkiaSharpView.Drawing;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.VisualElements;
 using LiveChartsCore.VisualElements;

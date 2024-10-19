@@ -1,5 +1,4 @@
-﻿using Avalonia.Threading;
-using DailyTracker.Application.Dashboard;
+﻿using DailyTracker.Application.Dashboard;
 
 namespace DailyTracker.Views;
 

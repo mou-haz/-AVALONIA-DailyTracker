@@ -1,6 +1,4 @@
-﻿using Avalonia.LogicalTree;
-
-namespace DailyTracker;
+﻿namespace DailyTracker;
 
 /*public static partial class ControlsExtensions
 {

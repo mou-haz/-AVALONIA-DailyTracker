@@ -1,0 +1,61 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.WalletDetails"
+    x:DataType="detailsViewModel:WalletDetailsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="using:DailyTracker.Controls"
+    xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Wallet.ViewModels.DetailsViewModel;assembly=DailyTracker.Application"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:styles="using:DailyTracker.Styles"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+
+        <DataTemplate x:DataType="detailsViewModel:WalletDetailsViewModel" x:Key="DetailsTemplate">
+
+            <Border
+                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                CornerRadius="9"
+                HorizontalAlignment="Stretch"
+                Padding="25,5,25,10"
+                VerticalAlignment="Stretch">
+                <StackPanel Orientation="Vertical">
+
+                    <HeaderedContentControl Header="{local:Localize Key=WalletName}">
+
+                        <AutoCompleteBox Text="{Binding EditableItem.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=WalletName}">
+                            <Interaction.Behaviors>
+                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                    BoundPropertyName="Name"
+                                    SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                    SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                            </Interaction.Behaviors>
+                        </AutoCompleteBox>
+                    </HeaderedContentControl>
+
+                    <controls1:NumberBox
+                        Header="{local:Localize Key=WalletCredit}"
+                        LargeChange="10"
+                        Minimum="0"
+                        PlaceholderText="1.00"
+                        SimpleNumberFormat="F"
+                        SmallChange="1"
+                        SpinButtonPlacementMode="Inline"
+                        Value="{Binding EditableItem.Credit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                </StackPanel>
+            </Border>
+
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <controls:Details
+        DetailsTemplate="{StaticResource DetailsTemplate}"
+        DetailsViewModel="{Binding ., Mode=OneWay}"
+        Margin="6,0,0,0"
+        x:Name="details" />
+
+</UserControl>

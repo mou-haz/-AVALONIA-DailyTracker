@@ -1,10 +1,22 @@
-﻿using DailyTracker.Application.Todos.ViewModels;
+﻿using DailyTracker.Application.Todos.ViewModels.HomeViewModel;
 using DailyTracker.Base.Application.Extensions;
-using DailyTracker.Base.Application.UtilityRecords;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
+using DailyTracker.Presentation.Utilities.Extensions;
+using LiveChartsCore;
+using LiveChartsCore.Drawing;
+using LiveChartsCore.Kernel;
+using LiveChartsCore.Kernel.Sketches;
+using LiveChartsCore.Measure;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
+using LiveChartsCore.SkiaSharpView.VisualElements;
+using LiveChartsCore.VisualElements;
+using SkiaSharp;
 
 namespace DailyTracker.Views;
 
-public sealed partial class TodoPage : Page, IPageWithViewModel<TodoViewModel>
+public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewModel>
 {
     public TodoPage()
     {
@@ -15,7 +27,7 @@ public sealed partial class TodoPage : Page, IPageWithViewModel<TodoViewModel>
         {
             OnEventAction = async (instance, sender, args) =>
             {
-                await instance.ViewModel.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
+                await instance.PageViewModelImpl.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
             },
 
             OnDetachAction = (listener) => Loaded -= listener.OnEvent
@@ -24,26 +36,37 @@ public sealed partial class TodoPage : Page, IPageWithViewModel<TodoViewModel>
         Loaded += weakLoadedListener.OnEvent;
     }
 
-    #region ViewModel
-    public TodoViewModel ViewModel
-    {
-        get => (TodoViewModel)GetValue(ViewModelProperty);
-        set => SetValue(ViewModelProperty, value);
-    }
-
-    public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(nameof(ViewModel), typeof(TodoViewModel), typeof(TodoPage), new PropertyMetadata(null));
-    #endregion
-
-    public TodoViewModel PageViewModelImpl => ViewModel;
+    public TodoViewModel PageViewModelImpl => DataContext as TodoViewModel;
 
     public Task SetViewModelImpl(TodoViewModel viewModel)
     {
-        if (!DispatcherQueue.HasThreadAccess)
+        if (!Dispatcher.UIThread.CheckAccess())
         {
-            return DispatcherQueue.EnqueueAsync(() => SetViewModelImpl(viewModel), DispatcherQueuePriority.High);
+            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
         }
 
-        ViewModel = viewModel;
+        DataContext = viewModel;
         return Task.CompletedTask;
     }
+
+    private VisualElement<SkiaSharpDrawingContext>? titleElement;
+
+    public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement ??=
+        DefaultLiveChart.GetTitleVisual(LocalizationManager.Instance["TodosPerMonth"].ToString());
+
+    private Axis[]? _yAxes;
+
+    public Axis[] YAxis => _yAxes ??=
+    [
+        DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Sum"].ToString(), value =>
+            Labelers.FormatCurrency(Math.Round(value, 2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol))
+    ];
+
+    private Axis[]? _xAxes;
+
+    public Axis[] XAxis => _xAxes ??=
+    [
+        DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),
+            TimeSpan.FromDays(30.4375), dateTime => dateTime.ToString("MMM - yy"))
+    ];
 }

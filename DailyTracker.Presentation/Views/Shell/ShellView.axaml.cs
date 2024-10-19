@@ -1,6 +1,4 @@
-﻿using Avalonia.Interactivity;
-using Avalonia.Threading;
-using DailyTracker.Application.ViewHolders.Shell;
+﻿using DailyTracker.Base.Application.ViewModels.Base.ShellViewModel;
 
 namespace DailyTracker.Views;
 

@@ -12,6 +12,7 @@ public sealed class SymbolIconExtension : MarkupExtension
     public Symbol Symbol { get; set; }
 
     public double FontSize { get; set; }
+    public Color? Foreground { get; set; }
 
     public override object ProvideValue(IServiceProvider serviceProvider)
     {
@@ -22,6 +23,14 @@ public sealed class SymbolIconExtension : MarkupExtension
             symbolIcon.FontSize = FontSize;
         }
 
+        if (Foreground is not null)
+        {
+            symbolIcon.Foreground = new SolidColorBrush()
+            {
+                Color = Foreground.Value
+            };
+        }
+        
         return symbolIcon;
     }
 }

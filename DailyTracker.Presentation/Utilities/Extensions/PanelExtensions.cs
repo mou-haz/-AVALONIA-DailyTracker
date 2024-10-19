@@ -1,0 +1,67 @@
+﻿using Avalonia.Controls.Templates;
+using Avalonia.Markup.Xaml.Templates;
+
+namespace DailyTracker;
+
+public static class PanelExtensions
+{
+    #region ItemsCount
+    public static readonly StyledProperty<int> ItemsCountProperty = AvaloniaProperty.RegisterAttached<Panel,int>(
+            "ItemsCount",
+            typeof(PanelExtensions));
+
+    public static int GetItemsCount(Panel panel) => panel.GetValue(ItemsCountProperty);
+
+    public static void SetItemsCount(Panel panel, int value)
+    {
+        panel.SetValue(ItemsCountProperty, value);
+        HandlePanelRepeatedItems(panel);
+    }
+
+    #endregion
+
+    #region ItemTemplate
+    public static readonly StyledProperty<IDataTemplate> ItemTemplateProperty = AvaloniaProperty.RegisterAttached<Panel,IDataTemplate>(
+        "ItemTemplate",
+        typeof(PanelExtensions));
+    
+    public static IDataTemplate GetItemTemplate(Panel panel) => panel.GetValue(ItemTemplateProperty);
+
+    public static void SetItemTemplate(Panel panel, DataTemplate value)
+    {
+        panel.SetValue(ItemTemplateProperty, value);
+        HandlePanelRepeatedItems(panel);
+    }
+    #endregion
+
+    private static void HandlePanelRepeatedItems(Panel panel)
+    {
+        var itemsCount = GetItemsCount(panel);
+        if (itemsCount <= 0)
+        {
+            return;
+        }
+
+        var itemTemplate = GetItemTemplate(panel);
+        if (itemTemplate is null)
+        {
+            return;
+        }
+
+        if (itemsCount < panel.Children.Count)
+        {
+            for (var childIndex = panel.Children.Count - 1; childIndex >= itemsCount; childIndex--)
+            {
+                panel.Children.RemoveAt(childIndex);
+            }
+        }
+        else if (itemsCount > panel.Children.Count)
+        {
+            for (var childIndex = panel.Children.Count; childIndex < itemsCount; childIndex++)
+            {
+                var newChild = itemTemplate.Build(panel.DataContext);
+                panel.Children.Add(newChild);
+            }
+        }
+    }
+}

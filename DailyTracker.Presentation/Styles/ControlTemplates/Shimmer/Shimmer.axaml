@@ -1,0 +1,48 @@
+﻿<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:tools="using:DailyTracker"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:Shimmer" x:Key="{x:Type myControls:Shimmer}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:Shimmer">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Shimmerrrinnng"
+                        VerticalAlignment="Center" />
+                    <!--<Border CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                        <StackPanel
+                            Background="{TemplateBinding Background}"
+                            HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                            IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsLoading, Mode=OneWay}"
+                            Orientation="{TemplateBinding Orientation}"
+                            Spacing="5"
+                            VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                            tools:PanelExtensions.ItemTemplate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ItemTemplate, Mode=OneWay}"
+                            tools:PanelExtensions.ItemsCount="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Count, Mode=OneWay}"
+                            x:Name="Skeleton">
+
+                            <StackPanel.DataContext>
+                                <myControls:BaseShimmerInfo
+                                    Color="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Color, Mode=OneWay}"
+                                    Duration="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Duration, Mode=OneWay}"
+                                    IsActive="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsLoading, Mode=OneWay}" />
+                            </StackPanel.DataContext>
+
+                        </StackPanel>
+                    </Border>-->
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

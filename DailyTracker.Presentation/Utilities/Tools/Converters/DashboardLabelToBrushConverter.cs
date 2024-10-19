@@ -1,4 +1,4 @@
-﻿using DailyTracker.Base.Application.UtilityRecords.DashboardUtitlityRecords;
+﻿using DailyTracker.Base.Application.Utilities.DashboardRecords;
 
 namespace DailyTracker;
 

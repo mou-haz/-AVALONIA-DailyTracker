@@ -1,12 +1,10 @@
 ﻿using System.Collections.Specialized;
-using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using LiveChartsCore;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView.Avalonia;
-using LiveChartsCore.SkiaSharpView.Drawing;
 using LiveChartsCore.VisualElements;
 
 namespace DailyTracker.Controls;

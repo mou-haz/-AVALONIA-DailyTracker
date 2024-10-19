@@ -1,4 +1,4 @@
-﻿using Avalonia.Controls.Primitives;
+﻿/*using Avalonia.Controls.Primitives;
 using DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;
 
 namespace DailyTracker.Controls;
@@ -18,4 +18,4 @@ public sealed class TabHolderPage : TemplatedControl, IPageWithViewModel<TabHold
 
         return Task.CompletedTask;
     }
-}
+}*/

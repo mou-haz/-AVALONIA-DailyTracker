@@ -1,0 +1,18 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.WalletPage"
+    x:DataType="homeViewModel:WalletViewModel"
+    x:Name="root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="using:DailyTracker.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Wallet.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <controls:TileGallery
+        ItemClickCommand="{Binding NavigationItemClickCommand, Mode=OneWay}"
+        ItemsSource="{Binding NavigationItems, Mode=OneWay}"
+        Orientation="Vertical" />
+
+</UserControl>

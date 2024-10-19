@@ -1,18 +1,20 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:myControls="clr-namespace:DailyTracker.Controls"
-                    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
-                    xmlns:tabHolderViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;assembly=DailyTracker.Application"
-                    xmlns:genericTabViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;assembly=DailyTracker.Application"
-                    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia">
-    <!-- Add Resources Here -->
-    
+﻿<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:genericTabViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;assembly=DailyTracker.Application"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
+    xmlns:myControls="clr-namespace:DailyTracker.Controls"
+    xmlns:tabHolderViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;assembly=DailyTracker.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  Add Resources Here  -->
+
+    <!--
     <ControlTheme x:Key="TabHolderNavButtonsStyle" TargetType="Button">
         <Setter Property="Margin" Value="2,0"/>
         <Setter Property="Padding" Value="3,2" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
-        
+
         <Style Selector="^ controls|FontIcon">
             <Setter Property="Margin" Value="3,0"/>
             <Setter Property="MaxWidth" Value="30"/>
@@ -20,8 +22,8 @@
             <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
-        
-        <!-- not needed -->
+
+        ~1~ not needed @1@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="7" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -31,13 +33,13 @@
     <DataTemplate x:Key="TabTemplate" x:DataType="genericTabViewModel:BaseTabViewModel">
         <controls:TabViewItem
             IconSource="{Binding Icon, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}">
-            
+
             <controls:TabViewItem.Resources>
                 <input:XamlUICommand
                     x:Key="initializeNavigationCommand"
-                    Command="{Binding InitializeNavigationCommand}"/>    
+                    Command="{Binding InitializeNavigationCommand}"/>
             </controls:TabViewItem.Resources>
-            
+
             <controls:TabViewItem.Header>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                     <Button
@@ -69,16 +71,16 @@
                     </EventTriggerBehavior>
                 </Interaction.Behaviors>
             </controls:Frame>
-            
+
         </controls:TabViewItem>
     </DataTemplate>
 
     <ControlTheme x:Key="{x:Type myControls:TabHolderPage}" TargetType="myControls:TabHolderPage">
-        
+
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:TabHolderPage" x:DataType="tabHolderViewModel:TabHolderBaseViewModel">
-                    
+
                     <controls:TabView
                         x:Name="tabView"
                         Margin="0,0,0,35"
@@ -97,6 +99,6 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        
-    </ControlTheme>
+
+    </ControlTheme>-->
 </ResourceDictionary>

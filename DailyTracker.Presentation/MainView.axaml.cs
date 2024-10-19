@@ -1,6 +1,4 @@
-﻿using DailyTracker.Controls;
-
-namespace DailyTracker.Views;
+﻿namespace DailyTracker.Views;
 
 public partial class MainView : UserControl
 {

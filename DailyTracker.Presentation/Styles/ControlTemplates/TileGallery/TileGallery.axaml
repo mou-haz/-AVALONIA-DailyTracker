@@ -1,57 +1,53 @@
 <ResourceDictionary
+    mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.UtilityRecords.Navigation;assembly=BuildBase.Application"
-    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
-    mc:Ignorable="d">
+    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <ControlTheme
-        x:Key="{x:Type myControls:TileGallery}"
-        TargetType="myControls:TileGallery">
-        
-        <Setter Property="Foreground" Value="White"/>
-        
+    <ControlTheme TargetType="myControls:TileGallery" x:Key="{x:Type myControls:TileGallery}">
+
+        <Setter Property="Foreground" Value="White" />
+
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:TileGallery">
-                    
-                    <ScrollViewer Name="scroller">
-                        
-                        <Grid x:Name="ContentGrid" Margin="8,0">
 
-                            <ItemsRepeater
-                                x:Name="itemsView"
-                                ItemsSource="{Binding ItemsSource, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}">
-                                
+                    <ScrollViewer Name="scroller">
+
+                        <Grid Margin="8,0" x:Name="ContentGrid">
+
+                            <ItemsRepeater ItemsSource="{Binding ItemsSource, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}" x:Name="itemsView">
+
                                 <ItemsRepeater.Resources>
-                                    <input:XamlUICommand
-                                        x:Key="openItemCommand"
-                                        Command="{Binding RelativeSource={RelativeSource TemplatedParent},Path=ItemClickCommand,Mode=OneWay}"/>
-    
+                                    <input:XamlUICommand Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ItemClickCommand, Mode=OneWay}" x:Key="openItemCommand" />
+
                                 </ItemsRepeater.Resources>
 
                                 <ItemsRepeater.ItemTemplate>
-                                    
+
                                     <DataTemplate x:DataType="navigation:NavigationItem">
-                                        <myControls:HeaderTile Title="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}" 
-                                                               Description="{Binding Description, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
-                                                               Command="{StaticResource openItemCommand}"
-                                                               CommandParameter="{Binding . ,Mode=OneWay}">
+                                        <myControls:HeaderTile
+                                            Command="{StaticResource openItemCommand}"
+                                            CommandParameter="{Binding ., Mode=OneWay}"
+                                            Description="{Binding Description, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
+                                            Title="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}">
                                             <myControls:HeaderTile.Source>
                                                 <fluControls:IconSourceElement
+                                                    Foreground="{DynamicResource SystemControlForegroundAccentBrush}"
                                                     HorizontalAlignment="Stretch"
-                                                    VerticalAlignment="Stretch"
-                                                    IconSource="{Binding IconSource, Converter={StaticResource IconSourceGenerator}}" />
+                                                    IconSource="{Binding IconSource, Converter={StaticResource IconSourceGenerator}}"
+                                                    VerticalAlignment="Stretch" />
                                             </myControls:HeaderTile.Source>
                                         </myControls:HeaderTile>
                                     </DataTemplate>
 
                                 </ItemsRepeater.ItemTemplate>
-                                
+
                                 <ItemsRepeater.Layout>
                                     <UniformGridLayout
                                         ItemsJustification="SpaceEvenly"
@@ -59,7 +55,7 @@
                                         MaximumRowsOrColumns="1"
                                         MinColumnSpacing="5"
                                         MinRowSpacing="8"
-                                        Orientation="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Orientation,Mode=OneWay}" />
+                                        Orientation="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Orientation, Mode=OneWay}" />
                                 </ItemsRepeater.Layout>
                             </ItemsRepeater>
                         </Grid>
@@ -68,7 +64,7 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        
+
         <Style Selector="^[Orientation=Vertical] /template/ ScrollViewer#scroller">
             <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
             <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />

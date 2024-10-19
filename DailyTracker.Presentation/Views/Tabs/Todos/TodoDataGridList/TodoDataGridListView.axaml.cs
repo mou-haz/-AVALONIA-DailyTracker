@@ -1,39 +1,24 @@
-﻿using DailyTracker.Application.Todos.ViewModels.TodoListViewModel;
+﻿using DailyTracker.Application.Todos.ViewModels.ListViewModels;
 
 namespace DailyTracker.Views;
 
-public sealed partial class TodoDataGridListView : Page, IPageWithViewModel<TodoDataGridListViewModel>
+public sealed partial class TodoDataGridListView : UserControl, IPageWithViewModel<TodoDataGridListViewModel>
 {
     public TodoDataGridListView()
     {
         InitializeComponent();
     }
 
-    #region ViewModel
-    public TodoDataGridListViewModel ViewModel
-    {
-        get => (TodoDataGridListViewModel)GetValue(ViewModelProperty);
-        set => SetValue(ViewModelProperty, value);
-    }
-
-    public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(nameof(ViewModel), typeof(TodoDataGridListViewModel), typeof(TodoDataGridListView), new PropertyMetadata(null));
-    #endregion
-
-    protected override void OnNavigatedTo(NavigationEventArgs e)
-    {
-        this.RegisterElementForConnectedAnimation("animationKeyContentGrid", listSection);
-    }
-
     public Task SetViewModelImpl(TodoDataGridListViewModel viewModel)
     {
-        if (!DispatcherQueue.HasThreadAccess)
+        if (!Dispatcher.UIThread.CheckAccess())
         {
-            return DispatcherQueue.EnqueueAsync(() => SetViewModelImpl(viewModel), DispatcherQueuePriority.High);
+            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
         }
 
-        ViewModel = viewModel;
+        DataContext = viewModel;
         return Task.CompletedTask;
     }
 
-    public TodoDataGridListViewModel PageViewModelImpl => ViewModel;
+    public TodoDataGridListViewModel PageViewModelImpl => DataContext as TodoDataGridListViewModel;
 }

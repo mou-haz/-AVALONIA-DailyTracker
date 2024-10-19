@@ -1,39 +1,24 @@
-﻿using DailyTracker.Application.Notes.ViewModels.NoteListViewModel;
+﻿using DailyTracker.Application.Notes.ViewModels.ListViewModels;
 
 namespace DailyTracker.Views;
 
-public sealed partial class NoteDataGridListView : Page, IPageWithViewModel<NoteDataGridListViewModel>
+public sealed partial class NoteDataGridListView : UserControl, IPageWithViewModel<NoteDataGridListViewModel>
 {
     public NoteDataGridListView()
     {
         InitializeComponent();
     }
 
-    #region ViewModel
-    public NoteDataGridListViewModel ViewModel
-    {
-        get => (NoteDataGridListViewModel)GetValue(ViewModelProperty);
-        set => SetValue(ViewModelProperty, value);
-    }
-
-    public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(nameof(ViewModel), typeof(NoteDataGridListViewModel), typeof(NoteDataGridListView), new PropertyMetadata(null));
-    #endregion
-
-    protected override void OnNavigatedTo(NavigationEventArgs e)
-    {
-        this.RegisterElementForConnectedAnimation("animationKeyContentGrid", listSection);
-    }
-
-    public NoteDataGridListViewModel PageViewModelImpl => ViewModel;
-
     public Task SetViewModelImpl(NoteDataGridListViewModel viewModel)
     {
-        if (!DispatcherQueue.HasThreadAccess)
+        if (!Dispatcher.UIThread.CheckAccess())
         {
-            return DispatcherQueue.EnqueueAsync(() => SetViewModelImpl(viewModel), DispatcherQueuePriority.High);
+            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
         }
 
-        ViewModel = viewModel;
+        DataContext = viewModel;
         return Task.CompletedTask;
     }
+
+    public NoteDataGridListViewModel PageViewModelImpl => DataContext as NoteDataGridListViewModel;
 }

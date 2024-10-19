@@ -1,0 +1,40 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.ShortcutDataGridList"
+    x:DataType="listViewModels:ShortcutDataGridListViewModel"
+    x:Name="root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
+    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Shortcut.ViewModels.ListViewModels;assembly=DailyTracker.Application"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:shortcutModels="clr-namespace:DailyTracker.Application.Shortcut.Models.ShortcutModels;assembly=DailyTracker.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <DataTemplate x:DataType="shortcutModels:ShortcutModel" x:Key="{x:Static dailyTracker:ShortcutFlatTreeGridSource.shortcutProcessColumnTemplateResourceKey}">
+            <ComboBox
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                VerticalAlignment="Center"
+                VerticalContentAlignment="Center"
+                DisplayMemberBinding="{Binding Name, Mode=OneWay}"
+                IsEnabled="False"
+                ItemsSource="{Binding #root.((listViewModels:ShortcutDataGridListViewModel)DataContext).ProcessSuggested, Mode=OneWay}"
+                SelectedValue="{Binding ProcessId, Mode=OneWay}"
+                SelectedValueBinding="{Binding Id, Mode=OneWay}" />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <myControls:DataGridListControl ViewModel="{Binding ., Mode=OneWay}" x:Name="dataGridListSection">
+
+        <TreeDataGrid
+            CanUserSortColumns="true"
+            Margin="3,0,3,0"
+            Name="listGrid"
+            Source="{Binding Items, Mode=OneWay}"
+            x:Name="treeGrid" />
+
+    </myControls:DataGridListControl>
+</UserControl>

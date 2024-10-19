@@ -1,0 +1,40 @@
+<ResourceDictionary
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:TreeDataGridIndicatorCell" x:Key="{x:Type myControls:TreeDataGridIndicatorCell}">
+        <Setter Property="Padding" Value="4 2" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Value.ValidationResult, Mode=OneWay, Converter={x:Static myControls:TreeDataGridIndicatorCell.ResultToBackgroundConverter}}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    HorizontalAlignment="Stretch"
+                    Padding="{TemplateBinding Padding}"
+                    VerticalAlignment="Stretch"
+                    x:Name="CellBorder">
+                    <ToolTip.Tip>
+                        <ToolTip Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Value.AllErrors, Mode=OneWay}" IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Value.ValidationResult, Mode=OneWay, Converter={x:Static myControls:TreeDataGridIndicatorCell.IsInErrorState}, TargetNullValue='false'}" />
+                    </ToolTip.Tip>
+
+                    <TextBlock
+                        FontFamily="El Messiri"
+                        Foreground="Black"
+                        HorizontalAlignment="Center"
+                        Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Index, Mode=OneWay}"
+                        TextAlignment="Center"
+                        VerticalAlignment="Center"
+                        ZIndex="1" />
+
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

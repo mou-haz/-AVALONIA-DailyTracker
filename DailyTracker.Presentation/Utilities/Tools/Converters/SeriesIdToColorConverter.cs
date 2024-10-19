@@ -1,7 +1,4 @@
 ﻿using LiveChartsCore;
-using LiveChartsCore.Kernel.Sketches;
-using LiveChartsCore.SkiaSharpView.Drawing;
-using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.Themes;
 
 namespace DailyTracker;

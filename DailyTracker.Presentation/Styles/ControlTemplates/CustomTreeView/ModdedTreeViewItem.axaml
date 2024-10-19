@@ -1,7 +1,4 @@
-<ResourceDictionary
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:myControls="using:DailyTracker.Controls">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!--
     <ControlTheme x:Key="{x:Type myControls:ModdedTreeViewItem}" TargetType="myControls:ModdedTreeViewItem">
@@ -34,9 +31,9 @@
                                 Opacity="0"
                                 RadiusX="2"
                                 RadiusY="2" />
-                            
+
                             <Border Padding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TreeViewItemTemplateSettings.Indentation}">
-                                <Grid x:Name="MultiSelectGrid" 
+                                <Grid x:Name="MultiSelectGrid"
                                   ColumnDefinitions="Auto,Auto,*">
 
                                 <Grid Grid.Column="0">
@@ -120,7 +117,7 @@
                                             IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TreeViewItemTemplateSettings.ExpandedGlyphVisibility}" />
                                     </Grid>
                                 </Border>
-                                
+
                                 <ContentPresenter
                                     x:Name="ContentPresenter"
                                     Grid.Column="2"
@@ -133,7 +130,7 @@
 
                             </Grid>
                             </Border>
-                            
+
                             <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualState x:Name="Normal" />

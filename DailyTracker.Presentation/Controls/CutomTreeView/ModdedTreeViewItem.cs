@@ -1,6 +1,4 @@
-﻿using Avalonia.Controls.Primitives;
-using Avalonia.Interactivity;
-using Avalonia.VisualTree;
+﻿using Avalonia.VisualTree;
 using DailyTracker.Base.Application.Extensions;
 
 namespace DailyTracker.Controls;

@@ -1,15 +1,10 @@
 ﻿using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
-using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml.MarkupExtensions;
 using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
-using DailyTracker.Application.Finances.FinanceModel;
-using DailyTracker.Application.Finances.Models.ProductModel;
-using DailyTracker.Application.Finances.ViewModels.FinanceDetailsViewModel;
-using DailyTracker.Base.Application.Extensions;
-using DailyTracker.Base.Application.UtilityRecords;
-using DailyTracker.Domain;
+using DailyTracker.Application.Finances.Models.FinanceModels;
+using DailyTracker.Application.Finances.Models.ProductModels;
+using DailyTracker.Application.Finances.ViewModels.DetailsViewModel;
+using DailyTracker.Domain.Entities.FinanceEntity;
 
 namespace DailyTracker.Views;
 
@@ -21,6 +16,7 @@ public sealed partial class FinanceDetails : UserControl
     }
 
     #region CanEdit
+
     public static readonly StyledProperty<bool> CanEditProducts =
         AvaloniaProperty.Register<FinanceDetails, bool>(nameof(CanEdit));
 
@@ -29,61 +25,68 @@ public sealed partial class FinanceDetails : UserControl
         get => GetValue(CanEditProducts);
         set => SetValue(CanEditProducts, value);
     }
-    #endregion
-    
-    #region EditableItemProducts
-    public static readonly StyledProperty<FlatTreeDataGridSource<ProductModelWrapper>> EditableItemProductsProperty =
-        AvaloniaProperty.Register<FinanceDetails, FlatTreeDataGridSource<ProductModelWrapper>>(nameof(EditableItemProducts));
 
-    public FlatTreeDataGridSource<ProductModelWrapper> EditableItemProducts
-    {
-        get => GetValue(EditableItemProductsProperty);
-        set => SetValue(EditableItemProductsProperty, value);
-    }
     #endregion
 
-    protected override void OnDataContextChanged(EventArgs e)
-    {
-        base.OnDataContextChanged(e);
-        
-        var weakLoadedListener = new WeakEventListener<FinanceDetails, object, PropertyChangedEventArgs>(this)
+    private static FuncMultiValueConverter<object, FlatTreeDataGridSource<ProductModel>>?
+        _observableProductsToTreeListConverter;
+
+    public static FuncMultiValueConverter<object, FlatTreeDataGridSource<ProductModel>>
+        ObservableProductsToTreeListConverter => _observableProductsToTreeListConverter ??=
+        new(parameters =>
         {
-            OnEventAction = (instance, sender, args) =>
+            var parametersArray = parameters.AsArray();
+            if (parametersArray.Length < 2 || parametersArray[0] is not FinanceDetailsViewModel viewModel ||
+                parametersArray[1] is not IEnumerable<ProductModel> source)
             {
-                if (args.PropertyName != nameof(FinanceDetailsViewModel.EditableItemProducts))
-                {
-                    return;
-                }
+                return null;
+            }
 
-                EditableItemProducts =
-                    new FlatTreeDataGridSource<ProductModelWrapper>(((FinanceDetailsViewModel)DataContext)
-                        .EditableItemProducts);
+            var result = new FlatTreeDataGridSource<ProductModel>(source);
 
-                EditableItemProducts.Columns.AddRange(
-                [
-                    new TemplateColumn<ProductModelWrapper>(
-                        LocalizationManager.Instance["Product"],
-                        "NameColumn"),
+            result.Columns.AddRange(
+            [
+                new IndicatorColumn<ProductModel>(model => model),
 
-                    new TemplateColumn<ProductModelWrapper>(
-                        LocalizationManager.Instance["ProductsDue"],
-                        "ProductDueColumn"),
+                new NumericColumn<ProductModel>(
+                    LocalizationManager.Instance["Quantity"],
+                    model => model.Quantity,
+                    (model, newValue) => model.Quantity = (int)newValue,
+                    width: GridLength.Star,
+                    displayFormat: "#"),
 
-                    new TemplateColumn<ProductModelWrapper>(
-                        LocalizationManager.Instance["ProductPaid"],
-                        "ProductPaidColumn"),
-                ]);
-                
-            },
+                new AutoCompleteColumn<ProductModel>(
+                    LocalizationManager.Instance["Name"],
+                    model => model.Name,
+                    nameof(ProductModel.Name),
+                    viewModel.SuggestionSource,
+                    (model , newName) => model.Name = newName,
+                    width: GridLength.Star),
 
-            OnDetachAction = (listener) => ((FinanceDetailsViewModel)DataContext).PropertyChanged -= listener.OnEvent
-        };
+                new NumericColumn<ProductModel>(
+                    LocalizationManager.Instance["ProductDue"],
+                    model => model.ProductDue,
+                    (model, newValue) => model.ProductDue = newValue,
+                    width: GridLength.Star,
+                    displayFormat: "#.##"),
 
-        if (DataContext is FinanceDetailsViewModel viewModel)
-        {
-            viewModel.PropertyChanged += weakLoadedListener.OnEvent;
-        }
-    }
+                new NumericColumn<ProductModel>(
+                    LocalizationManager.Instance["ProductPaid"],
+                    model => model.ProductPaid,
+                    (model, newValue) => model.ProductPaid = newValue,
+                    width: GridLength.Star,
+                    displayFormat: "#.##"),
+
+                new NumericColumn<ProductModel>(
+                    LocalizationManager.Instance["FinalPrice"],
+                    model => model.FinalPrice,
+                    (model, newValue) => model.FinalPrice = newValue,
+                    width: GridLength.Star,
+                    displayFormat: "#.##"),
+            ]);
+
+            return result;
+        });
 
     public async void OnShowAuxillary(object sender, RoutedEventArgs e)
     {
@@ -100,10 +103,7 @@ public sealed partial class FinanceDetails : UserControl
             }
         };
 
-        _auxillaryFlyout.ShowAt(button, true /*new FlyoutShowOptions()
-            {
-                Placement = FlyoutPlacementMode.LeftEdgeAlignedTop,
-            }*/);
+        _auxillaryFlyout.ShowAt(button, true);
     }
 
     private Flyout? _auxillaryFlyout = null;
@@ -125,44 +125,14 @@ public sealed partial class FinanceDetails : UserControl
         return auxillaryViewModel;
     }
 
-    /*private void OnCustomCellAppearance(object sender, CustomCellAppearanceEventArgs e)
-    {
-        if (sender is not GridControl gridControl || gridControl.GetRow(e.RowHandle) is not ProductModelWrapper product)
+    public static FuncValueConverter<ProductStates, Brush> StateToBrushConverter = new(
+        state => state switch
         {
-            return;
-        }
-
-        (SolidColorBrush newBackground, SolidColorBrush newRowBackground) = product.ProductState switch
-        {
-            ProductStates.Expensive => (new SolidColorBrush(Colors.Red), new SolidColorBrush(Colors.PaleVioletRed)),
-            ProductStates.ReasonableHigh => (new SolidColorBrush(Colors.Pink), new SolidColorBrush(Colors.Transparent)),
-            ProductStates.ReasonableLow => (new SolidColorBrush(Colors.Green), new SolidColorBrush(Colors.Transparent)),
-            ProductStates.Cheap => (new SolidColorBrush(Colors.Green), new SolidColorBrush(Colors.Transparent)),
-            ProductStates.New => (new SolidColorBrush(Colors.Gray), new SolidColorBrush(Colors.Gray)),
-            _ => (new SolidColorBrush(Colors.Gray), new SolidColorBrush(Colors.Gray)),
-        };
-
-        if (!e.IsRowSelected)
-        {
-            e.ResultFormat.Background = newBackground;
-        }
-
-        if (e.RowConditionalFormat is not null)
-        {
-            e.RowConditionalFormat.Background = newRowBackground;
-        }
-    }*/
-}
-
-public sealed class ProductModelColumn : TemplateColumn<ProductModelWrapper>
-{
-    public ProductModelColumn(object? header, IDataTemplate cellTemplate, IDataTemplate? cellEditingTemplate = null, GridLength? width = null, TemplateColumnOptions<ProductModelWrapper>? options = null) 
-        : base(header, cellTemplate, cellEditingTemplate, width, options)
-    {
-    }
-
-    public ProductModelColumn(object? header, object cellTemplateResourceKey, object? cellEditingTemplateResourceKey = null, GridLength? width = null, TemplateColumnOptions<ProductModelWrapper>? options = null)
-        : base(header, cellTemplateResourceKey, cellEditingTemplateResourceKey, width, options)
-    {
-    }
+            ProductStates.Expensive => new SolidColorBrush(Colors.Red),
+            ProductStates.ReasonableHigh => new SolidColorBrush(Colors.HotPink),
+            ProductStates.ReasonableLow => new SolidColorBrush(Colors.Yellow),
+            ProductStates.Cheap => new SolidColorBrush(Colors.Green),
+            ProductStates.New => new SolidColorBrush(Colors.Transparent),
+            _ => new SolidColorBrush(Colors.Gray)
+        });
 }

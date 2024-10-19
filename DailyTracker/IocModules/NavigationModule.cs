@@ -5,25 +5,59 @@ using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericDat
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericGridListViewModel;
 using DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;
 using DailyTracker.Application.Dashboard;
-using DailyTracker.Application.Dashboard.FinancesDashboard.FinanceDashboardUseCases;
 using DailyTracker.Application.Dashboard.TodosDashboard;
-using DailyTracker.Application.Finances.FinanceModel;
-using DailyTracker.Application.Finances.ViewModels;
-using DailyTracker.Application.Finances.ViewModels.FinanceDetailsViewModel;
-using DailyTracker.Application.Finances.ViewModels.FinanceListViewModel;
+using DailyTracker.Application.Finances.ViewModels.HomeViewModel;
 using DailyTracker.Application.Login;
-using DailyTracker.Application.Settings.ViewModels;
+using DailyTracker.Application.Notes.Models;
+using DailyTracker.Application.Notes.ViewModels.DetailsViewModel;
+using DailyTracker.Application.Notes.ViewModels.HomeViewModel;
+using DailyTracker.Application.Notes.ViewModels.ListViewModels;
+using DailyTracker.Application.Notifications.Models.NotificationModel;
+using DailyTracker.Application.Notifications.ViewModel.DetailsViewModel;
+using DailyTracker.Application.Notifications.ViewModel.HomeViewModel;
+using DailyTracker.Application.Notifications.ViewModel.ListViewModels;
+using DailyTracker.Application.Process.ProcessModels;
+using DailyTracker.Application.Process.ViewModel.DetailsViewModel;
+using DailyTracker.Application.Process.ViewModel.HomeViewModel;
+using DailyTracker.Application.Process.ViewModel.ListViewModels;
 using DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;
-using DailyTracker.Application.ViewHolders.Shell;
+using DailyTracker.Application.Settings.ViewModels.GeneralSettings;
+using DailyTracker.Application.Shortcut.Models.ShortcutModels;
+using DailyTracker.Application.Shortcut.ViewModels.DetailsViewModel;
+using DailyTracker.Application.Shortcut.ViewModels.HomeViewModel;
+using DailyTracker.Application.Shortcut.ViewModels.ListViewModels;
+using DailyTracker.Application.Todos.Models.TodoModels;
+using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
+using DailyTracker.Application.Todos.ViewModels.HomeViewModel;
+using DailyTracker.Application.Todos.ViewModels.ListViewModels;
 using DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;
+using DailyTracker.Application.Wallet.ViewModels.DetailsViewModel;
+using DailyTracker.Application.Wallet.ViewModels.HomeViewModel;
+using DailyTracker.Application.Wallet.ViewModels.ListViewModels;
+using DailyTracker.Application.Wallet.WalletModels;
 using DailyTracker.Application.Welcome;
-using DailyTracker.Base.Application.UtilityRecords.Navigation.NavigableInterfaces;
+using DailyTracker.Base.Application.Utilities.Navigation.NavigableInterfaces;
+using DailyTracker.Base.Application.ViewModels.Base.ShellViewModel;
 using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
 using DailyTracker.Controls;
 using DailyTracker.Core.IocModules;
-using DailyTracker.Domain;
+using DailyTracker.Domain.Entities.ApplogEntity;
+using DailyTracker.Domain.Entities.FinanceEntity;
+using DailyTracker.Domain.Entities.NoteEntity;
+using DailyTracker.Domain.Entities.NotificationEntity;
+using DailyTracker.Domain.Entities.ProcessEntity;
+using DailyTracker.Domain.Entities.ShortcutEntity;
+using DailyTracker.Domain.Entities.TodoEntity;
+using DailyTracker.Domain.Entities.WalletEntity;
 using DailyTracker.Presentation.Views;
 using DryIoc;
+using FinanceDataGridListViewModel = DailyTracker.Application.Finances.ViewModels.ListViewModels.FinanceDataGridListViewModel;
+using FinanceDetailsViewModel = DailyTracker.Application.Finances.ViewModels.DetailsViewModel.FinanceDetailsViewModel;
+using FinanceGridListViewModel = DailyTracker.Application.Finances.ViewModels.ListViewModels.FinanceGridListViewModel;
+using FinanceModel = DailyTracker.Application.Finances.Models.FinanceModels.FinanceModel;
+using FinancesDashboardViewModel = DailyTracker.Application.Dashboard.FinancesDashboard.FinancesDashboardViewModel;
+using LoginSettingsViewModel = DailyTracker.Application.Settings.ViewModels.LoginSettings.LoginSettingsViewModel;
+using SettingsViewModel = DailyTracker.Application.Settings.ViewModels.HomeViewModel.SettingsViewModel;
 
 namespace DailyTracker.Infrastructure.AutofacModules;
 
@@ -68,7 +102,7 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<ShellViewModel, ShellView>();
         PageService.Configure<MainShellViewModel, MainShellView>();
 
-        PageService.Configure<TabHolderBaseViewModel, TabHolderPage>(true);
+        //PageService.Configure<TabHolderBaseViewModel, TabHolderPage>(true);
 
         PageService.Configure<FinanceViewModel, FinancePage>();
         PageService.Configure<FinanceDetailsViewModel, FinanceView>();
@@ -78,39 +112,37 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<GenericListViewModel<FinanceModel, FinanceEntity>, FinanceListView>();
         PageService.Configure<GenericDetailsViewModel<FinanceModel, FinanceEntity>, FinanceView>();
 
-        /*
+
         PageService.Configure<TodoViewModel, TodoPage>();
         PageService.Configure<TodoDetailsViewModel, TodoView>();
         PageService.Configure<TodoDataGridListViewModel, TodoDataGridListView>();
         PageService.Configure<TodoGridListViewModel, TodoListView>();
-        PageService.Configure<TodoGridListViewModel2, TodoGridListView>();
+        //PageService.Configure<TodoGridListViewModel2, TodoGridListView>();
         PageService.Configure<GenericDataGridViewModel<TodoModel, TodoEntity>, TodoDataGridListView>();
         PageService.Configure<GenericListViewModel<TodoModel, TodoEntity>, TodoListView>();
-        PageService.Configure<TodoSchedulerViewModel, TodoTimelineSchedulerPage>();
+        //PageService.Configure<TodoSchedulerViewModel, TodoTimelineSchedulerPage>();
         //Configure<GenericListViewModel<TodoModel,TodoEntity>, TodoGridListView>();
         PageService.Configure<GenericDetailsViewModel<TodoModel, TodoEntity>, TodoView>();
 
         PageService.Configure<NoteViewModel, NotePage>();
         PageService.Configure<NoteDetailsViewModel, NoteView>();
-        PageService.Configure<NoteGridListViewModel, NoteListView>();
         PageService.Configure<NoteDataGridListViewModel, NoteDataGridListView>();
         PageService.Configure<GenericDataGridViewModel<NoteModel, NoteEntity>, NoteDataGridListView>();
-        PageService.Configure<GenericListViewModel<NoteModel, NoteEntity>, NoteListView>();
         PageService.Configure<GenericDetailsViewModel<NoteModel, NoteEntity>, NoteView>();
+
 
         PageService.Configure<ShortcutViewModel, ShortcutPage>();
         PageService.Configure<ShortcutDetailsViewModel, ShortcutView>();
-        //Configure<ShortcutGridListViewModel, ShortcutListView>();
         PageService.Configure<ShortcutDataGridListViewModel, ShortcutDataGridListView>();
         PageService.Configure<GenericDataGridViewModel<ShortcutModel, ShortcutEntity>, ShortcutDataGridListView>();
-        //Configure<GenericListViewModel<ShortcutModel, ShortcutEntity>, ShortcutListView>();
         PageService.Configure<GenericDetailsViewModel<ShortcutModel, ShortcutEntity>, ShortcutView>();
 
         PageService.Configure<NotificationViewModel, NotificationPage>();
         PageService.Configure<NotificationDetailsViewModel, NotificationView>();
         PageService.Configure<NotificationGridListViewModel, NotificationListView>();
         PageService.Configure<NotificationDataGridListViewModel, NotificationDataGridListView>();
-        PageService.Configure<GenericDataGridViewModel<NotificationModel, NotificationEntity>, NotificationDataGridListView>();
+        PageService
+            .Configure<GenericDataGridViewModel<NotificationModel, NotificationEntity>, NotificationDataGridListView>();
         PageService.Configure<GenericListViewModel<NotificationModel, NotificationEntity>, NotificationListView>();
         PageService.Configure<GenericDetailsViewModel<NotificationModel, NotificationEntity>, NotificationView>();
 
@@ -124,16 +156,11 @@ internal sealed class NavigationModule : IModule
 
         PageService.Configure<ProcessViewModel, ProcessPage>();
         PageService.Configure<ProcessDetailsViewModel, ProcessView>();
-        //Configure<ProcessGridListViewModel, ProcessListView>();
         PageService.Configure<ProcessDataGridListViewModel, ProcessDataGridListView>();
         PageService.Configure<GenericDataGridViewModel<ProcessModel, ProcessEntity>, ProcessDataGridListView>();
-        //Configure<GenericListViewModel<ProcessModel, ProcessEntity>, ProcessListView>();
         PageService.Configure<GenericDetailsViewModel<ProcessModel, ProcessEntity>, ProcessView>();
-        */
 
         PageService.Configure<DashboardViewModel, DashboardPage>();
-
-        //PageService.Configure<OldDashboardViewModel, DashboardPage>();
 
         PageService.Configure<TodosDashboardViewModel, TodosDashboardPage>();
         PageService.Configure<FinancesDashboardViewModel, FinancesDashboardPage>();
@@ -152,8 +179,8 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<BackupSettingsViewModel, BackupSettingsPage>();
         PageService.Configure<LoginSettingsViewModel, LoginSettingsPage>();
 
-        //PageService.Configure<MainTabsHolderViewModel, MainTabHolderPage>();
-        //PageService.Configure<AuxTabsHolderViewModel, AuxTabHolderPage>();
+        PageService.Configure<MainTabsHolderViewModel, MainTabHolderPage>();
+        PageService.Configure<AuxTabsHolderViewModel, AuxTabHolderPage>();
 
         //PageService.Configure<ObservableObject, EmptyPage>();
     }

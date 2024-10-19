@@ -1,27 +1,23 @@
-﻿using System.Collections.ObjectModel;
-using System.Linq.Expressions;
+﻿using System.Linq.Expressions;
 using System.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using DailyTracker.Application.Common.CommonViewModels.GenericChartFlyoutViewModel.EntityChartUseCases.GetForSeries;
 using DailyTracker.Application.Common.CommonViewModels.GenericDashboardViewModel;
 using DailyTracker.Base.Application.Services.CommonServices;
-using DailyTracker.Base.Application.UtilityRecords.Charting.ChartingQueries;
-using DailyTracker.Base.Application.UtilityRecords.Charting.ChartingView;
-using DailyTracker.Base.Application.UtilityRecords.Enums;
-using DailyTracker.Base.Application.UtilityRecords.Navigation.NavigableInterfaces;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingQueries;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
+using DailyTracker.Base.Application.Utilities.Enums;
+using DailyTracker.Base.Application.Utilities.Navigation.NavigableInterfaces;
 using DailyTracker.Base.Application.ViewModels.Base.ViewModelBase;
-using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
 using DailyTracker.Base.Domain.Attributes.Aggregator;
 using DailyTracker.Base.Domain.Common.AsyncEnumerableHelpers;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
-using DailyTracker.Base.Domain.Entities;
 using DailyTracker.Base.Domain.Entities.BaseEntity;
 using DailyTracker.Base.Domain.Enums;
-using DailyTracker.Domain;
-using LiveChartsCore;
-using LiveChartsCore.SkiaSharpView;
+using DailyTracker.Domain.Entities.FinanceEntity;
+using DailyTracker.Domain.Entities.TodoEntity;
 
 namespace DailyTracker.Infrastructure.TESTING;
 
@@ -90,13 +86,13 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
                         return aggregated;
                     });
 
-        await FinancesLineChartSeries.SyncWithNewSourceAndUpdateIfItemExistingAsync(
+        await FinancesLineChartSeries.SyncWithNewSourceAsync(
             sourceAggregated,
-            (oldValue, newValue) => oldValue.SyncPointsAsync(newValue.Points,
+            new ObservableRangedCollection<ChartLineSeries>.AsyncObservableRangedCollectionSyncSettings(
                 ActionToUITask,
-                cancellationToken),
-            ActionToUITask,
-            false,
+                UpdateAction: (oldValue, newValue) => oldValue.SyncPointsAsync(newValue.Points,
+                    ActionToUITask,
+                    cancellationToken)),
             new ChartSeriesEqualityByDisplayNameComparer(), cancellationToken).ConfigureAwait(false);
 
         if (FinancesLineChartSeries.Count > 0)
@@ -145,13 +141,13 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
             20,
             cancellationToken);
 
-        return TodosLineChartSeries.SyncWithNewSourceAndUpdateIfItemExistingAsync(
+        return TodosLineChartSeries.SyncWithNewSourceAsync(
             sourceAggregated,
-            (oldValue, newValue) => oldValue.SyncPointsAsync(newValue.Points,
-                ActionToUiTask,
-                cancellationToken),
-            ActionToUiTask,
-            false,
+            new(ActionToUiTask,
+                UpdateAction:
+                (oldValue, newValue) => oldValue.SyncPointsAsync(newValue.Points,
+                    ActionToUiTask,
+                    cancellationToken)),
             new ChartSeriesEqualityByDisplayNameComparer(), cancellationToken);
         
         async Task ActionToUiTask(Action action)
@@ -190,9 +186,8 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
 
         return PieChartPoints.SyncWithNewSourceAsync(
             piePointStream,
-            ActionToUiTask,
-            false,
-            cancellationToken);
+            new (ActionToUiTask),
+            cancellationToken: cancellationToken);
 
         async Task ActionToUiTask(Action action)
         {

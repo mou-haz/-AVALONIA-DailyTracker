@@ -1,6 +1,4 @@
-﻿using Avalonia.Input;
-
-namespace DailyTracker.Styles;
+﻿namespace DailyTracker.Styles;
 
 public sealed class ExpandCollapseTreeViewItemAccelerator : Behavior<TreeViewItem>
 {

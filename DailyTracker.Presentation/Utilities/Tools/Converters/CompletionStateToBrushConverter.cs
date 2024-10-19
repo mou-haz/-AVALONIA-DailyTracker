@@ -1,6 +1,4 @@
-﻿using DailyTracker.Base.Domain.Common.Extensions;
-
-namespace DailyTracker;
+﻿namespace DailyTracker;
 internal sealed class CompletionStateToBrushConverter : IValueConverter
 {
     private readonly SolidColorBrush CompletedColor = new(Colors.ForestGreen);

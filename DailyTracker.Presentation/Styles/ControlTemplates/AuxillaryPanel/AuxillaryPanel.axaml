@@ -1,0 +1,42 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <TextBlock Text="Testing Auxillary Panel ???" />
+
+        <TextBlock Text="Not Working ???" />
+
+    </Design.PreviewWith>
+
+    <ControlTheme TargetType="myControls:AuxillaryPanel" x:Key="{x:Type myControls:AuxillaryPanel}">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:AuxillaryPanel">
+
+                    <TreeView
+                        ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TreeNodes, Mode=OneWay}"
+                        MaxHeight="350"
+                        MinWidth="250">
+                        <TreeView.ItemTemplate>
+                            <TreeDataTemplate ItemsSource="{Binding Children, Mode=OneWay}" x:DataType="stringDecoy:NodeStringDecoy">
+                                <Button
+                                    Command="{Binding ClickCommand, Mode=OneWay}"
+                                    CommandParameter="{Binding .}"
+                                    Content="{Binding Text, Mode=OneWay}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    Padding="0"
+                                    Theme="{StaticResource SimpleButtonStyleWithNoAdditions}"
+                                    VerticalContentAlignment="Stretch" />
+                            </TreeDataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

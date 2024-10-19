@@ -1,48 +1,60 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:myControls="using:DailyTracker.Controls">
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <ControlTheme x:Key="{x:Type myControls:Loading}" TargetType="myControls:Loading">
+    <ControlTheme TargetType="myControls:Loading" x:Key="{x:Type myControls:Loading}">
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
-        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:Loading">
-                    <!--<ExperimentalAcrylicBorder>
-                        <ExperimentalAcrylicBorder.Material>
-                            <ExperimentalAcrylicMaterial
-                                TintColor="Black"
-                                TintOpacity="0.4"/>
-                        </ExperimentalAcrylicBorder.Material>-->
-                        <Border
-                            x:Name="RootGrid"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            Opacity="0"
-                            IsVisible="false">
+                    <!--<Grid RowDefinitions="Auto,*">
+                        <TextBlock FontSize="24" Text="Loading Control" />-->
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Grid.Row="1"
+                        IsVisible="false"
+                        Opacity="0"
+                        x:Name="RootGrid">
+                        <ExperimentalAcrylicBorder>
+                            <ExperimentalAcrylicBorder.Effect>
+                                <BlurEffect Radius="8" />
+                            </ExperimentalAcrylicBorder.Effect>
+                            <ExperimentalAcrylicBorder.Material>
+                                <ExperimentalAcrylicMaterial
+                                    BackgroundSource="{TemplateBinding BackgroundSource}"
+                                    FallbackColor="{TemplateBinding FallbackColor}"
+                                    MaterialOpacity="{TemplateBinding MaterialOpacity}"
+                                    PlatformTransparencyCompensationLevel="{TemplateBinding PlatformTransparencyCompensationLevel}"
+                                    TintColor="{TemplateBinding TintColor}"
+                                    TintOpacity="{TemplateBinding TintOpacity}" />
+                            </ExperimentalAcrylicBorder.Material>
                             <ContentPresenter
-                                        x:Name="ContentGrid"
-                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                        </Border>
-                    <!--</ExperimentalAcrylicBorder>-->
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                x:Name="ContentGrid" />
+                        </ExperimentalAcrylicBorder>
+                    </Border>
+                    <!--</Grid>-->
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        
+
         <!--  LoadingIn  -->
-        <Style Selector="^:loadingin /template/ Border#ContentGrid">
+        <Style Selector="^[IsLoading=True] /template/ Border#ContentGrid">
             <Style.Animations>
-                <Animation Duration="0:0:0.3" >
+                <Animation Duration="0:0:0.3">
                     <Animation.Easing>
-                        <QuadraticEaseInOut/>
+                        <QuadraticEaseInOut />
                     </Animation.Easing>
-                    
+
                     <KeyFrame Cue="0%">
                         <Setter Property="TranslateTransform.Y" Value="40" />
                     </KeyFrame>
@@ -53,13 +65,13 @@
             </Style.Animations>
         </Style>
 
-        <Style Selector="^:loadingin /template/ Border#RootGrid">
+        <Style Selector="^[IsLoading=True] /template/ Border#RootGrid">
             <Style.Animations>
-                <Animation Duration="0:0:0.3" >
+                <Animation Duration="0:0:0.3">
                     <Animation.Easing>
-                        <QuadraticEaseInOut/>
+                        <QuadraticEaseInOut />
                     </Animation.Easing>
-                    
+
                     <KeyFrame Cue="0%">
                         <Setter Property="IsVisible" Value="True" />
                         <Setter Property="Opacity" Value="0" />
@@ -70,15 +82,15 @@
                 </Animation>
             </Style.Animations>
         </Style>
-        
-        <!--  LoadingOut -->
-        <Style Selector="^:loadingout /template/ Border#ContentGrid">
+
+        <!--  LoadingOut  -->
+        <Style Selector="^[IsLoading=False] /template/ Border#ContentGrid">
             <Style.Animations>
-                <Animation Duration="0:0:0.3" >
+                <Animation Duration="0:0:0.3">
                     <Animation.Easing>
-                        <QuadraticEaseInOut/>
+                        <QuadraticEaseInOut />
                     </Animation.Easing>
-                    
+
                     <KeyFrame Cue="0%">
                         <Setter Property="TranslateTransform.Y" Value="0" />
                     </KeyFrame>
@@ -89,13 +101,13 @@
             </Style.Animations>
         </Style>
 
-        <Style Selector="^:loadingout /template/ Border#RootGrid">
+        <Style Selector="^[IsLoading=False] /template/ Border#RootGrid">
             <Style.Animations>
-                <Animation Duration="0:0:0.3" >
+                <Animation Duration="0:0:0.3">
                     <Animation.Easing>
-                        <QuadraticEaseInOut/>
+                        <QuadraticEaseInOut />
                     </Animation.Easing>
-                    
+
                     <KeyFrame Cue="0%">
                         <Setter Property="Opacity" Value="1" />
                     </KeyFrame>

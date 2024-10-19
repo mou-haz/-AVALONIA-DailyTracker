@@ -79,14 +79,15 @@ internal sealed class ControlIsEnabledChangedBehaviours : Behavior<Control>
     private async Task StartSaturationAnimation(float from, float to)
     {
         //TODO: saturation animation
-        var compositionVisual = ElementComposition.GetElementVisual(AssociatedObject);
-        var Compositor = compositionVisual.Compositor;
-        var _opacityAnimation = Compositor.CreateDoubleKeyFrameAnimation();
-        _opacityAnimation.InsertKeyFrame(0,from);
-        _opacityAnimation.InsertKeyFrame(1, to);
-        _opacityAnimation.Duration = TimeSpan.FromMilliseconds(200);
-
-        compositionVisual.StartAnimation(nameof(Visual.Opacity), _opacityAnimation);
+        AssociatedObject.Effect = new ImmutableBlurEffect(5);
+        // var compositionVisual = ElementComposition.GetElementVisual(AssociatedObject);
+        // var Compositor = compositionVisual.Compositor;
+        // var _opacityAnimation = Compositor.CreateDoubleKeyFrameAnimation();
+        // _opacityAnimation.InsertKeyFrame(0,from);
+        // _opacityAnimation.InsertKeyFrame(1, to);
+        // _opacityAnimation.Duration = TimeSpan.FromMilliseconds(200);
+        //
+        // compositionVisual.StartAnimation(nameof(Visual.Opacity), _opacityAnimation);
         //var sprite = await PipelineBuilder.FromBackdrop()
         //            .Saturation(from, out EffectAnimation<float> saturationAnimation)
         //            .AttachAsync(AssociatedObject, AssociatedObject).ConfigureAwait(false);

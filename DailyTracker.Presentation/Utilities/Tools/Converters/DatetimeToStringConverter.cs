@@ -1,5 +1,5 @@
 ﻿using DailyTracker.Application.Common.Services.TimeConverterService;
-using DailyTracker.Base.Application.UtilityRecords.Charting.ChartingView;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
 
 namespace DailyTracker;
 

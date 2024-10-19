@@ -1,20 +1,43 @@
 <ResourceDictionary
+    mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
-    
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <DataTemplate x:DataType="controls:BaseShimmerInfo" x:Key="GenericLabelShimmer">
+
+        <Rectangle
+            Fill="#7f7f7f7f"
+            HorizontalAlignment="Stretch"
+            Margin="10,0,10,10"
+            MinHeight="25"
+            RadiusX="4"
+            RadiusY="4"
+            VerticalAlignment="Center"
+            dailyTracker:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
+            dailyTracker:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
+            dailyTracker:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
+
+    </DataTemplate>
+
+    <x:Double x:Key="TextControlThemeMinHeight">30</x:Double>
+
     <Color x:Key="SurfaceStrokeColorFlyout">#33000000</Color>
-    <SolidColorBrush x:Key="SurfaceStrokeColorFlyoutBrush" Color="{StaticResource SurfaceStrokeColorFlyout}" />
-    
-    <ExperimentalAcrylicMaterial x:Key="AcrylicBackgroundFillColorDefaultBrush" TintColor="#2C2C2C" TintOpacity="0.15" FallbackColor="#2C2C2C" />
+    <SolidColorBrush Color="{StaticResource SurfaceStrokeColorFlyout}" x:Key="SurfaceStrokeColorFlyoutBrush" />
+
+    <ExperimentalAcrylicMaterial
+        FallbackColor="#2C2C2C"
+        TintColor="#2C2C2C"
+        TintOpacity="0.15"
+        x:Key="AcrylicBackgroundFillColorDefaultBrush" />
 
     <x:Double x:Key="BodyTextBlockFontSize">14</x:Double>
-    <x:Double x:Key="SettingsCardSpacing">10</x:Double>
     <x:Double x:Key="BodyStrongTextBlockFontSize">14</x:Double>
 
-    <ControlTheme x:Key="BaseTextBlockStyle" TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="BaseTextBlockStyle">
         <Setter Property="FontFamily" Value="XamlAutoFontFamily" />
         <Setter Property="FontSize" Value="{StaticResource BodyTextBlockFontSize}" />
         <Setter Property="FontWeight" Value="SemiBold" />
@@ -25,34 +48,26 @@
     </ControlTheme>
 
     <ControlTheme
-        x:Key="BodyStrongTextBlockStyle"
         BasedOn="{StaticResource BaseTextBlockStyle}"
-        TargetType="TextBlock">
+        TargetType="TextBlock"
+        x:Key="BodyStrongTextBlockStyle">
         <Setter Property="FontSize" Value="{StaticResource BodyStrongTextBlockFontSize}" />
     </ControlTheme>
 
     <ControlTheme
-        x:Key="TitleLargeTextBlockStyle"
         BasedOn="{StaticResource BaseTextBlockStyle}"
-        TargetType="TextBlock">
+        TargetType="TextBlock"
+        x:Key="TitleLargeTextBlockStyle">
         <Setter Property="FontSize" Value="{StaticResource TitleLargeTextBlockFontSize}" />
         <!--<Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />-->
     </ControlTheme>
 
     <ControlTheme
-        x:Key="DisplayTextBlockStyle"
         BasedOn="{StaticResource BaseTextBlockStyle}"
-        TargetType="TextBlock">
+        TargetType="TextBlock"
+        x:Key="DisplayTextBlockStyle">
         <Setter Property="FontSize" Value="{StaticResource DisplayTextBlockFontSize}" />
         <!--<Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />-->
     </ControlTheme>
-
-    <ControlTheme
-        x:Key="SettingsSectionHeaderTextBlockStyle"
-        BasedOn="{StaticResource BodyStrongTextBlockStyle}"
-        TargetType="TextBlock">
-        <Setter Property="Margin" Value="1,29,0,5" />
-    </ControlTheme>
-
 
 </ResourceDictionary>

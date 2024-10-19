@@ -1,4 +1,6 @@
-﻿using DailyTracker.Application.Notes.ViewModels.NoteListViewModel;
+﻿using Avalonia.Controls.Selection;
+using DailyTracker.Application.Common.CommonViewModels.ListViewModels;
+using DailyTracker.Base.Application.Extensions;
 
 namespace DailyTracker.Views;
 
@@ -8,14 +10,31 @@ public sealed partial class NoteDataGridList : UserControl
     {
         this.InitializeComponent();
     }
-
-    #region ViewModel
-    public NoteDataGridListViewModel ViewModel
+    
+    protected override void OnDataContextEndUpdate()
     {
-        get => (NoteDataGridListViewModel)GetValue(ViewModelProperty);
-        set => SetValue(ViewModelProperty, value);
+        if (DataContext is null)
+        {
+            return;
+        }
+        
+        if (listGrid.RowSelection is not null)
+        {
+            listGrid.RowSelection.SelectionChanged += WeakListGridSelectionChangedEventListener.OnEvent;
+        }
     }
-    public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register("ViewModel", typeof(NoteDataGridListViewModel), typeof(NoteDataGridList), new PropertyMetadata(null));
-    #endregion
+
+    private WeakEventListener<NoteDataGridList, object, TreeSelectionModelSelectionChangedEventArgs>? _weakListGridSelectionChangedEventListener;
+
+    private WeakEventListener<NoteDataGridList, object, TreeSelectionModelSelectionChangedEventArgs>
+        WeakListGridSelectionChangedEventListener => _weakListGridSelectionChangedEventListener ??= new(this)
+    {
+        OnEventAction = (instance, _, _) =>
+        {
+            instance.dataGridListSection.SelectedItems = instance.listGrid.RowSelection.SelectedItems.AsList();
+            (instance.DataContext as ListViewModelBase).SelectedItem = instance.listGrid.RowSelection.SelectedItem;
+            (instance.DataContext as ListViewModelBase)?.SelectionChangedCommand.TryExecute();
+        }
+    };
 
 }

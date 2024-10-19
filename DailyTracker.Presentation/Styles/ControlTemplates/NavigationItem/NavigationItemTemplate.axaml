@@ -1,11 +1,11 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:application="using:DailyTracker.Base.Application.UtilityRecords.Navigation"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:styles="using:DailyTracker.Styles"
+    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.Application"
     mc:Ignorable="d">
 
     <styles:NavigationItemTemplateSelector
@@ -17,7 +17,7 @@
         <fluControls:NavigationViewItemSeparator />
     </DataTemplate>
 
-    <DataTemplate x:Key="NavigationItemTemplate" x:DataType="application:NavigationItem">
+    <DataTemplate x:Key="NavigationItemTemplate" x:DataType="navigation:NavigationItem">
         <fluControls:NavigationViewItem
             Content="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
             IconSource="{Binding IconSource, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}"
@@ -33,7 +33,7 @@
 
     </DataTemplate>
 
-    <DataTemplate x:Key="HomeNavigationItemTemplate" x:DataType="application:NavigationItem">
+    <DataTemplate x:Key="HomeNavigationItemTemplate" x:DataType="navigation:NavigationItem">
         <DockPanel
             x:Name="itemPanel"
             Margin="6,4,0,0"

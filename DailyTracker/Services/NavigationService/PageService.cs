@@ -1,7 +1,7 @@
 ﻿using Avalonia;
 using Avalonia.Controls.Templates;
 using CommunityToolkit.Mvvm.ComponentModel;
-using DailyTracker.Base.Application.UtilityRecords.Navigation.NavigableInterfaces;
+using DailyTracker.Base.Application.Utilities.Navigation.NavigableInterfaces;
 using DailyTracker.Base.Domain.Common.Extensions;
 
 //using DailyTracker.Presentation.Views;
@@ -15,12 +15,13 @@ public sealed class PageService : IPageService, IDataTemplate
 
     public Control Build(object data)
     {
-        //if (data is not Type _viewModelType)
-        //{
-        //    return new TextBlock { Text = "Not View Found For ViewModel: " + data.GetType() };
-        //}
         var _viewModelType = data.GetType();
         var _viewType = GetPageType(_viewModelType);
+
+        if (_viewType is null)
+        {
+            return new TextBlock() { Text = "[PageService] ViewModel Couldn't be found" };
+        }
         var _view = Ioc.Default.GetService(_viewType) as Control;
 
         if (_view is null)
@@ -57,6 +58,7 @@ public sealed class PageService : IPageService, IDataTemplate
             return altResult.PageType;
         }
 
+        return null;
         throw new InvalidOperationException($"View not registered for ViewModel '{viewModelType.FullName}'");
     }
 

@@ -1,6 +1,4 @@
-﻿using Avalonia.Threading;
-using DailyTracker.Base.Application.Extensions;
-using DailyTracker.Base.Domain.Common.Extensions;
+﻿using DailyTracker.Base.Application.Extensions;
 using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
 
 namespace DailyTracker.Styles;
@@ -60,7 +58,7 @@ public sealed class AutoSuggestBoxWithSelectionCommandSuggestionSource: Behavior
         //this in addition to EditableItem.NotifyChanges(SelectedProperty) needed so that even 
         //if full text written before suggestion choosen still works
 
-        AssociatedObject.Text = AssociatedObject.SelectedItem.ToString();
+        AssociatedObject.Text = AssociatedObject.SelectedItem?.ToString();
         SelectPropertyCommand.TryExecute(BoundPropertyName);
     }
 

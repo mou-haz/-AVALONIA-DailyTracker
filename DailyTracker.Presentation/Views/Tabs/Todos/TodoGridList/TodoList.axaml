@@ -1,224 +1,181 @@
 ﻿<UserControl
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.TodoList"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:DataType="listViewModels:TodoGridListViewModel"
+    x:Name="listViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
+    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Todos.ViewModels.ListViewModels;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:DailyTracker.Application.Models"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:todoModel="using:DailyTracker.Application.Models.TodoModel"
-    xmlns:todoModel1="using:DailyTracker.Application.Todos.Models.TodoModel"
-    x:Name="listViewPage"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
-    mc:Ignorable="d">
+    xmlns:todoModel="clr-namespace:DailyTracker.Application.Todos.Models.TodoModels;assembly=DailyTracker.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>
+        <input:XamlUICommand
+            Command="{Binding NavigateToItemCommand, Mode=OneWay}"
+            Description="{local:Localize Key=EditInSameTab}"
+            x:Key="editItemCommand" />
 
-        <XamlUICommand
-            x:Name="editItemCommand"
-            Command="{x:Bind ViewModel.NavigateToItemCommand, Mode=OneWay}"
-            Description="{local:Localize Key=EditInSameTab}">
-            <!--<XamlUICommand.KeyboardAccelerators>
-                <KeyboardAccelerator Key="E" Modifiers="Control" />
-            </XamlUICommand.KeyboardAccelerators>-->
-        </XamlUICommand>
+        <input:XamlUICommand
+            Command="{Binding OpenItemInNewTabCommand, Mode=OneWay}"
+            Description="{local:Localize Key=EditInNewTab}"
+            x:Key="editItemInNewTabCommand">
+            <!--<input:XamlUICommand.HotKey>
+                <KeyGesture Key="E" KeyModifiers="Shift" />
+            </input:XamlUICommand.HotKey>-->
+        </input:XamlUICommand>
 
-        <XamlUICommand
-            x:Name="editItemInNewTabCommand"
-            Command="{x:Bind ViewModel.OpenItemInNewTabCommand, Mode=OneWay}"
-            Description="{local:Localize Key=EditInNewTab}">
-            <XamlUICommand.KeyboardAccelerators>
-                <KeyboardAccelerator Key="E" Modifiers="Shift" />
-            </XamlUICommand.KeyboardAccelerators>
-        </XamlUICommand>
+        <input:XamlUICommand
+            Command="{Binding OpenItemInNewWindowCommand, Mode=OneWay}"
+            Description="{local:Localize Key=EditInNewWindow}"
+            x:Key="editItemInNewWindowCommand">
+            <!--<input:XamlUICommand.HotKey>
+                <KeyGesture Key="E" KeyModifiers="Control" />
+            </input:XamlUICommand.HotKey>-->
+        </input:XamlUICommand>
 
-        <XamlUICommand
-            x:Name="editItemInNewWindowCommand"
-            Command="{x:Bind ViewModel.OpenItemInNewWindowCommand, Mode=OneWay}"
-            Description="{local:Localize Key=EditInNewWindow}">
-            <XamlUICommand.KeyboardAccelerators>
-                <KeyboardAccelerator Key="E" Modifiers="Control" />
-            </XamlUICommand.KeyboardAccelerators>
-        </XamlUICommand>
-
-        <DataTemplate x:Key="TodoItemTemplate" x:DataType="todoModel1:TodoModel">
-            <Grid
-                x:Name="itemGrid"
-                Padding="5,3,5,10"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                BorderBrush="{x:Bind CompletionState, Mode=OneWay, Converter={StaticResource CompletionStateToBrushConverter}}"
+        <DataTemplate x:DataType="todoModel:TodoModel" x:Key="TodoItemTemplate">
+            <Border
+                BorderBrush="{Binding CompletionState, Mode=OneWay, Converter={StaticResource CompletionStateToBrushConverter}}"
                 BorderThickness="2"
-                CornerRadius="20">
+                CornerRadius="20"
+                Padding="5,3,5,10">
+                <Grid
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    x:Name="itemGrid">
 
-                <!--<styles:AttachedBehaviorsEx.AttachedBehaviors>
-                    <DataTemplate>
-                        <interactivity:BehaviorCollection>
-                            <interactions:EventTriggerBehavior EventName="PointerEntered">
-                                <behaviors:StartAnimationAction Animation="{Binding ElementName=EditButtonAppearAnimation}" />
-                            </interactions:EventTriggerBehavior>
-                            <interactions:EventTriggerBehavior EventName="PointerExited">
-                                <behaviors:StartAnimationAction Animation="{Binding ElementName=EditButtonFadeAnimation}" />
-                            </interactions:EventTriggerBehavior>
-                        </interactivity:BehaviorCollection>
-                    </DataTemplate>
-                </styles:AttachedBehaviorsEx.AttachedBehaviors>-->
+                    <DropDownButton
+                        HorizontalAlignment="Left"
+                        Margin="5,5,0,0"
+                        ToolTip.Tip="{local:Localize Key=EditItem}"
+                        VerticalAlignment="Top"
+                        ZIndex="1">
 
-                <DropDownButton
-                    Margin="5,5,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Canvas.ZIndex="1"
-                    ToolTipService.ToolTip="{local:Localize Key=EditItem}">
-                    <!--  Opacity="0"  -->
+                        <DropDownButton.Content>
+                            <controls:SymbolIcon Symbol="Edit" />
+                        </DropDownButton.Content>
 
-                    <!--<animations:Explicit.Animations>
-                        <animations:AnimationSet x:Name="EditButtonFadeAnimation">
-                            <animations:OpacityAnimation
-                                Delay="0"
-                                EasingMode="EaseOut"
-                                EasingType="Linear"
-                                From="1"
-                                To="0"
-                                Duration="0:0:0.5" />
-                        </animations:AnimationSet>
+                        <DropDownButton.Flyout>
+                            <MenuFlyout Placement="Bottom">
+                                <controls:MenuFlyoutItem
+                                    Command="{StaticResource editItemCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Text="{local:Localize Key=EditInSameTab}">
+                                    <controls:MenuFlyoutItem.IconSource>
+                                        <controls:FontIconSource Glyph="&#xE72A;" />
+                                    </controls:MenuFlyoutItem.IconSource>
+                                </controls:MenuFlyoutItem>
+                                <controls:MenuFlyoutItem
+                                    Command="{StaticResource editItemInNewTabCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Text="{local:Localize Key=EditInNewTab}">
+                                    <controls:MenuFlyoutItem.IconSource>
+                                        <controls:FontIconSource Glyph="&#xE7FD;" />
+                                    </controls:MenuFlyoutItem.IconSource>
+                                </controls:MenuFlyoutItem>
+                                <controls:MenuFlyoutItem
+                                    Command="{StaticResource editItemInNewWindowCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Text="{local:Localize Key=EditInNewWindow}">
+                                    <controls:MenuFlyoutItem.IconSource>
+                                        <controls:FontIconSource Glyph="&#xE8A7;" />
+                                    </controls:MenuFlyoutItem.IconSource>
+                                </controls:MenuFlyoutItem>
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
 
-                        <animations:AnimationSet x:Name="EditButtonAppearAnimation">
-                            <animations:OpacityAnimation
-                                Delay="0"
-                                EasingMode="EaseOut"
-                                EasingType="Linear"
-                                From="0"
-                                To="1"
-                                Duration="0:0:0.5" />
-                        </animations:AnimationSet>
-                    </animations:Explicit.Animations>-->
+                    </DropDownButton>
 
-                    <DropDownButton.Content>
-                        <SymbolIcon Symbol="Edit" />
-                    </DropDownButton.Content>
+                    <StackPanel
+                        Margin="10,4"
+                        Orientation="Vertical"
+                        Spacing="10"
+                        ToolTip.Tip="{Binding Notes, Mode=OneWay}"
+                        ZIndex="0"
+                        x:Name="itemPanel">
 
-                    <DropDownButton.Flyout>
-                        <MenuFlyout Placement="Bottom">
-                            <MenuFlyoutItem
-                                Command="{StaticResource editItemCommand}"
-                                CommandParameter="{x:Bind (todoModel1:TodoModel)}"
-                                Text="{local:Localize Key=EditInSameTab}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE72A;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem
-                                Command="{StaticResource editItemInNewTabCommand}"
-                                CommandParameter="{x:Bind (todoModel1:TodoModel)}"
-                                Text="{local:Localize Key=EditInNewTab}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE7FD;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem
-                                Command="{StaticResource editItemInNewWindowCommand}"
-                                CommandParameter="{x:Bind (todoModel1:TodoModel)}"
-                                Text="{local:Localize Key=EditInNewWindow}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE8A7;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                        </MenuFlyout>
-                    </DropDownButton.Flyout>
+                        <TextBlock
+                            IsHitTestVisible="True"
+                            Text="{Binding Category, Mode=OneWay}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource PageTitleStyle}" />
 
-                </DropDownButton>
+                        <TextBlock
+                            Text="{Binding Todo, Mode=OneWay}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource PageSubTitleStyle}" />
 
-                <StackPanel
-                    x:Name="itemPanel"
-                    Margin="10,4"
-                    Canvas.ZIndex="0"
-                    Orientation="Vertical"
-                    Spacing="10"
-                    ToolTipService.ToolTip="{x:Bind Notes, Mode=OneWay}">
+                        <TextBlock
+                            TextAlignment="Left"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource BodyTextStyle}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=Dueto}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding Dueto, Mode=OneWay}" />
+                            <Run Text="{Binding Id, Mode=OneWay}" />
+                            <LineBreak />
+                        </TextBlock>
 
-                    <TextBlock
-                        HorizontalTextAlignment="Center"
-                        IsHitTestVisible="True"
-                        Style="{StaticResource PageTitleStyle}"
-                        Text="{x:Bind Category, Mode=OneWay}"
-                        TextWrapping="WrapWholeWords" />
+                        <TextBlock
+                            TextAlignment="Left"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource BodyTextStyle}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=AddedDate}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding AddedDate, Mode=OneWay}" />
+                        </TextBlock>
 
-                    <TextBlock
-                        HorizontalTextAlignment="Center"
-                        Style="{StaticResource PageSubTitleStyle}"
-                        Text="{x:Bind Todo, Mode=OneWay}"
-                        TextWrapping="WrapWholeWords" />
+                        <TextBlock
+                            TextAlignment="Left"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource BodyTextStyle}">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{local:Localize Key=LastModified}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=" : " />
+                            <Run Text="{Binding LastModified, Mode=OneWay}" />
+                            <LineBreak />
+                        </TextBlock>
 
-                    <TextBlock
-                        HorizontalTextAlignment="Left"
-                        Style="{StaticResource BodyTextStyle}"
-                        TextWrapping="WrapWholeWords">
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text="{local:Localize Key=Dueto}" />
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text=" : " />
-                        <Run Text="{x:Bind Dueto, Mode=OneWay}" />
-                        <Run Text="{x:Bind Id, Mode=OneWay}" />
-                        <LineBreak />
-                    </TextBlock>
+                        <myControls:ComparableRange
+                            HorizontalAlignment="Stretch"
+                            Margin="0,0,10,0"
+                            Source="{Binding Timeline, Mode=OneWay}"
+                            ToolTip.Tip="{Binding Duration, Mode=OneWay, Converter={StaticResource DatetimeConverter}}" />
 
-                    <TextBlock
-                        HorizontalTextAlignment="Left"
-                        Style="{StaticResource BodyTextStyle}"
-                        TextWrapping="WrapWholeWords">
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text="{local:Localize Key=AddedDate}" />
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text=" : " />
-                        <Run Text="{x:Bind AddedDate, Mode=OneWay}" />
-                    </TextBlock>
+                    </StackPanel>
 
-                    <TextBlock
-                        HorizontalTextAlignment="Left"
-                        Style="{StaticResource BodyTextStyle}"
-                        TextWrapping="WrapWholeWords">
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text="{local:Localize Key=LastModified}" />
-                        <Run
-                            FontFamily="Times New Roman"
-                            Foreground="DarkGray"
-                            Text=" : " />
-                        <Run Text="{x:Bind LastModified, Mode=OneWay}" />
-                        <LineBreak />
-                    </TextBlock>
+                </Grid>
 
-                    <!--<myControls:ComparablePointPath
-                        x:Name="pointSourceLine"
-                        Margin="0,0,10,0"
-                        HorizontalAlignment="Stretch"
-                        ComparablePointSource="{x:Bind GetProgressTimelinePoints.ComparableViewRecords, Mode=OneWay}"
-                        ToolTipService.ToolTip="{x:Bind Duration, Mode=OneWay, Converter={StaticResource DatetimeConverter}}" />-->
-
-                    <myControls:ComparablePointSourceLine
-                        Margin="0,0,10,0"
-                        HorizontalAlignment="Stretch"
-                        ComparablePointSource="{x:Bind TimelineRecords, Mode=OneWay}"
-                        ToolTipService.ToolTip="{x:Bind Duration, Mode=OneWay, Converter={StaticResource DatetimeConverter}}" />
-
-                </StackPanel>
-
-            </Grid>
+            </Border>
         </DataTemplate>
 
     </UserControl.Resources>
 
-    <myControls:GridListSection ItemTemplate="{StaticResource TodoItemTemplate}" ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+    <myControls:GridListSection DataContext="{Binding ., Mode=OneWay}" ItemTemplate="{StaticResource TodoItemTemplate}" />
 
 </UserControl>

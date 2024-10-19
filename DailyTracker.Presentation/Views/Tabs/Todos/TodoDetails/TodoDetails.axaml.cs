@@ -1,7 +1,10 @@
-﻿using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
-using DailyTracker.Application.Todos.Models.TodoModel;
-using DailyTracker.Application.Todos.ViewModels.TodoDetailsViewModel;
-using DailyTracker.Domain;
+﻿using Avalonia.Controls.Models.TreeDataGrid;
+using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
+using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel.Abstractions;
+using DailyTracker.Application.Todos.Models.CheckpointModels;
+using DailyTracker.Application.Todos.Models.TodoModels;
+using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
+using DailyTracker.Domain.Entities.TodoEntity;
 
 namespace DailyTracker.Views;
 
@@ -10,57 +13,83 @@ public sealed partial class TodoDetails : UserControl
     public TodoDetails()
     {
         //tags section at bottom
-        //vertical timeline (similar to compablepoints source? )
-        //todo home
-        //datetime control (respond to changes by keyboard or even have an overly input)
         InitializeComponent();
     }
 
-    #region ViewModel
-    public TodoDetailsViewModel ViewModel
+    #region CanEdit
+
+    public static readonly StyledProperty<bool> CanEditProperty =
+        AvaloniaProperty.Register<TodoDetails, bool>(nameof(CanEdit), true);
+
+    public bool CanEdit
     {
-        get => (TodoDetailsViewModel)GetValue(ViewModelProperty);
-        set => SetValue(ViewModelProperty, value);
+        get => GetValue(CanEditProperty);
+        set => SetValue(CanEditProperty, value);
     }
 
-    public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(nameof(ViewModel), typeof(TodoDetailsViewModel), typeof(TodoDetails), new PropertyMetadata(null));
     #endregion
 
-    public async void OnShowAuxillary(object sender, RoutedEventArgs e)
-    {
-        if (sender is FrameworkElement button)
+    private static FuncMultiValueConverter<object, FlatTreeDataGridSource<CheckpointModel>>?
+        _observableCheckpointsToTreeListConverter;
+
+    public static FuncMultiValueConverter<object, FlatTreeDataGridSource<CheckpointModel>>
+        ObservableCheckpointsToTreeListConverter => _observableCheckpointsToTreeListConverter ??=
+        new(parameters =>
         {
-            auxillaryFlyout ??= new Flyout()
+            var parametersArray = parameters.AsArray();
+            if (parametersArray.Length < 2 || parametersArray[0] is not TodoDetailsViewModel viewModel ||
+                parametersArray[1] is not IEnumerable<CheckpointModel> source)
             {
-                Content = new AuxillayPanel()
-                {
-                    ViewModel = await GetViewModelAsync()
-                }
-            };
+                return null;
+            }
+            
+            var result = new FlatTreeDataGridSource<CheckpointModel>(source);
 
-            auxillaryFlyout.ShowAt(button,new FlyoutShowOptions()
-            {
-                Placement = FlyoutPlacementMode.LeftEdgeAlignedTop,
-            });
-        }
-    }
+            result.Columns.AddRange(
+            [
+                new IndicatorColumn<CheckpointModel>(model => model),
 
-    private Flyout auxillaryFlyout = null;
+                new AutoCompleteColumn<CheckpointModel>(
+                    LocalizationManager.Instance["Checkpoint"],
+                    model => model.Name,
+                    boundPropertyName: nameof(CheckpointModel.Name),
+                    suggestionSource: viewModel.SuggestionSource,
+                    (model, newName) => model.Name = newName,
+                    width: GridLength.Star),
+                
+                new DatetimeColumn<CheckpointModel>(
+                    LocalizationManager.Instance["CheckpointsStartdate"],
+                    model => model.CheckpointStartdate,
+                    (model, newValue) => model.CheckpointStartdate = newValue,
+                    width: GridLength.Star),
+                
+                new DatetimeColumn<CheckpointModel>(
+                    LocalizationManager.Instance["CheckpointEnddate"],
+                    model => model.CheckpointDonedate,
+                    (model, newValue) => model.CheckpointDonedate = newValue,
+                    width: GridLength.Star),
+            ]);
 
-    private static GenericAuxillaryViewModel<TodoModel, TodoEntity> auxillaryViewModel;
+            return result;
+        });
     
-    async Task<GenericAuxillaryViewModel<TodoModel, TodoEntity>> GetViewModelAsync()
-    {
-        if (auxillaryViewModel is not null)
-        {
-            return auxillaryViewModel;
-        }
+    public static FuncValueConverter<TodoDetailsViewModel, Control> DetailsViewModelToAuxillaryPanelConverter =
+        new(
+            viewModel =>
+            {
+                if (viewModel is null)
+                {
+                    return null;
+                }
+                
+                var auxillaryViewModel = Ioc.Default.GetService<GenericAuxillaryViewModel<TodoModel, TodoEntity>>();
+                auxillaryViewModel.UpdateUnitChannelId(viewModel.GetCommonMessageChannelId);
 
-        auxillaryViewModel = Ioc.Default.GetService<GenericAuxillaryViewModel<TodoModel, TodoEntity>>();
-        auxillaryViewModel.UpdateUnitChannelId(ViewModel.GetCommonMessageChannelId);
+                _ = auxillaryViewModel.LoadAsync();
 
-        await auxillaryViewModel.LoadAsync();
-
-        return auxillaryViewModel;
-    }
+                return new AuxillaryPanel
+                {
+                    ViewModel = auxillaryViewModel
+                };
+            });
 }

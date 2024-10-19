@@ -1,4 +1,3 @@
-using Avalonia.Interactivity;
 using SettingsControlsExperiment.Samples;
 
 namespace DailyTracker.Controls;

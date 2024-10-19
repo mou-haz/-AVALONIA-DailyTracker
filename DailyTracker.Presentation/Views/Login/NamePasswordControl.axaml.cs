@@ -9,16 +9,6 @@ public sealed partial class NamePasswordControl : UserControl
         InitializeComponent();
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    {
-        base.OnPropertyChanged(change);
-
-        if (change.Property.Name == nameof(LoginState))
-        {
-            HandleLoginStateChanged((LoginStates)change.NewValue);
-        }
-    }
-
     #region LoginState
     public LoginStates LoginState
     {
@@ -29,22 +19,6 @@ public sealed partial class NamePasswordControl : UserControl
     public static readonly StyledProperty<LoginStates> LoginStateProperty = AvaloniaProperty.Register<NamePasswordControl,LoginStates>(nameof(LoginState),LoginStates.Idle);
 
     #endregion
-
-    private void HandleLoginStateChanged(LoginStates loginState)
-    {
-        switch (loginState)
-        {
-            case LoginStates.Failed:
-                ShowFailedPassword();
-                break;
-            case LoginStates.Idle:
-            case LoginStates.Authenticating:
-            case LoginStates.Success:
-            default:
-                HideFailedPassword();
-                break;
-        }
-    }
 
     public string Password => passWord?.Text;
 
@@ -63,13 +37,7 @@ public sealed partial class NamePasswordControl : UserControl
         passWord.Focus(NavigationMethod.Unspecified);
     }
 
-    public void ShowFailedPassword()
-    {
-        failedPassword.IsVisible = true;
-    }
+    public static FuncValueConverter<LoginStates, bool> IsFailedLoginStateConverter = new(
+        state => state is LoginStates.Failed);
 
-    public void HideFailedPassword()
-    {
-        failedPassword.IsVisible = false;
-    }
 }

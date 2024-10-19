@@ -1,13 +1,13 @@
 ﻿<UserControl
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.FinanceView"
+    x:DataType="detailsViewModel:FinanceDetailsViewModel"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.DetailsViewModel;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:financeDetailsViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.FinanceDetailsViewModel;assembly=DailyTracker.Application"
-    mc:Ignorable="d"
-    x:DataType="financeDetailsViewModel:FinanceDetailsViewModel">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <local:FinanceDetails x:Name="animationContentSection" DataContext="{Binding ., Mode=OneWay}" />
+    <local:FinanceDetails DataContext="{Binding ., Mode=OneWay}" x:Name="animationContentSection" />
 </UserControl>

@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using Avalonia.Controls.Primitives;
-using Avalonia.Markup.Xaml.Templates;
+﻿using Avalonia.Markup.Xaml.Templates;
 using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel.Abstractions;
 
 namespace DailyTracker.Controls;

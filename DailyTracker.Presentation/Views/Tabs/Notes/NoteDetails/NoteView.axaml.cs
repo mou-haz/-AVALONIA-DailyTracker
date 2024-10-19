@@ -1,40 +1,27 @@
-﻿using DailyTracker.Application.Notes.ViewModels;
+﻿using Azure;
+using DailyTracker.Application.Notes.ViewModels;
+using DailyTracker.Application.Notes.ViewModels.DetailsViewModel;
+using FluentAvalonia.UI.Navigation;
 
 namespace DailyTracker.Views;
 
-public sealed partial class NoteView : Page, IPageWithViewModel<NoteDetailsViewModel>
+public sealed partial class NoteView : UserControl, IPageWithViewModel<NoteDetailsViewModel>
 {
     public NoteView()
     {
         this.InitializeComponent();
     }
 
-    #region ViewModel
-    public NoteDetailsViewModel ViewModel
-    {
-        get => (NoteDetailsViewModel)GetValue(ViewModelProperty);
-        set => SetValue(ViewModelProperty, value);
-    }
-
-    public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(nameof(ViewModel), typeof(NoteDetailsViewModel), typeof(NoteView), new PropertyMetadata(null));
-    #endregion
-
-    protected override void OnNavigatedTo(NavigationEventArgs e)
-    {
-        //await ViewModel.LoadAsync(e.Parameter as GenericDetailsLoadArgs).ConfigureAwait(false);
-        this.RegisterElementForConnectedAnimation("animationListContentGrid", detailsSection);
-    }
+    public NoteDetailsViewModel PageViewModelImpl => DataContext as NoteDetailsViewModel;
 
     public Task SetViewModelImpl(NoteDetailsViewModel viewModel)
     {
-        if (!DispatcherQueue.HasThreadAccess)
+        if (!Dispatcher.UIThread.CheckAccess())
         {
-            return DispatcherQueue.EnqueueAsync(() => SetViewModelImpl(viewModel), DispatcherQueuePriority.High);
+            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
         }
 
-        ViewModel = viewModel;
+        DataContext = viewModel;
         return Task.CompletedTask;
     }
-
-    public NoteDetailsViewModel PageViewModelImpl => ViewModel;
 }

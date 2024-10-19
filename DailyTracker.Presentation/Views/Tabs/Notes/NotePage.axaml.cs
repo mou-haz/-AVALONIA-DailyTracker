@@ -1,34 +1,69 @@
-﻿using DailyTracker.Application.Notes.ViewModels;
+﻿using DailyTracker.Application.Notes.ViewModels.HomeViewModel;
+using DailyTracker.Base.Application.Extensions;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
+using DailyTracker.Presentation.Utilities.Extensions;
+using LiveChartsCore;
+using LiveChartsCore.Drawing;
+using LiveChartsCore.Kernel;
+using LiveChartsCore.Kernel.Sketches;
+using LiveChartsCore.Measure;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
+using LiveChartsCore.SkiaSharpView.VisualElements;
+using LiveChartsCore.VisualElements;
+using SkiaSharp;
 
 namespace DailyTracker.Views;
 
-public sealed partial class NotePage : Page, IPageWithViewModel<NoteViewModel>
+public sealed partial class NotePage : UserControl, IPageWithViewModel<NoteViewModel>
 {
     public NotePage()
     {
         InitializeComponent();
+        
+        //TOOD: using behaviors doesn't work, they seem to be unloaded when page unload and only load after event is actually fired
+        var weakLoadedListener = new WeakEventListener<NotePage, object, RoutedEventArgs>(this)
+        {
+            OnEventAction = async (instance, sender, args) =>
+            {
+                await instance.PageViewModelImpl.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
+            },
+
+            OnDetachAction = (listener) => Loaded -= listener.OnEvent
+        };
+
+        Loaded += weakLoadedListener.OnEvent;
     }
+
+    public NoteViewModel PageViewModelImpl => DataContext as NoteViewModel;
 
     public Task SetViewModelImpl(NoteViewModel viewModel)
     {
-        if (!DispatcherQueue.HasThreadAccess)
+        if (!Dispatcher.UIThread.CheckAccess())
         {
-            return DispatcherQueue.EnqueueAsync(() => SetViewModelImpl(viewModel), DispatcherQueuePriority.High);
+            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
         }
 
-        ViewModel = viewModel;
+        DataContext = viewModel;
         return Task.CompletedTask;
     }
+    
+    private VisualElement<SkiaSharpDrawingContext>? titleElement;
+    public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement ??=
+        DefaultLiveChart.GetTitleVisual("Notepoints Datetime / Values");
 
-    public NoteViewModel PageViewModelImpl => ViewModel;
+    private Axis[]? _yAxes;
+    public Axis[] YAxis => _yAxes ??=
+    [
+        DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Value"].ToString(), value =>
+            Labelers.FormatCurrency(Math.Round(value, 2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol))
+    ];
 
-    #region ViewModel
-    public NoteViewModel ViewModel
-    {
-        get => (NoteViewModel)GetValue(ViewModelProperty);
-        set => SetValue(ViewModelProperty, value);
-    }
-
-    public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(nameof(ViewModel), typeof(NoteViewModel), typeof(NotePage), new PropertyMetadata(null));
-    #endregion
+    private Axis[]? _xAxes;
+    public Axis[] XAxis => _xAxes ??=
+    [
+        DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),
+            TimeSpan.FromDays(30.4375), dateTime => dateTime.ToString("MMM - yy"))
+    ];
 }

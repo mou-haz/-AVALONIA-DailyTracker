@@ -1,7 +1,6 @@
 ﻿using Ardalis.SmartEnum;
 using Avalonia.Controls.Templates;
 using Avalonia.Markup.Xaml.Templates;
-using DailyTracker.Base.Domain.Common.Extensions;
 
 namespace DailyTracker.Controls;
 public sealed class FilterInputSectionParameterControlTemplateSelector : IDataTemplate

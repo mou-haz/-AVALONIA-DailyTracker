@@ -17,6 +17,7 @@ public sealed partial class MainShellView : UserControl, IPageWithViewModel<Main
         }
 
         viewModel.InitializeNavigationService(rootFrame);
+        viewModel.InitializeNotificationService(notifControl);
         DataContext = viewModel;
 
         return Task.CompletedTask;

@@ -1,869 +1,418 @@
 ﻿<UserControl
+    Name="root"
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.TodoDetails"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:behaviours="using:DailyTracker.Behaviours"
-    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    x:DataType="detailsViewModel:TodoDetailsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dxe="using:DevExpress.WinUI.Editors"
-    xmlns:dxg="using:DevExpress.WinUI.Grid"
-    xmlns:interactions="using:Microsoft.Xaml.Interactions.Core"
-    xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
+    xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
+    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Todos.ViewModels.DetailsViewModel;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:styles="using:DailyTracker.Styles"
-    xmlns:todoDetailsViewModel="using:DailyTracker.Application.ViewModels.ViewModels.Tabs.Todo.TodoDetailsViewModel"
-    xmlns:ui="using:CommunityToolkit.WinUI"
-    xmlns:viewmodels="using:DailyTracker.Application.ViewModels"
-    xmlns:todoDetailsViewModel1="using:DailyTracker.Application.Todos.ViewModels.TodoDetailsViewModel"
-    mc:Ignorable="d">
+    xmlns:views="clr-namespace:DailyTracker.Views"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <TextBlock Text="Some Test Text ?" />
+        <views:TodoDetails DataContext="{x:Static decoys:Decoys.DecoyTodoDetailsViewModel}" />
+    </Design.PreviewWith>
 
     <UserControl.Resources>
 
-        <DataTemplate x:Key="DetailsTemplate" x:DataType="todoDetailsViewModel1:TodoDetailsViewModel">
+        <DataTemplate x:DataType="detailsViewModel:TodoDetailsViewModel" x:Key="DetailsTemplate">
 
             <Grid
-                x:Name="detailsTemplateContentGrid"
+                ColumnDefinitions="*,10,*,10,45"
                 HorizontalAlignment="Stretch"
+                RowDefinitions="Auto,10,Auto,10,Auto,10,Auto,10,Auto,10,Auto,10,*"
                 VerticalAlignment="Stretch"
-                ColumnSpacing="10"
-                RowSpacing="10">
+                x:Name="detailsTemplateContentGrid">
                 <!--  Padding="7,0"  -->
 
-                <Grid.ChildrenTransitions>
-                    <EntranceThemeTransition FromVerticalOffset="50" />
-                    <RepositionThemeTransition IsStaggeringEnabled="False" />
-                </Grid.ChildrenTransitions>
-
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                    <!--<RowDefinition Height="Auto" />-->
-                </Grid.RowDefinitions>
-
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="45" />
-                </Grid.ColumnDefinitions>
-
                 <Border
-                    Grid.Row="0"
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
                     Grid.Column="0"
-                    Padding="10,7"
+                    Grid.Row="0"
                     HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9">
+                    Padding="10,7"
+                    VerticalAlignment="Stretch">
                     <StackPanel>
 
                         <TextBlock
                             Margin="0,5,0,15"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
                             Text="{local:Localize Key=SignificatEntities}"
-                            TextAlignment="Start" />
+                            TextAlignment="Start"
+                            Theme="{StaticResource SubtitleTextBlockStyle}" />
 
-                        <AutoSuggestBox
-                            Header="{local:Localize Key=Duefrom}"
-                            PlaceholderText="{local:Localize Key=Duefrom}"
-                            Text="{x:Bind EditableItem.Duefrom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Duefrom"
-                                    SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=Duefrom}">
+                            <AutoCompleteBox
+                                HorizontalAlignment="Stretch"
+                                Text="{Binding EditableItem.Duefrom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Watermark="{local:Localize Key=Duefrom}">
+                                <Interaction.Behaviors>
+                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Duefrom"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </AutoCompleteBox>
+                        </HeaderedContentControl>
 
-                        <AutoSuggestBox
-                            Header="{local:Localize Key=Dueto}"
-                            PlaceholderText="{local:Localize Key=Dueto}"
-                            Text="{x:Bind EditableItem.Dueto, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Dueto"
-                                    SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=Dueto}">
+                            <AutoCompleteBox
+                                HorizontalAlignment="Stretch"
+                                Text="{Binding EditableItem.Dueto, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Watermark="{local:Localize Key=Dueto}">
+                                <Interaction.Behaviors>
+                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Dueto"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </AutoCompleteBox>
+                        </HeaderedContentControl>
+
                     </StackPanel>
                 </Border>
 
                 <Border
-                    Grid.Row="1"
-                    Grid.RowSpan="6"
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
                     Grid.Column="0"
-                    Padding="10,7"
+                    Grid.Row="1"
+                    Grid.RowSpan="12"
                     HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9">
-                    <controls:DockPanel LastChildFill="True">
+                    Margin="0,10,0,0"
+                    Padding="10,7"
+                    VerticalAlignment="Stretch">
+                    <DockPanel LastChildFill="True">
 
                         <TextBlock
+                            DockPanel.Dock="Top"
                             Margin="0,5,0,15"
-                            controls:DockPanel.Dock="Top"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
                             Text="{local:Localize Key=TodoInformation}"
-                            TextAlignment="Start" />
+                            TextAlignment="Start"
+                            Theme="{StaticResource SubtitleTextBlockStyle}" />
 
-                        <AutoSuggestBox
-                            controls:DockPanel.Dock="Top"
-                            Header="{local:Localize Key=Category}"
-                            PlaceholderText="{local:Localize Key=Category}"
-                            Text="{x:Bind EditableItem.Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Category"
-                                    SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=Category}">
+                            <AutoCompleteBox
+                                HorizontalAlignment="Stretch"
+                                Text="{Binding EditableItem.Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Watermark="{local:Localize Key=Category}">
+                                <Interaction.Behaviors>
+                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Category"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </AutoCompleteBox>
+                        </HeaderedContentControl>
 
-                        <AutoSuggestBox
-                            controls:DockPanel.Dock="Top"
-                            Header="{local:Localize Key=Todo}"
-                            PlaceholderText="{local:Localize Key=Todo}"
-                            Text="{x:Bind EditableItem.Todo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Todo"
-                                    SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=Todo}">
+                            <AutoCompleteBox
+                                HorizontalAlignment="Stretch"
+                                Text="{Binding EditableItem.Todo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Watermark="{local:Localize Key=Todo}">
+                                <Interaction.Behaviors>
+                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Todo"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </AutoCompleteBox>
+                        </HeaderedContentControl>
 
-                        <AutoSuggestBox
-                            Margin="0,10,0,0"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            HorizontalContentAlignment="Stretch"
-                            VerticalContentAlignment="Stretch"
-                            controls:DockPanel.Dock="Top"
+                        <HeaderedContentControl
+                            DockPanel.Dock="Top"
                             Header="{local:Localize Key=Notes}"
-                            PlaceholderText="{local:Localize Key=Notes}"
-                            Style="{StaticResource WrappingAutoSuggestBoxStyle}"
-                            Text="{x:Bind EditableItem.Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Notes"
-                                    SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            Margin="0,10,0,0"
+                            VerticalAlignment="Stretch"
+                            VerticalContentAlignment="Stretch">
+                            <AutoCompleteBox
+                                HorizontalAlignment="Stretch"
+                                Text="{Binding EditableItem.Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Theme="{StaticResource WrappingAutoCompleteBoxStyle}"
+                                Watermark="{local:Localize Key=Notes}">
+                                <Interaction.Behaviors>
+                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Notes"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </AutoCompleteBox>
+                        </HeaderedContentControl>
 
-                    </controls:DockPanel>
+                    </DockPanel>
                 </Border>
 
                 <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
+                    Grid.Column="2"
                     Grid.Row="0"
-                    Grid.RowSpan="6"
-                    Grid.Column="1"
-                    Padding="10,7"
+                    Grid.RowSpan="11"
                     HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9">
+                    Padding="10,7"
+                    VerticalAlignment="Stretch">
 
                     <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Top">
                         <TextBlock
                             Margin="0,5,0,15"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
                             Text="{local:Localize Key=TodoDatetimes}"
-                            TextAlignment="Start" />
+                            TextAlignment="Start"
+                            Theme="{StaticResource SubtitleTextBlockStyle}" />
 
-                        <myControls:CustomDateTimePicker
-                            x:Name="startdateDateEdit"
-                            Grid.Row="1"
-                            Grid.Column="2"
-                            HorizontalAlignment="Stretch"
+                        <myControls:DateTimePicker
                             Header="{local:Localize Key=Startdate}"
-                            SelectedValue="{x:Bind EditableItem.StartDate, Mode=TwoWay}" />
-
-                        <myControls:CustomDateTimePicker
-                            x:Name="duedateDateEdit"
-                            Grid.Row="2"
-                            Grid.Column="2"
                             HorizontalAlignment="Stretch"
+                            SelectedValue="{Binding EditableItem.StartDate, Mode=TwoWay}"
+                            x:Name="startdateDateEdit" />
+
+                        <myControls:DateTimePicker
                             Header="{local:Localize Key=Duedate}"
-                            SelectedValue="{x:Bind EditableItem.DueDate, Mode=TwoWay}" />
-
-                        <myControls:CustomDateTimePicker
-                            x:Name="donedateDateEdit"
-                            Grid.Row="3"
-                            Grid.Column="2"
                             HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Stretch"
-                            AllowNullInput="True"
-                            Header="{local:Localize Key=Donedate}"
-                            SelectedValue="{x:Bind EditableItem.DoneDate, Mode=TwoWay}" />
+                            SelectedValue="{Binding EditableItem.DueDate, Mode=TwoWay}"
+                            x:Name="duedateDateEdit" />
 
-                        <NumberBox
-                            x:Name="durationSpin"
-                            Grid.Row="4"
-                            Grid.Column="2"
+                        <myControls:DateTimePicker
+                            AllowNullInput="True"
+                            EmptyPlaceholder="{local:Localize Key=Donedate}"
+                            Header="{local:Localize Key=Donedate}"
+                            HorizontalAlignment="Stretch"
+                            SelectedValue="{Binding EditableItem.DoneDate, Mode=TwoWay}"
+                            x:Name="donedateDateEdit" />
+
+                        <controls:NumberBox
                             Header="{local:Localize Key=Duration}"
+                            HorizontalAlignment="Stretch"
                             LargeChange="1"
                             Minimum="0"
-                            NumberFormatter="{StaticResource TwoDigitsFormatter}"
                             PlaceholderText="1.00"
+                            SimpleNumberFormat="F"
                             SmallChange=".5"
                             SpinButtonPlacementMode="Inline"
-                            Value="{x:Bind EditableItem.Duration, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            Value="{Binding EditableItem.Duration, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            x:Name="durationSpin" />
 
-                        <TextBlock
-                            Grid.Row="5"
-                            Grid.Column="2"
-                            Text="{x:Bind durationSpin.Value, Converter={StaticResource DatetimeConverter}, Mode=OneWay}" />
+                        <TextBlock Text="{Binding #durationSpin.Value, Converter={StaticResource DatetimeConverter}, Mode=OneWay}" />
 
                     </StackPanel>
                 </Border>
 
                 <Border
-                    Grid.Row="6"
-                    Grid.Column="1"
-                    Padding="10,7,10,2"
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
+                    Grid.Column="2"
+                    Grid.Row="12"
                     HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9">
-                    <StackPanel>
+                    Padding="10,7,10,2"
+                    VerticalAlignment="Stretch">
+                    <DockPanel
+                        HorizontalAlignment="Stretch"
+                        LastChildFill="True"
+                        VerticalAlignment="Stretch">
 
                         <TextBlock
+                            DockPanel.Dock="Top"
                             Margin="0,5,0,15"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
-                            TextAlignment="Start">
-                            <!--  FontFamily="El Messiri"  -->
+                            TextAlignment="Start"
+                            Theme="{StaticResource SubtitleTextBlockStyle}">
                             <Run Text="{local:Localize Key=Checkpoints}" />
                             <Run Text=" : " />
-                            <Run Text="{x:Bind EditableItem.Checkpoints.Count, Mode=OneWay}" />
+                            <Run Text="{Binding EditableItem.Checkpoints.Count, Mode=OneWay}" />
                         </TextBlock>
 
                         <Grid
-                            Grid.Row="7"
-                            Grid.Column="2"
-                            Height="40"
-                            Padding="5"
-                            ColumnSpacing="3">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="40" />
-                                <ColumnDefinition Width="40" />
-                                <ColumnDefinition Width="40" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="40" />
-                            </Grid.ColumnDefinitions>
+                            ColumnDefinitions="40,3,40,3,40,3,*,3,40"
+                            DockPanel.Dock="Top"
+                            Height="32">
 
                             <Button
-                                Padding="2"
+                                Command="{Binding CheckpointsHelper.AddCommand}"
+                                Content="{local:FontIcon Foreground=Green,
+                                                         FontSize=20,
+                                                         Glyph=&#xECC8;}"
                                 HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
-                                Command="{x:Bind AddCheckpointCommand}">
-                                <FontIcon
-                                    HorizontalAlignment="Center"
+                                Padding="2"
+                                VerticalAlignment="Stretch">
+                                <!--"
+                                   <controls:FontIcon
                                     FontFamily="{StaticResource SymbolThemeFontFamily}"
                                     Foreground="Green"
-                                    Glyph="&#xECC8;" />
+                                    Glyph="&#xECC8;"
+                                    HorizontalAlignment="Center" />-->
                             </Button>
 
                             <ToggleButton
-                                x:Name="toggleEdit"
-                                Grid.Column="1"
-                                Padding="2"
+                                Content="{local:FontIcon Foreground=Red,
+                                                         FontSize=20,
+                                                         Glyph=&#xEB7E;}"
+                                Grid.Column="2"
                                 HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch">
-                                <FontIcon
-                                    HorizontalAlignment="Center"
+                                IsChecked="{Binding #root.CanEdit, Mode=TwoWay}"
+                                Padding="2"
+                                VerticalAlignment="Stretch"
+                                x:Name="toggleEdit">
+                                <!-- Content="{local:FontIcon Foreground=Red,
+                                                         Glyph=&#xEB7E;}"
+                                                         <controls:FontIcon
                                     FontFamily="{StaticResource SymbolThemeFontFamily}"
                                     Foreground="Red"
-                                    Glyph="&#xEB7E;" />
+                                    Glyph="&#xEB7E;"
+                                    HorizontalAlignment="Center" />-->
                             </ToggleButton>
 
                             <Button
-                                x:Name="deleteButton"
-                                Grid.Column="2"
-                                Padding="2"
+                                Command="{Binding CheckpointsHelper.DeleteCommand}"
+                                CommandParameter="{Binding #detailsGrid.RowSelection.SelectedItems, Mode=OneWay, FallbackValue={x:Null}}"
+                                Content="{local:FontIcon Foreground=Red,
+                                                         FontSize=20,
+                                                         Glyph=&#xE74D;}"
+                                Grid.Column="4"
                                 HorizontalAlignment="Stretch"
+                                Padding="2"
                                 VerticalAlignment="Stretch"
-                                Command="{x:Bind DeleteCheckpointCommand}"
-                                CommandParameter="{x:Bind detailsGrid.SelectedItems, Mode=OneWay}">
-                                <FontIcon
-                                    HorizontalAlignment="Center"
+                                x:Name="deleteButton">
+                                <!--  Content="{local:FontIcon Foreground=Red,
+                                                         Glyph=&#xE74D;}"
+                                                         <controls:FontIcon
                                     FontFamily="{StaticResource SymbolThemeFontFamily}"
                                     Foreground="Red"
-                                    Glyph="&#xE74D;" />
-                                <interactivity:Interaction.Behaviors>
+                                    Glyph="&#xE74D;"
+                                    HorizontalAlignment="Center" />-->
+                                <!--<Interaction.Behaviors>
                                     <behaviours:ControlIsEnabledChangedBehaviours />
-                                </interactivity:Interaction.Behaviors>
+                                </Interaction.Behaviors>-->
                             </Button>
 
-                            <dxe:TextEdit
-                                x:Name="checkpointGridSearch"
-                                Grid.Column="3"
+                            <TextBox
+                                Grid.Column="6"
                                 HorizontalAlignment="Stretch"
-                                HeaderTemplate="{x:Null}"
-                                NullText="{local:Localize Key=Search}" />
+                                Watermark="{local:Localize Key=Search}"
+                                x:Name="checkpointGridSearch" />
 
                             <Button
-                                x:Name="clearButton"
-                                Grid.Column="4"
-                                Padding="2"
+                                Command="{Binding CheckpointsHelper.ClearCommand}"
+                                Content="{local:FontIcon FontSize=20,
+                                                         Glyph=&#xE894;}"
+                                Grid.Column="8"
                                 HorizontalAlignment="Stretch"
+                                Margin="0"
+                                Padding="0"
                                 VerticalAlignment="Stretch"
-                                Command="{x:Bind ClearCheckpointsCommand}">
-                                <FontIcon
-                                    HorizontalAlignment="Center"
-                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                    Glyph="&#xE894;" />
-                                <interactivity:Interaction.Behaviors>
-                                    <behaviours:ControlIsEnabledChangedBehaviours />
-                                </interactivity:Interaction.Behaviors>
-                            </Button>
+                                x:Name="clearButton" />
                         </Grid>
 
-                        <dxg:GridControl
-                            x:Name="detailsGrid"
-                            Grid.Row="8"
-                            Grid.Column="2"
-                            MaxHeight="170"
-                            VerticalAlignment="Top"
-                            ItemsSource="{x:Bind EditableItem.Checkpoints, Mode=TwoWay}"
-                            SearchString="{x:Bind checkpointGridSearch.Text, Mode=OneWay}"
-                            ShowRowIndicator="True"
-                            TopRowIndex="1">
+                        <TreeDataGrid
+                            CanUserSortColumns="true"
+                            DockPanel.Dock="Top"
+                            HorizontalAlignment="Stretch"
+                            Margin="3,0,3,0"
+                            VerticalAlignment="Stretch"
+                            x:Name="detailsGrid">
+                            <TreeDataGrid.Source>
+                                <!--
+                                    Source="{Binding EditableItem.Checkpoints, Mode=OneWay, Converter={Binding #root.ObservableCheckpointsToTreeListConverter, Mode=OneTime}}"
+                                -->
+                                <MultiBinding Converter="{x:Static views:TodoDetails.ObservableCheckpointsToTreeListConverter}">
+                                    <Binding Mode="OneWay" Path="." />
+                                    <Binding Mode="OneWay" Path="EditableItem.Checkpoints" />
+                                </MultiBinding>
+                            </TreeDataGrid.Source>
+                        </TreeDataGrid>
 
-                            <dxg:GridControl.RowIndicatorTemplate>
-                                <DataTemplate x:DataType="dxg:RowDataBase">
-                                    <TextBlock
-                                        VerticalAlignment="Center"
-                                        FontFamily="El Messiri"
-                                        HorizontalTextAlignment="Center"
-                                        Text="{x:Bind RowHandle, Converter={StaticResource AddConverter}, ConverterParameter=1, Mode=OneWay}" />
-                                </DataTemplate>
-                            </dxg:GridControl.RowIndicatorTemplate>
-
-                            <interactivity:Interaction.Behaviors>
-                                <interactions:EventTriggerBehavior EventName="SelectionChanged">
-                                    <interactions:InvokeCommandAction Command="{x:Bind SelectionChangedCommand}" CommandParameter="{x:Bind detailsGrid.SelectedItems, Mode=OneWay}" />
-                                </interactions:EventTriggerBehavior>
-                            </interactivity:Interaction.Behaviors>
-
-                            <dxg:GridControl.Columns>
-
-                                <dxg:GridTemplateColumn
-                                    AllowEditing="{x:Bind toggleEdit.IsChecked, Mode=OneWay, Converter={StaticResource NullReplaceConverter}, ConverterParameter='false'}"
-                                    AllowResizing="False"
-                                    FieldName="Name"
-                                    Header="{local:Localize Key=Checkpoint}">
-                                    <dxg:GridTemplateColumn.CellTemplate>
-                                        <DataTemplate x:DataType="dxg:CellData">
-                                            <Grid>
-                                                <AutoSuggestBox
-                                                    HorizontalAlignment="Stretch"
-                                                    HorizontalContentAlignment="Center"
-                                                    IsEnabled="{x:Bind Column.AllowEditing, Mode=OneWay}"
-                                                    ItemsSource="{x:Bind Path=Column.Tag, Mode=OneWay}"
-                                                    Style="{StaticResource DefaultAutoSuggestBoxStyle}"
-                                                    Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                                    <interactivity:Interaction.Behaviors>
-                                                        <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource BoundPropertyName="Name" SuggestionSource="{x:Bind Column.DataContext.(todoDetailsViewModel1:TodoDetailsViewModel.SuggestionSource), Mode=OneWay}" />
-                                                    </interactivity:Interaction.Behaviors>
-                                                </AutoSuggestBox>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </dxg:GridTemplateColumn.CellTemplate>
-                                </dxg:GridTemplateColumn>
-
-                                <dxg:GridDateColumn
-                                    AllowEditing="{x:Bind toggleEdit.IsChecked, Mode=OneWay, Converter={StaticResource NullReplaceConverter}, ConverterParameter='false'}"
-                                    AllowFiltering="True"
-                                    AllowNullInput="False"
-                                    AllowResizing="False"
-                                    AllowSorting="True"
-                                    FieldName="CheckpointStartdate"
-                                    FilterPopupMode="DateSmart"
-                                    Header="{local:Localize Key=CheckpointsStartdate}"
-                                    HeaderHorizontalContentAlignment="Center"
-                                    Mask="yyyy-MMMM-dd hh:mm tt"
-                                    MaskType="DateTimeAdvancingCaret"
-                                    MaskUseAsDisplayFormat="True"
-                                    SortMode="Value"
-                                    SortOrder="Descending" />
-
-                                <dxg:GridDateColumn
-                                    AllowEditing="{x:Bind toggleEdit.IsChecked, Mode=OneWay, Converter={StaticResource NullReplaceConverter}, ConverterParameter='false'}"
-                                    AllowFiltering="True"
-                                    AllowNullInput="True"
-                                    AllowResizing="False"
-                                    AllowSorting="True"
-                                    FieldName="CheckpointDonedate"
-                                    FilterPopupMode="DateSmart"
-                                    Header="{local:Localize Key=CheckpointEnddate}"
-                                    HeaderHorizontalContentAlignment="Center"
-                                    Mask="yyyy-MMMM-dd hh:mm tt"
-                                    MaskType="DateTimeAdvancingCaret"
-                                    MaskUseAsDisplayFormat="True"
-                                    NullText="{local:Localize Key=NotDoneYet}" />
-
-                            </dxg:GridControl.Columns>
-                        </dxg:GridControl>
-                    </StackPanel>
+                    </DockPanel>
                 </Border>
 
-                <myControls:ComparablePointSourceLine
-                    Grid.Row="1"
-                    Grid.RowSpan="6"
-                    Grid.Column="2"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    ComparablePointSource="{x:Bind EditableItem.TimelineRecords, Mode=OneWay}"
+                <myControls:ComparableRange
+                    Grid.Column="4"
+                    Grid.Row="2"
+                    Grid.RowSpan="11"
+                    HorizontalAlignment="Center"
                     Orientation="Vertical"
-                    ShowLabels="True" />
+                    Source="{Binding EditableItem.Timeline, Mode=OneWay}"
+                    VerticalAlignment="Stretch" />
 
                 <StackPanel
+                    Grid.Column="4"
                     Grid.Row="0"
-                    Grid.Column="2"
                     Orientation="Vertical"
                     Spacing="7">
                     <Button
-                        Width="47"
+                        Content="{local:SymbolIcon Symbol=More,
+                                                   FontSize=22}"
+                        Height="30"
                         HorizontalAlignment="Left"
-                        VerticalAlignment="Top"
                         HorizontalContentAlignment="Center"
-                        Click="OnShowAuxillary"
-                        Content="{ui:SymbolIcon Symbol=More}"
-                        ToolTipService.ToolTip="{local:Localize Key=EditItem}" />
+                        ToolTip.Tip="{local:Localize Key=EditItem}"
+                        VerticalAlignment="Top"
+                        Width="47"
+                        x:Name="showAuxillaryButton">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Click">
+                                <ChangePropertyAction
+                                    PropertyName="IsOpen"
+                                    TargetObject="auxillaryPopup"
+                                    Value="{Binding !#auxillaryPopup.IsOpen, Mode=OneWay}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                    </Button>
+
+                    <Popup
+                        IsLightDismissEnabled="True"
+                        Placement="LeftEdgeAlignedTop"
+                        PlacementTarget="{Binding #showAuxillaryButton, Mode=OneWay}"
+                        WindowManagerAddShadowHint="True"
+                        x:Name="auxillaryPopup">
+                        <ContentControl
+                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            Content="{Binding ., Mode=OneWay, Converter={x:Static views:TodoDetails.DetailsViewModelToAuxillaryPanelConverter}}" />
+                    </Popup>
 
                     <Button
-                        Width="47"
+                        Command="{Binding NavigateToListCommand, Mode=OneWay}"
+                        Content="{local:FontIcon Glyph=&#xEA37;}"
                         HorizontalAlignment="Left"
-                        VerticalAlignment="Top"
                         HorizontalContentAlignment="Center"
-                        Command="{x:Bind NavigateToSchedulerCommand, Mode=OneWay}"
-                        Content="{ui:SymbolIcon Symbol=Calendar}" />
+                        VerticalAlignment="Top"
+                        Width="47" />
+
+                    <Button
+                        Command="{Binding NavigateToChartingCommand, Mode=OneWay}"
+                        Content="{local:FontIcon Glyph=&#xE9D2;}"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        ToolTip.Tip="{local:Localize Key=Charting}"
+                        VerticalAlignment="Top"
+                        Width="47" />
+
+                    <Button
+                        Command="{Binding NavigateToSchedulerCommand, Mode=OneWay}"
+                        Content="{local:SymbolIcon Symbol=Calendar,
+                                                   FontSize=22}"
+                        Height="30"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        VerticalAlignment="Top"
+                        Width="47" />
                 </StackPanel>
-                <!--<Border
-                    Grid.Row="4"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="3"
-                    Padding="10,7"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9">
-                    <StackPanel>
 
-                        <TextBlock
-                            Margin="0,5,0,15"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
-                            Text="{local:Localize Key=SignificatEntities}"
-                            TextAlignment="Start" />
-
-                        <controls:TokenizingTextBox
-                            Margin="5,2"
-                            HorizontalAlignment="Center"
-                            IsEnabled="False" />
-                    </StackPanel>
-                </Border>-->
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
 
     <myControls:Details
-        x:Name="details"
-        Margin="6,0,0,0"
         DetailsTemplate="{StaticResource DetailsTemplate}"
-        DetailsViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+        DetailsViewModel="{Binding ., Mode=OneWay}"
+        Margin="6,0,0,0"
+        x:Name="details" />
 
 </UserControl>
-
-<!--
-
-                <StackPanel
-                    Grid.Column="0"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    Orientation="Vertical"
-                    Spacing="10">
-                    <Border
-                        Padding="10,7"
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Top"
-                        controls:DockPanel.Dock="Top"
-                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                        CornerRadius="9">
-                        <StackPanel>
-
-                            <TextBlock
-                                Margin="0,5,0,15"
-                                Style="{StaticResource SubtitleTextBlockStyle}"
-                                Text="{local:Localize Key=SignificatEntities}"
-                                TextAlignment="Start" />
-
-                            <AutoSuggestBox
-                                Header="{local:Localize Key=Duefrom}"
-                                PlaceholderText="{local:Localize Key=Duefrom}"
-                                Text="{x:Bind EditableItem.Duefrom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                <interactivity:Interaction.Behaviors>
-                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Duefrom"
-                                        SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                                </interactivity:Interaction.Behaviors>
-                            </AutoSuggestBox>
-
-                            <AutoSuggestBox
-                                Header="{local:Localize Key=Dueto}"
-                                PlaceholderText="{local:Localize Key=Dueto}"
-                                Text="{x:Bind EditableItem.Dueto, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                <interactivity:Interaction.Behaviors>
-                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Dueto"
-                                        SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                                </interactivity:Interaction.Behaviors>
-                            </AutoSuggestBox>
-                        </StackPanel>
-                    </Border>
-
-                    <Border
-                        Padding="10,7"
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Stretch"
-                        controls:DockPanel.Dock="Top"
-                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                        CornerRadius="9">
-                        <StackPanel>
-                            <TextBlock
-                                Margin="0,5,0,15"
-                                Style="{StaticResource SubtitleTextBlockStyle}"
-                                Text="{local:Localize Key=TodoInformation}"
-                                TextAlignment="Start" />
-
-                            <AutoSuggestBox
-                                Grid.Row="4"
-                                Grid.Column="0"
-                                Header="{local:Localize Key=Category}"
-                                PlaceholderText="{local:Localize Key=Category}"
-                                Text="{x:Bind EditableItem.Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                <interactivity:Interaction.Behaviors>
-                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Category"
-                                        SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                                </interactivity:Interaction.Behaviors>
-                            </AutoSuggestBox>
-
-                            <AutoSuggestBox
-                                Grid.Row="5"
-                                Grid.Column="0"
-                                Header="{local:Localize Key=Todo}"
-                                PlaceholderText="{local:Localize Key=Todo}"
-                                Text="{x:Bind EditableItem.Todo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                <interactivity:Interaction.Behaviors>
-                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Todo"
-                                        SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                                </interactivity:Interaction.Behaviors>
-                            </AutoSuggestBox>
-
-                            <AutoSuggestBox
-                                Grid.Row="6"
-                                Grid.RowSpan="3"
-                                Grid.Column="0"
-                                Margin="0,10,0,0"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                Header="{local:Localize Key=Notes}"
-                                PlaceholderText="{local:Localize Key=Notes}"
-                                Style="{StaticResource WrappingAutoSuggestBoxStyle}"
-                                Text="{x:Bind EditableItem.Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                <interactivity:Interaction.Behaviors>
-                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Notes"
-                                        SelectPropertyCommand="{x:Bind SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{x:Bind SuggestionSource, Mode=OneWay}" />
-                                </interactivity:Interaction.Behaviors>
-                            </AutoSuggestBox>
-
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-
-                <StackPanel
-                    Grid.Column="1"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    Orientation="Vertical"
-                    Spacing="10">
-                    <Border
-                        Padding="10,7"
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Top"
-                        controls:DockPanel.Dock="Top"
-                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                        CornerRadius="9">
-
-                        <StackPanel HorizontalAlignment="Stretch">
-                            <TextBlock
-                                Margin="0,5,0,15"
-                                Style="{StaticResource SubtitleTextBlockStyle}"
-                                Text="{local:Localize Key=TodoDatetimes}"
-                                TextAlignment="Start" />
-
-                            <myControls:CustomDateTimePicker
-                                x:Name="startdateDateEdit"
-                                Grid.Row="1"
-                                Grid.Column="2"
-                                HorizontalAlignment="Stretch"
-                                Header="{local:Localize Key=Startdate}"
-                                SelectedValue="{x:Bind EditableItem.StartDate, Mode=TwoWay}" />
-
-                            <myControls:CustomDateTimePicker
-                                x:Name="duedateDateEdit"
-                                Grid.Row="2"
-                                Grid.Column="2"
-                                HorizontalAlignment="Stretch"
-                                Header="{local:Localize Key=Duedate}"
-                                SelectedValue="{x:Bind EditableItem.DueDate, Mode=TwoWay}" />
-
-                            <myControls:CustomDateTimePicker
-                                x:Name="donedateDateEdit"
-                                Grid.Row="3"
-                                Grid.Column="2"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Stretch"
-                                AllowNullInput="True"
-                                Header="{local:Localize Key=Donedate}"
-                                SelectedValue="{x:Bind EditableItem.DoneDate, Mode=TwoWay}" />
-
-                            <NumberBox
-                                x:Name="durationSpin"
-                                Grid.Row="4"
-                                Grid.Column="2"
-                                Header="{local:Localize Key=Duration}"
-                                LargeChange="1"
-                                Minimum="0"
-                                NumberFormatter="{StaticResource TwoDigitsFormatter}"
-                                PlaceholderText="1.00"
-                                SmallChange=".5"
-                                SpinButtonPlacementMode="Inline"
-                                Value="{x:Bind EditableItem.Duration, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
-                            <TextBlock
-                                Grid.Row="5"
-                                Grid.Column="2"
-                                Text="{x:Bind durationSpin.Value, Converter={StaticResource DatetimeConverter}, Mode=OneWay}" />
-
-                        </StackPanel>
-                    </Border>
-
-                    <Border
-                        Padding="10,7,10,2"
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Stretch"
-                        controls:DockPanel.Dock="Top"
-                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                        CornerRadius="9">
-                        <StackPanel>
-
-                            <TextBlock
-                                Margin="0,5,0,15"
-                                Style="{StaticResource SubtitleTextBlockStyle}"
-                                TextAlignment="Start">
-<Run Text="{local:Localize Key=Checkpoints}" />
-<Run Text=" : " />
-<Run Text="{x:Bind EditableItem.Checkpoints.Count, Mode=OneWay}" />
-</TextBlock>
-
-<Grid
-                                Grid.Row="7"
-                                Grid.Column="2"
-                                Height="40"
-                                Padding="5">
-    <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="40" />
-        <ColumnDefinition Width="40" />
-        <ColumnDefinition Width="40" />
-        <ColumnDefinition Width="*" />
-    </Grid.ColumnDefinitions>
-
-    <Button
-                                    Margin="2,0,2,0"
-                                    Padding="2"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Stretch"
-                                    Command="{x:Bind AddCheckpointCommand}">
-        <FontIcon
-                                        HorizontalAlignment="Center"
-                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                        Foreground="Green"
-                                        Glyph="&#xECC8;" />
-    </Button>
-
-    <ToggleButton
-                                    x:Name="toggleEdit"
-                                    Grid.Column="1"
-                                    Margin="2,0,2,0"
-                                    Padding="2"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Stretch">
-        <FontIcon
-                                        HorizontalAlignment="Center"
-                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                        Foreground="Red"
-                                        Glyph="&#xEB7E;" />
-    </ToggleButton>
-
-    <Button
-                                    x:Name="deleteButton"
-                                    Grid.Column="2"
-                                    Margin="2,0,2,0"
-                                    Padding="2"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Stretch"
-                                    Command="{x:Bind DeleteCheckpointCommand}"
-                                    CommandParameter="{x:Bind detailsGrid.SelectedItems, Mode=OneWay}">
-        <FontIcon
-                                        HorizontalAlignment="Center"
-                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                        Foreground="Red"
-                                        Glyph="&#xE74D;" />
-        <interactivity:Interaction.Behaviors>
-            <behaviours:ControlIsEnabledChangedBehaviours />
-        </interactivity:Interaction.Behaviors>
-    </Button>
-
-    <dxe:TextEdit
-                                    x:Name="checkpointGridSearch"
-                                    Grid.Column="3"
-                                    Margin="5,0,0,0"
-                                    HorizontalAlignment="Stretch"
-                                    HeaderTemplate="{x:Null}"
-                                    NullText="{local:Localize Key=Search}" />
-</Grid>
-
-<dxg:GridControl
-                                x:Name="detailsGrid"
-                                Grid.Row="8"
-                                Grid.Column="2"
-                                MaxHeight="170"
-                                VerticalAlignment="Top"
-                                ItemsSource="{x:Bind EditableItem.Checkpoints, Mode=TwoWay}"
-                                SearchString="{x:Bind checkpointGridSearch.Text, Mode=OneWay}"
-                                ShowRowIndicator="True"
-                                TopRowIndex="1">
-
-    <dxg:GridControl.RowIndicatorTemplate>
-        <DataTemplate x:DataType="dxg:RowDataBase">
-            <TextBlock
-                                            VerticalAlignment="Center"
-                                            FontFamily="El Messiri"
-                                            HorizontalTextAlignment="Center"
-                                            Text="{x:Bind RowHandle, Converter={StaticResource AddConverter}, ConverterParameter=1, Mode=OneWay}" />
-        </DataTemplate>
-    </dxg:GridControl.RowIndicatorTemplate>
-
-    <interactivity:Interaction.Behaviors>
-        <interactions:EventTriggerBehavior EventName="SelectionChanged">
-            <interactions:InvokeCommandAction Command="{x:Bind SelectionChangedCommand}" CommandParameter="{x:Bind detailsGrid.SelectedItems, Mode=OneWay}" />
-        </interactions:EventTriggerBehavior>
-    </interactivity:Interaction.Behaviors>
-
-    <dxg:GridControl.Columns>
-
-        <dxg:GridTemplateColumn
-                                        AllowEditing="{x:Bind toggleEdit.IsChecked, Mode=OneWay, Converter={StaticResource NullReplaceConverter}, ConverterParameter='false'}"
-                                        AllowResizing="False"
-                                        FieldName="Name"
-                                        Header="{local:Localize Key=Checkpoint}">
-            <dxg:GridTemplateColumn.CellTemplate>
-                <DataTemplate x:DataType="dxg:CellData">
-                    <Grid>
-                        <AutoSuggestBox
-                                                        HorizontalAlignment="Stretch"
-                                                        HorizontalContentAlignment="Center"
-                                                        IsEnabled="{x:Bind Column.AllowEditing, Mode=OneWay}"
-                                                        ItemsSource="{x:Bind Path=Column.Tag, Mode=OneWay}"
-                                                        Style="{StaticResource DefaultAutoSuggestBoxStyle}"
-                                                        Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                            <interactivity:Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource BoundPropertyName="Name" SuggestionSource="{x:Bind Column.DataContext.(viewmodels:TodoDetailsViewModel.SuggestionSource), Mode=OneWay}" />
-                            </interactivity:Interaction.Behaviors>
-                        </AutoSuggestBox>
-                    </Grid>
-                </DataTemplate>
-            </dxg:GridTemplateColumn.CellTemplate>
-        </dxg:GridTemplateColumn>
-
-        <dxg:GridDateColumn
-                                        AllowEditing="{x:Bind toggleEdit.IsChecked, Mode=OneWay, Converter={StaticResource NullReplaceConverter}, ConverterParameter='false'}"
-                                        AllowFiltering="True"
-                                        AllowNullInput="False"
-                                        AllowResizing="False"
-                                        AllowSorting="True"
-                                        FieldName="CheckpointStartdate"
-                                        FilterPopupMode="DateSmart"
-                                        Header="{local:Localize Key=CheckpointsStartdate}"
-                                        HeaderHorizontalContentAlignment="Center"
-                                        Mask="yyyy-MMMM-dd hh:mm tt"
-                                        MaskType="DateTimeAdvancingCaret"
-                                        MaskUseAsDisplayFormat="True"
-                                        SortMode="Value"
-                                        SortOrder="Descending" />
-
-        <dxg:GridDateColumn
-                                        AllowEditing="{x:Bind toggleEdit.IsChecked, Mode=OneWay, Converter={StaticResource NullReplaceConverter}, ConverterParameter='false'}"
-                                        AllowFiltering="True"
-                                        AllowNullInput="True"
-                                        AllowResizing="False"
-                                        AllowSorting="True"
-                                        FieldName="CheckpointDonedate"
-                                        FilterPopupMode="DateSmart"
-                                        Header="{local:Localize Key=CheckpointEnddate}"
-                                        HeaderHorizontalContentAlignment="Center"
-                                        Mask="yyyy-MMMM-dd hh:mm tt"
-                                        MaskType="DateTimeAdvancingCaret"
-                                        MaskUseAsDisplayFormat="True"
-                                        NullText="{local:Localize Key=NotDoneYet}" />
-
-    </dxg:GridControl.Columns>
-</dxg:GridControl>
-</StackPanel>
-</Border>
-</StackPanel>
-
-<StackPanel
-                    Grid.Column="2"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    Orientation="Vertical"
-                    Spacing="10">
-    <Button
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Top"
-                        HorizontalContentAlignment="Center"
-                        controls:DockPanel.Dock="Right"
-                        Click="OnShowAuxillary"
-                        Content="{ui:SymbolIcon Symbol=More}"
-                        ToolTipService.ToolTip="{local:Localize Key=EditItem}" />
-
-    <myControls:ComparablePointSourceLine
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Bottom"
-                        HorizontalContentAlignment="Center"
-                        VerticalContentAlignment="Stretch"
-                        ComparablePointSource="{x:Bind EditableItem.TimelineRecords, Mode=OneWay}"
-                        Orientation="Vertical"
-                        ShowLabels="True" />
-
-</StackPanel>-->

@@ -1,10 +1,9 @@
 ﻿using DailyTracker.Application.Common.Services.TimeConverterService;
 using DailyTracker.Application.Dashboard.TodosDashboard;
-using DailyTracker.Base.Application.UtilityRecords.Charting.ChartingView;
+using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
 using DailyTracker.Presentation.Utilities.Extensions;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.SkiaSharpView;
-using LiveChartsCore.SkiaSharpView.Drawing;
 using LiveChartsCore.SkiaSharpView.Painting;
 using SkiaSharp;
 using Extensions = DailyTracker.Base.Domain.Common.Extensions.Extensions;

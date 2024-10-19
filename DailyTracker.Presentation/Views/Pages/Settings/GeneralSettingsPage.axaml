@@ -1,0 +1,68 @@
+<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.GeneralSettingsPage"
+    x:DataType="generalSettings:GeneralSettingsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:generalSettings="clr-namespace:DailyTracker.Application.Settings.ViewModels.GeneralSettings;assembly=DailyTracker.Application"
+    xmlns:local="using:DailyTracker"
+    xmlns:localizationService="clr-namespace:DailyTracker.Application.Common.Services.LocalizationService;assembly=BuildBase.Application"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <Grid>
+            <StackPanel
+                HorizontalAlignment="Stretch"
+                MaxWidth="1000"
+                Spacing="{StaticResource SettingsCardSpacing}">
+
+                <TextBlock Text="{local:Localize Key=GeneralSettingsOptions.Text}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+                <myControls:SettingsCard Header="{local:Localize Key=LocalizationSettingsOption.Header}">
+                    <myControls:SettingsCard.HeaderIcon>
+                        <fluControls:FontIcon Glyph="&#xF2B7;" />
+                    </myControls:SettingsCard.HeaderIcon>
+                    <ComboBox
+                        DisplayMemberBinding="{Binding Name}"
+                        ItemsSource="{x:Static localizationService:Localities.List}"
+                        SelectedItem="{Binding Locality, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard Description="{local:Localize Key=ShowLandingPageSettingsCard.Description}" Header="{local:Localize Key=ShowLandingPageSettingsCard.Header}">
+                    <ToggleSwitch IsChecked="{Binding ShowLandingPageForMainTabs, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard>
+                    <fluControls:NumberBox Minimum="1" Value="{Binding NotificationRefreshMins, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard Header="{local:Localize Key=RecentCountSettingsCard.Header}">
+                    <fluControls:NumberBox Minimum="1" Value="{Binding RecentCount, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
+            </StackPanel>
+
+            <myControls:Loading
+                Content="{Binding LoadingItem, Mode=OneWay}"
+                ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+                HorizontalAlignment="Stretch"
+                IsLoading="{Binding IsBusy, Mode=OneWay}"
+                VerticalAlignment="Stretch"
+                x:Name="LoadingLayer">
+                <!--<myControls:Loading.Background>
+                    <myControls:AcrylicBrush
+                        BlurAmount="8"
+                        TintColor="Black"
+                        TintOpacity="0.4" />
+                    ~1~<brushes:BackdropBlurBrush
+                        Amount="8"
+                        FallbackColor="Black"
+                        Opacity="0.4" />@1@
+                </myControls:Loading.Background>-->
+            </myControls:Loading>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

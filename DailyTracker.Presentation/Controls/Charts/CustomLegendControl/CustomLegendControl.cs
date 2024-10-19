@@ -1,9 +1,7 @@
-﻿using Avalonia.Controls.Primitives;
-using DailyTracker.Presentation.Utilities.Extensions;
+﻿using DailyTracker.Presentation.Utilities.Extensions;
 using LiveChartsCore;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel.Sketches;
-using LiveChartsCore.SkiaSharpView.Drawing;
 using LiveChartsCore.SkiaSharpView.Painting;
 using Extensions = DailyTracker.Base.Domain.Common.Extensions.Extensions;
 

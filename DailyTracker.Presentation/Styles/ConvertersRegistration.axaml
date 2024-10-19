@@ -1,15 +1,16 @@
 <Styles
+    mc:Ignorable="d"
     x:Class="DailyTracker.Styles.ConvertersRegistration"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="using:DailyTracker"
-    mc:Ignorable="d">
-    
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
     <Styles.Resources>
         <ResourceDictionary>
             <local:NullableToNonnullableReplaceConverter x:Key="NullableToNonnullableReplaceConverter" />
+            <local:NonnullToGridLengthConverter x:Key="NonnullToGridLengthConverter" />
             <local:FinanceTypeToBrushConverter x:Key="FinanceTypeToBrushConverter" />
             <local:FinanceTypeToStringConverter x:Key="FinanceTypeToStringConverter" />
             <local:MemberInfoToDisplayNameConverter x:Key="MemberInfoToDisplayNameConverter" />
@@ -35,7 +36,8 @@
             <local:NegativeBoolConverter x:Key="NegativeConverter" />
             <local:NonEmptyListConverter x:Key="NonEmptyListConverter" />
             <local:NonNullConverter x:Key="NonNullConverter" />
-            <local:LogTypeConverter x:Key="LogTypeConverter" />
+            <local:LogTypeToBrushConverter x:Key="LogTypeToBrushConverter" />
+            <local:LogTypeToGlyphConverter x:Key="LogTypeToGlyphConverter" />
             <local:FinanceTypeConverter x:Key="FinanceTypeConverter" />
             <local:NotifFrequencyConverter x:Key="NotifFrequencyConverter" />
             <local:NotifRepeatConverter x:Key="NotifRepeatConverter" />
@@ -57,14 +59,14 @@
             <local:BoolToColorConverter x:Key="BoolToColorConverter" />
 
             <local:CombiningConverter
-                x:Key="MultiplyToDateTimeConverter"
                 Converter1="{StaticResource MultiplyConverter}"
-                Converter2="{StaticResource DatetimeConverter}" />
+                Converter2="{StaticResource DatetimeConverter}"
+                x:Key="MultiplyToDateTimeConverter" />
             <local:CombiningConverter
-                x:Key="NegativeNonEmptyListConverter"
                 Converter1="{StaticResource NonEmptyListConverter}"
-                Converter2="{StaticResource NegativeConverter}" />
-            
+                Converter2="{StaticResource NegativeConverter}"
+                x:Key="NegativeNonEmptyListConverter" />
+
         </ResourceDictionary>
     </Styles.Resources>
 </Styles>

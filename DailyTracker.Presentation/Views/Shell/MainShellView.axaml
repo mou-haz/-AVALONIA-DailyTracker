@@ -1,15 +1,16 @@
 ﻿<UserControl
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.MainShellView"
+    x:DataType="mainShellViewModel:MainShellViewModel"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:i="using:Avalonia.Xaml.Interactivity"
     xmlns:ic="using:Avalonia.Xaml.Interactions.Core"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mainShellViewModel="clr-namespace:DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.Application"
-    x:DataType="mainShellViewModel:MainShellViewModel"
-    mc:Ignorable="d">
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid>
 
@@ -29,33 +30,42 @@
             MenuItemsSource="{Binding Items, Mode=OneWay}"
             SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
 
-            <i:Interaction.Behaviors>
+            <Interaction.Behaviors>
 
-                <ic:EventTriggerBehavior EventName="BackRequested">
-                    <ic:InvokeCommandAction Command="{Binding GoBackCommand}" />
-                </ic:EventTriggerBehavior>
+                <EventTriggerBehavior EventName="BackRequested">
+                    <InvokeCommandAction Command="{Binding GoBackCommand}" />
+                </EventTriggerBehavior>
 
-            </i:Interaction.Behaviors>
+            </Interaction.Behaviors>
 
             <fluControls:NavigationView.AutoCompleteBox>
                 <AutoCompleteBox
-                    x:Name="tabsSearchBox"
                     VerticalAlignment="Center"
-                    Watermark="Search" />
+                    Watermark="Search"
+                    x:Name="tabsSearchBox" />
             </fluControls:NavigationView.AutoCompleteBox>
 
             <Grid RowDefinitions="*,Auto">
 
-                <fluControls:Frame x:Name="rootFrame" 
-                                   Background="{DynamicResource SystemChromeMediumColor}"
-                                   IsEnabled="{Binding IsEnabled, Mode=OneWay}" />
-                
-                <Grid Grid.Row="1" Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToBackColorConverter}}">
+                <fluControls:Frame
+                    Background="{DynamicResource SystemChromeMediumColor}"
+                    IsEnabled="{Binding IsEnabled, Mode=OneWay}"
+                    x:Name="rootFrame" />
+
+                <controls:NotificationControl
+                    Grid.Row="0"
+                    HorizontalAlignment="Right"
+                    Margin="5,0,5,7"
+                    VerticalAlignment="Bottom"
+                    ZIndex="9"
+                    x:Name="notifControl" />
+
+                <Grid Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToBackColorConverter}}" Grid.Row="1">
                     <TextBlock
-                        Margin="5,2.5"
                         Foreground="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToForeColorConverter}}"
-						TextAlignment="End"
-                        Text="{Binding Message, Mode=OneWay}" />
+                        Margin="5,2.5"
+                        Text="{Binding Message, Mode=OneWay}"
+                        TextAlignment="End" />
                 </Grid>
             </Grid>
 

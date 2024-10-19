@@ -1,235 +1,159 @@
-﻿<Page
+﻿<UserControl
     x:Class="DailyTracker.Views.TodoPage"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:chart="using:Syncfusion.UI.Xaml.Charts"
-    xmlns:chartingView="using:DailyTracker.Base.Application.UtilityRecords.Charting.ChartingView"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:interaction="using:Microsoft.Xaml.Interactions.Core"
-    xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
+    x:DataType="homeViewModel:TodoViewModel"
+    x:Name="root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Todos.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:local="using:DailyTracker"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:ui="using:CommunityToolkit.WinUI"
-    xmlns:utilityrecords="using:DailyTracker.Base.Application.UtilityRecords"
-    x:Name="todoTabview"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
-    NavigationCacheMode="Enabled"
-    mc:Ignorable="d">
+    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Page.Resources>
+    <UserControl.Resources>
+        <input:StandardUICommand Command="{Binding NodeIdTappedCommand, Mode=OneWay}" x:Key="nodeTappedCommand" />
+    </UserControl.Resources>
 
-        <DataTemplate x:Key="TodoSfSeriesTemplate" x:DataType="chartingView:ChartLineSeries">
-            <chart:SplineSeries
-                EnableTooltip="True"
-                IsVisibleOnLegend="True"
-                ItemsSource="{x:Bind Points}"
-                Label="{x:Bind DisplayName}"
-                LegendIcon="Circle"
-                ShowDataLabels="False"
-                TooltipTemplate="{StaticResource SplineTooltipTemplate}"
-                Type="Natural"
-                XBindingPath="Name"
-                YBindingPath="Value" />
-        </DataTemplate>
-
-        <DataTemplate x:Key="SplineTooltipTemplate" x:DataType="chart:ChartSegment">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    FontSize="12"
-                    FontWeight="Medium"
-                    Foreground="Black"
-                    Text="{x:Bind Series.Label, Mode=OneWay}" />
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    FontSize="12"
-                    FontWeight="Medium"
-                    Foreground="Black"
-                    Text=" : " />
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    FontSize="12"
-                    FontWeight="Medium"
-                    Foreground="Black"
-                    Text="{x:Bind Item.(chartingView:ChartDataPoint.Value), Mode=OneWay, Converter={StaticResource DatetimeConverter}}" />
-            </StackPanel>
-        </DataTemplate>
-
-    </Page.Resources>
-
-    <Grid
-        Padding="5,3"
+    <Border
         HorizontalAlignment="Stretch"
+        Padding="5,3"
         VerticalAlignment="Stretch">
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-
-        <myControls:TileGallery
-            Grid.Column="1"
-            ItemClickCommand="{x:Bind ViewModel.NavigationItemClickCommand, Mode=OneWay}"
-            ItemsSource="{x:Bind ViewModel.NavigationItems, Mode=OneWay}"
-            Orientation="Horizontal" />
-
         <Grid
-            Grid.Column="0"
-            ColumnSpacing="7"
-            RowSpacing="7">
+            ColumnDefinitions="*,Auto"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch">
 
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <Grid.RowDefinitions>
-                <RowDefinition Height="2*" />
-                <RowDefinition Height="3*" />
-            </Grid.RowDefinitions>
-
-            <Border
-                Grid.Row="0"
-                Grid.Column="0"
-                Padding="10,5"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                CornerRadius="9">
-
-                <Grid ColumnSpacing="3" RowSpacing="7">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
-
-                    <TextBox
-                        x:Name="quickSearchTerm"
-                        Grid.Row="0"
-                        Grid.Column="0"
-                        HorizontalAlignment="Stretch"
-                        PlaceholderText="{local:Localize Key=Search}" />
-
-                    <Button
-                        Grid.Row="0"
-                        Grid.Column="1"
-                        Command="{x:Bind ViewModel.LoadQuickSearchResultsCommand}"
-                        CommandParameter="{x:Bind quickSearchTerm.Text, Mode=OneWay}"
-                        Content="{ui:SymbolIcon Symbol=Find}" />
-
-                    <ListView
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Grid.ColumnSpan="2"
-                        ui:ListViewExtensions.Command="{x:Bind ViewModel.NodeIdTappedCommand}"
-                        IsItemClickEnabled="True"
-                        ItemsSource="{x:Bind ViewModel.QuickSearchResults}">
-                        <ListView.ItemTemplate>
-                            <DataTemplate x:DataType="utilityrecords:NodeStringDecoy">
-                                <TextBlock Text="{x:Bind Text}" />
-                            </DataTemplate>
-                        </ListView.ItemTemplate>
-                    </ListView>
-                </Grid>
-
-            </Border>
-
-            <Border
-                Grid.Row="0"
+            <myControls:TileGallery
                 Grid.Column="1"
-                Padding="10,5"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                CornerRadius="9">
-                <myControls:AuxillayPanel ViewModel="{x:Bind ViewModel.AuxillaryViewModel}" />
-            </Border>
+                ItemClickCommand="{Binding NavigationItemClickCommand, Mode=OneWay}"
+                ItemsSource="{Binding NavigationItems, Mode=OneWay}"
+                Orientation="Horizontal" />
 
-            <myControls:SfCartesianChartExt
-                x:Name="todosLineChart"
-                Grid.Row="1"
+            <Grid
+                ColumnDefinitions="*,7,*"
                 Grid.Column="0"
-                Grid.ColumnSpan="2"
-                Margin="0,10,0,0"
                 HorizontalAlignment="Stretch"
-                VerticalAlignment="Bottom"
-                x:Load="{x:Bind ViewModel.HaveLineChartSeries, Mode=OneWay}"
-                Header="{local:Localize Key=DurationPerMonthForTodosGroups}"
-                SeriesTemplate="{StaticResource TodoSfSeriesTemplate}"
-                Source="{x:Bind ViewModel.LineChartSeries, Mode=OneWay}">
+                RowDefinitions="2*,7,3*"
+                VerticalAlignment="Stretch">
 
-                <myControls:SfCartesianChartExt.TrackballBehavior>
-                    <chart:ChartTrackballBehavior />
-                </myControls:SfCartesianChartExt.TrackballBehavior>
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    HorizontalAlignment="Stretch"
+                    Padding="10,5"
+                    VerticalAlignment="Stretch">
 
-                <myControls:SfCartesianChartExt.Legend>
-                    <chart:ChartLegend
-                        Padding="7,0"
-                        IconVisibility="Visible"
-                        Placement="Bottom"
-                        ToggleSeriesVisibility="True" />
-                </myControls:SfCartesianChartExt.Legend>
+                    <Grid ColumnDefinitions="*,3,Auto" RowDefinitions="Auto,7,*">
 
-                <myControls:SfCartesianChartExt.XAxes>
+                        <TextBox
+                            Grid.Column="0"
+                            Grid.Row="0"
+                            HorizontalAlignment="Stretch"
+                            Watermark="{local:Localize Key=Search}"
+                            x:Name="quickSearchTerm" />
 
-                    <chart:DateTimeAxis
-                        EdgeLabelsDrawingMode="Center"
-                        EdgeLabelsVisibilityMode="AlwaysVisible"
-                        EnableAutoIntervalOnZooming="True"
-                        Header="{local:Localize Key=DatetimeRange}"
-                        IntervalType="Months"
-                        LabelsIntersectAction="MultipleRows"
-                        ShowTrackballLabel="True">
-                        <chart:DateTimeAxis.HeaderStyle>
-                            <chart:LabelStyle FontFamily="El Messiri" />
-                        </chart:DateTimeAxis.HeaderStyle>
-                    </chart:DateTimeAxis>
+                        <Button
+                            Command="{Binding LoadQuickSearchResultsCommand}"
+                            CommandParameter="{Binding #quickSearchTerm.Text, Mode=OneWay}"
+                            Content="{local:SymbolIcon Symbol=Find,
+                                                       FontSize=22}"
+                            Grid.Column="2"
+                            Grid.Row="0" />
 
-                </myControls:SfCartesianChartExt.XAxes>
+                        <myControls:OperationBusyContentSwitcher
+                            BaseOperation="{Binding LoadQuickSearchResultsOperation}"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Grid.Row="2"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
 
-                <myControls:SfCartesianChartExt.TooltipBehavior>
-                    <chart:ChartTooltipBehavior Style="{StaticResource Tip_LabelStyle}" />
-                </myControls:SfCartesianChartExt.TooltipBehavior>
+                            <myControls:OperationBusyContentSwitcher.LoadingControl>
+                                <myControls:Shimmer
+                                    Count="5"
+                                    IsLoading="{Binding LoadQuickSearchResultsOperation.InProgress, Mode=OneWay}"
+                                    ItemTemplate="{StaticResource GenericLabelShimmer}"
+                                    Padding="5,0" />
+                            </myControls:OperationBusyContentSwitcher.LoadingControl>
 
-                <myControls:SfCartesianChartExt.ZoomPanBehavior>
-                    <chart:ChartZoomPanBehavior
-                        EnableDirectionalZooming="True"
-                        EnableMouseWheelZooming="False"
-                        EnablePanning="True" />
-                </myControls:SfCartesianChartExt.ZoomPanBehavior>
+                            <ListBox ItemsSource="{Binding QuickSearchResults}">
 
-                <myControls:SfCartesianChartExt.YAxes>
-                    <chart:NumericalAxis
-                        EnableAutoIntervalOnZooming="True"
-                        Header="{local:Localize Key=Duration}"
-                        ShowTrackballLabel="True" />
-                </myControls:SfCartesianChartExt.YAxes>
-            </myControls:SfCartesianChartExt>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="stringDecoy:NodeStringDecoy">
+                                        <Button
+                                            Command="{StaticResource nodeTappedCommand}"
+                                            CommandParameter="{Binding .}"
+                                            Content="{Binding Text, Mode=OneWay}"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Stretch"
+                                            Padding="0"
+                                            Theme="{StaticResource SimpleButtonStyleWithNoAdditions}"
+                                            VerticalAlignment="Stretch"
+                                            VerticalContentAlignment="Stretch" />
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </myControls:OperationBusyContentSwitcher>
 
-            <myControls:Loading
-                Grid.Row="1"
-                Grid.Column="0"
-                Grid.ColumnSpan="2"
-                Content="{x:Bind ViewModel.LoadingItem, Mode=OneWay}"
-                ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
-                IsLoading="{x:Bind ViewModel.IsBusy, Mode=OneWay}">
-                <myControls:Loading.Background>
+                    </Grid>
+
+                </Border>
+
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
+                    Grid.Column="2"
+                    Grid.Row="0"
+                    HorizontalAlignment="Stretch"
+                    Padding="10,5"
+                    VerticalAlignment="Stretch">
+                    <myControls:AuxillaryPanel ViewModel="{Binding AuxillaryViewModel}" />
+                </Border>
+
+                <myControls:LiveChartWrapper
+                    FontFamily="El Messiri"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    Grid.Row="2"
+                    IsVisible="{Binding HaveLineChartSeries, Mode=OneWay}"
+                    LegendPositionAdjusted="Bottom"
+                    Margin="0,10,15,0"
+                    SeriesGetter="{x:Static local:DefaultLiveChart.DefaultLineSeriesGetter}"
+                    Source="{Binding LineChartSeries, Mode=OneWay}"
+                    VerticalAlignment="Stretch"
+                    x:Name="financesLineChart">
+
+                    <avalonia:CartesianChart
+                        LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                        Name="financeChart"
+                        Title="{Binding #root.TitleElement}"
+                        TooltipFindingStrategy="Automatic"
+                        TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                        XAxes="{Binding #root.XAxis}"
+                        YAxes="{Binding #root.YAxis}"
+                        ZoomMode="X" />
+                </myControls:LiveChartWrapper>
+
+                <myControls:Loading
+                    Content="{Binding LoadingItem, Mode=OneWay}"
+                    ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Grid.Row="1"
+                    IsLoading="{Binding IsBusy, Mode=OneWay}">
+                    <!--<myControls:Loading.Background>
                     <myControls:AcrylicBrush
                         BlurAmount="8"
                         TintColor="Black"
                         TintOpacity="0.4" />
-                </myControls:Loading.Background>
-            </myControls:Loading>
-        </Grid>
+                </myControls:Loading.Background>-->
+                </myControls:Loading>
+            </Grid>
 
-    </Grid>
-</Page>
+        </Grid>
+    </Border>
+</UserControl>

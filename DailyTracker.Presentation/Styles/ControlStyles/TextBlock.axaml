@@ -1,33 +1,36 @@
 ﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <Thickness x:Key="TextControlThemePadding">2, 0</Thickness>
+    <x:Double x:Key="TextControlThemeMinHeight">27</x:Double>
+    <x:Double x:Key="ControlContentThemeFontSize">13</x:Double>
     <!--#region CARDS-->
 
-    <ControlTheme x:Key="SuperHeader" TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="SuperHeader">
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="TextWrapping" Value="WrapWithOverflow" />
         <Setter Property="FontSize" Value="15" />
     </ControlTheme>
 
-    <ControlTheme x:Key="CardHeader" TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="CardHeader">
         <Setter Property="Foreground" Value="{StaticResource TextControlHeaderForeground}" />
         <Setter Property="Margin" Value="0,4,0,4" />
         <Setter Property="FontSize" Value="13" />
     </ControlTheme>
 
-    <ControlTheme x:Key="CardSection" TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="CardSection">
         <Setter Property="Margin" Value="0,12,0,6" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FontSize" Value="15" />
     </ControlTheme>
 
-    <ControlTheme x:Key="CardText" TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="CardText">
         <Setter Property="Margin" Value="0,2,0,4" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="TextWrapping" Value="WrapWithOverflow" />
         <Setter Property="FontSize" Value="15" />
     </ControlTheme>
 
-    <ControlTheme x:Key="FormsSection" TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="FormsSection">
         <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundAccentBrush}" />
         <Setter Property="FontSize" Value="15" />
         <Setter Property="FontWeight" Value="SemiBold" />
@@ -39,7 +42,7 @@
 
     <x:Double x:Key="MediumFontSize">18</x:Double>
 
-    <ControlTheme x:Key="BaseCustomTextBlockStyle" TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="BaseCustomTextBlockStyle">
         <Setter Property="FontFamily" Value="Cairo" />
         <Setter Property="FontSize" Value="{StaticResource MediumFontSize}" />
         <Setter Property="FontWeight" Value="Normal" />
@@ -49,7 +52,7 @@
         <Setter Property="TextLineBounds" Value="Full" />-->
     </ControlTheme>
 
-    <ControlTheme x:Key="PageTitleStyle" TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="PageTitleStyle">
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FontSize" Value="{StaticResource LargeFontSize}" />
@@ -57,7 +60,7 @@
         <Setter Property="TextWrapping" Value="NoWrap" />
     </ControlTheme>
 
-    <ControlTheme x:Key="PageSubTitleStyle" TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="PageSubTitleStyle">
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="FontSize" Value="{StaticResource LargeFontSize}" />
@@ -65,49 +68,39 @@
         <Setter Property="TextWrapping" Value="NoWrap" />
     </ControlTheme>
 
-    <ControlTheme x:Key="BodyTextStyle" TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="BodyTextStyle">
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="FontSize" Value="{StaticResource MediumFontSize}" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </ControlTheme>
 
-    <ControlTheme
-        x:Key="ListTitleStyle"
-        TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="ListTitleStyle">
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="MaxLines" Value="1" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </ControlTheme>
 
-    <ControlTheme
-        x:Key="ListSubTitleStyle"
-        TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="ListSubTitleStyle">
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="MaxLines" Value="1" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </ControlTheme>
 
-    <ControlTheme
-        x:Key="DetailSubTitleStyle"
-        TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="DetailSubTitleStyle">
         <Setter Property="FontSize" Value="18" />
         <Setter Property="FontWeight" Value="SemiLight" />
     </ControlTheme>
 
-    <ControlTheme
-        x:Key="DetailBodyBaseMediumStyle"
-        TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="DetailBodyBaseMediumStyle">
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="FontSize" Value="15" />
         <Setter Property="Foreground" Value="#99FFFFFF" />
     </ControlTheme>
 
-    <ControlTheme
-        x:Key="DetailBodyStyle"
-        TargetType="TextBlock">
+    <ControlTheme TargetType="TextBlock" x:Key="DetailBodyStyle">
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="FontSize" Value="15" />
     </ControlTheme>

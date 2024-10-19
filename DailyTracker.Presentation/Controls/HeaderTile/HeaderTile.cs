@@ -1,5 +1,3 @@
-using Avalonia.Controls.Primitives;
-
 namespace DailyTracker.Controls;
 
 public sealed partial class HeaderTile : Button

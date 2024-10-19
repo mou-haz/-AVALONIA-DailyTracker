@@ -1,0 +1,44 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:collections="clr-namespace:System.Collections;assembly=System.Runtime"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:todoTimelines="clr-namespace:DailyTracker.Application.Todos.Models.TodoTimelines;assembly=DailyTracker.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:ComparableRange" x:Key="{x:Type myControls:ComparableRange}">
+
+        <Setter Property="TooltipTemplate" Value="{StaticResource DefaultTooltipTemplate}" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:ComparableRange">
+                    <Canvas
+                        HorizontalAlignment="Stretch"
+                        Margin="3"
+                        VerticalAlignment="Stretch"
+                        x:Name="canvas" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+    <DataTemplate x:DataType="collections:IEnumerable" x:Key="DefaultTooltipTemplate">
+        <ListBox ItemTemplate="{StaticResource PointTemplate}" ItemsSource="{Binding}" />
+    </DataTemplate>
+
+    <DataTemplate x:DataType="todoTimelines:SimplePoint" x:Key="PointTemplate">
+        <TextBlock
+            Foreground="{Binding Foreground, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
+            Padding="0,0,0,15"
+            TextAlignment="Center"
+            TextWrapping="Wrap">
+            <Run
+                FontWeight="SemiBold"
+                Text="{Binding Description, Mode=OneWay}"
+                TextDecorations="Underline" />
+            <LineBreak />
+            <Run Text="{Binding Value, Mode=OneWay, Converter={StaticResource ToStringConverter}}" />
+        </TextBlock>
+    </DataTemplate>
+
+</ResourceDictionary>

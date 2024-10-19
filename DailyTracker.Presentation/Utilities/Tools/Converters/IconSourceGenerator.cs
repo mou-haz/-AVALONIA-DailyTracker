@@ -1,6 +1,6 @@
 ﻿using Avalonia.Media.Imaging;
 using DailyTracker.Application.Common.Helpers;
-using DailyTracker.Base.Application.UtilityRecords.BaseTypes.IconHelpers;
+using DailyTracker.Base.Application.Utilities.IconHelpers;
 
 namespace DailyTracker;
 internal class IconSourceGenerator : IValueConverter

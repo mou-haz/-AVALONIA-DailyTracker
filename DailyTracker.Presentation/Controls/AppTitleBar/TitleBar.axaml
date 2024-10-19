@@ -1,81 +1,256 @@
 <UserControl
-    x:Class="DailyTracker.Controls.TitleBar"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:titleBar="clr-namespace:DailyTracker.Application.ViewHolders.TitleBar;assembly=DailyTracker.Application"
     Name="layoutRoot"
     d:DesignHeight="450"
     d:DesignWidth="800"
-    x:DataType="titleBar:TitlebarViewModel"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Controls.TitleBar"
+    x:DataType="titleBar1:TitlebarViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    xmlns:titleBar1="clr-namespace:DailyTracker.Application.TitleBar;assembly=DailyTracker.Application"
+    xmlns:views="clr-namespace:DailyTracker.Views"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Grid Height="{Binding ElementName=layoutRoot, Path=BarHeight, Mode=OneWay}" VerticalAlignment="Top"
-          ColumnDefinitions="0,Auto,*,Auto,Auto,Auto,0">
+    <UserControl.Resources>
+        <StaticResource ResourceKey="SubtleFillColorTransparentBrush" x:Key="NavigationViewButtonBackground" />
+        <StaticResource ResourceKey="TextFillColorPrimaryBrush" x:Key="NavigationViewButtonForeground" />
+        <StaticResource ResourceKey="SubtleFillColorSecondaryBrush" x:Key="NavigationViewButtonBackgroundPointerOver" />
+        <StaticResource ResourceKey="SubtleFillColorTertiaryBrush" x:Key="NavigationViewButtonBackgroundPressed" />
+        <StaticResource ResourceKey="ControlFillColorDisabledBrush" x:Key="NavigationViewButtonBackgroundDisabled" />
+        <StaticResource ResourceKey="TextFillColorPrimaryBrush" x:Key="NavigationViewButtonForegroundPointerOver" />
+        <StaticResource ResourceKey="TextFillColorSecondaryBrush" x:Key="NavigationViewButtonForegroundPressed" />
+        <StaticResource ResourceKey="TextFillColorDisabledBrush" x:Key="NavigationViewButtonForegroundDisabled" />
+
+        <ControlTheme TargetType="Button" x:Key="TitleBarButtonStyle">
+            <Setter Property="Background" Value="{DynamicResource NavigationViewButtonBackground}" />
+            <Setter Property="Foreground" Value="{DynamicResource NavigationViewButtonForeground}" />
+            <Setter Property="FontFamily" Value="{DynamicResource SymbolThemeFontFamily}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="MaxHeight" Value="40" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Content" Value="&#xE700;" />
+            <Setter Property="AutomationProperties.Name" Value="Toggle menu" />
+            <Setter Property="Padding" Value="12,4,12,4" />
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                            <Grid Background="{TemplateBinding Background}" x:Name="RootGrid">
+                                <TextBlock
+                                    AutomationProperties.AccessibilityView="Raw"
+                                    FontFamily="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=FontFamily}"
+                                    FontSize="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=FontSize}"
+                                    Foreground="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Foreground}"
+                                    Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Content}"
+                                    x:Name="ContentBlock" />
+
+                            </Grid>
+                        </Border>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style Selector="^:pressed /template/ Grid#RootGrid">
+                <Setter Property="Background" Value="{DynamicResource NavigationViewButtonBackgroundPressed}" />
+            </Style>
+            <Style Selector="^:pressed /template/ TextBlock#ContentBlock">
+                <Setter Property="Background" Value="{DynamicResource NavigationViewButtonForegroundPressed}" />
+            </Style>
+
+            <Style Selector="^:pointerover /template/ Grid#RootGrid">
+                <Setter Property="Background" Value="{DynamicResource NavigationViewButtonBackgroundPointerOver}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ TextBlock#ContentBlock">
+                <Setter Property="Background" Value="{DynamicResource NavigationViewButtonForegroundPointerOver}" />
+            </Style>
+
+            <Style Selector="^:disabled /template/ Grid#RootGrid">
+                <Setter Property="Background" Value="{DynamicResource NavigationViewButtonBackgroundDisabled}" />
+            </Style>
+            <Style Selector="^:disabled /template/ TextBlock#ContentBlock">
+                <Setter Property="Background" Value="{DynamicResource NavigationViewButtonForegroundDisabled}" />
+            </Style>
+
+        </ControlTheme>
+
+        <StreamGeometry x:Key="AppIconPath">M17.754 14a2.249 2.249 0 0 1 2.25 2.249v.918a2.75 2.75 0 0 1-.513 1.599C17.945 20.929 15.42 22 12 22c-3.422 0-5.945-1.072-7.487-3.237a2.75 2.75 0 0 1-.51-1.595v-.92a2.249 2.249 0 0 1 2.249-2.25h11.501ZM12 2.004a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z</StreamGeometry>
+
+        <system:String x:Key="TogglePaneButtonGlyph">&#xE700;</system:String>
+        <system:String x:Key="RefreshButtonGlyph">&#xE72C;</system:String>
+        <system:String x:Key="ShortcutsButtonGlyph">&#xE8AD;</system:String>
+        <system:String x:Key="NotificationsButtonGlyph">&#xE8D0;</system:String>
+    </UserControl.Resources>
+
+    <Grid
+        ColumnDefinitions="0,Auto,Auto,*,Auto,Auto,Auto,0"
+        Height="{Binding ElementName=layoutRoot, Path=BarHeight, Mode=OneWay}"
+        VerticalAlignment="Top">
 
         <StackPanel
             Grid.Column="1"
-            Margin="30,0,0,0"
             HorizontalAlignment="Left"
             IsHitTestVisible="True"
+            Margin="5,0,0,0"
+            Orientation="Horizontal"
+            Spacing="5"
+            x:Name="navigationPanel">
+
+            <Button
+                Command="{Binding GoBackCommand}"
+                Content="&#xE72B;"
+                IsVisible="{Binding CanGoBack, Mode=OneWay}"
+                Theme="{StaticResource TitleBarButtonStyle}"
+                x:Name="backButton" />
+
+            <Button
+                Command="{Binding GoForwardCommand}"
+                Content="&#xE72B;"
+                IsVisible="{Binding CanGoForward, Mode=OneWay}"
+                Theme="{StaticResource TitleBarButtonStyle}"
+                x:Name="forwardButton" />
+
+            <myControls:FontIconButton
+                Command="{Binding TogglePaneCommand}"
+                Content="{StaticResource TogglePaneButtonGlyph}"
+                IsVisible="{Binding IsInitialized, Mode=OneWay}"
+                Theme="{StaticResource TitleBarButtonStyle}" />
+
+        </StackPanel>
+
+        <StackPanel
+            Grid.Column="2"
+            HorizontalAlignment="Left"
+            IsHitTestVisible="True"
+            Margin="30,0,0,0"
             Orientation="Horizontal"
             Spacing="5">
             <!--  TODO: Translations for title  -->
-            <Image Grid.Column="0" Source="avares://DailyTracker/Assets/app_icon.png" />
+            <!--<Image Grid.Column="0" Source="avares://DailyTracker/Assets/app_icon.png" />
+            -->
+            <PathIcon Data="{StaticResource AppIconPath}" Margin="5,12,10,0" />
 
             <TextBlock
-                Grid.Column="1"
                 Margin="0,0,0,0"
-                VerticalAlignment="Center"
-                Theme="{StaticResource CaptionTextBlockStyle}"
                 Text="{Binding ElementName=layoutRoot, Path=AppTitleText, Mode=OneWay}"
-                TextWrapping="NoWrap" />
+                TextWrapping="NoWrap"
+                Theme="{StaticResource CaptionTextBlockStyle}"
+                VerticalAlignment="Center" />
 
-            <myControls:SymbolButton
+            <myControls:FontIconButton
                 Command="{Binding RefreshCommand}"
-                IsVisible="{Binding IsInitialized, Mode=OneWay}"
-                Symbol="Refresh" />
+                Content="{StaticResource RefreshButtonGlyph}"
+                IsVisible="{Binding IsInitialized, Mode=OneWay}" />
         </StackPanel>
 
-        <Rectangle x:Name="TitlebarFillerRect" Grid.Column="2" />
-
-        <myControls:SymbolButton
+        <Rectangle
             Grid.Column="3"
-            Margin="2,0"
-            Click="ShortcutButton_Click"
-            IsVisible="{Binding IsInitialized, Mode=OneWay}"
-            Symbol="Go" />
+            PointerPressed="TitlebarFillerRect_OnPointerPressed"
+            x:Name="TitlebarFillerRect" />
 
         <Grid
             Grid.Column="4"
-            Margin="2,0"
-            IsVisible="{Binding IsInitialized, Mode=OneWay}">
-            <myControls:SymbolButton
-                Grid.Column="3"
-                Width="65"
-                Background="{Binding TitlebarNotificationState, Mode=OneWay, Converter={StaticResource NotifStateConverter}}"
-                Click="NotificationsButton_Click"
-                IsVisible="{Binding IsInitialized, Mode=OneWay}"
-                Symbol="Alert" />
+            IsVisible="{Binding IsInitialized, Mode=OneWay}"
+            Margin="5,0"
+            x:Name="shortcutsButtonRegion">
+            <myControls:FontIconButton Content="{StaticResource ShortcutsButtonGlyph}" x:Name="shortcutFlyoutPopupButton">
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="Click">
+                        <ChangePropertyAction
+                            PropertyName="IsOpen"
+                            TargetObject="{Binding #shortcutFlyoutPopup, Mode=OneWay}"
+                            Value="{Binding !#shortcutFlyoutPopup.IsOpen, Mode=OneWay}" />
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+            </myControls:FontIconButton>
+
+            <Popup
+                IsLightDismissEnabled="True"
+                IsOpen="False"
+                Margin="{StaticResource PopupContentPadding}"
+                MaxHeight="500"
+                Placement="TopEdgeAlignedRight"
+                PlacementTarget="{Binding #shortcutFlyoutPopupButton}"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                x:Name="shortcutFlyoutPopup">
+
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    BorderBrush="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    BorderThickness="{DynamicResource PopupBorderThemeThickness}"
+                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                    Padding="{StaticResource PopupContentPadding}">
+                    <views:ShortcutsFlyoutContent Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" x:Name="mainContent" />
+                </Border>
+            </Popup>
+        </Grid>
+
+        <Grid
+            Grid.Column="5"
+            IsVisible="{Binding IsInitialized, Mode=OneWay}"
+            x:Name="notificationButtonRegion">
+            <myControls:FontIconButton
+                Background="{Binding TitlebarNotificationState, Mode=OneWay, Converter={x:Static myControls:TitleBar.NotificationStateToBackgroundConverter}}"
+                Content="{StaticResource NotificationsButtonGlyph}"
+                x:Name="notificationFlyoutPopupButton">
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="Click">
+                        <ChangePropertyAction
+                            PropertyName="IsOpen"
+                            TargetObject="{Binding #notificationsFlyoutPopup, Mode=OneWay}"
+                            Value="{Binding !#notificationsFlyoutPopup.IsOpen, Mode=OneWay}" />
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+            </myControls:FontIconButton>
 
             <TextBlock
-                Padding="5"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Top"
                 FontSize="14"
                 FontWeight="Bold"
                 Foreground="White"
-                Text="{Binding RequiredCount, Mode=OneWay}" />
+                HorizontalAlignment="Right"
+                Padding="5"
+                Text="{Binding RequiredCount, Mode=OneWay}"
+                VerticalAlignment="Top" />
+
             <TextBlock
-                Padding="5"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Bottom"
                 FontSize="14"
                 FontWeight="Bold"
                 Foreground="White"
-                Text="{Binding AlertCount, Mode=OneWay}" />
+                HorizontalAlignment="Right"
+                Padding="5"
+                Text="{Binding AlertCount, Mode=OneWay}"
+                VerticalAlignment="Bottom" />
+
+            <Popup
+                IsLightDismissEnabled="True"
+                IsOpen="False"
+                Margin="{StaticResource PopupContentPadding}"
+                MaxHeight="500"
+                Opacity="1"
+                Placement="TopEdgeAlignedRight"
+                PlacementTarget="{Binding #notificationFlyoutPopupButton}"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                Topmost="False"
+                WindowManagerAddShadowHint="True"
+                x:Name="notificationsFlyoutPopup">
+
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    BorderBrush="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    BorderThickness="{DynamicResource PopupBorderThemeThickness}"
+                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                    Padding="{StaticResource PopupContentPadding}">
+                    <views:NotificationsFlyoutContent Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
+                </Border>
+            </Popup>
         </Grid>
 
     </Grid>

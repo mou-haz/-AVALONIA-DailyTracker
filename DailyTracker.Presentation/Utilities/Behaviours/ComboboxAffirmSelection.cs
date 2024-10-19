@@ -1,6 +1,4 @@
-﻿using Avalonia.Interactivity;
-
-namespace DailyTracker.Styles;
+﻿namespace DailyTracker.Styles;
 public sealed class ComboboxAffirmSelection : Behavior<ComboBox>
 {
     private object _tempSelectedItem = null;

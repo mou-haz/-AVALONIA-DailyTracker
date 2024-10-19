@@ -1,4 +1,4 @@
-using Avalonia.Controls.Primitives;
+using DailyTracker.Base.Application.Utilities.DomainEntityFilter;
 
 namespace DailyTracker.Controls;
 public sealed class FilterControl : TemplatedControl

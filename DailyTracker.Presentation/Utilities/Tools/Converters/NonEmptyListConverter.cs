@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace DailyTracker;
+﻿namespace DailyTracker;
 
 public sealed class NonEmptyListConverter : IValueConverter
 {

@@ -1,4 +1,4 @@
-﻿using DailyTracker.Application.Finances.ViewModels.FinanceListViewModel;
+﻿using DailyTracker.Application.Finances.ViewModels.ListViewModels;
 
 namespace DailyTracker.Views;
 

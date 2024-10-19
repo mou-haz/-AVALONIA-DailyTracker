@@ -1,0 +1,62 @@
+﻿<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:tools="using:DailyTracker"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:OperationBusyContentSwitcher" x:Key="{x:Type myControls:OperationBusyContentSwitcher}">
+
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:OperationBusyContentSwitcher">
+
+                    <Grid
+                        Background="Transparent"
+                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        VerticalAlignment="{TemplateBinding VerticalAlignment}">
+
+                        <ContentControl
+                            Background="Transparent"
+                            Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Content, Mode=OneWay}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            VerticalContentAlignment="Stretch"
+                            x:Name="contentControl">
+                            <ContentControl.IsVisible>
+                                <MultiBinding Converter="{x:Static myControls:OperationBusyContentSwitcher.ShouldContentBeVisible}">
+                                    <Binding
+                                        Mode="OneWay"
+                                        Path="Content"
+                                        RelativeSource="{RelativeSource TemplatedParent}" />
+                                    <Binding
+                                        Mode="OneWay"
+                                        Path="!BaseOperation.InProgress"
+                                        RelativeSource="{RelativeSource TemplatedParent}" />
+                                    <Binding
+                                        Mode="OneWay"
+                                        Path="LoadingMode"
+                                        RelativeSource="{RelativeSource TemplatedParent}" />
+                                </MultiBinding>
+                            </ContentControl.IsVisible>
+                        </ContentControl>
+
+                        <ContentControl
+                            Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=LoadingControl, Mode=OneWay}"
+                            CornerRadius="9"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=BaseOperation.InProgress, Mode=OneWay}"
+                            VerticalAlignment="Stretch"
+                            VerticalContentAlignment="Stretch"
+                            x:Name="loadingControl" />
+
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

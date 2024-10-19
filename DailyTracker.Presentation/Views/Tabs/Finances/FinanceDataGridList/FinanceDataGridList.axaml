@@ -1,217 +1,44 @@
 ﻿<UserControl
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.FinanceDataGridList"
+    x:DataType="listViewModels:FinanceDataGridListViewModel"
+    x:Name="root"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:fintype="using:DailyTracker.Base.Domain.Enums"
-    xmlns:local="using:DailyTracker"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
+    xmlns:financeModels="clr-namespace:DailyTracker.Application.Finances.Models.FinanceModels;assembly=DailyTracker.Application"
+    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Finances.ViewModels.ListViewModels;assembly=DailyTracker.Application"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:financeListViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.FinanceListViewModel;assembly=DailyTracker.Application"
-    x:DataType="financeListViewModel:FinanceDataGridListViewModel"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <DataTemplate x:DataType="financeModels:FinanceModel" x:Key="{x:Static dailyTracker:FinanceFlatTreeGridSource.walletColumnTemplateResourceKey}">
+            <ComboBox
+                DisplayMemberBinding="{Binding Name, Mode=OneWay}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                IsEnabled="False"
+                ItemsSource="{Binding #root.((listViewModels:FinanceDataGridListViewModel)DataContext).WalletSuggested, Mode=OneWay}"
+                SelectedValue="{Binding WalletId, Mode=OneWay}"
+                SelectedValueBinding="{Binding Id, Mode=OneWay}"
+                VerticalAlignment="Center"
+                VerticalContentAlignment="Center" />
+        </DataTemplate>
+    </UserControl.Resources>
 
     <myControls:DataGridListControl
-        x:Name="dataGridListSection"
         DockPanel.Dock="Top"
-        ViewModel="{Binding ., Mode=OneWay}">
-         
-         <TreeDataGrid
-                    Name="listGrid"
-                    Margin="3,0,3,0"
-                    CanUserSortColumns="true"
-                    Source="{Binding Items, Mode=OneWay}"/>
+        SelectedItems="{Binding #listGrid.RowSelection.SelectedItems, Mode=OneWay}"
+        ViewModel="{Binding ., Mode=OneWay}"
+        x:Name="dataGridListSection">
 
-        <!--SelectedItems="{x:Bind listGrid.SelectedItems, Mode=OneWay}"
-        -->
-
-        <!--
-        <myControls:CustomGrid
-            x:Name="listGrid"
+        <TreeDataGrid
+            CanUserSortColumns="true"
             Margin="3,0,3,0"
-            AlternationCount="2"
-            AutoGenerateColumns="False"
-            ItemsSource="{Binding Items, Mode=OneWay}"
-            SearchString="{x:Bind dataGridListSection.SearchString, Mode=OneWay}"
-            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
-            SelectionMode="RowExtended"
-            ShowFixedTotalSummary="True">
-            <dx:Interaction.Behaviors>
-                <dx:EventToCommand Command="{Binding RefreshCommand, Mode=OneWay}" EventName="FilterChanged" />
-            </dx:Interaction.Behaviors>
-            ~1~  ShowAutoFilterRow="True"  @1@
+            Source="{Binding Items, Mode=OneWay}"
+            x:Name="listGrid" />
 
-            <myControls:CustomGrid.Columns>
-                <dxg:GridTextColumn
-                    MinWidth="300"
-                    AllowSorting="True"
-                    CellHorizontalContentAlignment="Center"
-                    CustomColumnFilterPopupTemplate="{StaticResource StringEditor}"
-                    FieldName="Relatedentity"
-                    FilterPopupMode="Custom"
-                    Header="{local:Localize Key=RelatedEntity}"
-                    HeaderHorizontalContentAlignment="Center" />
-
-                <dxg:GridComboBoxColumn
-                    MinWidth="300"
-                    AllowSorting="True"
-                    CellHorizontalContentAlignment="Center"
-                    DisplayMemberPath="Name"
-                    FieldName="WalletId"
-                    FilterPopupMode="List"
-                    Header="{local:Localize Key=Wallet}"
-                    HeaderHorizontalContentAlignment="Center"
-                    ItemsSource="{Binding WalletSuggested, Mode=OneWay}"
-                    SelectedValuePath="Id" />
-
-                <dxg:GridComboBoxColumn
-                    MinWidth="300"
-                    AllowSorting="True"
-                    CellHorizontalContentAlignment="Center"
-                    DisplayMemberPath="Name"
-                    FieldName="Type"
-                    FilterPopupMode="List"
-                    Header="{local:Localize Key=FinanceType}"
-                    HeaderHorizontalContentAlignment="Center"
-                    ItemsSource="{x:Bind fintype:FinanceType.List}" />
-
-                <dxg:GridTextColumn
-                    MinWidth="150"
-                    AllowSorting="True"
-                    CellHorizontalContentAlignment="Center"
-                    CustomColumnFilterPopupTemplate="{StaticResource StringEditor}"
-                    FieldName="Category"
-                    FilterPopupMode="Custom"
-                    Header="{local:Localize Key=Category}"
-                    HeaderHorizontalContentAlignment="Center" />
-
-                <dxg:GridSpinEditColumn
-                    MinWidth="150"
-                    AllowSorting="True"
-                    CellHorizontalContentAlignment="Center"
-                    CustomColumnFilterPopupTemplate="{StaticResource SpinEditEditor}"
-                    FieldName="Due"
-                    FilterPopupMode="Custom"
-                    Header="{local:Localize Key=Due}"
-                    HeaderHorizontalContentAlignment="Center" />
-
-                <dxg:GridSpinEditColumn
-                    MinWidth="150"
-                    AllowSorting="True"
-                    CellHorizontalContentAlignment="Center"
-                    CustomColumnFilterPopupTemplate="{StaticResource SpinEditEditor}"
-                    FieldName="Paid"
-                    FilterPopupMode="Custom"
-                    Header="{local:Localize Key=Paid}"
-                    HeaderHorizontalContentAlignment="Center" />
-
-                <dxg:GridDateColumn
-                    MinWidth="270"
-                    AllowSorting="True"
-                    FieldName="DueDate"
-                    FilterPopupMode="DateSmart"
-                    Header="{local:Localize Key=Duedate}"
-                    HeaderHorizontalContentAlignment="Center"
-                    Mask="yyyy - MMM - dd, hh:mm tt dddd"
-                    MaskType="DateTimeAdvancingCaret" />
-
-                <dxg:GridDateColumn
-                    MinWidth="270"
-                    AllowNullInput="True"
-                    AllowSorting="True"
-                    FieldName="DoneDate"
-                    FilterPopupMode="DateSmart"
-                    Header="{local:Localize Key=Donedate}"
-                    HeaderHorizontalContentAlignment="Center"
-                    Mask="yyyy - MMM - dd, hh:mm tt dddd"
-                    MaskType="DateTimeAdvancingCaret"
-                    NullText="{local:Localize Key=NotDoneYet}" />
-
-                <dxg:GridDateColumn
-                    MinWidth="270"
-                    AllowSorting="True"
-                    FieldName="LastModified"
-                    FilterPopupMode="DateSmart"
-                    Header="{local:Localize Key=LastModified}"
-                    HeaderHorizontalContentAlignment="Center"
-                    Mask="yyyy - MMM - dd, hh:mm tt dddd"
-                    MaskType="DateTimeAdvancingCaret" />
-
-                <dxg:GridTextColumn
-                    MinWidth="350"
-                    AllowSorting="True"
-                    CellHorizontalContentAlignment="Center"
-                    CustomColumnFilterPopupTemplate="{StaticResource StringEditor}"
-                    FieldName="Notes"
-                    FilterPopupMode="Custom"
-                    Header="{local:Localize Key=Notes}"
-                    HeaderHorizontalContentAlignment="Center" />
-
-                <dxg:GridTextColumn
-                    MinWidth="350"
-                    AllowSorting="True"
-                    CellHorizontalContentAlignment="Center"
-                    CustomColumnFilterPopupTemplate="{StaticResource StringEditor}"
-                    FieldName="ProductsSummary"
-                    FilterPopupMode="Custom"
-                    Header="{local:Localize Key=Products}"
-                    HeaderHorizontalContentAlignment="Center" />
-
-            </myControls:CustomGrid.Columns>
-
-            <myControls:CustomGrid.FormatConditions>
-                <dxg:FormatCondition
-                    ApplyToRow="True"
-                    Expression="[NotRequired] = true"
-                    FieldName="NotRequired"
-                    PredefinedFormatName="{x:Bind dxg:PredefinedFormatNames.YellowFillWithDarkYellowText}" />
-                <dxg:FormatCondition
-                    ApplyToRow="True"
-                    Expression="[Required] = true"
-                    FieldName="Required"
-                    PredefinedFormatName="{x:Bind dxg:PredefinedFormatNames.LightRedFillWithDarkRedText}" />
-                <dxg:FormatCondition
-                    ApplyToRow="True"
-                    Expression="[Done] = true"
-                    FieldName="Done"
-                    PredefinedFormatName="{x:Bind dxg:PredefinedFormatNames.GreenText}" />
-            </myControls:CustomGrid.FormatConditions>
-
-            <myControls:CustomGrid.TotalSummary>
-
-                <dxg:GridTotalSummaryItem
-                    Alignment="Left"
-                    Caption="{local:Localize Key=AverageDue}"
-                    DisplayFormat="0:2n"
-                    FieldName="Due"
-                    FixedTotalSummaryItemTemplate="{StaticResource TotalSummaryTemplate}"
-                    SummaryType="Average" />
-
-                <dxg:GridTotalSummaryItem
-                    Alignment="Left"
-                    Caption="{local:Localize Key=TotalDue}"
-                    FieldName="Due"
-                    FixedTotalSummaryItemTemplate="{StaticResource TotalSummaryTemplate}"
-                    SummaryType="Sum" />
-
-                <dxg:GridTotalSummaryItem
-                    Alignment="Right"
-                    Caption="{local:Localize Key=AveragePaid}"
-                    DisplayFormat="0:2n"
-                    FieldName="Paid"
-                    FixedTotalSummaryItemTemplate="{StaticResource TotalSummaryTemplate}"
-                    SummaryType="Average" />
-
-                <dxg:GridTotalSummaryItem
-                    Alignment="Right"
-                    Caption="{local:Localize Key=TotalPaid}"
-                    FieldName="Paid"
-                    FixedTotalSummaryItemTemplate="{StaticResource TotalSummaryTemplate}"
-                    SummaryType="Sum" />
-
-            </myControls:CustomGrid.TotalSummary>
-
-        </myControls:CustomGrid>-->
     </myControls:DataGridListControl>
 
 </UserControl>

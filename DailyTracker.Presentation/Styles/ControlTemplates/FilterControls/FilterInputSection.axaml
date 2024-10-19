@@ -1,27 +1,34 @@
 ﻿<ResourceDictionary
+    mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
+    xmlns:domainEntityFilter="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter;assembly=BuildBase.Application"
+    xmlns:filterCriteriaItem="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter.FilterCriteriaItem;assembly=BuildBase.Application"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:ref="using:System.Reflection"
     xmlns:stylePreviewHelpers="clr-namespace:DailyTracker.Styles.StylePreviewHelpers"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
-        <myControls:FilterInputSection Filter="{x:Static stylePreviewHelpers:StylePreviewHelpers.ExampleDomainEntityFilter}"/>
+        <TextBlock Text="Start" />
+        <myControls:FilterInputSection Filter="{x:Static stylePreviewHelpers:StylePreviewHelpers.ExampleDomainEntityFilter}" />
+        <!--<myControls:FilterInputSection Filter="{x:Static stylePreviewHelpers:StylePreviewHelpers.ExampleStringEntityFilter}" />
+        -->
+        <TextBlock Text="End" />
     </Design.PreviewWith>
 
-    <ControlTheme x:Key="{x:Type myControls:FilterInputSection}" TargetType="myControls:FilterInputSection">
+    <ControlTheme TargetType="myControls:FilterInputSection" x:Key="{x:Type myControls:FilterInputSection}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:FilterInputSection">
 
                     <DockPanel
-                        x:Name="topRoot"
                         HorizontalAlignment="Stretch"
-                        LastChildFill="True">
+                        LastChildFill="True"
+                        x:Name="topRoot">
 
                         <DockPanel.Resources>
                             <myControls:FilterInputSectionParameterControlTemplateSelector x:Key="parameterTemplateSelector">
@@ -48,7 +55,7 @@
 
                                 <myControls:FilterInputSectionParameterControlTemplateSelector.DatetimeDataTemplate>
                                     <DataTemplate>
-                                        <myControls:DateTimePicker MinimumValue="{x:Null}" SelectedValue="{Binding $parent[myControls:FilterInputSection].Filter.ParameterObject, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
+                                        <myControls:DateTimePicker SelectedValue="{Binding $parent[myControls:FilterInputSection].Filter.ParameterObject, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
                                     </DataTemplate>
                                 </myControls:FilterInputSectionParameterControlTemplateSelector.DatetimeDataTemplate>
 
@@ -62,20 +69,22 @@
                         </DockPanel.Resources>
 
                         <CheckBox
-                            Content="Invert filter"
+                            Content="{dailyTracker:Localize Key=Invert}"
                             DockPanel.Dock="Left"
-                            IsChecked="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.Invert, Mode=TwoWay}" />
+                            IsChecked="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.Invert, Mode=TwoWay}"
+                            VerticalAlignment="Center" />
 
                         <ComboBox
-                            Margin="5,0,5,0"
                             DockPanel.Dock="Left"
-                            IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.CanSpecifyConcatationMethod}"
+                            IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.CanSpecifyConcatationMethod, Mode=OneWay}"
+                            ItemsSource="{dailyTracker:EnumValues Type=filterCriteriaItem:FilterItemsConcatationMethod}"
+                            Margin="5,0"
                             SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedConcatationMethod, Mode=TwoWay}" />
 
                         <ComboBox
-                            Margin="10,0,5,0"
                             DockPanel.Dock="Left"
                             ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.ModelProperties}"
+                            Margin="10,0,5,0"
                             SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.ToFilterProperty, Mode=TwoWay}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate x:DataType="ref:PropertyInfo">
@@ -85,21 +94,28 @@
                         </ComboBox>
 
                         <ComboBox
-                            Margin="10,0,5,0"
                             DockPanel.Dock="Left"
                             IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.PropertyFunctions, Converter={StaticResource NonEmptyListConverter}}"
                             ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.PropertyFunctions}"
-                            SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedMethod, Mode=TwoWay}" />
+                            Margin="10,0,5,0"
+                            SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedMethod, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="domainEntityFilter:MethodWithDisplayName">
+                                    <TextBlock Text="{Binding DisplayName}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
 
                         <!--  Datacontext needed for tempalted controls  -->
                         <ContentControl
-                            x:Name="filterContentControl"
-                            Margin="10,0,5,0"
-                            HorizontalContentAlignment="Stretch"
                             Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.TypeNeededForParameter, Mode=OneWay}"
                             ContentTemplate="{StaticResource parameterTemplateSelector}"
                             DockPanel.Dock="Left"
-                            IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.NeedsParameter, Mode=OneWay}" />
+                            HorizontalContentAlignment="Stretch"
+                            IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.NeedsParameter, Mode=OneWay}"
+                            Margin="10,0,5,0"
+                            VerticalContentAlignment="Center"
+                            x:Name="filterContentControl" />
 
                     </DockPanel>
                 </ControlTemplate>

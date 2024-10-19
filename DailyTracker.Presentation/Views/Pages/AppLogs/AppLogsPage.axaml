@@ -1,0 +1,122 @@
+﻿<UserControl
+    Name="logsView"
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.AppLogsPage"
+    x:DataType="applogs:AppLogsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:applogs="clr-namespace:DailyTracker.Application.Applogs;assembly=DailyTracker.Application"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:views="clr-namespace:DailyTracker.Views"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid RowDefinitions="*,*">
+
+        <!--  APPLOGS LIST  -->
+
+        <myControls:ListViewModelContainer CountLabel="{dailyTracker:Localize Key=LogsCount}" ViewModel="{Binding ., Mode=OneWay}">
+            <myControls:ListViewModelContainer.HeaderFoot>
+                <StackPanel
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal"
+                    Spacing="5">
+                    <Button
+                        Background="{DynamicResource InfoBarErrorSeverityBackgroundBrush}"
+                        Command="{Binding FilterErrorsOnlyCommand, Mode=OneWay}"
+                        CornerRadius="9">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Errors}" />
+                            <controls:FontIcon Foreground="{DynamicResource InfoBarErrorSeverityIconBackground}" Glyph="&#xE783;" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button
+                        Background="{DynamicResource InfoBarWarningSeverityBackgroundBrush}"
+                        Command="{Binding FilterWarningOnlyCommand, Mode=OneWay}"
+                        CornerRadius="9">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Warnings}" />
+                            <controls:FontIcon Foreground="{DynamicResource InfoBarWarningSeverityIconBackground}" Glyph="&#xE7BA;" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button
+                        Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
+                        Command="{Binding FilterInformationOnlyCommand, Mode=OneWay}"
+                        CornerRadius="9">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Infos}" />
+                            <controls:FontIcon Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}" Glyph="&#xEA1F;" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+            </myControls:ListViewModelContainer.HeaderFoot>
+            <views:ApplogDataGridList DataContext="{Binding ., Mode=OneWay}" />
+        </myControls:ListViewModelContainer>
+
+        <!--  APPLOGS Details  -->
+
+        <Grid Grid.Row="1" VerticalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock
+                FontSize="18"
+                Foreground="AntiqueWhite"
+                Margin="5,0"
+                Text="{dailyTracker:Localize Key=LogDetails}" />
+
+            <views:AppLogsDetails
+                DataContext="{Binding SelectedItem, Mode=OneWay}"
+                Grid.Row="1"
+                VerticalAlignment="Stretch"
+                x:Name="detailsSection" />
+        </Grid>
+    </Grid>
+    <!--<Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <myControls:Section
+            Header="{Binding Title, Mode=OneWay}"
+            IsBusy="{Binding IsBusy, Mode=OneWay}"
+            LoadingItem="{Binding LoadingItem, Mode=OneWay}"
+            x:Name="listSection">
+
+            <myControls:Section.HeaderTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <StackPanel
+                        Margin="6,4,0,0"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                        <TextBlock FontSize="18" Text="عدد السجلات : " />
+                        <TextBlock
+                            FontSize="18"
+                            Foreground="Gray"
+                            Text="{Binding}" />
+                    </StackPanel>
+                </DataTemplate>
+            </myControls:Section.HeaderTemplate>
+
+            <local:ApplogDataGridList DataContext="{Binding ., Mode=OneWay}" />
+        </myControls:Section>
+
+        <myControls:Section Grid.Row="1">
+            <myControls:Section.Header>
+                <TextBlock
+                    FontSize="18"
+                    Foreground="AntiqueWhite"
+                    Text="تفاصيل السجل" />
+            </myControls:Section.Header>
+            <local:AppLogsDetails DataContext="{Binding SelectedItem, Mode=OneWay}" x:Name="detailsSection" />
+        </myControls:Section>
+    </Grid>-->
+</UserControl>

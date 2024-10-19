@@ -1,35 +1,33 @@
-﻿<Page
+﻿<UserControl
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.TodoDataGridListView"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:DataType="listViewModels:TodoDataGridListViewModel"
+    xmlns="https://github.com/avaloniaui"
     xmlns:controls="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Todos.ViewModels.ListViewModels;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:views="using:DailyTracker.Views"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Page.Resources>
+    <UserControl.Resources>
 
-        <DataTemplate x:Key="ListHeaderTemplate" x:DataType="x:String">
-            <TextBlock Margin="6,4,0,0" FontSize="18">
+        <DataTemplate x:DataType="x:String" x:Key="ListHeaderTemplate">
+            <TextBlock FontSize="18" Margin="6,4,0,0">
                 <Run Text="{local:Localize Key=TodosCount}" />
-                <Run Foreground="Gray" Text="{x:Bind (x:String)}" />
+                <Run Foreground="Gray" Text="{Binding (x:String)}" />
             </TextBlock>
         </DataTemplate>
 
-    </Page.Resources>
+    </UserControl.Resources>
 
     <controls:Section
-        x:Name="listSection"
-        Header="{x:Bind ViewModel.Title, Mode=OneWay}"
+        Header="{Binding Title, Mode=OneWay}"
         HeaderTemplate="{StaticResource ListHeaderTemplate}"
-        IsBusy="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
-        LoadingItem="{x:Bind ViewModel.LoadingItem, Mode=OneWay}">
-        <views:TodoDataGridList ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+        IsBusy="{Binding IsBusy, Mode=OneWay}"
+        LoadingItem="{Binding LoadingItem, Mode=OneWay}"
+        x:Name="listSection">
+        <views:TodoDataGridList DataContext="{Binding ., Mode=OneWay}" />
     </controls:Section>
-
-
-    <!--<views:TodoDataGridList x:Name="listSection" ViewModel="{x:Bind ViewModel, Mode=OneWay}" />-->
-</Page>
+</UserControl>

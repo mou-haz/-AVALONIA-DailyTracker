@@ -1,0 +1,244 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:notificationService="clr-namespace:DailyTracker.Base.Application.Services.NotificationService;assembly=BuildBase.Application"
+    xmlns:tools="using:DailyTracker"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:NotificationControl" x:Key="{x:Type myControls:NotificationControl}">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:NotificationControl">
+                    <Border CornerRadius="9">
+                        <Grid
+                            HorizontalAlignment="Stretch"
+                            IsVisible="False"
+                            Name="mainGrid"
+                            VerticalAlignment="Stretch">
+
+                            <Grid.Resources>
+
+                                <DataTemplate x:DataType="notificationService:ButtonSettings" x:Key="ButtonSettingsTemplate">
+
+                                    <Button
+                                        Background="{Binding Background, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
+                                        Command="{Binding Command, Mode=OneWay}"
+                                        Content="{Binding Content, Mode=OneWay}"
+                                        CornerRadius="9"
+                                        FontSize="13"
+                                        FontWeight="Bold"
+                                        Foreground="{Binding Foreground, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
+                                        HorizontalAlignment="Stretch"
+                                        IsVisible="{Binding ., Converter={StaticResource NonNullConverter}}"
+                                        Margin="3,0"
+                                        x:Name="secondaryButton">
+                                        <Interaction.Behaviors>
+                                            <EventTriggerBehavior EventName="Click">
+                                                <InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ButtonClickedCommand, Mode=OneWay}" />
+                                            </EventTriggerBehavior>
+                                        </Interaction.Behaviors>
+                                    </Button>
+
+                                </DataTemplate>
+
+                                <DataTemplate x:DataType="notificationService:ActionNotification" x:Key="actionNotificationTemplate">
+                                    <Border
+                                        CornerRadius="8"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="10,0,10,10"
+                                        x:Name="ContentRoot">
+
+                                        <Grid
+                                            ColumnDefinitions="Auto,*"
+                                            HorizontalAlignment="Stretch"
+                                            MinHeight="{DynamicResource InfoBarMinHeight}"
+                                            RowDefinitions="Auto,*,Auto">
+
+                                            <!--  TODO:  Make Behaviors inside most deep control , to make sure all are loaded  -->
+                                            <Interaction.Behaviors>
+
+                                                <!--  SeverityStates DataTriggers  -->
+                                                <DataTriggerBehavior
+                                                    Binding="{Binding IsInformation}"
+                                                    ComparisonCondition="Equal"
+                                                    Value="True">
+                                                    <ChangePropertyAction
+                                                        PropertyName="Background"
+                                                        TargetObject="{Binding ElementName=ContentRoot}"
+                                                        Value="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}" />
+                                                </DataTriggerBehavior>
+
+                                                <DataTriggerBehavior
+                                                    Binding="{Binding IsError}"
+                                                    ComparisonCondition="Equal"
+                                                    Value="True">
+                                                    <ChangePropertyAction
+                                                        PropertyName="Background"
+                                                        TargetObject="{Binding ElementName=ContentRoot}"
+                                                        Value="{DynamicResource InfoBarErrorSeverityBackgroundBrush}" />
+                                                </DataTriggerBehavior>
+
+                                                <DataTriggerBehavior
+                                                    Binding="{Binding IsWarning}"
+                                                    ComparisonCondition="Equal"
+                                                    Value="True">
+                                                    <ChangePropertyAction
+                                                        PropertyName="Background"
+                                                        TargetObject="{Binding ElementName=ContentRoot}"
+                                                        Value="{DynamicResource InfoBarWarningSeverityBackgroundBrush}" />
+                                                </DataTriggerBehavior>
+
+                                                <DataTriggerBehavior
+                                                    Binding="{Binding IsSuccess}"
+                                                    ComparisonCondition="Equal"
+                                                    Value="True">
+                                                    <ChangePropertyAction
+                                                        PropertyName="Background"
+                                                        TargetObject="{Binding ElementName=ContentRoot}"
+                                                        Value="{DynamicResource InfoBarSuccessSeverityBackgroundBrush}" />
+                                                </DataTriggerBehavior>
+                                            </Interaction.Behaviors>
+
+                                            <myControls:StateInfoBadge Severity="{Binding NotificationSeverity}" />
+
+                                            <TextBlock
+                                                FontFamily="El Messiri"
+                                                FontSize="14"
+                                                FontWeight="Bold"
+                                                Grid.Column="1"
+                                                Grid.Row="0"
+                                                Margin="{StaticResource InfoBarTitleHorizontalOrientationMargin}"
+                                                Padding="0"
+                                                Text="{Binding Title}"
+                                                VerticalAlignment="Top"
+                                                x:Name="titleTextBlock" />
+
+                                            <ContentControl
+                                                Content="{Binding Content}"
+                                                FontSize="16"
+                                                Grid.Column="0"
+                                                Grid.ColumnSpan="2"
+                                                Grid.Row="1"
+                                                Margin="10,0,0,10"
+                                                Padding="0,0,0,7"
+                                                VerticalAlignment="Stretch"
+                                                VerticalContentAlignment="Center" />
+
+                                            <Grid
+                                                DockPanel.Dock="Bottom"
+                                                Grid.Column="0"
+                                                Grid.ColumnSpan="2"
+                                                Grid.Row="2"
+                                                HorizontalAlignment="Stretch"
+                                                VerticalAlignment="Top">
+
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="{Binding SecondaryButtonSettings, Converter={StaticResource NonnullToGridLengthConverter}, ConverterParameter=*}" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <ContentControl
+                                                    Content="{Binding MainButtonSettings, Mode=OneWay}"
+                                                    ContentTemplate="{StaticResource ButtonSettingsTemplate}"
+                                                    DockPanel.Dock="Left"
+                                                    x:Name="mainButton" />
+
+                                                <ContentControl
+                                                    Content="{Binding SecondaryButtonSettings, Mode=OneWay}"
+                                                    ContentTemplate="{StaticResource ButtonSettingsTemplate}"
+                                                    DockPanel.Dock="Right"
+                                                    Grid.Column="1"
+                                                    x:Name="secondaryButton" />
+
+                                            </Grid>
+
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </Grid.Resources>
+
+                            <Rectangle
+                                HorizontalAlignment="Stretch"
+                                StrokeDashOffset="-0.5"
+                                StrokeJoin="Round"
+                                StrokeLineCap="Round"
+                                StrokeThickness="7"
+                                VerticalAlignment="Stretch"
+                                tools:RectangleExtensions.NormalizedProgress="0"
+                                x:Name="animationRectangle">
+
+                                <Interaction.Behaviors>
+                                    <DataTriggerBehavior
+                                        Binding="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=NotificationItem.IsSuccess, Mode=OneWay}"
+                                        ComparisonCondition="Equal"
+                                        Value="True">
+                                        <ChangePropertyAction PropertyName="Stroke" Value="{DynamicResource InfoBarSuccessSeverityIconBackground}" />
+                                    </DataTriggerBehavior>
+                                    <DataTriggerBehavior
+                                        Binding="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=NotificationItem.IsWarning, Mode=OneWay}"
+                                        ComparisonCondition="Equal"
+                                        Value="True">
+                                        <ChangePropertyAction PropertyName="Stroke" Value="{DynamicResource InfoBarWarningSeverityIconBackground}" />
+                                    </DataTriggerBehavior>
+                                    <DataTriggerBehavior
+                                        Binding="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=NotificationItem.IsError, Mode=OneWay}"
+                                        ComparisonCondition="Equal"
+                                        Value="True">
+                                        <ChangePropertyAction PropertyName="Stroke" Value="{DynamicResource InfoBarErrorSeverityIconBackground}" />
+                                    </DataTriggerBehavior>
+                                    <DataTriggerBehavior
+                                        Binding="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=NotificationItem.IsInformation, Mode=OneWay}"
+                                        ComparisonCondition="Equal"
+                                        Value="True">
+                                        <ChangePropertyAction PropertyName="Stroke" Value="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
+                                    </DataTriggerBehavior>
+                                </Interaction.Behaviors>
+                            </Rectangle>
+
+                            <Button
+                                Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=CloseCommand, Mode=OneWay}"
+                                Content="{tools:FontIcon Glyph=&#xE711;,
+                                                         FontSize=16,
+                                                         Foreground=Red}"
+                                HorizontalAlignment="Right"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=CloseCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
+                                Margin="5"
+                                Padding="3"
+                                Theme="{StaticResource TransparentButton}"
+                                VerticalAlignment="Top"
+                                ZIndex="9" />
+
+                            <ContentControl
+                                Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=NotificationItem, Mode=OneWay}"
+                                ContentTemplate="{StaticResource actionNotificationTemplate}"
+                                HorizontalAlignment="Stretch"
+                                Margin="4.5"
+                                VerticalAlignment="Center"
+                                x:Name="notificationControl">
+
+                                <!--<ContentControl.ContentTransitions>
+                                <PopupThemeTransition FromHorizontalOffset="50" FromVerticalOffset="50" />
+                            </ContentControl.ContentTransitions>-->
+
+                                <Interaction.Behaviors>
+                                    <EventTriggerBehavior EventName="Loaded">
+                                        <InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ContainerLoadedCommand}" />
+                                    </EventTriggerBehavior>
+                                    <EventTriggerBehavior EventName="Unloaded">
+                                        <InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ContainerUnloadedCommand}" />
+                                    </EventTriggerBehavior>
+                                </Interaction.Behaviors>
+                            </ContentControl>
+
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+    </ControlTheme>
+
+</ResourceDictionary>

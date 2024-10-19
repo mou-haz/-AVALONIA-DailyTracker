@@ -1,6 +1,6 @@
 ﻿using Avalonia.Controls.Templates;
 using Avalonia.Markup.Xaml.Templates;
-using DailyTracker.Base.Application.UtilityRecords.Navigation;
+using DailyTracker.Base.Application.Utilities.Navigation;
 
 namespace DailyTracker.Styles;
 public class NavigationItemTemplateSelector : DataTemplateSelector
