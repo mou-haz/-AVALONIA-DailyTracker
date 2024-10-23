@@ -1,4 +1,5 @@
-﻿using DailyTracker.Application.Todos.ViewModels.HomeViewModel;
+﻿using DailyTracker.Application.Common.Services.TimeConverterService;
+using DailyTracker.Application.Todos.ViewModels.HomeViewModel;
 using DailyTracker.Base.Application.Extensions;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
@@ -58,8 +59,8 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
 
     public Axis[] YAxis => _yAxes ??=
     [
-        DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Sum"].ToString(), value =>
-            Labelers.FormatCurrency(Math.Round(value, 2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol))
+        DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Duration"].ToString(),
+            value => TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(value)))
     ];
 
     private Axis[]? _xAxes;

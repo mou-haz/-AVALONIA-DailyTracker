@@ -159,6 +159,7 @@
                                     <TextBlock
                                         FontFamily="El Messiri"
                                         FontSize="16"
+                                        Foreground="{DynamicResource TextControlForeground}"
                                         Padding="3"
                                         Text="{Binding Text, Mode=OneWay}"
                                         ToolTip.Tip="{Binding TooltipText, Mode=OneWay}" />

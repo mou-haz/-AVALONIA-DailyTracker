@@ -4,6 +4,29 @@
     xmlns:tools="using:DailyTracker"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <Design.PreviewWith>
+        <Border
+            Height="250"
+            Padding="20"
+            Width="250">
+            <StackPanel Spacing="10">
+                <TextBlock Text=" TEST " />
+
+                <myControls:Shimmer Count="5" IsLoading="True">
+                    <myControls:Shimmer.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Vertical">
+                                <Rectangle Stroke="Green" StrokeThickness="5" />
+                                <Rectangle Stroke="Red" StrokeThickness="5" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </myControls:Shimmer.ItemTemplate>
+                    <TextBlock Text="Shimmer Text" />
+                </myControls:Shimmer>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
     <ControlTheme TargetType="myControls:Shimmer" x:Key="{x:Type myControls:Shimmer}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="CornerRadius" Value="4" />
@@ -15,18 +38,24 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:Shimmer">
-                    <TextBlock
+                    <!--<TextBlock
                         HorizontalAlignment="Center"
                         Text="Shimmerrrinnng"
-                        VerticalAlignment="Center" />
-                    <!--<Border CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                        VerticalAlignment="Center" />-->
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsLoading, Mode=OneWay}"
+                        Padding="{TemplateBinding Padding}"
+                        VerticalAlignment="{TemplateBinding VerticalAlignment}">
                         <StackPanel
-                            Background="{TemplateBinding Background}"
-                            HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
-                            IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsLoading, Mode=OneWay}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                             Orientation="{TemplateBinding Orientation}"
                             Spacing="5"
-                            VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                             tools:PanelExtensions.ItemTemplate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ItemTemplate, Mode=OneWay}"
                             tools:PanelExtensions.ItemsCount="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Count, Mode=OneWay}"
                             x:Name="Skeleton">
@@ -39,7 +68,7 @@
                             </StackPanel.DataContext>
 
                         </StackPanel>
-                    </Border>-->
+                    </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

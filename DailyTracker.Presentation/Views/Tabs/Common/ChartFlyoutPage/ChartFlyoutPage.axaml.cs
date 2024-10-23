@@ -76,7 +76,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
             {
                 return null;
             }
-            
+
             var pieFillColor = Base.Domain.Common.Extensions.Extensions.StringToColor(point.Name.ToString());
             var pieFillPaint = new SolidColorPaint(pieFillColor.AsSKColor())
             {
@@ -89,16 +89,16 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
                 [
                     new PieSeries<double>
                     {
-                        Values = [point.Value],
+                        Values = new[] { point.Value },
 
                         Name = point.Name.ToString(),
 
                         Fill = pieFillPaint,
 
                         DataLabelsPaint = LabelPaint,
-                        
+
                         //Mapping = (point, index) => new Coordinate(index, point.Value),
-                        
+
                         ToolTipLabelFormatter = chartPoint =>
                             point.Name + ": { " + GetAngleAsPiePercent(chartPoint.Visual.SweepAngle) + " }" +
                             Environment.NewLine +
@@ -109,7 +109,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
                 [
                     new PieSeries<double>
                     {
-                        Values = [point.Value],
+                        Values = new[] { point.Value },
 
                         Name = point.Name.ToString(),
 
@@ -128,7 +128,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
                 [
                     new PieSeries<double>
                     {
-                        Values = [point.Value],
+                        Values = new[] { point.Value },
 
                         Name = point.Name.ToString(),
 
@@ -151,7 +151,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
             {
                 return null;
             }
-            
+
             var fillColor = Base.Domain.Common.Extensions.Extensions.StringToColor(chartItem.DisplayName);
             var fillPaint = new SolidColorPaint(fillColor.AsSKColor())
             {
@@ -171,7 +171,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
                         Name = chartItem.DisplayName,
 
                         DataLabelsPaint = LabelPaint,
-                        
+
                         Mapping = (point, index) => _xAxisType switch
                         {
                             ChartXAxisType.Datetime => new Coordinate(((DateTime)point.Name).Ticks, point.Value),
@@ -196,7 +196,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
                         LineSmoothness = 0,
 
                         DataLabelsPaint = LabelPaint,
-                        
+
                         Mapping = (point, index) => _xAxisType switch
                         {
                             ChartXAxisType.Datetime => new Coordinate(((DateTime)point.Name).Ticks, point.Value),

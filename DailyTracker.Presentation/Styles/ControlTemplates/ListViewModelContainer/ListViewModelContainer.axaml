@@ -2,6 +2,7 @@
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -20,40 +21,37 @@
                             <Grid ColumnDefinitions="Auto,*,Auto" HorizontalAlignment="Stretch">
 
                                 <Border Grid.Column="0" Padding="5,0">
-                                    <StackPanel Orientation="Horizontal" Spacing="4">
 
-                                        <!--<TextBlock
-                                            FontSize="18"
-                                            Foreground="Gray"
-                                            HorizontalAlignment="Center"
-                                            Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.Title, Mode=OneWay}" />
-                                        -->
+                                    <TextBlock FontSize="18" Margin="6,6,0,0">
+                                        <Run Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=CountLabel, Mode=OneWay}" />
+                                        <InlineUIContainer>
 
-                                        <myControls:OperationBusyContentSwitcher
-                                            BaseOperation="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshTotalCountOperation, Mode=OneWay}"
-                                            HorizontalAlignment="Center"
-                                            LoadingMode="OnlyLoadingTemplate"
-                                            MinWidth="100"
-                                            VerticalAlignment="Center">
-
-                                            <myControls:OperationBusyContentSwitcher.LoadingControl>
-                                                <myControls:Shimmer
-                                                    IsLoading="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshTotalCountOperation.InProgress, Mode=OneWay}"
-                                                    ItemTemplate="{StaticResource GenericLabelShimmer}"
-                                                    Padding="5,0" />
-                                            </myControls:OperationBusyContentSwitcher.LoadingControl>
-
-                                            <TextBlock
-                                                FontSize="18"
-                                                Foreground="Gray"
+                                            <myControls:OperationBusyContentSwitcher
+                                                BaseOperation="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshTotalCountOperation, Mode=OneWay}"
                                                 HorizontalAlignment="Center"
-                                                Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.Title, Mode=OneWay}" />
-                                        </myControls:OperationBusyContentSwitcher>
+                                                LoadingMode="OnlyLoadingTemplate"
+                                                Margin="4,0"
+                                                MinWidth="100"
+                                                VerticalAlignment="Center">
 
-                                        <TextBlock FontSize="18" Margin="6,6,0,0">
-                                            <Run Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=CountLabel, Mode=OneWay}" />
-                                        </TextBlock>
-                                    </StackPanel>
+                                                <myControls:OperationBusyContentSwitcher.LoadingControl>
+                                                    <myControls:Shimmer
+                                                        IsLoading="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshTotalCountOperation.InProgress, Mode=OneWay}"
+                                                        ItemTemplate="{StaticResource GenericLabelShimmer}"
+                                                        Padding="5,0" />
+                                                </myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                                                <TextBlock
+                                                    FontSize="18"
+                                                    Foreground="Gray"
+                                                    HorizontalAlignment="Center"
+                                                    MinWidth="100"
+                                                    Text="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=ViewModel.Title, Mode=OneWay}" />
+
+                                            </myControls:OperationBusyContentSwitcher>
+
+                                        </InlineUIContainer>
+                                    </TextBlock>
                                 </Border>
 
                                 <ContentControl

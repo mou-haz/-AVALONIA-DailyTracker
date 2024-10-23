@@ -7,6 +7,7 @@ using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Drawing.Geometries;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.VisualElements;
 using LiveChartsCore.VisualElements;
@@ -66,7 +67,9 @@ public static class DefaultLiveChart
                 SKFontStyleSlant.Upright)
         };
 
-    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]> DefaultColumnSeriesGetter => DefaultColumnSeriesGetterImpl;
+    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]> DefaultColumnSeriesGetter =>
+        DefaultColumnSeriesGetterImpl;
+
     public static ColumnSeries<ChartDataPoint>[] DefaultColumnSeriesGetterImpl(object obj)
     {
         if (obj is not ChartLineSeries chartSeries)
@@ -96,24 +99,37 @@ public static class DefaultLiveChart
             }
         ];
     }
-    
-    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]> DefaultLineSeriesGetter => DefaultLineSeriesGetterImpl;
-    public static LineSeries<ChartDataPoint>[] DefaultLineSeriesGetterImpl(object obj)
+
+    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]> DefaultLineSeriesGetter =>
+        DefaultLineSeriesGetterImpl;
+
+    public static LineSeries<ChartDataPoint, SVGPathGeometry>[] DefaultLineSeriesGetterImpl(object obj)
     {
         if (obj is not ChartLineSeries chartSeries)
         {
             return null;
         }
 
-        var fillColor = Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
-        var fillPaint = new SolidColorPaint(fillColor.AsSKColor(), 7);
-        var strokePaint = new SolidColorPaint(fillColor.AsSKColor(), 2.5f);
+        var strokeColor = Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
+        var strokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 2.5f);
+        var geometryStrokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 4f);
+
+        var fillColor = new SKColor(strokeColor.R, strokeColor.G, strokeColor.B, 0);
+        var fillPaint = new SolidColorPaint(fillColor, 1f);
+        var fillGeometryPaint = new SolidColorPaint(fillColor, 3f);
 
         return
         [
-            new LineSeries<ChartDataPoint>
+            new LineSeries<ChartDataPoint, SVGPathGeometry>
             {
                 LineSmoothness = 8,
+
+                GeometrySvg = SVGPoints.Circle,
+                
+                // GeometrySvg =/*new SVGPathGeometry()
+                // {
+                //     SVGPath =*/ SVGPoints.Pin
+                // /*}*/,
                 
                 Stroke = strokePaint,
 
@@ -122,6 +138,12 @@ public static class DefaultLiveChart
                 Name = chartSeries.DisplayName,
 
                 Mapping = (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value),
+
+                Fill = fillPaint,
+
+                GeometryFill = fillGeometryPaint,
+
+                GeometryStroke = geometryStrokePaint,
                 
                 DataLabelsFormatter = point =>
                     $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + point.Model.Value,

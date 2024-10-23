@@ -77,16 +77,21 @@ public sealed class CustomTreeView : TreeView
             {
                 HandleIsExpandedProperty(args.Sender as TreeViewItem);
             });
-
+        
+        treeItem.GetPropertyChangedObservable(TreeViewItem.DataContextProperty).Subscribe(
+            args =>
+            {
+                HandleIsExpandedProperty(args.Sender as TreeViewItem);
+            });
+        
         treeItem.DoubleTapped += OnTreeItemTapped;
-        treeItem.IsExpanded = IsExpandedAtStart;
-
+        
         return container;
     }
 
     private async void HandleIsExpandedProperty(TreeViewItem? sender)
     {
-        if (sender is null)
+        if (sender is null || !sender.IsExpanded)
         {
             return;
         }
@@ -96,6 +101,11 @@ public sealed class CustomTreeView : TreeView
             return;
         }
 
+        if (sender.DataContext is null)
+        {
+            return;
+        }
+        
         if (LoadAsyncCommand is not IAsyncRelayCommand asyncCommand)
         {
             LoadAsyncCommand.TryExecute(sender.DataContext);

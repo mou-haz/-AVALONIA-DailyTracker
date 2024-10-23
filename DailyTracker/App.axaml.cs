@@ -27,7 +27,7 @@ public partial class App : Avalonia.Application, IStartupControl
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
-        
+
         LiveCharts.Configure(config =>
                 config
                     // you can override the theme 
@@ -63,7 +63,7 @@ public partial class App : Avalonia.Application, IStartupControl
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);
 
-#if true
+#if false
 
         PrepareAppHost(serilogIOutputTemplate);
 
@@ -84,7 +84,7 @@ public partial class App : Avalonia.Application, IStartupControl
 
 #else
 
-LaunchDecoy();
+        LaunchDecoy();
 
 #endif
 
@@ -92,6 +92,7 @@ LaunchDecoy();
     }
 
     private static IHost _host;
+
     private static void PrepareAppHost(string serilogIOutputTemplate)
     {
         _host = new HostBuilder()
@@ -144,6 +145,15 @@ LaunchDecoy();
     {
         PrepareAppHost(serilogIOutputTemplate);
         
+        var content = /*new TextBlock()
+{
+    Text = "SomeText",
+    TextAlignment = Avalonia.Media.TextAlignment.Center,
+    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+    HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center
+};*/
+            new DecoyWindow();
+
         switch (ApplicationLifetime)
         {
             case IClassicDesktopStyleApplicationLifetime desktop:
@@ -151,7 +161,7 @@ LaunchDecoy();
                 var mainWindow = new Window
                 {
                     WindowState = WindowState.Maximized,
-                    Content = new DecoyWindow(),
+                    Content = content,
                 };
 
                 desktop.MainWindow = mainWindow;
@@ -160,9 +170,9 @@ LaunchDecoy();
 #endif
                 break;
             }
-                
+
             case ISingleViewApplicationLifetime singleViewPlatform:
-                singleViewPlatform.MainView = new DecoyWindow();
+                singleViewPlatform.MainView = content;
                 break;
         }
     }

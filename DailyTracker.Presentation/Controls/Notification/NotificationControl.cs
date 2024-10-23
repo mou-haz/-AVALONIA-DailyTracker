@@ -64,7 +64,7 @@ public sealed partial class NotificationControl : TemplatedControl
     {
         //reset
         RectangleExtensions.SetNormalizedProgress(animationRectangle, 0);
-        
+
         //update will be done by listening to progressChanged Event
     }
 
@@ -82,4 +82,28 @@ public sealed partial class NotificationControl : TemplatedControl
     {
         mainGrid.IsVisible = true;
     }
+
+    public static FuncMultiValueConverter<object, IBrush> NotificationSeverityToBackgroundBrushConverter = new(
+        args =>
+        {
+            var argArray = args.AsArray();
+
+            if (argArray.Length < 5 || argArray[0] is not NotificationSeverity severity ||
+                argArray[1] is not IBrush successBrush ||
+                argArray[2] is not IBrush informationBrush ||
+                argArray[3] is not IBrush warningBrush ||
+                argArray[4] is not IBrush errorBrush)
+            {
+                return null;
+            }
+
+            return severity switch
+            {
+                NotificationSeverity.Success => successBrush,
+                NotificationSeverity.Information => informationBrush,
+                NotificationSeverity.Warning => warningBrush,
+                NotificationSeverity.Error => errorBrush,
+                _ => throw new ArgumentOutOfRangeException()
+            };
+        });
 }

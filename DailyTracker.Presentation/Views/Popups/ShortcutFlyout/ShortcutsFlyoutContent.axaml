@@ -34,142 +34,8 @@
             <Setter Property="HorizontalAlignment" Value="Stretch" />
         </ControlTheme>
 
-        <ControlTheme TargetType="TreeView" x:Key="FlyoutTreeViewStyle">
-            <Setter Property="MaxHeight" Value="450" />
-            <Setter Property="HorizontalAlignment" Value="Stretch" />
-            <Setter Property="BorderBrush" Value="LightGray" />
-            <!--<Setter Property="BorderThickness" Value="1" />
-            -->
-
-            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
-
-            <!--
-            <Setter Property="styles:AttachedBehaviorsEx.AttachedBehaviors">
-                <Setter.Value>
-                    <BehaviorCollectionTemplate>
-                        <styles:ExpandCollapseTreeViewAccelerator />
-                    </BehaviorCollectionTemplate>
-                </Setter.Value>
-            </Setter>
-            -->
-
-        </ControlTheme>
-
-        <!--
-        <TreeDataTemplate
-            ItemsSource="{Binding Shortcuts, Mode=OneWay}"
-            x:DataType="shortcutModels:ShortcutModel"
-            x:Key="MostShortcutDecoyTemplate">
-            <StackPanel Orientation="Horizontal">
-
-                ~1~<StackPanel.IsVisible>
-                    <MultiBinding Converter="{x:Static views:ShortcutsFlyoutContent.ShouldShortcutModelTreeViewItemBeVisible}">
-                        <Binding Mode="OneWay" Path="#searchBox.Text" />
-                        <Binding Source="{StaticResource trueResource}" />
-                        <Binding Path="." />
-                    </MultiBinding>
-                </StackPanel.IsVisible>
-                @1@
-
-                <controls:SymbolIcon
-                    Foreground="PapayaWhip"
-                    Margin="0,0,10,0"
-                    Symbol="SolidStar" />
-                <TextBlock
-                    FontFamily="El Messiri"
-                    FontSize="15"
-                    HorizontalAlignment="Stretch"
-                    Text="{Binding Name, Mode=OneWay}"
-                    TextAlignment="Center"
-                    ToolTip.Tip="{Binding Info, Mode=OneWay}"
-                    VerticalAlignment="Stretch">
-
-                    ~1~
-                    <Interaction.Behaviors>
-                        <styles:ExpandCollapseTreeViewItemAccelerator />
-                    </Interaction.Behaviors>
-                    @1@
-
-                </TextBlock>
-            </StackPanel>
-        </TreeDataTemplate>
-        -->
-
-        <!--
-        <DataTemplate x:DataType="shortcutModels:ShortcutModel" x:Key="MostShortcutDecoyTemplate">
-            <myControls:ModdedTreeViewItem
-                IsDoubleTapEnabled="True"
-                ItemsSource="{x:Bind Shortcuts, Mode=OneWay}"
-                ToolTip.Tip="{Binding Info, Mode=OneWay}"
-                Visibility="{x:Bind contentBlock.Visibility, Mode=OneWay}">
-                <StackPanel Orientation="Horizontal">
-
-                    <RichTextBlock
-                        FontFamily="El Messiri"
-                        FontSize="15"
-                        IsTextSelectionEnabled="False"
-                        VerticalAlignment="Center"
-                        styles:RichTextBlockExtensions.HighlightingText="{x:Bind searchBox.Text, Mode=OneWay}"
-                        styles:RichTextBlockExtensions.IsTextHighlightingCaseSensitive="False"
-                        x:Name="contentBlock">
-
-                        <Paragraph>
-                            <Run Text="{x:Bind Name, Mode=OneWay}" />
-                        </Paragraph>
-                    </RichTextBlock>
-                </StackPanel>
-
-            </myControls:ModdedTreeViewItem>
-        </DataTemplate>
-        -->
-
         <system:Boolean x:Key="trueResource">True</system:Boolean>
-
-        <TreeDataTemplate
-            ItemsSource="{Binding Shortcuts, Mode=OneWay}"
-            x:DataType="shortcutModels:ShortcutModel"
-            x:Key="ShortcutDecoyTemplate">
-            <TextBlock
-                FontFamily="El Messiri"
-                FontSize="15"
-                HorizontalAlignment="Stretch"
-                Text="{Binding Name, Mode=OneWay}"
-                TextAlignment="Center"
-                ToolTip.Tip="{Binding Info, Mode=OneWay}"
-                VerticalAlignment="Stretch">
-                <!--<RichTextBlock
-                        FontFamily="El Messiri"
-                        FontSize="15"
-                        IsTextSelectionEnabled="False"
-                        VerticalAlignment="Center"
-                        styles:RichTextBlockExtensions.HighlightingText="{Binding #searchBox.Text, Mode=OneWay}"
-                        styles:RichTextBlockExtensions.IsTextHighlightingCaseSensitive="False"
-                        styles:RichTextBlockExtensions.IsVisibilityAffected="False"
-                        x:Name="contentBlock">
-
-                        <Paragraph>
-                            <Run Text="{x:Bind Name, Mode=OneWay}" />
-                        </Paragraph>
-                    </RichTextBlock>-->
-
-                <!--
-                <TextBlock.IsVisible>
-                    <MultiBinding Converter="{x:Static views:ShortcutsFlyoutContent.ShouldShortcutModelTreeViewItemBeVisible}">
-                        <Binding Mode="OneWay" Path="#searchBox.Text" />
-                        <Binding Source="{StaticResource trueResource}" />
-                        <Binding Path="." />
-                    </MultiBinding>
-                </TextBlock.IsVisible>
-                -->
-
-                <!--
-                <Interaction.Behaviors>
-                    <styles:ExpandCollapseTreeViewItemAccelerator />
-                </Interaction.Behaviors>
-                -->
-
-            </TextBlock>
-        </TreeDataTemplate>
+        <system:String x:Key="emptyResource">SomeText</system:String>
 
     </Grid.Resources>
 
@@ -185,8 +51,11 @@
 
         <Button.CommandParameter>
             <MultiBinding Converter="{x:Static views:ShortcutsFlyoutContent.GetButtonParameter}">
-                <Binding Mode="OneWay" Path="$self" />
                 <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
+                <Binding Mode="OneWay" Path="#mostAccessedPivotItem" />
+                <Binding Mode="OneWay" Path="#mostAccessedTreeview.SelectedItems" />
+                <Binding Mode="OneWay" Path="#topNodesPivotItem" />
+                <Binding Mode="OneWay" Path="#treeView.SelectedItems" />
             </MultiBinding>
         </Button.CommandParameter>
     </Button>
@@ -203,8 +72,11 @@
 
         <Button.CommandParameter>
             <MultiBinding Converter="{x:Static views:ShortcutsFlyoutContent.GetSingleButtonParameter}">
-                <Binding Mode="OneWay" Path="$self" />
                 <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
+                <Binding Mode="OneWay" Path="#mostAccessedPivotItem" />
+                <Binding Mode="OneWay" Path="#mostAccessedTreeview.SelectedItem" />
+                <Binding Mode="OneWay" Path="#topNodesPivotItem" />
+                <Binding Mode="OneWay" Path="#treeView.SelectedItem" />
             </MultiBinding>
         </Button.CommandParameter>
     </Button>
@@ -230,7 +102,12 @@
         <TabControl.Items>
             <TabItem x:Name="mostAccessedPivotItem">
                 <TabItem.Header>
-                    <TextBlock Text="{local:Localize Key=MostUsedShortcuts}" Theme="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock
+                        HorizontalAlignment="Stretch"
+                        Text="{local:Localize Key=MostUsedShortcuts}"
+                        TextAlignment="Center"
+                        Theme="{StaticResource BodyStrongTextBlockStyle}"
+                        VerticalAlignment="Center" />
                 </TabItem.Header>
 
                 <!--
@@ -253,13 +130,65 @@
                     </myControls:OperationBusyContentSwitcher.LoadingControl>
                 -->
 
-                <myControls:CustomTreeView
-                    ItemTemplate="{StaticResource MostShortcutDecoyTemplate}"
+                <TreeView
+                    HorizontalAlignment="Stretch"
                     ItemsSource="{Binding MostAccessedShortcuts, Mode=OneWay}"
-                    NodeTappedCommand="{Binding OpenShortcutCommand}"
                     SelectionMode="Single"
-                    Theme="{StaticResource FlyoutTreeViewStyle}"
-                    x:Name="mostAccessedTreeview" />
+                    VerticalAlignment="Center"
+                    x:Name="mostAccessedTreeview">
+
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="SelectionChanged">
+                            <InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+
+                    <TreeView.Styles>
+                        <Style Selector="TreeViewItem" x:DataType="shortcutModels:ShortcutModel">
+                            <Setter Property="IsVisible">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{x:Static views:ShortcutsFlyoutContent.ShouldShortcutModelTreeViewItemBeVisible}">
+                                        <Binding ElementName="searchBox" Path="Text" />
+                                        <Binding Source="{StaticResource trueResource}" />
+                                        <Binding Mode="OneWay" Path="Name" />
+                                        <Binding Mode="OneWay" Path="Shortcuts" />
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </TreeView.Styles>
+
+                    <TreeView.ItemTemplate>
+                        <TreeDataTemplate ItemsSource="{Binding Shortcuts, Mode=OneWay}" x:DataType="shortcutModels:ShortcutModel">
+
+                            <StackPanel Orientation="Horizontal">
+
+                                <Interaction.Behaviors>
+                                    <EventTriggerBehavior EventName="DoubleTapped">
+                                        <InvokeCommandAction Command="{Binding #mainRoot.((viewModel:ShortcutFlyoutViewModel)DataContext).OpenShortcutCommand, Mode=OneWay}" CommandParameter="{Binding ., Mode=OneWay}" />
+                                    </EventTriggerBehavior>
+                                </Interaction.Behaviors>
+
+                                <controls:SymbolIcon
+                                    Foreground="PapayaWhip"
+                                    Margin="0,0,10,0"
+                                    Symbol="SolidStar" />
+                                <TextBlock
+                                    FontFamily="El Messiri"
+                                    FontSize="15"
+                                    HorizontalAlignment="Stretch"
+                                    Text="{Binding Name, Mode=OneWay}"
+                                    TextAlignment="Center"
+                                    ToolTip.Tip="{Binding Info, Mode=OneWay}"
+                                    VerticalAlignment="Stretch">
+                                    <Interaction.Behaviors>
+                                        <behaviours:HighlightTextBehavior HighlightText="{Binding #searchBox.Text, Mode=OneWay}" />
+                                    </Interaction.Behaviors>
+                                </TextBlock>
+                            </StackPanel>
+                        </TreeDataTemplate>
+                    </TreeView.ItemTemplate>
+                </TreeView>
 
                 <!--
                 </myControls:OperationBusyContentSwitcher>
@@ -269,7 +198,12 @@
 
             <TabItem x:Name="topNodesPivotItem">
                 <TabItem.Header>
-                    <TextBlock Text="Top Nodes" Theme="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock
+                        HorizontalAlignment="Stretch"
+                        Text="Top Nodes"
+                        TextAlignment="Center"
+                        Theme="{StaticResource BodyStrongTextBlockStyle}"
+                        VerticalAlignment="Center" />
                 </TabItem.Header>
 
                 <!--
@@ -291,91 +225,64 @@
 
                     </myControls:OperationBusyContentSwitcher.LoadingControl>
                 -->
-
-                <TreeView
+                <myControls:CustomTreeView
                     BorderThickness="0"
                     HorizontalAlignment="Stretch"
-                    ItemsSource="{Binding Path=ShortcutTreeNodes, Mode=OneWay}"
+                    IsExpandedAtStart="False"
+                    ItemsSource="{Binding ShortcutTreeNodes, Mode=OneWay}"
+                    LoadAsyncCommand="{Binding GetChildrenCommand, Mode=OneWay}"
                     MaxHeight="450"
+                    NodeTappedCommand="{Binding OpenShortcutCommand, Mode=OneWay}"
+                    PopulationMode="OnDemand"
                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                     SelectionMode="Multiple"
                     x:Name="treeView">
-
-                    <TreeView.ItemTemplate>
-
-                        <TreeDataTemplate ItemsSource="{Binding Shortcuts, Mode=OneWay}" x:DataType="shortcutModels:ShortcutModel">
-                            <StackPanel Orientation="Horizontal">
-
-                                <!--<StackPanel.IsVisible>
-                    <MultiBinding Converter="{x:Static views:ShortcutsFlyoutContent.ShouldShortcutModelTreeViewItemBeVisible}">
-                        <Binding Mode="OneWay" Path="#searchBox.Text" />
-                        <Binding Source="{StaticResource trueResource}" />
-                        <Binding Path="." />
-                    </MultiBinding>
-                </StackPanel.IsVisible>
-                                -->
-
-                                <controls:SymbolIcon
-                                    Foreground="PapayaWhip"
-                                    Margin="0,0,10,0"
-                                    Symbol="SolidStar" />
-                                <TextBlock
-                                    FontFamily="El Messiri"
-                                    FontSize="15"
-                                    HorizontalAlignment="Stretch"
-                                    Text="{Binding Name, Mode=OneWay}"
-                                    TextAlignment="Center"
-                                    ToolTip.Tip="{Binding Info, Mode=OneWay}"
-                                    VerticalAlignment="Stretch" />
-                            </StackPanel>
-                        </TreeDataTemplate>
-
-                    </TreeView.ItemTemplate>
-
-                    <TreeView.ItemContainerTheme>
-                        <ControlTheme BasedOn="{StaticResource {x:Type TreeViewItem}}" TargetType="TreeViewItem">
-                            <Setter Property="IsExpanded" Value="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=IsExpandedAtStart, Mode=OneWay}" />
-                        </ControlTheme>
-                    </TreeView.ItemContainerTheme>
-
-                    <Interaction.Behaviors>
-                        <styles:ExpandCollapseTreeViewAccelerator />
-                    </Interaction.Behaviors>
-                </TreeView>
-
-                <!--
-                <myControls:CustomTreeView
-                    ItemTemplate="{StaticResource ShortcutDecoyTemplate}"
-                    ItemsSource="{Binding ShortcutTreeNodes, Mode=OneWay, Converter={x:Static views:ShortcutsFlyoutContent.Checker}}"
-                    LoadAsyncCommand="{Binding GetChildrenCommand, Mode=OneWay}"
-                    NodeTappedCommand="{Binding OpenShortcutCommand, Mode=OneWay}"
-                    PopulationMode="OnDemand"
-                    SelectionMode="Multiple"
-                    x:Name="treeView">
-
-                    <TreeView.ItemContainerTheme>
-                        <ControlTheme TargetType="TreeViewItem">
-                            <Style Selector="^:empty /template/ ToggleButton#PART_ExpandCollapseChevron">
-                                ~1~<Setter Property="IsVisible" Value="{Binding $self.((shortcutModels:ShortcutModel)DataContext).HasHiddenChildren, Mode=OneWay}" />
-                                @1@
-                                <Setter Property="IsVisible" Value="True" />
-                            </Style>
-                        </ControlTheme>
-                    </TreeView.ItemContainerTheme>
 
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="SelectionChanged">
                             <InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
                         </EventTriggerBehavior>
-
-                        <styles:ExpandCollapseTreeViewAccelerator />
                     </Interaction.Behaviors>
-                </myControls:CustomTreeView>
-                -->
 
-                <!--
-                </myControls:OperationBusyContentSwitcher>
-                -->
+                    <myControls:CustomTreeView.Styles>
+                        <Style Selector="TreeViewItem" x:DataType="shortcutModels:ShortcutModel">
+                            <Setter Property="IsVisible">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{x:Static views:ShortcutsFlyoutContent.ShouldShortcutModelTreeViewItemBeVisible}">
+                                        <Binding ElementName="searchBox" Path="Text" />
+                                        <Binding Source="{StaticResource trueResource}" />
+                                        <Binding Mode="OneWay" Path="Name" />
+                                        <Binding Mode="OneWay" Path="Shortcuts" />
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+
+                        <Style Selector="TreeViewItem:empty /template/ ToggleButton#PART_ExpandCollapseChevron" x:DataType="shortcutModels:ShortcutModel">
+                            <Setter Property="IsVisible" Value="{Binding HasChildren, Mode=OneWay}" />
+                        </Style>
+                    </myControls:CustomTreeView.Styles>
+
+                    <myControls:CustomTreeView.ItemTemplate>
+
+                        <TreeDataTemplate ItemsSource="{Binding Shortcuts, Mode=OneWay}" x:DataType="shortcutModels:ShortcutModel">
+                            <TextBlock
+                                FontFamily="El Messiri"
+                                FontSize="15"
+                                HorizontalAlignment="Stretch"
+                                Text="{Binding Name, Mode=OneWay}"
+                                TextAlignment="Start"
+                                ToolTip.Tip="{Binding Info, Mode=OneWay}"
+                                VerticalAlignment="Stretch">
+                                <Interaction.Behaviors>
+                                    <behaviours:HighlightTextBehavior HighlightText="{Binding #searchBox.Text, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </TextBlock>
+                        </TreeDataTemplate>
+
+                    </myControls:CustomTreeView.ItemTemplate>
+
+                </myControls:CustomTreeView>
 
             </TabItem>
 

@@ -1,4 +1,5 @@
-﻿using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
+﻿using CommunityToolkit.Mvvm.Messaging;
+using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
 using DailyTracker.Application.Dashboard;
 using DailyTracker.Application.Dashboard.FinancesDashboard;
 using DailyTracker.Application.Dashboard.TodosDashboard;
@@ -17,17 +18,22 @@ namespace DailyTracker.Presentation.Utilities.Decoys;
 
 internal static class Decoys
 {
-    internal static ICommonServices DecoyCommonServices = new CommonServices(null, null, null, null, null, null);
-    internal static DashboardViewModel DecoyDashboardViewModel = new DashboardViewModel(
+    public static FuncValueConverter<object, object> Checker = new(obj =>
+    {
+        return obj;
+    });
+    
+    internal static ICommonServices DecoyCommonServices => new CommonServices(null, null, WeakReferenceMessenger.Default, null, null, null);
+    internal static DashboardViewModel DecoyDashboardViewModel => new DashboardViewModel(
         DecoyTodoDashboardViewModel,
         DecoyFinanceDashboardViewModel,
         DecoyCommonServices);
 
-    internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new(DecoyCommonServices);
-    internal static TodoDetailsViewModel DecoyTodoDetailsViewModel = new(DecoyCommonServices);
-    internal static DecoyAuxillaryViewModel DecoyAuxillaryViewModel = new(DecoyCommonServices);
+    internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel => new(DecoyCommonServices);
+    internal static TodoDetailsViewModel DecoyTodoDetailsViewModel => new(DecoyCommonServices);
+    internal static DecoyAuxillaryViewModel DecoyAuxillaryViewModel => new(DecoyCommonServices);
 
-    internal static TodosDashboardViewModel DecoyTodoDashboardViewModel =
+    internal static TodosDashboardViewModel DecoyTodoDashboardViewModel =>
         new TodosDashboardViewModel(DecoyCommonServices, new DecoyMonitor())
         {
             PieChartPoints = new ObservableRangedCollection<ChartDataPoint>(
@@ -40,7 +46,7 @@ internal static class Decoys
             ])
         };
     
-    internal static FinancesDashboardViewModel DecoyFinanceDashboardViewModel = new FinancesDashboardViewModel(DecoyCommonServices, new DecoyMonitor())
+    internal static FinancesDashboardViewModel DecoyFinanceDashboardViewModel => new FinancesDashboardViewModel(DecoyCommonServices, new DecoyMonitor())
     {
         LineChartSeries = new ObservableRangedCollection<ChartLineSeries>(
         [

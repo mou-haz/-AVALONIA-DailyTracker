@@ -51,56 +51,21 @@
                                         Padding="10,0,10,10"
                                         x:Name="ContentRoot">
 
+                                        <Border.Background>
+                                            <MultiBinding Converter="{x:Static myControls:NotificationControl.NotificationSeverityToBackgroundBrushConverter}">
+                                                <Binding Mode="OneWay" Path="NotificationSeverity" />
+                                                <Binding Source="{StaticResource InfoBarSuccessSeverityBackgroundBrush}" />
+                                                <Binding Source="{StaticResource InfoBarInformationalSeverityBackgroundBrush}" />
+                                                <Binding Source="{StaticResource InfoBarWarningSeverityBackgroundBrush}" />
+                                                <Binding Source="{StaticResource InfoBarErrorSeverityBackgroundBrush}" />
+                                            </MultiBinding>
+                                        </Border.Background>
+
                                         <Grid
                                             ColumnDefinitions="Auto,*"
                                             HorizontalAlignment="Stretch"
                                             MinHeight="{DynamicResource InfoBarMinHeight}"
                                             RowDefinitions="Auto,*,Auto">
-
-                                            <!--  TODO:  Make Behaviors inside most deep control , to make sure all are loaded  -->
-                                            <Interaction.Behaviors>
-
-                                                <!--  SeverityStates DataTriggers  -->
-                                                <DataTriggerBehavior
-                                                    Binding="{Binding IsInformation}"
-                                                    ComparisonCondition="Equal"
-                                                    Value="True">
-                                                    <ChangePropertyAction
-                                                        PropertyName="Background"
-                                                        TargetObject="{Binding ElementName=ContentRoot}"
-                                                        Value="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}" />
-                                                </DataTriggerBehavior>
-
-                                                <DataTriggerBehavior
-                                                    Binding="{Binding IsError}"
-                                                    ComparisonCondition="Equal"
-                                                    Value="True">
-                                                    <ChangePropertyAction
-                                                        PropertyName="Background"
-                                                        TargetObject="{Binding ElementName=ContentRoot}"
-                                                        Value="{DynamicResource InfoBarErrorSeverityBackgroundBrush}" />
-                                                </DataTriggerBehavior>
-
-                                                <DataTriggerBehavior
-                                                    Binding="{Binding IsWarning}"
-                                                    ComparisonCondition="Equal"
-                                                    Value="True">
-                                                    <ChangePropertyAction
-                                                        PropertyName="Background"
-                                                        TargetObject="{Binding ElementName=ContentRoot}"
-                                                        Value="{DynamicResource InfoBarWarningSeverityBackgroundBrush}" />
-                                                </DataTriggerBehavior>
-
-                                                <DataTriggerBehavior
-                                                    Binding="{Binding IsSuccess}"
-                                                    ComparisonCondition="Equal"
-                                                    Value="True">
-                                                    <ChangePropertyAction
-                                                        PropertyName="Background"
-                                                        TargetObject="{Binding ElementName=ContentRoot}"
-                                                        Value="{DynamicResource InfoBarSuccessSeverityBackgroundBrush}" />
-                                                </DataTriggerBehavior>
-                                            </Interaction.Behaviors>
 
                                             <myControls:StateInfoBadge Severity="{Binding NotificationSeverity}" />
 
@@ -162,40 +127,29 @@
 
                             <Rectangle
                                 HorizontalAlignment="Stretch"
-                                StrokeDashOffset="-0.5"
+                                RadiusX="7"
+                                RadiusY="7"
+                                StrokeDashOffset="2.5"
                                 StrokeJoin="Round"
                                 StrokeLineCap="Round"
                                 StrokeThickness="7"
                                 VerticalAlignment="Stretch"
+                                ZIndex="-1"
                                 tools:RectangleExtensions.NormalizedProgress="0"
                                 x:Name="animationRectangle">
 
-                                <Interaction.Behaviors>
-                                    <DataTriggerBehavior
-                                        Binding="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=NotificationItem.IsSuccess, Mode=OneWay}"
-                                        ComparisonCondition="Equal"
-                                        Value="True">
-                                        <ChangePropertyAction PropertyName="Stroke" Value="{DynamicResource InfoBarSuccessSeverityIconBackground}" />
-                                    </DataTriggerBehavior>
-                                    <DataTriggerBehavior
-                                        Binding="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=NotificationItem.IsWarning, Mode=OneWay}"
-                                        ComparisonCondition="Equal"
-                                        Value="True">
-                                        <ChangePropertyAction PropertyName="Stroke" Value="{DynamicResource InfoBarWarningSeverityIconBackground}" />
-                                    </DataTriggerBehavior>
-                                    <DataTriggerBehavior
-                                        Binding="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=NotificationItem.IsError, Mode=OneWay}"
-                                        ComparisonCondition="Equal"
-                                        Value="True">
-                                        <ChangePropertyAction PropertyName="Stroke" Value="{DynamicResource InfoBarErrorSeverityIconBackground}" />
-                                    </DataTriggerBehavior>
-                                    <DataTriggerBehavior
-                                        Binding="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=NotificationItem.IsInformation, Mode=OneWay}"
-                                        ComparisonCondition="Equal"
-                                        Value="True">
-                                        <ChangePropertyAction PropertyName="Stroke" Value="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
-                                    </DataTriggerBehavior>
-                                </Interaction.Behaviors>
+                                <Rectangle.Stroke>
+                                    <MultiBinding Converter="{x:Static myControls:NotificationControl.NotificationSeverityToBackgroundBrushConverter}">
+                                        <Binding
+                                            Mode="OneWay"
+                                            Path="NotificationItem.NotificationSeverity"
+                                            RelativeSource="{RelativeSource TemplatedParent}" />
+                                        <Binding Source="{StaticResource InfoBarSuccessSeverityIconBackground}" />
+                                        <Binding Source="{StaticResource InfoBarInformationalSeverityIconBackground}" />
+                                        <Binding Source="{StaticResource InfoBarWarningSeverityIconBackground}" />
+                                        <Binding Source="{StaticResource InfoBarErrorSeverityIconBackground}" />
+                                    </MultiBinding>
+                                </Rectangle.Stroke>
                             </Rectangle>
 
                             <Button

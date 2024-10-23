@@ -146,7 +146,6 @@
                 </myControls:LiveChartWrapper>
 
                 <myControls:Loading
-                    BackgroundSource="Digger"
                     Content="{Binding LoadingItem, Mode=OneWay}"
                     ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
                     Grid.Column="0"

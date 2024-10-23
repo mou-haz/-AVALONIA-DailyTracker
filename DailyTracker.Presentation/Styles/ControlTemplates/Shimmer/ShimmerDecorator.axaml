@@ -4,36 +4,76 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <Design.PreviewWith>
+        <Border
+            Height="250"
+            Padding="20"
+            Width="250">
+            <StackPanel Spacing="10">
+                <TextBlock Text=" TEST " />
+
+                <myControls:ShimmerDecorator
+                    Height="80"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch">
+                    <Button
+                        Background="Red"
+                        Content="Some Test Text"
+                        CornerRadius="5,15,25,35"
+                        FontSize="24"
+                        HorizontalAlignment="Stretch"
+                        Margin="10,0"
+                        MinHeight="20"
+                        VerticalAlignment="Center" />
+                </myControls:ShimmerDecorator>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
     <ControlTheme TargetType="myControls:ShimmerDecorator" x:Key="{x:Type myControls:ShimmerDecorator}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:ShimmerDecorator">
                     <Grid>
-                        <ContentPresenter
-                            ClipToBounds="True"
-                            Content="{TemplateBinding Content}"
-                            ContentTemplate="{TemplateBinding ContentTemplate}"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
-                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            Transitions="{TemplateBinding Transitions}"
-                            VerticalAlignment="{TemplateBinding VerticalAlignment}"
-                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                            x:Name="root">
-                            <ContentPresenter.Resources>
-                                <x:String x:Key="AnimationDuration">0:0:10</x:String>
-                                <Color x:Key="BackColor">#4f4f4f</Color>
-                                <Color x:Key="AnimationColor">#676767</Color>
-                            </ContentPresenter.Resources>
+                        <Border BorderThickness="3" Padding="3">
 
+                            <Border.BorderBrush>
+                                <LinearGradientBrush EndPoint="100%,20%" StartPoint="0%,80%">
+                                    <GradientStop Color="Green" Offset="{Binding ElementName=DecoyStop1, Path=Value, Mode=OneWay}" />
+                                    <GradientStop Color="Red" Offset="{Binding ElementName=DecoyStop2, Path=Value, Mode=OneWay}" />
+                                    <GradientStop Color="Green" Offset="{Binding ElementName=DecoyStop3, Path=Value, Mode=OneWay}" />
+
+                                </LinearGradientBrush>
+                            </Border.BorderBrush>
+
+                            <ContentPresenter
+                                ClipToBounds="True"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                Transitions="{TemplateBinding Transitions}"
+                                VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                x:Name="root">
+                                <ContentPresenter.Resources>
+                                    <x:String x:Key="AnimationDuration">0:0:10</x:String>
+                                    <Color x:Key="BackColor">#4f4f4f</Color>
+                                    <Color x:Key="AnimationColor">#676767</Color>
+                                </ContentPresenter.Resources>
+
+                                <!--
                             <ContentPresenter.Background>
                                 <LinearGradientBrush EndPoint="100%,0%" StartPoint="0%,0%">
                                     <GradientStop Color="Green" Offset="{Binding ElementName=DecoyStop1, Path=Value, Mode=OneWay}" />
                                     <GradientStop Color="Red" Offset="{Binding ElementName=DecoyStop2, Path=Value, Mode=OneWay}" />
                                     <GradientStop Color="Green" Offset="{Binding ElementName=DecoyStop3, Path=Value, Mode=OneWay}" />
+
                                 </LinearGradientBrush>
-                            </ContentPresenter.Background>
-                        </ContentPresenter>
+                            </ContentPresenter.Background>-->
+                            </ContentPresenter>
+                        </Border>
 
                         <controls:NumberBox
                             IsVisible="False"

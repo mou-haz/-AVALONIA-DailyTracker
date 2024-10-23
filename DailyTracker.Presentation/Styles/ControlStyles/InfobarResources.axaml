@@ -19,7 +19,7 @@
     <Color x:Key="SystemFillColorSuccessBackground">#393D1B</Color>
     <Color x:Key="SystemFillColorCautionBackground">#433519</Color>
     <Color x:Key="SystemFillColorCriticalBackground">#442726</Color>
-    <Color x:Key="SystemFillColorNeutralBackground">#08FFFFFF</Color>
+    <Color x:Key="SystemFillColorNeutralBackground">#272727</Color>
 
     <!--
     <Color x:Key="SystemFillColorSuccess">#FF0000</Color>

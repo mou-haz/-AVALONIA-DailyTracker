@@ -10,6 +10,17 @@
     <Design.PreviewWith>
         <Border Padding="20">
             <StackPanel Spacing="20">
+
+                <myControls:Loading
+                    Background="Green"
+                    BlurAmount="8"
+                    IsLoading="True"
+                    MinHeight="200"
+                    TintColor="Green"
+                    TintOpacity="1">
+                    <TextBlock Text="Some Text" />
+                </myControls:Loading>
+
                 <myControls:DateTimePicker
                     AllowNullInput="True"
                     EmptyPlaceholder="Test Placeholder"

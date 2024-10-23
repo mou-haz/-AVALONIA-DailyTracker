@@ -21,9 +21,11 @@
 
         <fluControls:NavigationView
             FooterMenuItemsSource="{Binding FooterItems, Mode=OneWay}"
+            IsBackButtonVisible="False"
             IsBackEnabled="{Binding CanGoBack, Mode=OneWay}"
             IsHitTestVisible="True"
             IsPaneOpen="{Binding IsPaneOpen, Mode=TwoWay}"
+            IsPaneToggleButtonVisible="False"
             IsSettingsVisible="False"
             IsTabStop="False"
             MenuItemTemplateSelector="{StaticResource NavigationItemTemplateSelector}"

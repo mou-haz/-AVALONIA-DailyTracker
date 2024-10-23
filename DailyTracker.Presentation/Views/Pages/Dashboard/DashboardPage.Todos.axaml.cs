@@ -19,11 +19,12 @@ public sealed partial class TodosDashboardPage : UserControl, IPageWithViewModel
 
     public Func<object, IChartSeries<SkiaSharpDrawingContext>[]> SeriesGetter => TodoPieSeriesGetter;
 
-    public SolidColorPaint SeriesColorPaint => _seriesColorPaint; 
+    public SolidColorPaint SeriesColorPaint => _seriesColorPaint;
+
     private SolidColorPaint _seriesColorPaint = new SolidColorPaint()
     {
         SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyle.Bold),
-        Color = new SKColor(Colors.Red.R,Colors.Red.G,Colors.Red.B)
+        Color = new SKColor(Colors.Red.R, Colors.Red.G, Colors.Red.B)
     };
 
     public static PieSeries<double>[] TodoPieSeriesGetter(object obj)

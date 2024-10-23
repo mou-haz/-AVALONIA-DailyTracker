@@ -14,7 +14,10 @@
             HorizontalContentAlignment="Stretch"
             MinHeight="500" />
 
-        <notificationTest:NotificationControlTest HorizontalAlignment="Stretch" MinHeight="500" />
+        <notificationTest:NotificationControlTest
+            DockPanel.Dock="Top"
+            HorizontalAlignment="Stretch"
+            MinHeight="500" />
 
         <!--
         <testing:ChartingExample

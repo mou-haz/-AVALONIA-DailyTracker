@@ -3,52 +3,90 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <Design.PreviewWith>
+        <Border
+            Height="250"
+            Padding="20"
+            Width="250">
+            <StackPanel Spacing="10">
+                <TextBlock Text=" TEST " />
+
+                <myControls:Loading
+                    BlurAmount="3"
+                    IsLoading="True"
+                    TintColor="Red">
+                    <TextBlock Text="Loading .." />
+                </myControls:Loading>
+
+                <myControls:Loading IsLoading="False">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Loadikl ng .." />
+                        <ProgressBar
+                            Background="Blue"
+                            Foreground="Green"
+                            IsIndeterminate="True"
+                            Maximum="100"
+                            Minimum="0"
+                            Value="50" />
+                    </StackPanel>
+                </myControls:Loading>
+
+                <myControls:Loading
+                    BlurAmount="4"
+                    IsLoading="True"
+                    TintColor="Black"
+                    TintOpacity="0.4">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text=".. GGRREENN .." />
+                    </StackPanel>
+                </myControls:Loading>
+
+                <TextBlock Text=" TEST 2" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
     <ControlTheme TargetType="myControls:Loading" x:Key="{x:Type myControls:Loading}">
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:Loading">
-                    <!--<Grid RowDefinitions="Auto,*">
-                        <TextBlock FontSize="24" Text="Loading Control" />-->
                     <Border
-                        Background="{TemplateBinding Background}"
+                        Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TintColor, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
-                        Grid.Row="1"
-                        IsVisible="false"
-                        Opacity="0"
+                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        IsVisible="False"
+                        Opacity="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TintOpacity, Mode=OneWay}"
+                        VerticalAlignment="{TemplateBinding VerticalAlignment}"
                         x:Name="RootGrid">
-                        <ExperimentalAcrylicBorder>
-                            <ExperimentalAcrylicBorder.Effect>
-                                <BlurEffect Radius="8" />
-                            </ExperimentalAcrylicBorder.Effect>
-                            <ExperimentalAcrylicBorder.Material>
-                                <ExperimentalAcrylicMaterial
-                                    BackgroundSource="{TemplateBinding BackgroundSource}"
-                                    FallbackColor="{TemplateBinding FallbackColor}"
-                                    MaterialOpacity="{TemplateBinding MaterialOpacity}"
-                                    PlatformTransparencyCompensationLevel="{TemplateBinding PlatformTransparencyCompensationLevel}"
-                                    TintColor="{TemplateBinding TintColor}"
-                                    TintOpacity="{TemplateBinding TintOpacity}" />
-                            </ExperimentalAcrylicBorder.Material>
-                            <ContentPresenter
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                x:Name="ContentGrid" />
-                        </ExperimentalAcrylicBorder>
+                        <Border.Effect>
+                            <BlurEffect Radius="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BlurAmount, Mode=OneWay}" />
+                        </Border.Effect>
+
+                        <ContentPresenter
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            x:Name="ContentGrid">
+                            <ContentPresenter.RenderTransform>
+                                <TranslateTransform />
+                            </ContentPresenter.RenderTransform>
+                        </ContentPresenter>
                     </Border>
-                    <!--</Grid>-->
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
 
+
         <!--  LoadingIn  -->
-        <Style Selector="^[IsLoading=True] /template/ Border#ContentGrid">
+        <Style Selector="^[IsLoading=True] /template/ ContentPresenter#ContentGrid">
             <Style.Animations>
                 <Animation Duration="0:0:0.3">
                     <Animation.Easing>
@@ -67,24 +105,28 @@
 
         <Style Selector="^[IsLoading=True] /template/ Border#RootGrid">
             <Style.Animations>
-                <Animation Duration="0:0:0.3">
+                <Animation
+                    Duration="0:0:0.3"
+                    FillMode="Forward"
+                    PlaybackDirection="Normal">
                     <Animation.Easing>
                         <QuadraticEaseInOut />
                     </Animation.Easing>
 
                     <KeyFrame Cue="0%">
-                        <Setter Property="IsVisible" Value="True" />
                         <Setter Property="Opacity" Value="0" />
+                        <Setter Property="IsVisible" Value="True" />
                     </KeyFrame>
                     <KeyFrame Cue="100%">
-                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="Opacity" Value="{Binding RelativeSource={RelativeSource AncestorType=myControls:Loading}, Path=TintOpacity, Mode=OneWay}" />
+                        <Setter Property="IsVisible" Value="True" />
                     </KeyFrame>
                 </Animation>
             </Style.Animations>
         </Style>
 
         <!--  LoadingOut  -->
-        <Style Selector="^[IsLoading=False] /template/ Border#ContentGrid">
+        <Style Selector="^[IsLoading=False] /template/ ContentPresenter#ContentGrid">
             <Style.Animations>
                 <Animation Duration="0:0:0.3">
                     <Animation.Easing>
@@ -109,7 +151,7 @@
                     </Animation.Easing>
 
                     <KeyFrame Cue="0%">
-                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="Opacity" Value="{Binding RelativeSource={RelativeSource AncestorType=myControls:Loading}, Path=TintOpacity, Mode=OneWay}" />
                     </KeyFrame>
                     <KeyFrame Cue="100%">
                         <Setter Property="Opacity" Value="0" />

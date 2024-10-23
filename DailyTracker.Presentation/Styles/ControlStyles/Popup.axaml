@@ -15,6 +15,7 @@
     <SolidColorBrush Color="#2C2C2C" x:Key="AcrylicInAppFillColorDefaultBrush" />
     -->
 
+    <SolidColorBrush Color="#222222" x:Key="PopupDefaultBorderBrush" />
     <StaticResource ResourceKey="SurfaceStrokeColorFlyoutBrush" x:Key="FlyoutBorderThemeBrush" />
 
 </ResourceDictionary>

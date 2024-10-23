@@ -96,7 +96,7 @@
                     MinHeight="20"
                     Text="Some Test Text"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Duration="0:0:3"
+                    local:ShimmerExtensions.Duration="0:0:7"
                     local:ShimmerExtensions.IsActive="True" />
 
                 <Button
@@ -150,6 +150,7 @@
                     RadiusX="4"
                     RadiusY="4"
                     VerticalAlignment="Center"
+                    local:ShimmerExtensions.Duration="0:0:10"
                     local:ShimmerExtensions.IsActive="{Binding ., Mode=OneWay}" />
 
                 <TextBlock
@@ -171,7 +172,7 @@
                     MinHeight="20"
                     Text="Some Test Text"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Duration="0:0:3"
+                    local:ShimmerExtensions.Duration="0:0:7"
                     local:ShimmerExtensions.IsActive="{Binding}" />
 
                 <Button
@@ -183,6 +184,7 @@
                     Margin="10,0"
                     MinHeight="20"
                     VerticalAlignment="Center"
+                    local:ShimmerExtensions.Duration="0:0:8"
                     local:ShimmerExtensions.IsActive="{Binding}" />
 
                 <Button
@@ -205,6 +207,7 @@
                     RadiusX="7"
                     RadiusY="7"
                     VerticalAlignment="Center"
+                    local:ShimmerExtensions.Duration="0:0:15"
                     local:ShimmerExtensions.IsActive="{Binding}" />
 
             </StackPanel>
@@ -215,29 +218,77 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
 
         <StackPanel Orientation="Vertical" Spacing="10">
-
-            <controls:ShimmerDecorator
-                Height="80"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch">
-                <Button
-                    Background="Red"
-                    Content="Some Test Text"
-                    CornerRadius="5,15,25,35"
+            <DockPanel LastChildFill="False" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <TextBlock
+                    DockPanel.Dock="Top"
                     FontSize="24"
+                    Foreground="Brown"
                     HorizontalAlignment="Stretch"
-                    Margin="10,0"
-                    MinHeight="20"
-                    VerticalAlignment="Center" />
-            </controls:ShimmerDecorator>
+                    MinHeight="400"
+                    Text=" Some Test Text That should be long to be able to see changes"
+                    TextAlignment="Center"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.Color="Green"
+                    local:ShimmerExtensions.IsActive="True" />
 
-            <controls:ShimmerDecorator HorizontalAlignment="Stretch">
-                <Rectangle
-                    Fill="Red"
+                <TextBlock
+                    DockPanel.Dock="Top"
+                    FontSize="20"
+                    Foreground="Blue"
                     HorizontalAlignment="Stretch"
-                    MinHeight="40"
-                    VerticalAlignment="Stretch" />
-            </controls:ShimmerDecorator>
+                    Text=" Some Test Text That should be long to be able to see changes"
+                    TextAlignment="Center"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.Color="Orange"
+                    local:ShimmerExtensions.IsActive="True" />
+
+                <Grid
+                    DockPanel.Dock="Top"
+                    HorizontalAlignment="Stretch"
+                    MinHeight="150"
+                    MinWidth="150"
+                    RowDefinitions="Auto,Auto,*">
+
+                    <TextBlock Text="someTest Text" />
+
+                    <Button
+                        Background="Brown"
+                        Content="Some Test Text"
+                        CornerRadius="5,15,25,35"
+                        FontSize="24"
+                        Grid.Row="1"
+                        HorizontalAlignment="Stretch"
+                        Margin="10,0"
+                        MinHeight="20"
+                        VerticalAlignment="Center"
+                        local:ShimmerExtensions.Color="Gold"
+                        local:ShimmerExtensions.IsActive="True" />
+
+                    <DockPanel
+                        HorizontalAlignment="Stretch"
+                        LastChildFill="False"
+                        MinHeight="250"
+                        VerticalAlignment="Stretch"
+                        local:ShimmerExtensions.Color="Green"
+                        local:ShimmerExtensions.IsActive="True">
+                        <Ellipse
+                            DockPanel.Dock="Left"
+                            Fill="White"
+                            MinWidth="250"
+                            VerticalAlignment="Stretch" />
+                        <Rectangle
+                            DockPanel.Dock="Top"
+                            Fill="Red"
+                            HorizontalAlignment="Stretch"
+                            MinHeight="80" />
+                        <Rectangle
+                            DockPanel.Dock="Bottom"
+                            Fill="Gray"
+                            HorizontalAlignment="Stretch"
+                            MinHeight="80" />
+                    </DockPanel>
+                </Grid>
+            </DockPanel>
 
             <Grid RowDefinitions="Auto,Auto,*" x:Name="LogoGrid">
 
@@ -248,14 +299,27 @@
                     Content="Some Test Text"
                     CornerRadius="5,15,25,35"
                     FontSize="24"
+                    Grid.Row="0"
+                    HorizontalAlignment="Stretch"
+                    Margin="10,0"
+                    MinHeight="20"
+                    VerticalAlignment="Center"
+                    local:ShimmerExtensions.Duration="0:0:4"
+                    local:ShimmerExtensions.IsActive="True"
+                    x:Name="testButton" />
+
+                <Button
+                    Background="Red"
+                    Content="Some Test Text"
+                    CornerRadius="5,15,25,35"
+                    FontSize="24"
                     Grid.Row="1"
                     HorizontalAlignment="Stretch"
                     Margin="10,0"
                     MinHeight="20"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Color="Gold"
-                    local:ShimmerExtensions.IsActive="True"
-                    x:Name="testButton" />
+                    local:ShimmerExtensions.Duration="0:0:2"
+                    local:ShimmerExtensions.IsActive="True" />
 
                 <DockPanel
                     Grid.Row="2"
@@ -263,6 +327,7 @@
                     LastChildFill="False"
                     VerticalAlignment="Stretch"
                     local:ShimmerExtensions.Color="RosyBrown"
+                    local:ShimmerExtensions.Duration="0:0:8"
                     local:ShimmerExtensions.IsActive="True">
                     <Ellipse
                         DockPanel.Dock="Left"
@@ -280,10 +345,23 @@
                 </DockPanel>
             </Grid>
 
+            <Button
+                Background="Brown"
+                Content="Some Test Text"
+                CornerRadius="5,15,25,35"
+                FontSize="24"
+                HorizontalAlignment="Stretch"
+                Margin="10,0"
+                MinHeight="20"
+                VerticalAlignment="Center"
+                local:ShimmerExtensions.Color="Gold"
+                local:ShimmerExtensions.Duration="0:0:7"
+                local:ShimmerExtensions.IsActive="True" />
+
+            <TextBlock Padding="0,15,0,0" Text="This is shimmer Control" />
             <controls:Shimmer
-                Background="Transparent"
+                Background="Green"
                 Count="2"
-                Grid.Row="2"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Stretch"
                 ItemTemplate="{StaticResource NotificationDecoyShimmer}"
@@ -325,6 +403,15 @@
                 Grid.Row="10"
                 local:PanelExtensions.ItemTemplate="{StaticResource ShimmeringNotificationDecoyWithBinding}"
                 local:PanelExtensions.ItemsCount="2" />
+
+            <controls:ShimmerDecorator HorizontalAlignment="Stretch">
+                <Rectangle
+                    Fill="Red"
+                    HorizontalAlignment="Stretch"
+                    MinHeight="40"
+                    VerticalAlignment="Stretch" />
+            </controls:ShimmerDecorator>
+
         </StackPanel>
 
     </ScrollViewer>

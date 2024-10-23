@@ -53,10 +53,9 @@
                     <Run Text="{Binding Percent, Mode=OneWay}" />
                 </TextBlock>
                 <Button
-                    Command="{Binding CancellationCommand, Mode=OneWay}"
                     Content="{local:Localize Key=CancelAction}"
                     HorizontalAlignment="Center"
-                    IsVisible="{Binding CancellationCommand, Mode=OneWay, Converter={StaticResource TopLeftCornerRadiusDoubleValueConverter}}"
+                    IsVisible="{Binding CancellationCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
                     Margin="3,0,3,0" />
             </StackPanel>
         </StackPanel>

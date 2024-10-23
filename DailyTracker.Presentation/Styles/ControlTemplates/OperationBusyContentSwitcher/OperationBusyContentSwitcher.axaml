@@ -4,6 +4,18 @@
     xmlns:tools="using:DailyTracker"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <Design.PreviewWith>
+        <StackPanel>
+            <myControls:OperationBusyContentSwitcher BaseOperation="">
+                <myControls:OperationBusyContentSwitcher.LoadingControl>
+                    <myControls:Loading />
+                </myControls:OperationBusyContentSwitcher.LoadingControl>
+            </myControls:OperationBusyContentSwitcher>
+
+            <TextBlock Text="SomeText" />
+        </StackPanel>
+    </Design.PreviewWith>
+
     <ControlTheme TargetType="myControls:OperationBusyContentSwitcher" x:Key="{x:Type myControls:OperationBusyContentSwitcher}">
 
         <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -19,7 +31,6 @@
                         VerticalAlignment="{TemplateBinding VerticalAlignment}">
 
                         <ContentControl
-                            Background="Transparent"
                             Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Content, Mode=OneWay}"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Stretch"

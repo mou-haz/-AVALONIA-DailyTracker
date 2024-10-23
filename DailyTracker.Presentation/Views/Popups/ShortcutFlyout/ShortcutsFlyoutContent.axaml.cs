@@ -6,6 +6,16 @@ namespace DailyTracker.Views;
 
 public sealed partial class ShortcutsFlyoutContent : Grid
 {
+    // public static readonly StyledProperty<string> SearchTermProperty =
+    //     AvaloniaProperty.Register<ShortcutsFlyoutContent, string>(
+    //         nameof(SearchTerm));
+    //
+    // public string SearchTerm
+    // {
+    //     get => GetValue(SearchTermProperty);
+    //     set => SetValue(SearchTermProperty, value);
+    // }
+
     public ShortcutsFlyoutContent()
     {
         DataContext = Ioc.Default.GetService<ShortcutFlyoutViewModel>();
@@ -36,69 +46,100 @@ public sealed partial class ShortcutsFlyoutContent : Grid
         {
             var argArray = args.AsArray();
 
-            if (argArray.Length < 3 || argArray[0] is not string searchText || argArray[1] is not bool ignoreCase ||
-                argArray[2] is not ShortcutModel shortcutModel)
+            if (argArray.Length < 4 || argArray[0] is not string searchText || argArray[1] is not bool ignoreCase ||
+                argArray[2] is not string shortcutModelName || argArray[3] is not IEnumerable<ShortcutModel> children)
             {
-                return false;
+                return true;
             }
 
-            return ShouldShortcutItemBeVisible(shortcutModel, searchText, ignoreCase);
+            return string.IsNullOrWhiteSpace(searchText) ||
+                   ShouldShortcutItemBeVisible(shortcutModelName, children, searchText, ignoreCase);
         });
 
-    private static bool ShouldShortcutItemBeVisible(ShortcutModel shortcut, string highlightText, bool ignoreCase)
+    private static bool ShouldShortcutItemBeVisible(string name, IEnumerable<ShortcutModel> shortcuts,
+        string highlightText, bool ignoreCase)
     {
-        return shortcut.Name.Contains(highlightText,
+        return name.Contains(highlightText,
                    ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal) ||
-               shortcut.Shortcuts.Any(childShortcut =>
-                   ShouldShortcutItemBeVisible(childShortcut, highlightText, ignoreCase));
+               shortcuts.Any(childShortcut =>
+                   ShouldShortcutItemBeVisible(childShortcut.Name, childShortcut.Shortcuts, highlightText, ignoreCase));
     }
 
-    public static FuncMultiValueConverter<object, IList> GetButtonParameter = new(
+    public static FuncMultiValueConverter<object, IList<object>> GetButtonParameter = new(
         parameters =>
         {
             var paramArray = parameters.AsArray();
-
-            if (paramArray.Length < 2 || paramArray[0] is not ShortcutsFlyoutContent control)
+            if (paramArray.Length < 5)
             {
-                return Array.Empty<object>();
+                return [];
             }
 
-            var selectedItem = paramArray[1];
+            object selectedItem = paramArray[0];
+
             return selectedItem switch
             {
-                _ when ReferenceEquals(selectedItem, control.mostAccessedPivotItem) =>
-                    control.mostAccessedTreeview.SelectedItems,
-                _ when ReferenceEquals(selectedItem, control.topNodesPivotItem) =>
-                    control.treeView.SelectedItems,
-                _ => Array.Empty<object>(),
+                _ when ReferenceEquals(selectedItem, paramArray[1]) =>
+                    paramArray[2] as IList<object>,
+                _ when ReferenceEquals(selectedItem, paramArray[3]) =>
+                    paramArray[4] as IList<object>,
+                _ => [],
             };
         });
-    
+
     public static FuncMultiValueConverter<object, ShortcutModel> GetSingleButtonParameter = new(
         parameters =>
         {
             var paramArray = parameters.AsArray();
-
-            if (paramArray.Length < 2 || paramArray[0] is not ShortcutsFlyoutContent control)
+            if (paramArray.Length < 5)
             {
                 return null;
             }
 
-            var selectedItem = paramArray[1];
+            object selectedItem = paramArray[0];
+
             return selectedItem switch
             {
-                _ when ReferenceEquals(selectedItem, control.mostAccessedPivotItem) =>
-                    control.mostAccessedTreeview.SelectedItem as ShortcutModel,
-                _ when ReferenceEquals(selectedItem, control.topNodesPivotItem) =>
-                    control.treeView.SelectedItem as ShortcutModel,
+                _ when ReferenceEquals(selectedItem, paramArray[1]) =>
+                    paramArray[2] as ShortcutModel,
+                _ when ReferenceEquals(selectedItem, paramArray[3]) =>
+                    paramArray[4] as ShortcutModel,
                 _ => null,
             };
         });
-    
-    public static FuncValueConverter<object, object> Checker = new(
-        parameters =>
-        {
+}
 
-            return parameters;
-        });
+public partial class ShortcutModelTreeDecoy : AvaloniaObject
+{
+    public static readonly StyledProperty<bool> HasHiddenProperty =
+        AvaloniaProperty.Register<ShortcutModelTreeDecoy, bool>(
+            nameof(HasHidden));
+
+    public bool HasHidden
+    {
+        get => GetValue(HasHiddenProperty);
+        set => SetValue(HasHiddenProperty, value);
+    }
+
+    public static readonly StyledProperty<ICollection<ShortcutModel>> ChildrenProperty =
+        AvaloniaProperty.Register<ShortcutModelTreeDecoy, ICollection<ShortcutModel>>(
+            nameof(Children));
+
+    public ICollection<ShortcutModel> Children
+    {
+        get => GetValue(ChildrenProperty);
+        set => SetValue(ChildrenProperty, value);
+    }
+
+    public static readonly DirectProperty<ShortcutModelTreeDecoy, ICollection<ShortcutModel>> ActualChildrenProperty =
+        AvaloniaProperty.RegisterDirect<ShortcutModelTreeDecoy, ICollection<ShortcutModel>>(
+            nameof(ActualChildren),
+            (owner) => owner.ActualChildren);
+
+    private ICollection<ShortcutModel> _actualChildren;
+
+    public ICollection<ShortcutModel> ActualChildren
+    {
+        get => _actualChildren;
+        set => SetAndRaise(ActualChildrenProperty, ref _actualChildren, value);
+    }
 }
