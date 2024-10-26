@@ -1,25 +1,36 @@
-﻿using DailyTracker.Styles;
+﻿using Avalonia.Data;
+using DailyTracker.Styles;
 
 namespace DailyTracker;
 
-public static class ShimmerExtensions
+public class ShimmerExtensions
 {
+    static ShimmerExtensions()
+    {
+        IsActiveProperty.Changed.AddClassHandler<Control>(OnIsActiveChanged);
+        ColorProperty.Changed.AddClassHandler<Control>(OnColorChanged);
+        BrushProperty.Changed.AddClassHandler<Control>(OnBrushChanged);
+        DurationProperty.Changed.AddClassHandler<Control>(OnDurationChanged);
+    }
+
     #region IsActive
 
-    public static readonly StyledProperty<bool> IsActiveProperty = AvaloniaProperty.RegisterAttached<Control, bool>(
-        "IsActive",
-        typeof(ShimmerExtensions));
+    public static readonly StyledProperty<bool> IsActiveProperty =
+        AvaloniaProperty.RegisterAttached<ShimmerExtensions, Control, bool>(
+            "IsActive",
+            defaultBindingMode: BindingMode.OneWay);
 
     public static bool GetIsActive(Control element) => element.GetValue(IsActiveProperty);
 
-    public static void SetIsActive(Control element, bool value)
-    {
-        element.SetValue(IsActiveProperty, value);
-        OnIsActiveChanged(element, value);
-    }
+    public static void SetIsActive(Control element, bool value) => element.SetValue(IsActiveProperty, value);
 
-    private static void OnIsActiveChanged(Control element, bool _isActive)
+    private static void OnIsActiveChanged(Control element, AvaloniaPropertyChangedEventArgs args)
     {
+        if (args.NewValue is not bool _isActive)
+        {
+            return;
+        }
+
         var helper = GetShimmeringHelper(element);
         helper.IsActive = _isActive;
     }
@@ -28,22 +39,38 @@ public static class ShimmerExtensions
 
     #region Color
 
-    public static readonly StyledProperty<Color?> ColorProperty = AvaloniaProperty.RegisterAttached<Control, Color?>(
-        "Color",
-        typeof(ShimmerExtensions));
+    public static readonly StyledProperty<Color?> ColorProperty =
+        AvaloniaProperty.RegisterAttached<ShimmerExtensions, Control, Color?>(
+            "Color",
+            defaultBindingMode: BindingMode.OneWay);
 
     public static Color? GetColor(Control element) => element.GetValue(ColorProperty);
 
-    public static void SetColor(Control element, Color? value)
-    {
-        element.SetValue(ColorProperty, value);
-        OnColorChanged(element, value);
-    }
+    public static void SetColor(Control element, Color? value) => element.SetValue(ColorProperty, value);
 
-    private static void OnColorChanged(Control element, Color? value)
+    private static void OnColorChanged(Control element, AvaloniaPropertyChangedEventArgs args)
     {
         var helper = GetShimmeringHelper(element);
-        helper.Color = value;
+        helper.Color = args.NewValue as Color?;
+    }
+
+    #endregion
+
+    #region IBrush
+
+    public static readonly StyledProperty<IBrush?> BrushProperty =
+        AvaloniaProperty.RegisterAttached<ShimmerExtensions, Control, IBrush?>(
+            "Brush",
+            defaultBindingMode: BindingMode.OneWay);
+
+    public static IBrush? GetBrush(Control element) => element.GetValue(BrushProperty);
+
+    public static void SetBrush(Control element, IBrush? value) => element.SetValue(BrushProperty, value);
+
+    private static void OnBrushChanged(Control element, AvaloniaPropertyChangedEventArgs args)
+    {
+        var helper = GetShimmeringHelper(element);
+        helper.CustomBrush = args.NewValue as IBrush;
     }
 
     #endregion
@@ -51,21 +78,22 @@ public static class ShimmerExtensions
     #region Duration
 
     public static readonly StyledProperty<TimeSpan> DurationProperty =
-        AvaloniaProperty.RegisterAttached<Control, TimeSpan>(
-            "Color",
-            typeof(ShimmerExtensions),
-            TimeSpan.FromSeconds(1));
+        AvaloniaProperty.RegisterAttached<ShimmerExtensions, Control, TimeSpan>(
+            "Duration",
+            TimeSpan.FromSeconds(1),
+            defaultBindingMode: BindingMode.OneWay);
 
     public static TimeSpan? GetDuration(Control element) => element.GetValue(DurationProperty);
 
-    public static void SetDuration(Control element, TimeSpan value)
-    {
-        element.SetValue(DurationProperty, value);
-        OnDurationChanged(element, value);
-    }
+    public static void SetDuration(Control element, TimeSpan value) => element.SetValue(DurationProperty, value);
 
-    private static void OnDurationChanged(Control element, TimeSpan _newDuration)
+    private static void OnDurationChanged(Control element, AvaloniaPropertyChangedEventArgs args)
     {
+        if (args.NewValue is not TimeSpan _newDuration)
+        {
+            return;
+        }
+
         var helper = GetShimmeringHelper(element);
         helper.Duration = _newDuration;
     }
@@ -74,10 +102,9 @@ public static class ShimmerExtensions
 
     #region ShimmeringHelper
 
-    public static readonly StyledProperty<ShimmeringHelper?> ShimmeringHelperProperty =
-        AvaloniaProperty.RegisterAttached<Control, ShimmeringHelper?>(
-            "ShimmeringHelper",
-            typeof(ShimmerExtensions));
+    private static readonly StyledProperty<ShimmeringHelper?> ShimmeringHelperProperty =
+        AvaloniaProperty.RegisterAttached<ShimmerExtensions, Control, ShimmeringHelper?>(
+            "ShimmeringHelper");
 
     private static ShimmeringHelper GetShimmeringHelper(Control element)
     {

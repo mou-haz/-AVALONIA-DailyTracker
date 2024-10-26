@@ -9,10 +9,6 @@
     xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Design.PreviewWith>
-        <views:DefaultLoginHandlerView DataContext="{x:Null}" />
-    </Design.PreviewWith>
-
     <DockPanel KeyDown="OnKeyDown" LastChildFill="True">
 
         <TextBlock

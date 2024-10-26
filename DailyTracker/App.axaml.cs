@@ -32,25 +32,8 @@ public partial class App : Avalonia.Application, IStartupControl
                 config
                     // you can override the theme 
                     .AddDarkTheme()
-                    //.HasGlobalSKTypeface(SKTypeface.FromFamilyName("Noto"))
                     .HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))
-            // In case you need a non-Latin based font, you must register a typeface for SkiaSharp
-            //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('汉')) // <- Chinese 
-            //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('あ')) // <- Japanese 
-            //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('헬')) // <- Korean 
-            //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('Ж'))  // <- Russian 
-
-            //.HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))  // <- Arabic 
             //.UseRightToLeftSettings() // Enables right to left tooltips 
-
-            // finally register your own mappers
-            // you can learn more about mappers at:
-            // https://livecharts.dev/docs/avalonia/2.0.0-rc2/Overview.Mappers
-
-            // here we use the index as X, and the population as Y 
-            //.HasMap<City>((city, index) => new(index, city.Population)) 
-            // .HasMap<Foo>( .... ) 
-            // .HasMap<Bar>( .... ) 
         );
     }
 
@@ -63,7 +46,7 @@ public partial class App : Avalonia.Application, IStartupControl
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);
 
-#if false
+#if true
 
         PrepareAppHost(serilogIOutputTemplate);
 
@@ -126,11 +109,6 @@ public partial class App : Avalonia.Application, IStartupControl
                         maxDatabaseSizeinBytes: 15 * 1024 * 1024));
                 }
             })
-            //.UseSerilog((_, loggerConfiguration) => loggerConfiguration
-            //    .Enrich.FromLogContext()
-            //    .WriteTo.Async(_ => _.Debug(
-            //            restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
-            //            outputTemplate: serilogIOutputTemplate)))
             .ConfigureAppConfiguration((_, configurationBuilder) =>
                 configurationBuilder.AddJsonFile("appsettings.json", optional: true))
             .ConfigureServices((_, services) => services.AddMinimalMediator(
@@ -144,15 +122,8 @@ public partial class App : Avalonia.Application, IStartupControl
     private void LaunchDecoy()
     {
         PrepareAppHost(serilogIOutputTemplate);
-        
-        var content = /*new TextBlock()
-{
-    Text = "SomeText",
-    TextAlignment = Avalonia.Media.TextAlignment.Center,
-    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-    HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center
-};*/
-            new DecoyWindow();
+
+        var content = new DecoyWindow();
 
         switch (ApplicationLifetime)
         {
@@ -166,7 +137,7 @@ public partial class App : Avalonia.Application, IStartupControl
 
                 desktop.MainWindow = mainWindow;
 #if DEBUG
-                mainWindow.AttachDevTools();
+                //mainWindow.AttachDevTools();
 #endif
                 break;
             }

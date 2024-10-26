@@ -1,15 +1,8 @@
-﻿using System.Numerics;
-using System.Runtime.CompilerServices;
-using Avalonia.Animation.Easings;
+﻿using Avalonia.Animation.Easings;
 using Avalonia.Controls.Shapes;
-using Avalonia.Labs.Controls.Base;
 using Avalonia.Media.Immutable;
-using Avalonia.Platform;
 using Avalonia.Rendering.Composition.Animations;
-using SkiaSharp;
-using Action = System.Action;
-using RelativePoint = Avalonia.RelativePoint;
-using SolidColorBrush = Avalonia.Media.SolidColorBrush;
+using Avalonia.VisualTree;
 
 namespace DailyTracker.Styles;
 
@@ -17,21 +10,17 @@ public sealed class ShimmeringHelper
 {
     private readonly Control? _associatedObject;
 
-    private CompositionCustomVisual _maskBrush;
+    private CompositionCustomVisual? _maskBrush;
+    private BrushVisual? _gradientVisual;
 
-    private TestCustomGradientVisual? _gradientVisual;
-
-    private CompositionVisual _maskVisual;
-
-    private Vector3DKeyFrameAnimation _animation;
-
+    private Vector3DKeyFrameAnimation? _animation;
     private LinearEasing? _animationEasing;
-
     private Compositor? compositor;
 
     public ShimmeringHelper(Control associatedObject)
     {
         _associatedObject = associatedObject;
+
         _colorSourceProperty = GetColorSourceProperty();
 
         if (_associatedObject.IsLoaded)
@@ -46,6 +35,11 @@ public sealed class ShimmeringHelper
 
     ~ShimmeringHelper()
     {
+        if (_associatedObject is null)
+        {
+            return;
+        }
+        
         _associatedObject.Loaded -= OnLoaded;
         _associatedObject.SizeChanged -= OnSizeChanged;
         _associatedObject.Unloaded -= OnUnLoaded;
@@ -56,110 +50,72 @@ public sealed class ShimmeringHelper
 
     private void InitializeResources()
     {
-        if (_resourcesInitialized)
+        if (_resourcesInitialized || _associatedObject is null)
         {
             return;
         }
 
-        compositor = ElementComposition.GetElementVisual(_associatedObject).Compositor;
-        _gradientVisual = new();
+        compositor = ElementComposition.GetElementVisual(_associatedObject)?.Compositor;
 
-        var color = Color;
-        if (color is null)
+        if (compositor is null)
         {
-            AddColorListeners();
+            return;
         }
-
-        UpdateGradientColor(color);
-
+        
+        CreateGradientVisual();
+        
         UpdateMaskBrush(compositor);
-        UpdateMaskVisual(compositor);
-        CreateAnimation(compositor);
 
         UpdateAnimation();
 
         _resourcesInitialized = true;
     }
 
-    private void CreateAnimation(Compositor _compositor)
+    private void CreateGradientVisual()
     {
-        _animation = _compositor.CreateVector3DKeyFrameAnimation();
-        _animationEasing = new();
+        _gradientVisual = new();
 
-        _animation.Duration = Duration;
-        _animation.IterationBehavior = AnimationIterationBehavior.Forever;
+        var color = Color;
+        
+        if (color is not null)
+        {
+            _gradientVisual.UpdateGradient(color.Value);
+            return;
+        }
+
+        var brush = CustomBrush;
+        
+        if (brush is not null)
+        {
+            _gradientVisual.UpdateBrush(brush);
+        }
+        else
+        {
+            AddColorListeners();
+            
+            color = CalculateAlternativeColor(_associatedObject!);
+            _gradientVisual.UpdateGradient(color.Value);
+        }
     }
-
-    private void UpdateMaskVisual(Compositor _compositor)
-    {
-        var newVisual = _compositor.CreateContainerVisual();
-
-        _maskVisual = newVisual;
-        _maskVisual.ClipToBounds = true;
-        _maskVisual.Opacity = 1;
-
-        //_maskVisual = _compositor.CreateCustomVisual(new CustomVisualHandler());
-        //_maskVisual.ClipToBounds = true;
-
-        // var t = _compositor.CreateSurfaceVisual();
-        // t.Surface = _compositor.Surf
-
-        /*var newVisual = _compositor.CreateSolidColorVisual();
-        newVisual.Color = Colors.Green;
-
-        _maskVisual = newVisual;
-        //var t = _compositor.CreateSolidColorVisual();
-        //_maskVisual = _compositor.CreateSolidColorVisual();
-
-        //_maskVisual.Brush = _maskBrush;
-        //_maskVisual.OpacityMask = _associatedObject.OpacityMask;
-
-        // if (_associatedObject is not Shape)
-        // {
-        //     HandleCornerRadiusClip(_associatedObject, _compositor, _maskVisual);
-        // }
-*/
-        //ElementComposition.SetElementChildVisual(_associatedObject, _maskVisual);
-    }
-
-    private CompositionSolidColorVisual testChild;
 
     private void UpdateMaskBrush(Compositor _compositor)
     {
-        var t = _compositor.CreateCustomVisual(_gradientVisual);
-        _maskBrush = t;
-        _maskBrush.OpacityMask = _associatedObject.OpacityMask;
+        ArgumentNullException.ThrowIfNull(_gradientVisual);
+        
+        _maskBrush = _compositor.CreateCustomVisual(_gradientVisual);
         _maskBrush.ClipToBounds = true;
 
-        ElementComposition.SetElementChildVisual(_associatedObject, _maskBrush);
-        // try
-        // {
-        //     ElementComposition.SetElementChildVisual(_associatedObject, _maskBrush);
-        // }
-        // catch (Exception ex)
-        // {
-        //     
-        // }
-        //_maskBrush = _compositor.CreateMaskBrush();
-        //_maskBrush.Source = _gradient;
-
-        // TryCatchAction(() =>
-        // {
-        //     if (_associatedObject is Shape shape)
-        //     {
-        //         _maskBrush.Mask = shape.GetAlphaMask();
-        //     }
-        // });
+        ElementComposition.SetElementChildVisual(_associatedObject!, _maskBrush);
+    }
+    
+    private void OnLoaded(object? sender, RoutedEventArgs? e)
+    {
+        InitializeResources();
     }
 
-    private void OnLoaded(object sender, RoutedEventArgs e)
+    private void OnUnLoaded(object? sender, RoutedEventArgs? e)
     {
-        TryCatchAction(InitializeResources);
-    }
-
-    private void OnUnLoaded(object sender, RoutedEventArgs e)
-    {
-        TryCatchAction(DisposeResources);
+        DisposeResources();
     }
 
     private void DisposeResources()
@@ -171,20 +127,19 @@ public sealed class ShimmeringHelper
 
         StopAnimation();
 
-        //_maskVisual.Dispose();
-        //_maskVisual = null;
+        _gradientVisual = null;
 
-        // _maskBrush.Mask?.Dispose();
-        // _maskBrush.Dispose();
-        // _maskBrush = null;
+        _maskBrush = null;
 
-        //_animation.Dispose();
         _animation = null;
 
+        _animationEasing = null;
+        compositor = null;
+        
         _resourcesInitialized = false;
     }
 
-    private void OnSizeChanged(object sender, RoutedEventArgs e)
+    private void OnSizeChanged(object? sender, RoutedEventArgs e)
     {
         if (CheckResourcesInitialization())
         {
@@ -199,7 +154,7 @@ public sealed class ShimmeringHelper
             return true;
         }
 
-        if (!_associatedObject.IsLoaded)
+        if (_associatedObject?.IsLoaded != true)
         {
             return false;
         }
@@ -208,46 +163,41 @@ public sealed class ShimmeringHelper
         return true;
     }
 
+    private Vector3D? _stopOffset;
     private void UpdateAnimation()
     {
+        ArgumentNullException.ThrowIfNull(_associatedObject);
+        ArgumentNullException.ThrowIfNull(_maskBrush);
+        
         StopAnimation();
 
-        if (_associatedObject is TemplatedControl templatedControl)
-        {
-            HandleCornerRadiusClip(templatedControl);
-        }
+        HandleCornerRadiusClip(_associatedObject);
 
         var width = _associatedObject.Bounds.Width;
 
-        //_maskVisual.Offset = new(-width / 5, 0, 0);
-        _maskVisual.Size = new(width, _associatedObject.Bounds.Height);
+        var minOffsetX = -width / 2;
+        var maxOffsetX = width * 2;
 
-        //_maskBrush.Offset = new(-width / 5, 0, 0);
-        _maskBrush.Size = new(width, _associatedObject.Bounds.Height);
+        var OffsetY = 0d;
 
-        //testChild.Offset = new(-width / 5, 0, 0);
-        //testChild.Size = new(width / 5, _associatedObject.Bounds.Height);
+        if (_associatedObject is TextBlock textBlock)
+        {
+            var textLayoutWidth = textBlock.TextLayout.Width;
 
-        // var testVisual = compositor.CreateSolidColorVisual();
-        // testVisual.Color = Colors.Violet;
-        // testVisual.Size = _maskVisual.Size;
-        // ElementComposition.SetElementChildVisual(_associatedObject, testVisual);
-        // if (_associatedObject is not Shape)
-        // {
-        //     HandleCornerRadiusClip(_associatedObject, compositor, _maskVisual);
-        // }
+            _maskBrush.Size = new(textLayoutWidth, textBlock.TextLayout.Height);
+            var offset = textBlock.TextLayout.HitTestTextPosition(0);
 
-        //_maskVisual.Size = new(width, _associatedObject.Bounds.Height);
+            minOffsetX = offset.X - textLayoutWidth / 2;
+            maxOffsetX = offset.X + textLayoutWidth * 2;
 
-        //confirm animation beginning, if removed will need to reset gradien offset in StartAnimation()
-        //_animation.InsertKeyFrame(0f, -width / 2, _animationEasing);
-        _animation.InsertKeyFrame(0f, new(-width / 2, 0, 0), _animationEasing);
-        //_animation2.InsertKeyFrame(0f, -0.25f, _animationEasing);
+            OffsetY = offset.Y;
+        }
+        else
+        {
+            _maskBrush.Size = new(width, _associatedObject.Bounds.Height);
+        }
 
-        //u can just make it width, width * 2 (the difference between animation and actual _maskVisual Width) gives a pause between iterations
-        //_animation.InsertKeyFrame(1f, width * 2, _animationEasing);
-        _animation.InsertKeyFrame(1f, new(width * 2, 0, 0), _animationEasing);
-        //_animation2.InsertKeyFrame(0f, 1.25f, _animationEasing);
+        UpdateAnimationKeyFrames(minOffsetX, OffsetY, maxOffsetX);
 
         if (IsActive)
         {
@@ -255,42 +205,38 @@ public sealed class ShimmeringHelper
         }
     }
 
+    private void UpdateAnimationKeyFrames(double minOffsetX, double OffsetY, double maxOffsetX)
+    {
+        ArgumentNullException.ThrowIfNull(compositor);
+        
+        //TODO: animationFrames can't be updated?, just reset the whole thing
+        _animation = compositor.CreateVector3DKeyFrameAnimation();
+        _animationEasing = new();
+
+        _animation.Duration = Duration;
+        _animation.IterationBehavior = AnimationIterationBehavior.Forever;
+        
+        Vector3D startOffset = new(minOffsetX, OffsetY, 0);
+        _stopOffset = startOffset;
+        
+        _animation.InsertKeyFrame(0f, new(minOffsetX, OffsetY, 0), _animationEasing);
+        //u can just make it width, width * 2 (the difference between animation and actual _maskVisual Width) gives a pause between iterations
+        _animation.InsertKeyFrame(1f, new(maxOffsetX, OffsetY, 0), _animationEasing);
+    }
+
     private void StartAnimation()
     {
-
-        //reset GradientOffset
-        //_gradient.Offset = new Vector2(-(_associatedObject.ActualWidth / 2f));
-        TryCatchAction(() => _maskBrush?.StartAnimation("Offset", _animation));
-
-        /*
-        double minOffset = -0.2;
-        double maxOffset = 1.2;
-        TimeSpan duration = Duration;
-        TimeSpan updateInterval = TimeSpan.FromSeconds(1 / 60f);
-
-        var updateCounts = duration / updateInterval;
-
-        var _timer = new DispatcherTimer
-        {
-            Interval = updateInterval
-        };
-
-        _timer.Tick += (sender, e) =>
-        {
-            var msg = _gradientVisual.Progress > maxOffset
-                ? minOffset
-                : _gradientVisual.Progress + (maxOffset - minOffset) / updateCounts;
-
-            _gradientVisual.Progress = msg;
-            _associatedObject.InvalidateVisual();
-        };
-        _timer.Start();*/
+        _maskBrush?.StartAnimation("Offset", _animation!);
     }
 
     private void StopAnimation()
     {
-        //TryCatchAction(() => _gradient?.StopAnimation("Offset.X"));
-        //TryCatchAction(() => _animation.Sto);
+        ArgumentNullException.ThrowIfNull(_maskBrush);
+
+        if (_stopOffset is not null)
+        {
+            _maskBrush.Offset = _stopOffset.Value;
+        }
     }
 
     #region IsActive
@@ -356,6 +302,32 @@ public sealed class ShimmeringHelper
         }
     }
 
+    private IBrush? _customBrush;
+    public IBrush? CustomBrush
+    {
+        get => _customBrush;
+        set
+        {
+            if (Equals(_customBrush, value))
+            {
+                return;
+            }
+
+            if (_customBrush is null)
+            {
+                RemoveColorListeners();
+            }
+
+            _customBrush = value;
+            UpdateGradientColor(value!);
+
+            if (_customBrush is null)
+            {
+                AddColorListeners();
+            }
+        }
+    }
+
     private void UpdateGradientColor(Color? value)
     {
         if (_associatedObject is null || _gradientVisual is null)
@@ -366,6 +338,11 @@ public sealed class ShimmeringHelper
         var newColor = value ?? CalculateAlternativeColor(_associatedObject);
 
         _gradientVisual.UpdateGradient(newColor);
+    }
+
+    private void UpdateGradientColor(IBrush value)
+    {
+        _gradientVisual?.UpdateBrush(value);
     }
 
     private AvaloniaProperty<IBrush?>? GetColorSourceProperty() =>
@@ -411,9 +388,9 @@ public sealed class ShimmeringHelper
     {
         var _color = element switch
         {
-            TemplatedControl { Background: SolidColorBrush brush } => brush.Color,
-            Shape { Fill: SolidColorBrush brush } => brush.Color,
-            TextBlock { Foreground: SolidColorBrush brush } => brush.Color,
+            TemplatedControl { Background: ISolidColorBrush brush } => brush.Color,
+            Shape { Fill: ISolidColorBrush brush } => brush.Color,
+            TextBlock { Foreground: ISolidColorBrush brush } => brush.Color,
             _ => Colors.DarkGray
         };
 
@@ -435,7 +412,7 @@ public sealed class ShimmeringHelper
         set
         {
             //timeSpan limitaion of animation Duration by winui
-            if (_duration == value || _duration < TimeSpan.FromMilliseconds(1) || _duration > TimeSpan.FromDays(24))
+            if (_duration == value || value < TimeSpan.FromMilliseconds(1) || value > TimeSpan.FromDays(24))
             {
                 return;
             }
@@ -453,24 +430,93 @@ public sealed class ShimmeringHelper
 
     private static void HandleCornerRadiusClip(Control element)
     {
-        var clip = element switch
+        element.Clip = GetClipGeometryForElement(element);
+        return;
+
+        static Geometry? GetClipGeometryForElement(Control element) => element switch
         {
-            TemplatedControl templatedControl => GetCompositionPath(templatedControl),
+            TemplatedControl templatedControl => GetElementCornersClip(templatedControl),
             Shape shape => shape.DefiningGeometry,
+            TextBlock textBlock => GetTextClipGeometry(textBlock,
+                new(textBlock.TextLayout.HitTestTextPosition(0).X, textBlock.TextLayout.HitTestTextPosition(0).Y)),
+            Panel panel => GetGeometryForPanel(panel),
             _ => null
         };
 
-        element.Clip = clip;
+        static Geometry? GetVisualTransformedGeometryForElement(Control element)
+        {
+            var transform = element.GetVisualRoot() is Visual visual
+                ? (element.TransformToVisual(visual) ?? Matrix.Identity)
+                : Matrix.Identity;
+
+            var transformedBounds = new Rect(element.Bounds.Size).TransformToAABB(transform);
+
+            return element switch
+            {
+                Rectangle => new RectangleGeometry(transformedBounds),
+                Ellipse => new EllipseGeometry(transformedBounds),
+                Line line => new LineGeometry(transform.Transform(new Point(line.StartPoint.X, line.StartPoint.Y)),
+                    transform.Transform(new Point(line.EndPoint.X, line.EndPoint.Y))),
+                Path path => path.Data?.Clone(),
+                TextBlock textBlock => GetTextClipGeometry(textBlock,
+                    new(textBlock.BaselineOffset + transformedBounds.X, transformedBounds.Y)),
+                TemplatedControl templatedControl => GetVisualTransformedGeometryForTemplatedControl(templatedControl),
+                _ => null
+            };
+        }
+
+        static Geometry? GetVisualTransformedGeometryForTemplatedControl(TemplatedControl control)
+        {
+            var transform = control.GetVisualRoot() is Visual visual
+                ? (control.TransformToVisual(visual) ?? Matrix.Identity)
+                : Matrix.Identity;
+            
+            var transformedBounds = new Rect(control.Bounds.Size).TransformToAABB(transform);
+
+            // Adjust based on the shape type
+            return GetRoundedRectGeometry(transformedBounds.Size, control.CornerRadius, transformedBounds.X,
+                transformedBounds.Y);
+        }
+
+        static Geometry? GetGeometryForPanel(Panel panel) => panel.Children
+            .Select(GetVisualTransformedGeometryForElement)
+            .Aggregate((geometry1, geometry2) =>
+                new CombinedGeometry(
+                    GeometryCombineMode.Union,
+                    geometry1,
+                    geometry2));
+
+        static Geometry? GetTextClipGeometry(TextBlock textBlock, Point origin)
+        {
+            if (string.IsNullOrWhiteSpace(textBlock.Text))
+            {
+                return null;
+            }
+
+            var formattedText = new FormattedText(
+                textBlock.Text,
+                CultureInfo.CurrentCulture,
+                textBlock.FlowDirection,
+                new Typeface(textBlock.FontFamily, textBlock.FontStyle, textBlock.FontWeight, textBlock.FontStretch),
+                textBlock.FontSize,
+                textBlock.Foreground);
+
+            return formattedText.BuildGeometry(origin);
+        }
     }
 
-    private static Geometry GetCompositionPath(TemplatedControl element)
+    private static Geometry? GetElementCornersClip(TemplatedControl element)
     {
-        var width = element.Bounds.Width;
-        var height = element.Bounds.Height;
+        return GetRoundedRectGeometry(element.Bounds.Size, element.CornerRadius, 0, 0);
+    }
+
+    private static Geometry? GetRoundedRectGeometry(Size size, CornerRadius cornerRadius, double xAdjustment,
+        double yAdjustment)
+    {
+        var width = size.Width;
+        var height = size.Height;
 
         if (width == 0 || height == 0) return null; // Avoid zero-sized elements.
-
-        var cornerRadius = element.CornerRadius;
 
         var topLeftRadius = cornerRadius.TopLeft;
         var topRightRadius = cornerRadius.TopRight;
@@ -482,36 +528,41 @@ public sealed class ShimmeringHelper
         var pathBuilderContext = geometry.Open();
         try
         {
-            // Start top-left corner
-            pathBuilderContext.BeginFigure(new Point(topLeftRadius, 0), true);
+            pathBuilderContext.BeginFigure(GetPoint(topLeftRadius, 0), true);
 
             // Top edge
-            pathBuilderContext.LineTo(new Point(width - topRightRadius, 0));
+            pathBuilderContext.LineTo(GetPoint(width - topRightRadius, 0));
             pathBuilderContext.ArcTo(
-                new Point(width, topRightRadius),
+                GetPoint(width, topRightRadius),
                 new Size(topRightRadius, topRightRadius),
                 0,
                 false,
                 SweepDirection.Clockwise);
 
             // Right edge
-            pathBuilderContext.LineTo(new Point(width, height - bottomRightRadius));
+            pathBuilderContext.LineTo(GetPoint(width, height - bottomRightRadius));
             pathBuilderContext.ArcTo(
-                new Point(width - bottomRightRadius, height),
+                GetPoint(width - bottomRightRadius, height),
                 new Size(bottomRightRadius, bottomRightRadius),
-                0, false, SweepDirection.Clockwise);
+                0,
+                false,
+                SweepDirection.Clockwise);
 
             // Bottom edge
-            pathBuilderContext.LineTo(new Point(bottomLeftRadius, height));
-            pathBuilderContext.ArcTo(new Point(0, height - bottomLeftRadius),
+            pathBuilderContext.LineTo(GetPoint(bottomLeftRadius, height));
+            pathBuilderContext.ArcTo(GetPoint(0, height - bottomLeftRadius),
                 new Size(bottomLeftRadius, bottomLeftRadius),
-                0, false, SweepDirection.Clockwise);
+                0,
+                false,
+                SweepDirection.Clockwise);
 
             // Left edge
-            pathBuilderContext.LineTo(new Point(0, topLeftRadius));
-            pathBuilderContext.ArcTo(new Point(topLeftRadius, 0),
+            pathBuilderContext.LineTo(GetPoint(0, topLeftRadius));
+            pathBuilderContext.ArcTo(GetPoint(topLeftRadius, 0),
                 new Size(topLeftRadius, topLeftRadius),
-                0, false, SweepDirection.Clockwise);
+                0,
+                false,
+                SweepDirection.Clockwise);
 
             pathBuilderContext.EndFigure(true);
         }
@@ -521,25 +572,17 @@ public sealed class ShimmeringHelper
         }
 
         return geometry;
+        Point GetPoint(double _x, double _y) => new Point(xAdjustment + _x, yAdjustment + _y);
     }
 
-    private static void TryCatchAction(Action action, [CallerMemberName] string? descrption = null,
-        [CallerLineNumber] int lineNumer = 0)
+    private sealed class BrushVisual : CompositionCustomVisualHandler
     {
-        try
+        private IImmutableBrush? _gradient;
+        
+        public void UpdateBrush(IBrush brush)
         {
-            action();
+            _gradient = brush.ToImmutable();
         }
-        catch (Exception ex)
-        {
-            Debug.WriteLine(
-                $"[ShimmeringHelper] \n line : {lineNumer} \n element {descrption} :: {ex.GetExceptionDescription()}");
-        }
-    }
-
-    private sealed class TestCustomGradientVisual() : CompositionCustomVisualHandler
-    {
-        private ImmutableLinearGradientBrush? _gradient;
 
         public void UpdateGradient(Color color)
         {
@@ -553,15 +596,13 @@ public sealed class ShimmeringHelper
                 new(0.5, transparent),
             ];
 
-            _gradient = new(stops,
+            _gradient = new ImmutableLinearGradientBrush(stops,
                 startPoint: new RelativePoint(0, 0, RelativeUnit.Relative),
                 endPoint: new(1, 0, RelativeUnit.Relative));
         }
 
         public override void OnRender(ImmediateDrawingContext drawingContext)
         {
-            // Draw the rectangle within the clipped region
-            //clip at control itself?
             drawingContext.DrawRectangle(_gradient,
                 null,
                 new Rect(0, 0, EffectiveSize.X, EffectiveSize.Y));

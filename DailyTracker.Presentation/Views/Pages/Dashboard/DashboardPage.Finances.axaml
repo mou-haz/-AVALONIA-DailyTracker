@@ -211,7 +211,7 @@
         <Grid ColumnDefinitions="3*,5*" RowDefinitions="Auto,Auto,*,Auto,*">
 
             <myControls:OperationBusyContentSwitcher
-                BaseOperation="{Binding LoadDashboardPieOperation}"
+                BaseOperation="{Binding LoadDashboardSeriesOperation}"
                 Grid.Column="1"
                 Grid.Row="0"
                 Grid.RowSpan="3"
@@ -221,22 +221,28 @@
                 <myControls:OperationBusyContentSwitcher.LoadingControl>
 
                     <myControls:Loading
-                        Content="{Binding LoadDashboardPieOperation.LoadingItem, Mode=OneWay}"
+                        Content="{Binding LoadDashboardSeriesOperation.LoadingItem, Mode=OneWay}"
                         ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
                         CornerRadius="9"
-                        IsLoading="{Binding LoadDashboardPieOperation.InProgress, Mode=OneWay}" />
+                        IsLoading="{Binding LoadDashboardSeriesOperation.InProgress, Mode=OneWay}" />
 
                 </myControls:OperationBusyContentSwitcher.LoadingControl>
 
                 <Grid>
                     <TextBlock
                         HorizontalAlignment="Center"
-                        IsVisible="{Binding !HaveLineChartSeries, Mode=OneWay}"
                         Margin="0,10,0,0"
                         Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                         TextAlignment="Center"
                         VerticalAlignment="Center"
-                        x:Name="CircularChartLabel" />
+                        x:Name="CircularChartLabel">
+                        <TextBlock.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Mode="OneWay" Path="!HaveLineChartSeries" />
+                                <Binding Mode="OneWay" Path="!LoadDashboardSeriesOperation.InProgress" />
+                            </MultiBinding>
+                        </TextBlock.IsVisible>
+                    </TextBlock>
 
                     <myControls:LiveChartWrapper
                         FontFamily="El Messiri"
@@ -305,14 +311,14 @@
                     Foreground="Red"
                     Grid.Row="0"
                     HorizontalAlignment="Left"
-                    Text="{local:Localize Key=RequiredTodosLabel}"
+                    Text="{local:Localize Key=RequiredFinances}"
                     VerticalAlignment="Top" />
-                <Button
+
+                <myControls:FontIconButton
                     Command="{Binding MarkFinancesAsDoneCommand, Mode=OneWay}"
                     CommandParameter="{Binding #requiredFinancesListview.SelectedItems, Mode=OneWay}"
-                    Content="{local:SymbolIcon Symbol=Accept,
-                                               Foreground=Green,
-                                               FontSize=24}"
+                    Content="&#xE10B;"
+                    Foreground="Green"
                     Grid.Row="0"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top">
@@ -321,7 +327,7 @@
                         <behaviours:ControlIsEnabledChangedBehaviours />
                     </interactivity:Interaction.Behaviors>
 
-                </Button>
+                </myControls:FontIconButton>
             </Grid>
 
             <myControls:OperationBusyContentSwitcher
@@ -336,7 +342,7 @@
 
                 <myControls:OperationBusyContentSwitcher.LoadingControl>
                     <myControls:Shimmer
-                        Count="4"
+                        Count="{Binding RequiredFinancesCount, Mode=OneWay}"
                         IsLoading="{Binding LoadSpecificTasksOperation.InProgress, Mode=OneWay}"
                         ItemTemplate="{StaticResource GenericLabelShimmer}"
                         Padding="5,8,5,0" />
@@ -392,17 +398,6 @@
                 Grid.Row="4"
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Bottom" />
-
-            <myControls:Loading
-                Content="{Binding LoadingItem, Mode=OneWay}"
-                ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
-                Grid.Column="0"
-                Grid.ColumnSpan="2"
-                Grid.Row="0"
-                Grid.RowSpan="4"
-                IsLoading="{Binding IsBusy, Mode=OneWay}"
-                TintColor="Black"
-                TintOpacity="0.4" />
 
         </Grid>
     </Border>

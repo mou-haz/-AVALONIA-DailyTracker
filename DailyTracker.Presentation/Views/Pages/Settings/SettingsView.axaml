@@ -40,12 +40,12 @@
                     HorizontalAlignment="Stretch"
                     TextAlignment="Center"
                     TextWrapping="WrapWithOverflow">
-                    "https://github.com/mouhamedhazem149/WINUI3.DailyCompanion">https://github.com/mouhamedhazem149/WINUI3.DailyCompanion
+                    "https://github.com/mouhamedhazem149/Avalonia.DailyCompanion">https://github.com/mouhamedhazem149/Avalonia.DailyCompanion
                 </TextBlock>
             </StackPanel>
         </fluControls:NavigationView.PaneFooter>
 
-        <fluControls:Frame FlowDirection="LeftToRight" x:Name="rootFrame" />
+        <fluControls:Frame x:Name="rootFrame" />
 
     </fluControls:NavigationView>
 </UserControl>

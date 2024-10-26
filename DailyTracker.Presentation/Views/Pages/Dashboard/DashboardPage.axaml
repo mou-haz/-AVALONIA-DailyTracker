@@ -14,12 +14,6 @@
 
     <UserControl.Resources>
 
-        <!--<data:CollectionViewSource
-            x:Name="newItemsSource"
-            IsSourceGrouped="True"
-            Source="{Binding NewThisMonth, Mode=OneWay}" />
-        -->
-
         <DataTemplate x:DataType="controls:BaseShimmerInfo" x:Key="TitleWithContentLabelShimmer">
 
             <StackPanel>
@@ -110,45 +104,48 @@
                         <ListBox
                             HorizontalAlignment="Stretch"
                             IsVisible="{Binding HaveNewThisMonth, Mode=OneWay}"
+                            ItemsSource="{Binding NewThisMonth, Mode=OneWay}"
                             ScrollViewer.VerticalScrollBarVisibility="Visible"
                             SelectionMode="Single"
                             x:Name="newThisMonthView">
 
-                            <!--
-                                ItemsSource="{Binding newItemsSource.View, Mode=OneWay}"
-                            -->
+                            <ListBox.ItemContainerTheme>
+                                <ControlTheme TargetType="ListBoxItem" />
+                            </ListBox.ItemContainerTheme>
 
-                            <ListBox.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <StackPanel />
-                                </ItemsPanelTemplate>
-                            </ListBox.ItemsPanel>
-
-                            <!--
-                            <ListBox.GroupStyle>
-                                <GroupStyle HidesIfEmpty="True">
-                                    <GroupStyle.HeaderTemplate>
-                                        <DataTemplate x:DataType="dashboard1:GroupInfoList">
-                                            <Border AutomationProperties.AccessibilityView="Raw">
-                                                <TextBlock
-                                                    AutomationProperties.AccessibilityView="Raw"
-                                                    Style="{ThemeResource TitleTextBlockStyle}"
-                                                    Text="{Binding Key}" />
-                                            </Border>
-                                        </DataTemplate>
-                                    </GroupStyle.HeaderTemplate>
-                                </GroupStyle>
-                            </ListBox.GroupStyle>-->
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel IsVisible="{Binding HaveItems, Mode=OneWay}" Margin="0,0,0,7">
+                                        <TextBlock
+                                            AutomationProperties.AccessibilityView="Raw"
+                                            Text="{Binding Key, Mode=OneWay}"
+                                            Theme="{StaticResource TitleTextBlockStyle}" />
+                                        <ListBox ItemsSource="{Binding ., Mode=OneWay}" SelectionMode="Single">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding ., Mode=OneWay}" />
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
                         </ListBox>
 
                         <TextBlock
                             HorizontalAlignment="Center"
-                            IsVisible="{Binding !RefreshNewThisMonthOperation.InProgress, Mode=OneWay}"
                             Margin="0,10,0,0"
                             Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                             TextAlignment="Center"
                             VerticalAlignment="Center"
-                            x:Name="newThisMonth" />
+                            x:Name="newThisMonth">
+                            <TextBlock.IsVisible>
+                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                    <Binding Mode="OneWay" Path="!HaveNewThisMonth" />
+                                    <Binding Mode="OneWay" Path="!RefreshNewThisMonthOperation.InProgress" />
+                                </MultiBinding>
+                            </TextBlock.IsVisible>
+                        </TextBlock>
                     </Grid>
                 </controls:OperationBusyContentSwitcher>
 

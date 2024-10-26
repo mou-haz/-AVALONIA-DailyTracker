@@ -1,23 +1,13 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
   <PropertyGroup>
     <TargetFramework>net8.0-browser</TargetFramework>
-    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
-    <WasmMainJSPath>AppBundle\main.js</WasmMainJSPath>
     <OutputType>Exe</OutputType>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WasmNativeBuild>true</WasmNativeBuild>
   </PropertyGroup>
 
   <ItemGroup>
-    <WasmExtraFilesToDeploy Include="AppBundle\**" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <TrimmerRootDescriptor Include="Roots.xml" />
-    <WasmExtraFilesToDeploy Include="AppBundle\*" />
-  </ItemGroup>
-  
-  <ItemGroup>
-    <PackageReference Include="Avalonia.Browser" Version="11.2.0-rc1" />
+    <PackageReference Include="Avalonia.Browser" Version="11.1.4" />
   </ItemGroup>
 
   <ItemGroup>

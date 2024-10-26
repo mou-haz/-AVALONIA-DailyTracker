@@ -1,15 +1,21 @@
 ﻿<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
+    xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:tools="using:DailyTracker"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
         <StackPanel>
-            <myControls:OperationBusyContentSwitcher BaseOperation="">
+            <myControls:OperationBusyContentSwitcher BaseOperation="{Binding Source={x:Static decoys:Decoys.TestOperationLoading}}">
                 <myControls:OperationBusyContentSwitcher.LoadingControl>
-                    <myControls:Loading />
+                    <myControls:Loading>
+                        <myControls:Loading.Content>
+                            <TextBlock Text="Loading" />
+                        </myControls:Loading.Content>
+                    </myControls:Loading>
                 </myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                <TextBlock Text="SomeText Loading 2" />
             </myControls:OperationBusyContentSwitcher>
 
             <TextBlock Text="SomeText" />

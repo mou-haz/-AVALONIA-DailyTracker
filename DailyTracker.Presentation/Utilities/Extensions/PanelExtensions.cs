@@ -1,40 +1,41 @@
 ﻿using Avalonia.Controls.Templates;
+using Avalonia.Data;
 using Avalonia.Markup.Xaml.Templates;
 
 namespace DailyTracker;
 
-public static class PanelExtensions
+public class PanelExtensions
 {
+    static PanelExtensions()
+    {
+        ItemsCountProperty.Changed.AddClassHandler<Panel>(HandlePanelRepeatedItems);
+        ItemTemplateProperty.Changed.AddClassHandler<Panel>(HandlePanelRepeatedItems);
+    }
+
     #region ItemsCount
-    public static readonly StyledProperty<int> ItemsCountProperty = AvaloniaProperty.RegisterAttached<Panel,int>(
+
+    public static readonly StyledProperty<int> ItemsCountProperty =
+        AvaloniaProperty.RegisterAttached<PanelExtensions, Panel, int>(
             "ItemsCount",
-            typeof(PanelExtensions));
+            defaultBindingMode: BindingMode.OneWay);
 
     public static int GetItemsCount(Panel panel) => panel.GetValue(ItemsCountProperty);
 
-    public static void SetItemsCount(Panel panel, int value)
-    {
-        panel.SetValue(ItemsCountProperty, value);
-        HandlePanelRepeatedItems(panel);
-    }
+    public static void SetItemsCount(Panel panel, int value) => panel.SetValue(ItemsCountProperty, value);
 
     #endregion
 
     #region ItemTemplate
-    public static readonly StyledProperty<IDataTemplate> ItemTemplateProperty = AvaloniaProperty.RegisterAttached<Panel,IDataTemplate>(
-        "ItemTemplate",
-        typeof(PanelExtensions));
-    
-    public static IDataTemplate GetItemTemplate(Panel panel) => panel.GetValue(ItemTemplateProperty);
 
-    public static void SetItemTemplate(Panel panel, DataTemplate value)
-    {
-        panel.SetValue(ItemTemplateProperty, value);
-        HandlePanelRepeatedItems(panel);
-    }
+    public static readonly StyledProperty<IDataTemplate> ItemTemplateProperty =
+        AvaloniaProperty.RegisterAttached<PanelExtensions, Panel, IDataTemplate>(
+            "ItemTemplate",
+            defaultBindingMode: BindingMode.OneWay);
+    public static IDataTemplate GetItemTemplate(Panel panel) => panel.GetValue(ItemTemplateProperty);
+    public static void SetItemTemplate(Panel panel, DataTemplate value) => panel.SetValue(ItemTemplateProperty, value);
     #endregion
 
-    private static void HandlePanelRepeatedItems(Panel panel)
+    private static void HandlePanelRepeatedItems(Panel panel, AvaloniaPropertyChangedEventArgs args)
     {
         var itemsCount = GetItemsCount(panel);
         if (itemsCount <= 0)

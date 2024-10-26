@@ -7,6 +7,12 @@ public partial class MainView : UserControl
         InitializeComponent();
     }
 
-    public TitleBar GetTitleBar => titleBar;
     public Frame GetMainFrame => mainFrame;
+
+    public static FuncValueConverter<object, IBrush> ContentBrushConverter => new(content => content switch
+    {
+        TemplatedControl control => control.Background,
+        Panel panel => panel.Background,
+        _ => default
+    });
 }

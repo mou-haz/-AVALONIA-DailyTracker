@@ -16,6 +16,7 @@
 	  
 	  <PackageReference Include="Serilog.Extensions.Hosting" Version="7.0.0" />
 	  <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+	  <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.10" />
   </ItemGroup>
   
   <ItemGroup>

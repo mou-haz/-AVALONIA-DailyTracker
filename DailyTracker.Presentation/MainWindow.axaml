@@ -39,10 +39,12 @@
         </Grid.Resources>
 
         <StackPanel
+            Background="{Binding #mainView.Background, Mode=OneWay}"
             HorizontalAlignment="Right"
             Margin="0,0,0,0"
             Orientation="Horizontal"
-            VerticalAlignment="Top">
+            VerticalAlignment="Top"
+            ZIndex="1">
             <Button Click="OnRestore" Theme="{StaticResource TitlebarButtonTheme}">
                 <controls:SymbolIcon Symbol="Remove" />
             </Button>
@@ -60,6 +62,7 @@
             </Button>
             <Button Click="OnClose" Theme="{StaticResource TitlebarButtonTheme}">
                 <Button.Resources>
+                    <!--  ReSharper disable once Xaml.RedundantResource  -->
                     <SolidColorBrush x:Key="ButtonBackgroundPointerOver">Red</SolidColorBrush>
                 </Button.Resources>
                 <controls:SymbolIcon Symbol="Cancel" />
@@ -70,6 +73,7 @@
             CornerRadius="0"
             Name="mainView"
             VerticalAlignment="Stretch"
-            VerticalContentAlignment="Stretch" />
+            VerticalContentAlignment="Stretch"
+            ZIndex="0" />
     </Grid>
 </Window>

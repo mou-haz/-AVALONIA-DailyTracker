@@ -16,6 +16,7 @@ using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Application.Wallet.WalletModels;
 using DailyTracker.Base.Application.Services.NotificationService;
 using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
+using DailyTracker.Base.Domain.DataSourceFactory;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Domain.Entities.ApplogEntity;
 using DailyTracker.Domain.Entities.FinanceEntity;
@@ -26,6 +27,7 @@ using DailyTracker.Domain.Entities.ShortcutEntity;
 using DailyTracker.Domain.Entities.TodoEntity;
 using DailyTracker.Domain.Entities.WalletEntity;
 using DailyTracker.Infrastructure.Services.FilePickerService;
+using DailyTracker.Persistance.DbSource;
 using DailyTracker.Services;
 using DailyTracker.Services.NotificationService;
 using DryIoc;
@@ -39,10 +41,38 @@ internal sealed class ServicesModule : IModule
         AvaloniaSynchronizationContext.InstallIfNeeded();
 
         //builder.RegisterMany<DialogServiceInitializationTask>();
-        if (IsWasmRuntime())
+        //if (IsWasmRuntime())
         {
-            builder.Register<ILocalSettingsService, TempLocalSettingsService>(Reuse.Singleton,
-                ifAlreadyRegistered: IfAlreadyRegistered.Replace);
+            // Console.WriteLine("WASM Settings Loaded!");
+            // Debug.WriteLine("WASM Settings Loaded!");
+            //
+            // builder.Register<ILocalSettingsService, TempLocalSettingsService>(Reuse.Singleton,
+            //     ifAlreadyRegistered: IfAlreadyRegistered.Replace);
+
+            /*
+            builder.Register(typeof(SqliteWasmDbContextFactory<>), reuse: Reuse.Transient);
+
+            builder.RegisterDelegate<ILocalSettingsService, IDataStorageFactory,
+                    SqliteWasmDbContextFactory<PersistanceDbContext>, PersistanceDbContext>(
+                     (localSettingService, _dataStorageFactory, wasmHelper) =>
+                    {
+                        var _dataProviderType = localSettingService.DataProviderType;
+                        var _connectionString = localSettingService.SQLConnectionString;
+
+                        var context = wasmHelper.CreateDbContextAsync().Result;
+                        if (_dataProviderType is null || string.IsNullOrWhiteSpace(_connectionString))
+                        {
+                            return null;
+                        }
+
+                        return _dataStorageFactory.GetDataStorage(_dataProviderType.Value, _connectionString) as
+                            PersistanceDbContext;
+                    },
+                    //reuse: Reuse.Scoped
+                    reuse: Reuse.Transient
+                );
+        
+            builder.Register<LoggingDbContext>(reuse: Reuse.Transient);*/
         }
 
         builder.Register<INotificationService, NotificationService>(reuse: Reuse.Singleton);

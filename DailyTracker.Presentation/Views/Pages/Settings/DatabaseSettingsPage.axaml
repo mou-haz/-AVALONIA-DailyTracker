@@ -1,27 +1,27 @@
 <UserControl
-    x:Class="DailyTracker.Views.DatabaseSettingsPage"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:databaseRelatedSettingsViewModels="clr-namespace:DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;assembly=DailyTracker.Application"
-    xmlns:controls="clr-namespace:DailyTracker.Controls"
-    xmlns:local="clr-namespace:DailyTracker"
-    xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
-    xmlns:enums="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
     d:DesignHeight="350"
     d:DesignWidth="350"
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.DatabaseSettingsPage"
     x:DataType="databaseRelatedSettingsViewModels:DatabaseSettingsViewModel"
-    mc:Ignorable="d">
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
+    xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:databaseRelatedSettingsViewModels="clr-namespace:DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;assembly=DailyTracker.Application"
+    xmlns:enums="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
+    xmlns:local="clr-namespace:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <ScrollViewer>
         <Grid>
             <StackPanel
-                MaxWidth="1000"
                 HorizontalAlignment="Stretch"
+                MaxWidth="1000"
                 Spacing="{StaticResource SettingsCardSpacing}">
 
-                <TextBlock Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="{local:Localize Key=DatabaseSettingsOptions.Text}" />
+                <TextBlock Text="{local:Localize Key=DatabaseSettingsOptions.Text}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
                 <controls:SettingsExpander Description="{local:Localize Key=DatabaseSettingsSection.Description}" Header="{local:Localize Key=DatabaseSettingsSection.Header}">
                     <controls:SettingsExpander.HeaderIcon>
@@ -31,16 +31,16 @@
                     <controls:SettingsExpander.ItemsFooter>
                         <DockPanel Margin="0,10">
                             <Button
-                                DockPanel.Dock="Left"
                                 Background="Firebrick"
                                 Command="{Binding ResetLocalDataCommand}"
                                 Content="{local:Localize Key=ResetLocalDatabaseButton.Content}"
+                                DockPanel.Dock="Left"
                                 IsVisible="{Binding IsLocalProvider, Mode=OneWay}" />
                             <Button
-                                HorizontalAlignment="Right"
-                                DockPanel.Dock="Right"
                                 Command="{Binding SaveChangesCommand}"
-                                Content="{local:Localize Key=SaveDbSettingsButton.Content}" />
+                                Content="{local:Localize Key=SaveDbSettingsButton.Content}"
+                                DockPanel.Dock="Right"
+                                HorizontalAlignment="Right" />
                         </DockPanel>
                     </controls:SettingsExpander.ItemsFooter>
                     <controls:SettingsExpander.Items>
@@ -49,32 +49,30 @@
                             <ComboBox ItemsSource="{local:EnumValues Type=enums:DataProviderType}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard Header="{local:Localize Key=DbConnectionStringSettingsCard.Header}" IsVisible="{Binding IsLocalProvider, Mode=OneWay, Converter={StaticResource NegativeConverter}}">
-                            <DockPanel
-                                LastChildFill="True"
-                                ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                        <controls:SettingsCard Header="{local:Localize Key=DbConnectionStringSettingsCard.Header}" IsVisible="{Binding NeedConnectionString, Mode=OneWay}">
+                            <DockPanel LastChildFill="True" ScrollViewer.HorizontalScrollBarVisibility="Auto">
                                 <Button
-                                    Margin="16,7"
-                                    HorizontalAlignment="Right"
-                                    DockPanel.Dock="Bottom"
                                     Command="{Binding ValidateSqlConnectionCommand}"
-                                    Content="{local:Localize Key=ValidateConnectionButton.Content}" />
+                                    Content="{local:Localize Key=ValidateConnectionButton.Content}"
+                                    DockPanel.Dock="Bottom"
+                                    HorizontalAlignment="Right"
+                                    Margin="16,7" />
 
                                 <controls1:InfoBadge
-                                    x:Name="failConnection"
+                                    Classes="Critical Icon"
                                     DockPanel.Dock="Right"
-                                    Theme="{StaticResource CriticalIconInfoBadgeStyle}"
-                                    IsVisible="{Binding IsValidSqlConnection, Mode=OneWay, Converter={StaticResource NegativeConverter}}" />
+                                    IsVisible="{Binding !IsValidSqlConnection, Mode=OneWay}"
+                                    x:Name="failConnection" />
                                 <controls1:InfoBadge
-                                    x:Name="successConnection"
+                                    Classes="Success Icon"
                                     DockPanel.Dock="Right"
-                                    Theme="{StaticResource SuccessIconInfoBadgeStyle}"
-                                    IsVisible="{Binding IsValidSqlConnection, Mode=OneWay}" />
+                                    IsVisible="{Binding IsValidSqlConnection, Mode=OneWay}"
+                                    x:Name="successConnection" />
 
                                 <TextBox
-                                    MaxWidth="600"
                                     HorizontalAlignment="Stretch"
                                     HorizontalContentAlignment="Stretch"
+                                    MaxWidth="600"
                                     Text="{Binding ConnectionString, Mode=TwoWay}"
                                     TextWrapping="Wrap" />
                             </DockPanel>
@@ -107,23 +105,12 @@
             </StackPanel>
 
             <controls:Loading
-                x:Name="LoadingLayer"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
                 Content="{Binding LoadingItem, Mode=OneWay}"
                 ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
-                IsLoading="{Binding IsBusy, Mode=OneWay}">
-                <!--<controls:Loading.Background>
-                    <myControls:AcrylicBrush
-                        BlurAmount="8"
-                        TintColor="Black"
-                        TintOpacity="0.4" />
-                    ~1~<brushes:BackdropBlurBrush
-                        Amount="8"
-                        FallbackColor="Black"
-                        Opacity="0.4" />@1@
-                </controls:Loading.Background>-->
-            </controls:Loading>
+                HorizontalAlignment="Stretch"
+                IsLoading="{Binding IsBusy, Mode=OneWay}"
+                VerticalAlignment="Stretch"
+                x:Name="LoadingLayer" />
         </Grid>
     </ScrollViewer>
 </UserControl>

@@ -55,7 +55,6 @@
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Loading/Loading.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Shimmer/Shimmer.axaml" />
-                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Shimmer/ShimmerDecorator.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/OperationBusyContentSwitcher/OperationBusyContentSwitcher.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/ListViewModelContainer/ListViewModelContainer.axaml" />

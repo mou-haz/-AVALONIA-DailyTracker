@@ -15,6 +15,7 @@
     xmlns:custom="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dashboardRecords="clr-namespace:DailyTracker.Base.Application.Utilities.DashboardRecords;assembly=BuildBase.Application"
+    xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:interactions="using:Avalonia.Xaml.Interactions.Core"
     xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
     xmlns:local="using:DailyTracker"
@@ -22,7 +23,19 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
     xmlns:todosDashboard="clr-namespace:DailyTracker.Application.Dashboard.TodosDashboard;assembly=DailyTracker.Application"
+    xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel>
+                <TextBlock Text="Test" />
+                <views:TodosDashboardPage DataContext="{x:Static decoys:Decoys.DecoyTodoDashboardViewModel}" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+    -->
 
     <UserControl.Resources>
 
@@ -248,12 +261,18 @@
                 <Grid>
                     <TextBlock
                         HorizontalAlignment="Center"
-                        IsVisible="{Binding !HavePiePoints, Mode=OneWay}"
                         Margin="0,10,0,0"
                         Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                         TextAlignment="Center"
                         VerticalAlignment="Center"
-                        x:Name="CircularChartLabel" />
+                        x:Name="CircularChartLabel">
+                        <TextBlock.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Mode="OneWay" Path="!HavePiePoints" />
+                                <Binding Mode="OneWay" Path="!LoadDashboardPieOperation.InProgress" />
+                            </MultiBinding>
+                        </TextBlock.IsVisible>
+                    </TextBlock>
 
                     <custom:LiveChartWrapper
                         FontFamily="El Messiri"
@@ -316,12 +335,12 @@
                     HorizontalAlignment="Left"
                     Text="{local:Localize Key=RequiredTodosLabel}"
                     VerticalAlignment="Top" />
-                <Button
+
+                <custom:FontIconButton
                     Command="{Binding MarkTodosAsDoneCommand, Mode=OneWay}"
                     CommandParameter="{Binding #requiredTodosListview.SelectedItems, Mode=OneWay}"
-                    Content="{local:SymbolIcon Symbol=Accept,
-                                               Foreground=Green,
-                                               FontSize=24}"
+                    Content="&#xE10B;"
+                    Foreground="Green"
                     Grid.Row="0"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top">
@@ -330,7 +349,7 @@
                         <behaviours:ControlIsEnabledChangedBehaviours />
                     </interactivity:Interaction.Behaviors>
 
-                </Button>
+                </custom:FontIconButton>
             </Grid>
 
             <myControls:OperationBusyContentSwitcher
@@ -345,7 +364,7 @@
 
                 <myControls:OperationBusyContentSwitcher.LoadingControl>
                     <myControls:Shimmer
-                        Count="4"
+                        Count="{Binding RequiredTodosCount, Mode=OneWay}"
                         IsLoading="{Binding LoadSpecificTasksOperation.InProgress, Mode=OneWay}"
                         ItemTemplate="{StaticResource GenericLabelShimmer}"
                         Padding="5,8,5,0" />
@@ -355,7 +374,7 @@
 
                     <TextBlock
                         HorizontalAlignment="Center"
-                        Margin="0,10,0,0"
+                        Margin="10,10,0,0"
                         Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                         TextAlignment="Center"
                         VerticalAlignment="Center"
@@ -377,13 +396,11 @@
                         SelectionMode="Multiple"
                         x:Name="requiredTodosListview">
 
-                        <!--
                         <interactivity:Interaction.Behaviors>
                             <interactions:EventTriggerBehavior EventName="SelectionChanged">
                                 <interactions:InvokeCommandAction Command="{Binding SelectedRequiredTodosChangedCommand, Mode=OneWay}" />
                             </interactions:EventTriggerBehavior>
                         </interactivity:Interaction.Behaviors>
-                        -->
 
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="stringDecoy:NodeStringDecoy">
@@ -404,17 +421,6 @@
                 HorizontalAlignment="Stretch"
                 Margin="10,0"
                 VerticalAlignment="Bottom" />
-
-            <myControls:Loading
-                Content="{Binding LoadingItem, Mode=OneWay}"
-                ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
-                Grid.Column="0"
-                Grid.ColumnSpan="2"
-                Grid.Row="0"
-                Grid.RowSpan="4"
-                IsLoading="{Binding IsBusy, Mode=OneWay}"
-                TintColor="Black"
-                TintOpacity="0.4" />
 
         </Grid>
     </Border>

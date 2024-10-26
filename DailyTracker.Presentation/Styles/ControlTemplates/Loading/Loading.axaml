@@ -1,15 +1,68 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
+    xmlns:collections="clr-namespace:Avalonia.Collections;assembly=Avalonia.Base"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
+    xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:operation="clr-namespace:DailyTracker.Base.Application.Utilities.Operation;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
-        <Border
-            Height="250"
-            Padding="20"
-            Width="250">
+        <Border Padding="20">
             <StackPanel Spacing="10">
-                <TextBlock Text=" TEST " />
+                <TextBlock
+                    Foreground="Blue"
+                    Text="Some Test Test"
+                    VerticalAlignment="Center" />
+
+                <ListBox>
+
+                    <ListBox.ItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem" />
+                    </ListBox.ItemContainerTheme>
+                    <StackPanel>
+                        <TextBlock
+                            AutomationProperties.AccessibilityView="Raw"
+                            Text="Title"
+                            Theme="{StaticResource TitleTextBlockStyle}" />
+                        <ListBox SelectionMode="Single">
+                            <ListBox.ItemsSource>
+                                <collections:AvaloniaList x:TypeArguments="x:String">
+                                    <x:String>Some String 1</x:String>
+                                    <x:String>Some String 2</x:String>
+                                    <x:String>Some String 3</x:String>
+                                </collections:AvaloniaList>
+                            </ListBox.ItemsSource>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding ., Mode=OneWay}" />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock
+                            AutomationProperties.AccessibilityView="Raw"
+                            Text="Title"
+                            Theme="{StaticResource TitleTextBlockStyle}" />
+                        <ListBox SelectionMode="Single">
+                            <ListBox.ItemsSource>
+                                <collections:AvaloniaList x:TypeArguments="x:String">
+                                    <x:String>Some 10</x:String>
+                                    <x:String>Some 20</x:String>
+                                    <x:String>Some 30</x:String>
+                                </collections:AvaloniaList>
+                            </ListBox.ItemsSource>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding ., Mode=OneWay}" />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+
+                </ListBox>
 
                 <myControls:Loading
                     BlurAmount="3"
@@ -17,6 +70,22 @@
                     TintColor="Red">
                     <TextBlock Text="Loading .." />
                 </myControls:Loading>
+
+                <myControls:Loading
+                    BlurAmount="3"
+                    IsLoading="True"
+                    TintColor="Gray">
+                    <TextBlock Text="Loading .." />
+                </myControls:Loading>
+
+                <myControls:Loading
+                    BlurAmount="4"
+                    Content="{x:Static decoys:Decoys.TestLoadingItemIntermediate}"
+                    ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+                    HorizontalAlignment="Stretch"
+                    IsLoading="True"
+                    TintOpacity="0.4"
+                    VerticalAlignment="Stretch" />
 
                 <myControls:Loading IsLoading="False">
                     <StackPanel Orientation="Vertical">
@@ -34,10 +103,12 @@
                 <myControls:Loading
                     BlurAmount="4"
                     IsLoading="True"
-                    TintColor="Black"
+                    MinHeight="150"
+                    TintColor="Green"
                     TintOpacity="0.4">
                     <StackPanel Orientation="Vertical">
-                        <TextBlock Text=".. GGRREENN .." />
+                        <TextBlock HorizontalAlignment="Center" Text=".. GGRREENN .." />
+                        <ProgressBar IsIndeterminate="True" />
                     </StackPanel>
                 </myControls:Loading>
 
@@ -73,7 +144,9 @@
                             Content="{TemplateBinding Content}"
                             ContentTemplate="{TemplateBinding ContentTemplate}"
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            HorizontalContentAlignment="Center"
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            VerticalContentAlignment="Center"
                             x:Name="ContentGrid">
                             <ContentPresenter.RenderTransform>
                                 <TranslateTransform />

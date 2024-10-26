@@ -1,23 +1,41 @@
 ﻿<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
+    xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:local="using:DailyTracker"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:stringDecoy="using:DailyTracker.Base.Application.Utilities.StringDecoy"
     xmlns:styles="using:DailyTracker.Styles"
-    xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel>
+                <TextBlock Text="Secondth" />
+
+                <myControls:NotificationTreeControl
+                    DataContext="{x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}"
+                    HeaderCommand="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=LoadRequiredNotificationsCommand}"
+                    PredictedCount="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=RequiredNotificationsCount, Mode=OneWay}"
+                    RefreshOperation="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=RefreshRequiredNotificationsOperation}"
+                    Root="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=RequiredNotificationsNode}"
+                    SelectionChangedCommand="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=SelectionChangedCommand}" />
+
+                <TextBlock Text="Some Test" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
 
     <DataTemplate x:DataType="myControls:BaseShimmerInfo" x:Key="NotificationDecoyShimmer">
 
         <StackPanel
-            Margin="0,8,0,5"
+            Margin="0,3,0,0"
             Orientation="Vertical"
             Spacing="5">
             <Rectangle
                 Fill="#7f7f7f7f"
                 HorizontalAlignment="Stretch"
                 Margin="10,0"
-                MinHeight="20"
+                MinHeight="27"
                 RadiusX="4"
                 RadiusY="4"
                 VerticalAlignment="Center"
@@ -67,40 +85,25 @@
                                 Theme="{StaticResource PlainToggleButton}"
                                 x:Name="headerToggle">
 
+                                <ToggleButton.Styles>
+                                    <Style Selector="ToggleButton:checked TextBlock#ExpandCollapseChevron">
+                                        <Setter Property="Text" Value="&#xE70E;" />
+                                    </Style>
+                                    <Style Selector="ToggleButton:not(:checked) TextBlock#ExpandCollapseChevron">
+                                        <Setter Property="Text" Value="&#xE70D;" />
+                                    </Style>
+                                </ToggleButton.Styles>
+
                                 <Interaction.Behaviors>
                                     <DataTriggerBehavior
                                         Binding="{Binding ElementName=headerToggle, Path=IsChecked, Mode=OneWay}"
                                         ComparisonCondition="Equal"
                                         Value="True">
 
-                                        <ChangePropertyAction
-                                            PropertyName="IsVisible"
-                                            TargetObject="{Binding ElementName=treeView, Mode=OneWay}"
-                                            Value="True" />
-
-                                        <ChangePropertyAction
-                                            PropertyName="Text"
-                                            TargetObject="{Binding ElementName=ExpandCollapseChevron, Mode=OneWay}"
-                                            Value="&#xE70E;" />
-
                                         <InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=HeaderCommand, Mode=OneWay}" />
 
                                     </DataTriggerBehavior>
 
-                                    <DataTriggerBehavior
-                                        Binding="{Binding ElementName=headerToggle, Path=IsChecked, Mode=OneWay}"
-                                        ComparisonCondition="Equal"
-                                        Value="False">
-                                        <ChangePropertyAction
-                                            PropertyName="Text"
-                                            TargetObject="{Binding ElementName=ExpandCollapseChevron, Mode=OneWay}"
-                                            Value="&#xE70D;" />
-                                        <ChangePropertyAction
-                                            PropertyName="IsVisible"
-                                            TargetObject="{Binding ElementName=treeView, Mode=OneWay}"
-                                            Value="False" />
-
-                                    </DataTriggerBehavior>
                                 </Interaction.Behaviors>
 
                                 <DockPanel HorizontalAlignment="Stretch" LastChildFill="True">
@@ -126,63 +129,62 @@
                             </ToggleButton>
                         </HeaderedContentControl.Header>
 
-                        <!--
                         <myControls:OperationBusyContentSwitcher
                             BaseOperation="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=RefreshOperation}"
                             HorizontalAlignment="Stretch"
+                            IsVisible="{Binding #headerToggle.IsChecked, Mode=OneWay}"
                             LoadingMode="OnlyLoadingTemplate"
                             VerticalAlignment="Stretch"
                             x:Name="contentSwitcher">
 
                             <myControls:OperationBusyContentSwitcher.LoadingControl>
                                 <myControls:Shimmer
-                                    Count="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=PredictedCount, Mode=OneWay}"
-                                    IsLoading="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=RefreshOperation.InProgress, Mode=OneWay}"
+                                    Count="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=PredictedCount, Mode=OneWay}"
+                                    IsLoading="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=RefreshOperation.InProgress, Mode=OneWay}"
                                     ItemTemplate="{StaticResource NotificationDecoyShimmer}"
                                     Padding="5,0" />
                             </myControls:OperationBusyContentSwitcher.LoadingControl>
-                        -->
 
-                        <TreeView
-                            BorderThickness="0"
-                            HorizontalAlignment="Stretch"
-                            ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Root.Children, Mode=OneWay}"
-                            MaxHeight="450"
-                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                            SelectedItems="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedItems, Mode=OneWayToSource}"
-                            SelectionMode="Multiple"
-                            x:Name="treeView">
+                            <TreeView
+                                BorderThickness="0"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=Root.Children, Mode=OneWay}"
+                                MaxHeight="450"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                SelectedItems="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=SelectedItems, Mode=OneWayToSource}"
+                                SelectionMode="Multiple"
+                                x:Name="treeView">
 
-                            <TreeView.ItemTemplate>
+                                <TreeView.ItemTemplate>
 
-                                <TreeDataTemplate ItemsSource="{Binding Children, Mode=OneWay}" x:DataType="stringDecoy:TooltipItemDecoy">
-                                    <TextBlock
-                                        FontFamily="El Messiri"
-                                        FontSize="16"
-                                        Foreground="{DynamicResource TextControlForeground}"
-                                        Padding="3"
-                                        Text="{Binding Text, Mode=OneWay}"
-                                        ToolTip.Tip="{Binding TooltipText, Mode=OneWay}" />
-                                </TreeDataTemplate>
+                                    <TreeDataTemplate ItemsSource="{Binding Children, Mode=OneWay}" x:DataType="stringDecoy:TooltipItemDecoy">
+                                        <TextBlock
+                                            FontFamily="El Messiri"
+                                            FontSize="16"
+                                            Foreground="{DynamicResource TextControlForeground}"
+                                            Padding="3"
+                                            Text="{Binding Text, Mode=OneWay}"
+                                            ToolTip.Tip="{Binding TooltipText, Mode=OneWay}" />
+                                    </TreeDataTemplate>
 
-                            </TreeView.ItemTemplate>
+                                </TreeView.ItemTemplate>
 
-                            <TreeView.ItemContainerTheme>
-                                <ControlTheme BasedOn="{StaticResource {x:Type TreeViewItem}}" TargetType="TreeViewItem">
-                                    <Setter Property="IsExpanded" Value="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=IsExpandedAtStart, Mode=OneWay}" />
-                                </ControlTheme>
-                            </TreeView.ItemContainerTheme>
+                                <TreeView.ItemContainerTheme>
+                                    <ControlTheme BasedOn="{StaticResource {x:Type TreeViewItem}}" TargetType="TreeViewItem">
+                                        <Setter Property="IsExpanded" Value="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=IsExpandedAtStart, Mode=OneWay}" />
+                                    </ControlTheme>
+                                </TreeView.ItemContainerTheme>
 
-                            <Interaction.Behaviors>
-                                <EventTriggerBehavior EventName="SelectionChanged">
-                                    <InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectionChangedCommand, Mode=OneWay}" />
-                                </EventTriggerBehavior>
+                                <Interaction.Behaviors>
+                                    <EventTriggerBehavior EventName="SelectionChanged">
+                                        <InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectionChangedCommand, Mode=OneWay}" />
+                                    </EventTriggerBehavior>
 
-                                <styles:ExpandCollapseTreeViewAccelerator />
-                            </Interaction.Behaviors>
-                        </TreeView>
+                                    <styles:ExpandCollapseTreeViewAccelerator />
+                                </Interaction.Behaviors>
+                            </TreeView>
 
-                        <!--</myControls:OperationBusyContentSwitcher>-->
+                        </myControls:OperationBusyContentSwitcher>
                     </HeaderedContentControl>
                 </ControlTemplate>
             </Setter.Value>

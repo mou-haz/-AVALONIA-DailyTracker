@@ -31,11 +31,15 @@
                         SelectedItem="{Binding Locality, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
+                <myControls:SettingsCard Description="{local:Localize Key=CachingDescription}" Header="{local:Localize Key=Caching}">
+                    <ToggleSwitch IsChecked="{Binding IsCachingEnabled, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
                 <myControls:SettingsCard Description="{local:Localize Key=ShowLandingPageSettingsCard.Description}" Header="{local:Localize Key=ShowLandingPageSettingsCard.Header}">
                     <ToggleSwitch IsChecked="{Binding ShowLandingPageForMainTabs, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
-                <myControls:SettingsCard>
+                <myControls:SettingsCard Header="{local:Localize Key=NotificationRefreshFrequencySettingsCard.Header}">
                     <fluControls:NumberBox Minimum="1" Value="{Binding NotificationRefreshMins, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
@@ -46,23 +50,15 @@
             </StackPanel>
 
             <myControls:Loading
+                BlurAmount="8"
                 Content="{Binding LoadingItem, Mode=OneWay}"
                 ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
                 HorizontalAlignment="Stretch"
                 IsLoading="{Binding IsBusy, Mode=OneWay}"
+                TintColor="Black"
+                TintOpacity="0.4"
                 VerticalAlignment="Stretch"
-                x:Name="LoadingLayer">
-                <!--<myControls:Loading.Background>
-                    <myControls:AcrylicBrush
-                        BlurAmount="8"
-                        TintColor="Black"
-                        TintOpacity="0.4" />
-                    ~1~<brushes:BackdropBlurBrush
-                        Amount="8"
-                        FallbackColor="Black"
-                        Opacity="0.4" />@1@
-                </myControls:Loading.Background>-->
-            </myControls:Loading>
+                x:Name="LoadingLayer" />
         </Grid>
     </ScrollViewer>
 </UserControl>

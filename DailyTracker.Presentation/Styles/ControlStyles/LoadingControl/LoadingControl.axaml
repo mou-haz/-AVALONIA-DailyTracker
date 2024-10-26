@@ -1,5 +1,6 @@
 ﻿<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:local="using:DailyTracker"
     xmlns:operation="clr-namespace:DailyTracker.Base.Application.Utilities.Operation;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -39,11 +40,11 @@
                 Foreground="White"
                 Text="{Binding Message, Mode=OneWay}"
                 VerticalAlignment="Center" />
-            <!--<ProgressRing
+            <controls:ProgressRing
                 Foreground="#FF0078D7"
                 IsIndeterminate="{Binding Indeterminate, Mode=OneWay}"
                 Maximum="{Binding Maximum, Mode=OneWay}"
-                Value="{Binding Progress, Mode=OneWay}" />-->
+                Value="{Binding Progress, Mode=OneWay}" />
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                 <TextBlock
                     HorizontalAlignment="Left"

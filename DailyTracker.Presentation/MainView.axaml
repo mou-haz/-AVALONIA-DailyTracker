@@ -1,4 +1,5 @@
 <UserControl
+    Background="{Binding #mainFrame.Content, Mode=OneWay, Converter={x:Static views:MainView.ContentBrushConverter}}"
     Margin="0"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.MainView"
@@ -8,6 +9,7 @@
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Styles>
@@ -42,8 +44,6 @@
             VerticalAlignment="Stretch"
             VerticalContentAlignment="Stretch"
             x:Name="mainFrame">
-            <!--  Background="{DynamicResource SystemChromeMediumColor}"  -->
-            <!--  Background="#FF202020"  -->
             <fluControls:Frame.Content>
                 <Grid>
 
@@ -55,28 +55,22 @@
                         VerticalAlignment="Bottom"
                         x:Name="backImage" />
 
-                    <!--<controls:Loading
-					FontFamily="El Messiri"
-					FontSize="20"
-					IsLoading="True">
+                    <myControls:Loading
+                        FontFamily="El Messiri"
+                        FontSize="20"
+                        IsLoading="True">
 
-					<controls:Loading.Content>
-						<StackPanel Padding="12" Orientation="Vertical">
-							<TextBlock
-								VerticalAlignment="Center"
-								Foreground="White"
-								Text="جاري بدء البرنامج" />
-							<ProgressRing Foreground="#FF0078D7" IsIndeterminate="True" />
-						</StackPanel>
-					</controls:Loading.Content>
+                        <myControls:Loading.Content>
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock
+                                    Foreground="White"
+                                    Text="جاري بدء البرنامج"
+                                    VerticalAlignment="Center" />
+                                <fluControls:ProgressRing Foreground="#FF0078D7" IsIndeterminate="True" />
+                            </StackPanel>
+                        </myControls:Loading.Content>
 
-					<controls:Loading.Background>
-						<brushes:AcrylicBrush
-							BlurAmount="8"
-							TintColor="Transparent"
-							TintOpacity="0.4" />
-					</controls:Loading.Background>
-				</controls:Loading>-->
+                    </myControls:Loading>
                 </Grid>
             </fluControls:Frame.Content>
         </fluControls:Frame>

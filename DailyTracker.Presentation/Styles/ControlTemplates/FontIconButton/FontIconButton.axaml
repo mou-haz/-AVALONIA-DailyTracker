@@ -1,6 +1,7 @@
 <ResourceDictionary
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
+    xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
@@ -11,10 +12,30 @@
             <StackPanel Spacing="20">
                 <TextBlock Text="Some Text" />
                 <myControls:FontIconButton
+                    Background="Red"
                     BorderBrush="Green"
                     BorderThickness="2"
                     Content="&#xE8AD;"
-                    Foreground="Green" />
+                    CornerRadius="9"
+                    Foreground="Green"
+                    IsEnabled="False" />
+
+                <myControls:FontIconButton
+                    Background="Gray"
+                    BorderThickness="2"
+                    Content="&#xE10B;"
+                    CornerRadius="5"
+                    FontSize="18"
+                    Grid.Row="0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top">
+
+                    <Interaction.Behaviors>
+                        <behaviours:ControlIsEnabledChangedBehaviours />
+                    </Interaction.Behaviors>
+
+                </myControls:FontIconButton>
+
                 <myControls:FontIconButton Content="&#xE8D0;" Foreground="Green" />
                 <Button Content="Click Me!" />
                 <Button Classes="accent" Content="Click Me!" />
@@ -52,10 +73,10 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
-                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        HorizontalAlignment="Stretch"
                         Margin="4,2"
                         Padding="{TemplateBinding Padding}"
-                        VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                        VerticalAlignment="Stretch"
                         Width="{TemplateBinding Width}"
                         x:Name="PART_ContentPresenterBorder">
 
