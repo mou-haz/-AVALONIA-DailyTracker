@@ -21,140 +21,112 @@
         <Grid Margin="0,5,0,0" RowDefinitions="Auto,Auto,*">
             <!--  Visibility="{Binding IsBusy, Mode=OneWay, Converter={StaticResource NegativeBoolToVisibilityConverter}}"  -->
 
-            <StackPanel Orientation="Horizontal">
+            <DockPanel>
 
-                <ToggleButton Margin="5,0" x:Name="filterMenuButton">
+                <ToggleButton
+                    DockPanel.Dock="Left"
+                    Margin="5,0"
+                    VerticalAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    x:Name="filterMenuButton">
                     <ToggleButton.Content>
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <controls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE71C;" />
-                            <TextBlock FontFamily="Cairo" Text="Filters" />
+                            <ContentPresenter Classes="FontIcon" Content="&#xE71C;" />
+                            <TextBlock FontFamily="Cairo" Text="{local:Localize Key=Filter}" />
                         </StackPanel>
                     </ToggleButton.Content>
                 </ToggleButton>
 
-                <TextBlock
-                    IsVisible="{Binding IsCartesian, Mode=OneWay}"
-                    Margin="10,0,0,0"
-                    Text="{local:Localize Key=XAxis}"
-                    VerticalAlignment="Center" />
-
-                <ComboBox
-                    IsVisible="{Binding IsCartesian, Mode=OneWay}"
-                    ItemsSource="{Binding ModelProperties, Mode=OneWay}"
-                    Margin="10,0,0,0"
-                    SelectedItem="{Binding XAxisProperty, Mode=TwoWay}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate x:DataType="reflection:PropertyInfo">
-                            <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
-
-                <TextBlock
-                    Margin="10,0,0,0"
-                    Text="{local:Localize Key=GroupBy}"
-                    VerticalAlignment="Center" />
-
-                <ComboBox
-                    ItemsSource="{Binding ModelProperties, Mode=OneWay}"
-                    Margin="10,0,0,0"
-                    SelectedItem="{Binding GroupProperty, Mode=TwoWay}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate x:DataType="reflection:PropertyInfo">
-                            <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
-
-                <TextBlock
-                    Margin="10,0,0,0"
-                    Text="{local:Localize Key=Rank}"
-                    VerticalAlignment="Center" />
-
-                <ComboBox
-                    ItemsSource="{Binding SortProperties, Mode=OneWay}"
-                    Margin="10,0,0,0"
-                    SelectedItem="{Binding SortProperty, Mode=TwoWay}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate x:DataType="reflection:PropertyInfo">
-                            <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
-
-                <TextBlock
-                    Margin="10,0,0,0"
-                    Text="{local:Localize Key=ChartType}"
-                    VerticalAlignment="Center" />
-
-                <ComboBox
-                    ItemsSource="{local:EnumValues Type=enums:ChartType}"
-                    Margin="10,0,0,0"
-                    SelectedItem="{Binding SelectedChartType, Mode=TwoWay}" />
-
-                <TextBlock
-                    IsVisible="{Binding CanSelectPercision, Mode=OneWay}"
-                    Margin="10,0,0,0"
-                    Text="{local:Localize Key=DateRangeGrouping}"
-                    VerticalAlignment="Center" />
-
-                <ComboBox
-                    IsVisible="{Binding CanSelectPercision, Mode=OneWay}"
-                    ItemsSource="{local:EnumValues Type=enums1:DateTimePercision}"
-                    Margin="10,0,0,0"
-                    SelectedItem="{Binding Percision, Mode=TwoWay}" />
-
-                <TextBlock
-                    IsVisible="{Binding CanSelectRounding, Mode=OneWay}"
-                    Margin="10,0,0,0"
-                    Text="{local:Localize Key=Rounding}"
-                    VerticalAlignment="Center" />
-
-                <controls:NumberBox
-                    IsVisible="{Binding CanSelectRounding, Mode=OneWay}"
-                    LargeChange="3"
-                    Margin="10,0,0,0"
-                    Minimum="0"
-                    PlaceholderText="0"
-                    SimpleNumberFormat="N0"
-                    SmallChange="1"
-                    Value="{Binding Rounding, Mode=TwoWay}" />
-
-                <TextBlock
-                    Margin="10,0,0,0"
-                    Text="{local:Localize Key=MaxChartCount}"
-                    VerticalAlignment="Center">
-                    <!--<ToolTip.ToolTip>
-                        <ToolTip Content="{local:Localize Key=MaxChartCountTooltip}"/>
-                    </ToolTip.ToolTip>-->
-                </TextBlock>
-
-                <controls:NumberBox
-                    LargeChange="3"
-                    Margin="10,0,0,0"
-                    Minimum="0"
-                    PlaceholderText="0"
-                    SimpleNumberFormat="N0"
-                    SmallChange="1"
-                    Value="{Binding MaxCount, Mode=TwoWay}">
-                    <!--<ToolTip.ToolTip>
-                        <ToolTip Content="{local:Localize Key=MaxChartCountTooltip}"/>
-                    </ToolTip.ToolTip>-->
-                </controls:NumberBox>
-
                 <Button
                     Command="{Binding LoadResultCommand}"
                     Content="{local:Localize Key=ShowChart}"
-                    Margin="15,0" />
-
-                <!--<TextBlock x:Name="startOne" MinWidth="55" />
-                <Button
+                    DockPanel.Dock="Right"
                     Margin="15,0"
-                    Click="Start_2"
-                    Content="ابدأ_2" />
+                    VerticalAlignment="Center" />
 
-                <TextBlock x:Name="startTwo" MinWidth="55" />-->
-            </StackPanel>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                    <StackPanel Orientation="Horizontal">
+
+                        <HeaderedContentControl Header="{local:Localize Key=ChartType}">
+                            <ComboBox
+                                ItemsSource="{local:EnumValues Type=enums:ChartType}"
+                                Margin="10,0"
+                                SelectedItem="{Binding SelectedChartType, Mode=TwoWay}" />
+                        </HeaderedContentControl>
+
+                        <HeaderedContentControl Header="{local:Localize Key=XAxis}">
+                            <ComboBox
+                                IsVisible="{Binding IsCartesian, Mode=OneWay}"
+                                ItemsSource="{Binding ModelProperties, Mode=OneWay}"
+                                Margin="10,0"
+                                SelectedItem="{Binding XAxisProperty, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="reflection:PropertyInfo">
+                                        <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </HeaderedContentControl>
+
+                        <HeaderedContentControl Header="{local:Localize Key=GroupBy}">
+                            <ComboBox
+                                ItemsSource="{Binding ModelProperties, Mode=OneWay}"
+                                Margin="10,0"
+                                SelectedItem="{Binding GroupProperty, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="reflection:PropertyInfo">
+                                        <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </HeaderedContentControl>
+
+                        <HeaderedContentControl Header="{local:Localize Key=Rank}">
+                            <ComboBox
+                                ItemsSource="{Binding SortProperties, Mode=OneWay}"
+                                Margin="10,0"
+                                SelectedItem="{Binding SortProperty, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="reflection:PropertyInfo">
+                                        <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </HeaderedContentControl>
+
+                        <HeaderedContentControl Header="{local:Localize Key=DateRangeGrouping}">
+                            <ComboBox
+                                IsVisible="{Binding CanSelectPercision, Mode=OneWay}"
+                                ItemsSource="{local:EnumValues Type=enums1:DateTimePercision}"
+                                Margin="10,0"
+                                SelectedItem="{Binding Percision, Mode=TwoWay}" />
+                        </HeaderedContentControl>
+
+                        <controls:NumberBox
+                            Header="{local:Localize Key=Rounding}"
+                            IsVisible="{Binding CanSelectRounding, Mode=OneWay}"
+                            LargeChange="3"
+                            Margin="10,0"
+                            Minimum="0"
+                            PlaceholderText="0"
+                            SimpleNumberFormat="#"
+                            SmallChange="1"
+                            Value="{Binding Rounding, Mode=TwoWay}" />
+
+                        <controls:NumberBox
+                            Header="{local:Localize Key=MaxChartCount}"
+                            LargeChange="3"
+                            Margin="10,0"
+                            Minimum="0"
+                            PlaceholderText="0"
+                            SimpleNumberFormat="#"
+                            SmallChange="1"
+                            ToolTip.Tip="{local:Localize Key=MaxChartCountTooltip}"
+                            Value="{Binding MaxCount, Mode=TwoWay}" />
+
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
 
             <custom:FilterControl
                 Filter="{Binding ChartFilter, Mode=OneWay}"
@@ -262,17 +234,6 @@
         <myControls:Loading
             Content="{Binding LoadingItem, Mode=OneWay}"
             ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
-            IsLoading="{Binding IsBusy, Mode=OneWay}">
-            <!--<myControls:Loading.Background>
-                <myControls:AcrylicBrush
-    BlurAmount="8"
-    TintColor="Black"
-    TintOpacity="0.4" />
-                ~1~<brushes:BackdropBlurBrush
-                    Amount="8"
-                    FallbackColor="Black"
-                    Opacity="0.4" />@1@
-            </myControls:Loading.Background>-->
-        </myControls:Loading>
+            IsLoading="{Binding IsBusy, Mode=OneWay}" />
     </Grid>
 </UserControl>

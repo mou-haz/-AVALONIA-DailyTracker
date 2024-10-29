@@ -41,6 +41,7 @@
   
   <ItemGroup>
     <ProjectReference Include="..\..\..\MultiPlatform.DailyTracker.Core\DailyTracker.Core\DailyTracker.Core\DailyTracker.Core.csproj" />
+    <ProjectReference Include="..\..\SimpleShimmer\SimpleShimmer.csproj" />
   </ItemGroup>
 
   <ItemGroup>

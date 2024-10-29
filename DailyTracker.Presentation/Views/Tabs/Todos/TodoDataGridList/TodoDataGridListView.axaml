@@ -11,23 +11,27 @@
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <UserControl.Resources>
+    <controls:ListViewModelContainer CountLabel="{local:Localize Key=TodosCount}" ViewModel="{Binding ., Mode=OneWay}">
+        <controls:ListViewModelContainer.HeaderFoot>
 
-        <DataTemplate x:DataType="x:String" x:Key="ListHeaderTemplate">
-            <TextBlock FontSize="18" Margin="6,4,0,0">
-                <Run Text="{local:Localize Key=TodosCount}" />
-                <Run Foreground="Gray" Text="{Binding (x:String)}" />
-            </TextBlock>
-        </DataTemplate>
+            <Button
+                Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
+                Command="{Binding FilterLastMonthOnlyCommand, Mode=OneWay}"
+                CornerRadius="9"
+                Grid.Column="1"
+                HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                    <TextBlock FontFamily="Cairo" Text="{local:Localize Key=LastMonthOnly}" />
+                    <ContentPresenter
+                        Classes="FontIcon"
+                        Content="&#xE787;"
+                        Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
+                </StackPanel>
+            </Button>
 
-    </UserControl.Resources>
+        </controls:ListViewModelContainer.HeaderFoot>
 
-    <controls:Section
-        Header="{Binding Title, Mode=OneWay}"
-        HeaderTemplate="{StaticResource ListHeaderTemplate}"
-        IsBusy="{Binding IsBusy, Mode=OneWay}"
-        LoadingItem="{Binding LoadingItem, Mode=OneWay}"
-        x:Name="listSection">
-        <views:TodoDataGridList DataContext="{Binding ., Mode=OneWay}" />
-    </controls:Section>
+        <views:TodoDataGridList DataContext="{Binding ., Mode=OneWay}" Grid.Row="1" />
+    </controls:ListViewModelContainer>
+
 </UserControl>

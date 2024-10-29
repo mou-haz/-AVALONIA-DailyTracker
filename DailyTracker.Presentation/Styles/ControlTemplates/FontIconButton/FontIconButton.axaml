@@ -11,6 +11,7 @@
         <Border Padding="20">
             <StackPanel Spacing="20">
                 <TextBlock Text="Some Text" />
+
                 <myControls:FontIconButton
                     Background="Red"
                     BorderBrush="Green"
@@ -21,7 +22,14 @@
                     IsEnabled="False" />
 
                 <myControls:FontIconButton
-                    Background="Gray"
+                    Background="Red"
+                    BorderBrush="Green"
+                    BorderThickness="2"
+                    Content="&#xE8AD;"
+                    CornerRadius="9"
+                    Foreground="Green" />
+
+                <myControls:FontIconButton
                     BorderThickness="2"
                     Content="&#xE10B;"
                     CornerRadius="5"
@@ -37,6 +45,12 @@
                 </myControls:FontIconButton>
 
                 <myControls:FontIconButton Content="&#xE8D0;" Foreground="Green" />
+
+                <myControls:FontIconButton
+                    Classes="DefaultButton"
+                    Content="&#xE8D0;"
+                    Foreground="Green" />
+
                 <Button Content="Click Me!" />
                 <Button Classes="accent" Content="Click Me!" />
             </StackPanel>
@@ -49,7 +63,9 @@
         <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="Padding" Value="5" />
+        <Setter Property="Margin" Value="4,2" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -74,41 +90,49 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         HorizontalAlignment="Stretch"
-                        Margin="4,2"
                         Padding="{TemplateBinding Padding}"
                         VerticalAlignment="Stretch"
                         Width="{TemplateBinding Width}"
                         x:Name="PART_ContentPresenterBorder">
 
-                        <TextBlock
+                        <ContentPresenter
                             Background="Transparent"
                             ClipToBounds="True"
+                            Content="{TemplateBinding Content}"
                             FontFamily="{StaticResource IconsFont}"
+                            FontSize="{TemplateBinding FontSize}"
                             Foreground="{TemplateBinding Foreground}"
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            Text="{TemplateBinding Content}"
                             TextAlignment="Center"
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                             x:Name="PART_IconPresenter">
 
-                            <TextBlock.RenderTransform>
+                            <ContentPresenter.RenderTransform>
                                 <TransformGroup>
                                     <ScaleTransform />
                                 </TransformGroup>
-                            </TextBlock.RenderTransform>
-                            <!--
-                            <Transitions>
-                                <TransformOperationsTransition Duration="0:0:.075" Property="RenderTransform" />
-                            </Transitions>
-                            -->
+                            </ContentPresenter.RenderTransform>
 
-                        </TextBlock>
+                        </ContentPresenter>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
 
-        <Style Selector="^:pointerover /template/ TextBlock#PART_IconPresenter">
+        <Style Selector="^.DefaultButton">
+            <Setter Property="Background" Value="{DynamicResource ButtonBackground}" />
+            <Setter Property="Foreground" Value="{DynamicResource ButtonForeground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrush}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource ButtonBorderThemeThickness}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+            <Setter Property="Padding" Value="{DynamicResource ButtonPadding}" />
+            <Setter Property="Margin" Value="0" />
+
+            <Setter Property="Width" Value="NaN" />
+            <Setter Property="Height" Value="NaN" />
+        </Style>
+
+        <Style Selector="^:not(.DefaultButton):pointerover /template/ ContentPresenter#PART_IconPresenter">
             <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundPointerOver}" />
         </Style>
 
@@ -117,17 +141,11 @@
             <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrushPointerOver}" />
         </Style>
 
-        <!--
-        <Style Selector="^:pressed">
-            <Setter Property="RenderTransform" Value="scale(0.98)" />
-        </Style>
-        -->
-
-        <Style Selector="^:pressed  /template/ TextBlock#PART_IconPresenter">
+        <Style Selector="^:pressed  /template/ ContentPresenter#PART_IconPresenter">
             <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundPressed}" />
         </Style>
 
-        <Style Selector="^:pressed  /template/ TextBlock#PART_IconPresenter">
+        <Style Selector="^:pressed  /template/ ContentPresenter#PART_IconPresenter">
             <Style.Animations>
                 <Animation
                     Duration="0:0:0.3"
@@ -147,7 +165,7 @@
             </Style.Animations>
         </Style>
 
-        <Style Selector="^:not(:pressed) /template/ TextBlock#PART_IconPresenter">
+        <Style Selector="^:not(:pressed) /template/ ContentPresenter#PART_IconPresenter">
             <Style.Animations>
                 <Animation
                     Duration="0:0:0.15"
@@ -172,7 +190,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrushPressed}" />
         </Style>
 
-        <Style Selector="^:disabled /template/ TextBlock#PART_IconPresenter">
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_IconPresenter">
             <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundDisabled}" />
         </Style>
 
@@ -182,7 +200,7 @@
         </Style>
 
         <Style Selector="^.accent">
-            <Style Selector="^ /template/ TextBlock#PART_IconPresenter">
+            <Style Selector="^ /template/ ContentPresenter#PART_IconPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource AccentButtonForeground}" />
             </Style>
 
@@ -191,7 +209,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource AccentButtonBorderBrush}" />
             </Style>-->
 
-            <Style Selector="^:pointerover /template/ TextBlock#PART_IconPresenter">
+            <Style Selector="^:pointerover /template/ ContentPresenter#PART_IconPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource AccentButtonForegroundPointerOver}" />
             </Style>
 
@@ -200,7 +218,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource AccentButtonBorderBrushPointerOver}" />
             </Style>
 
-            <Style Selector="^:pressed  /template/ TextBlock#PART_IconPresenter">
+            <Style Selector="^:pressed  /template/ ContentPresenter#PART_IconPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource AccentButtonForegroundPressed}" />
             </Style>
 
@@ -209,7 +227,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource AccentButtonBorderBrushPressed}" />
             </Style>
 
-            <Style Selector="^:disabled /template/ TextBlock#PART_IconPresenter">
+            <Style Selector="^:disabled /template/ ContentPresenter#PART_IconPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource AccentButtonForegroundDisabled}" />
             </Style>
 

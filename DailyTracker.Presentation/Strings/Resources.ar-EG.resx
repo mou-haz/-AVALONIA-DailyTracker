@@ -780,4 +780,7 @@
   <data name="CachingDescription" xml:space="preserve">
     <value>بدلا من تحميل البيانات كل مرة, يتم تحميل البيانات أول مرة فقط ثم إعادة استخدامها / تحديثها إذا طُلب ذلك.</value>
   </data>
+  <data name="TopNodes" xml:space="preserve">
+    <value>الاختصارات الأساسية</value>
+  </data>
 </root>

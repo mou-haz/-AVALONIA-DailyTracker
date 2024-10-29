@@ -11,17 +11,6 @@
         <Border Padding="20">
             <StackPanel Spacing="20">
 
-                <myControls:SymbolButton
-                    Background="Red"
-                    Foreground="Green"
-                    Opacity="1"
-                    OpacityMask="Blue"
-                    Symbol="Accept">
-                    <myControls:SymbolButton.Effect>
-                        <BlurEffect Radius="0.8" />
-                    </myControls:SymbolButton.Effect>
-                </myControls:SymbolButton>
-
                 <myControls:DateTimePicker
                     AllowNullInput="True"
                     EmptyPlaceholder="Test Placeholder"

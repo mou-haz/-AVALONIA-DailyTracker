@@ -3,7 +3,7 @@ using DailyTracker.Application.Common.CommonViewModels.ListViewModels;
 
 namespace DailyTracker.Controls;
 
-public sealed class GridListSection : Control
+public sealed class GridListSection : TemplatedControl
 {
     public const string ListItemKey = "animationListContentGrid";
 
@@ -75,17 +75,16 @@ public sealed class GridListSection : Control
 
     #endregion
 
-    #region ItemHeight
-
-    public double ItemHeight
+    #region ItemCornerRadius
+    public CornerRadius ItemCornerRadius
     {
-        get => (double)GetValue(ItemHeightProperty);
-        set => SetValue(ItemHeightProperty, value);
+        get => GetValue(ItemCornerRadiusProperty);
+        set => SetValue(ItemCornerRadiusProperty, value);
     }
 
-    public static readonly StyledProperty<double> ItemHeightProperty =
-        AvaloniaProperty.Register<DataGridListControl, double>(nameof(ItemHeight), 340d);
-
+    public static readonly StyledProperty<CornerRadius> ItemCornerRadiusProperty =
+        AvaloniaProperty.Register<GridListSection, CornerRadius>(nameof(ItemCornerRadius),
+            new CornerRadius(9));
     #endregion
 
     #region IsItemClickEnabled

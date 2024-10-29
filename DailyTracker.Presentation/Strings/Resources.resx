@@ -939,8 +939,8 @@
   <data name="OldPasswordIsSameAsNewPassword" xml:space="preserve">
     <value>new password can't be the same as old password.</value>
   </data>
-  <data name="String1" xml:space="preserve">
-    <value />
+  <data name="TopNodes" xml:space="preserve">
+    <value>Top Shortcuts</value>
   </data>
   <data name="LoginHandlers" xml:space="preserve">
     <value>LoginHandlers</value>

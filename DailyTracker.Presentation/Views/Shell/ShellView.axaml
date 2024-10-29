@@ -1,49 +1,47 @@
 ﻿<UserControl
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.ShellView"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:mainShellViewModel="clr-namespace:DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.Application"
     x:DataType="mainShellViewModel:MainShellViewModel"
-    mc:Ignorable="d">
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
+    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:mainShellViewModel="clr-namespace:DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.Application"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid Background="{DynamicResource ApplicationPageBackgroundThemeBrush}">
         <Grid RowDefinitions="*,Auto">
 
             <fluControls:Frame
-                x:Name="rootFrame"
                 Grid.Row="0"
-                IsEnabled="{Binding IsEnabled, Mode=OneWay}" />
+                IsEnabled="{Binding IsEnabled, Mode=OneWay}"
+                x:Name="rootFrame" />
 
-            <TextBlock
-                Grid.Row="1"
-                Foreground="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToColorConverter}}"
-                Text="{Binding Message, Mode=OneWay}" />
-            <!--<controls:InAppNotification
-                    x:Name="NotificationToast"
+            <Grid Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToBackColorConverter}}" Grid.Row="1">
+                <TextBlock
+                    Foreground="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToColorConverter}}"
                     HorizontalAlignment="Right"
-                    VerticalAlignment="Bottom"
-                    ContentTemplate="{StaticResource InAppNotificationTemplate}"
-                    HorizontalOffset="100"
-                    StackMode="StackInFront" />-->
+                    Margin="5,2.5"
+                    Text="{Binding Message, Mode=OneWay}"
+                    TextAlignment="End" />
+            </Grid>
         </Grid>
 
         <Grid IsVisible="{Binding IsLocked, Mode=OneWay}" RowDefinitions="3*,1*">
             <StackPanel VerticalAlignment="Center">
-                <Image Width="640" Source="avares://Assets/SplashScreen.scale-200.png" />
+                <Image Source="avares://Assets/SplashScreen.scale-200.png" Width="640" />
                 <TextBlock
-                    HorizontalAlignment="Center"
                     FontSize="18"
-                    Text="Application is locked" />
+                    HorizontalAlignment="Center"
+                    Text="{dailyTracker:Localize Key=ApplicationLocked}" />
                 <HyperlinkButton
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
                     Click="OnUnlockClick"
-                    Content="Switch to main view to unlock"
+                    Content="{dailyTracker:Localize Key=UnlockApp}"
                     FontSize="18"
-                    Foreground="White" />
+                    Foreground="White"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center" />
             </StackPanel>
         </Grid>
     </Grid>

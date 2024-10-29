@@ -1,11 +1,9 @@
 ﻿using System.Runtime.InteropServices;
 using Avalonia.Threading;
 using DailyTracker.Application.Applogs.ApplogModel;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
 using DailyTracker.Application.Common.Services.Activation;
 using DailyTracker.Application.Common.Services.FilePickerService;
 using DailyTracker.Application.Common.Services.LocalizationService;
-using DailyTracker.Application.Common.Services.SettingService;
 using DailyTracker.Application.Common.Services.ThemeSelectorService;
 using DailyTracker.Application.Finances.Models.FinanceModels;
 using DailyTracker.Application.Notes.Models;
@@ -16,7 +14,6 @@ using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Application.Wallet.WalletModels;
 using DailyTracker.Base.Application.Services.NotificationService;
 using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
-using DailyTracker.Base.Domain.DataSourceFactory;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Domain.Entities.ApplogEntity;
 using DailyTracker.Domain.Entities.FinanceEntity;
@@ -27,8 +24,6 @@ using DailyTracker.Domain.Entities.ShortcutEntity;
 using DailyTracker.Domain.Entities.TodoEntity;
 using DailyTracker.Domain.Entities.WalletEntity;
 using DailyTracker.Infrastructure.Services.FilePickerService;
-using DailyTracker.Persistance.DbSource;
-using DailyTracker.Services;
 using DailyTracker.Services.NotificationService;
 using DryIoc;
 

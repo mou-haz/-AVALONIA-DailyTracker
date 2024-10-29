@@ -123,7 +123,7 @@
         </Grid>
 
         <controls:Loading
-            BlurAmount="3"
+            BlurAmount="5"
             Content="{Binding LoadingItem, Mode=OneWay}"
             ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
             Grid.Row="0"

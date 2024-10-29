@@ -60,11 +60,10 @@
 
         <!--  APPLOGS Details  -->
 
-        <Grid Grid.Row="1" VerticalAlignment="Stretch">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
+        <Grid
+            Grid.Row="1"
+            RowDefinitions="Auto,*"
+            VerticalAlignment="Stretch">
 
             <TextBlock
                 FontSize="18"
@@ -79,44 +78,4 @@
                 x:Name="detailsSection" />
         </Grid>
     </Grid>
-    <!--<Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-
-        <myControls:Section
-            Header="{Binding Title, Mode=OneWay}"
-            IsBusy="{Binding IsBusy, Mode=OneWay}"
-            LoadingItem="{Binding LoadingItem, Mode=OneWay}"
-            x:Name="listSection">
-
-            <myControls:Section.HeaderTemplate>
-                <DataTemplate x:DataType="x:String">
-                    <StackPanel
-                        Margin="6,4,0,0"
-                        Orientation="Horizontal"
-                        VerticalAlignment="Center">
-                        <TextBlock FontSize="18" Text="عدد السجلات : " />
-                        <TextBlock
-                            FontSize="18"
-                            Foreground="Gray"
-                            Text="{Binding}" />
-                    </StackPanel>
-                </DataTemplate>
-            </myControls:Section.HeaderTemplate>
-
-            <local:ApplogDataGridList DataContext="{Binding ., Mode=OneWay}" />
-        </myControls:Section>
-
-        <myControls:Section Grid.Row="1">
-            <myControls:Section.Header>
-                <TextBlock
-                    FontSize="18"
-                    Foreground="AntiqueWhite"
-                    Text="تفاصيل السجل" />
-            </myControls:Section.Header>
-            <local:AppLogsDetails DataContext="{Binding SelectedItem, Mode=OneWay}" x:Name="detailsSection" />
-        </myControls:Section>
-    </Grid>-->
 </UserControl>

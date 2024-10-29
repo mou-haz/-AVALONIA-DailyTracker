@@ -1,0 +1,160 @@
+namespace DailyTracker.Controls;
+
+public partial class AdaptiveGridView
+{
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        if (change.Property == OneRowModeEnabledProperty)
+        {
+            OnOneRowModeEnabledChanged();
+        }
+        else if (change.Property == DesiredWidthProperty)
+        {
+            DesiredWidthChanged();
+        }
+        else if (change.Property == StretchContentForSingleRowProperty)
+        {
+            OnStretchContentForSingleRowPropertyChanged();
+        }
+
+        base.OnPropertyChanged(change);
+    }
+    
+
+    /// <summary>
+    /// Identifies the <see cref="ItemClickCommand"/> dependency property.
+    /// </summary>
+    public static readonly StyledProperty<ICommand?> ItemClickCommandProperty =
+        AvaloniaProperty.Register<AdaptiveGridView, ICommand?>(nameof(ItemClickCommand));
+
+    /// <summary>
+    /// Identifies the <see cref="ItemHeight"/> dependency property.
+    /// </summary>
+    public static readonly StyledProperty<double> ItemHeightProperty =
+        AvaloniaProperty.Register<AdaptiveGridView, double>(nameof(ItemHeight), double.NaN);
+
+    /// <summary>
+    /// Identifies the <see cref="OneRowModeEnabled"/> dependency property.
+    /// </summary>
+    public static readonly StyledProperty<bool> OneRowModeEnabledProperty =
+        AvaloniaProperty.Register<AdaptiveGridView, bool>(nameof(OneRowModeEnabled));
+
+    /// <summary>
+    /// Identifies the <see cref="ItemWidth"/> dependency property.
+    /// </summary>
+    private static readonly StyledProperty<double> ItemWidthProperty =
+        AvaloniaProperty.Register<AdaptiveGridView, double>(nameof(ItemWidth), double.NaN);
+
+    /// <summary>
+    /// Identifies the <see cref="DesiredWidth"/> dependency property.
+    /// </summary>
+    public static readonly StyledProperty<double> DesiredWidthProperty =
+        AvaloniaProperty.Register<AdaptiveGridView, double>(nameof(DesiredWidth), 
+            double.NaN);
+
+    /// <summary>
+    /// Identifies the <see cref="StretchContentForSingleRow"/> dependency property.
+    /// </summary>
+    public static readonly StyledProperty<bool> StretchContentForSingleRowProperty =
+        AvaloniaProperty.Register<AdaptiveGridView, bool>(nameof(StretchContentForSingleRow),
+            true);
+
+    private void OnOneRowModeEnabledChanged()
+    {
+        DetermineOneRowMode();
+    }
+
+    private void DesiredWidthChanged()
+    {
+        RecalculateLayout(Bounds.Width);
+    }
+
+    private void OnStretchContentForSingleRowPropertyChanged()
+    {
+        RecalculateLayout(Bounds.Width);
+    }
+
+    /// <summary>
+    /// Gets or sets the desired width of each item
+    /// </summary>
+    /// <value>The width of the desired.</value>
+    public double DesiredWidth
+    {
+        get { return GetValue(DesiredWidthProperty); }
+        set { SetValue(DesiredWidthProperty, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the control should stretch the content to fill at least one row.
+    /// </summary>
+    /// <remarks>
+    /// If set to <c>true</c> (default) and there is only one row of items, the items will be stretched to fill the complete row.
+    /// If set to <c>false</c>, items will have their normal size, which means a gap can exist at the end of the row.
+    /// </remarks>
+    /// <value>A value indicating whether the control should stretch the content to fill at least one row.</value>
+    public bool StretchContentForSingleRow
+    {
+        get { return GetValue(StretchContentForSingleRowProperty); }
+        set { SetValue(StretchContentForSingleRowProperty, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets the command to execute when an item is clicked and the IsItemClickEnabled property is true.
+    /// </summary>
+    /// <value>The item click command.</value>
+    public ICommand? ItemClickCommand
+    {
+        get { return GetValue(ItemClickCommandProperty); }
+        set { SetValue(ItemClickCommandProperty, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets the height of each item in the grid.
+    /// </summary>
+    /// <value>The height of the item.</value>
+    public double ItemHeight
+    {
+        get { return GetValue(ItemHeightProperty); }
+        set { SetValue(ItemHeightProperty, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether only one row should be displayed.
+    /// </summary>
+    /// <value><c>true</c> if only one row is displayed; otherwise, <c>false</c>.</value>
+    public bool OneRowModeEnabled
+    {
+        get { return GetValue(OneRowModeEnabledProperty); }
+        set { SetValue(OneRowModeEnabledProperty, value); }
+    }
+
+    /// <summary>
+    /// Gets the template that defines the panel that controls the layout of items.
+    /// </summary>
+    /// <remarks>
+    /// This property overrides the base ItemsPanel to prevent changing it.
+    /// </remarks>
+    /// <returns>
+    /// An ItemsPanelTemplate that defines the panel to use for the layout of the items.
+    /// The default value for the ItemsControl is an ItemsPanelTemplate that specifies
+    /// a StackPanel.
+    /// </returns>
+    public new ITemplate<Panel> ItemsPanel => base.ItemsPanel;
+
+    private double ItemWidth
+    {
+        get { return GetValue(ItemWidthProperty); }
+        set { SetValue(ItemWidthProperty, value); }
+    }
+
+    private static int CalculateColumns(double containerWidth, double itemWidth)
+    {
+        var columns = (int)Math.Round(containerWidth / itemWidth);
+        if (columns == 0)
+        {
+            columns = 1;
+        }
+
+        return columns;
+    }
+}

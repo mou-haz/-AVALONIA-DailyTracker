@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+﻿/*using System.Text.RegularExpressions;
 using DailyTracker.Application.Common.Services.TimeConverterService;
 
 namespace DailyTracker.Controls;
@@ -576,4 +576,4 @@ public sealed partial class DateTimePicker : TemplatedControl
 
             return allowNull && isFocused && !string.IsNullOrWhiteSpace(currentText);
         });
-}
+}*/

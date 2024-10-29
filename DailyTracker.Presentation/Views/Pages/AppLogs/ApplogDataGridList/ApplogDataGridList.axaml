@@ -14,15 +14,21 @@
 
     <UserControl.Resources>
         <DataTemplate x:DataType="applogModel:ApplogModel" x:Key="{x:Static dailyTracker:ApplogFlatTreeGridSource.applogTypeColumnTemplateResourceKey}">
-            <StackPanel Orientation="Horizontal">
-                <controls:FontIcon Foreground="{Binding Type, Mode=OneWay, Converter={StaticResource LogTypeToBrushConverter}}" Glyph="{Binding Type, Mode=OneWay, Converter={StaticResource LogTypeToGlyphConverter}}" />
+            <StackPanel
+                HorizontalAlignment="Center"
+                Orientation="Horizontal"
+                VerticalAlignment="Center">
+                <TextBlock
+                    Classes="FontIcon"
+                    Foreground="{Binding Type, Mode=OneWay, Converter={StaticResource LogTypeToBrushConverter}}"
+                    Text="{Binding Type, Mode=OneWay, Converter={StaticResource LogTypeToGlyphConverter}}" />
                 <TextBlock Margin="10,0,5,0" Text="{Binding Type, Mode=OneWay}" />
             </StackPanel>
         </DataTemplate>
     </UserControl.Resources>
 
     <myControls:DataGridListControl
-        SelectedItems="{Binding #listGrid.RowSelection.SelectedItem, Mode=OneWay}"
+        SelectedItems="{Binding #listGrid.RowSelection.SelectedItems, Mode=OneWay}"
         ViewModel="{Binding Mode=OneWay}"
         x:Name="dataGridListSection">
         <TreeDataGrid

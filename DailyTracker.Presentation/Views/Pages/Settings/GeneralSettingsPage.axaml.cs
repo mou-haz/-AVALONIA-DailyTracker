@@ -2,13 +2,23 @@ using DailyTracker.Application.Settings.ViewModels.GeneralSettings;
 
 namespace DailyTracker.Views;
 
-public sealed partial class GeneralSettingsPage : UserControl, IPageWithViewModel
+public sealed partial class GeneralSettingsPage : UserControl, IPageWithViewModel<GeneralSettingsViewModel>
 {
     public GeneralSettingsPage()
     {
         InitializeComponent();
-        DataContext = Ioc.Default.GetService<GeneralSettingsViewModel>();
     }
+    
+    public GeneralSettingsViewModel PageViewModelImpl => DataContext as GeneralSettingsViewModel;
+    public Task SetViewModelImpl(GeneralSettingsViewModel viewModel)
+    {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
+        }
 
-    public object PageViewModel => DataContext;
+        DataContext = viewModel;
+
+        return Task.CompletedTask;
+    }
 }

@@ -18,7 +18,7 @@ public class Loading : LoadingControlBase
     /// Defines the <see cref="BlurAmount"/> property.
     /// </summary>
     public static readonly StyledProperty<double> BlurAmountProperty =
-        AvaloniaProperty.Register<Loading, double>(nameof(BlurAmount), 4);
+        AvaloniaProperty.Register<Loading, double>(nameof(BlurAmount), 8);
 
     /// <summary>
     /// Gets or Sets the TintColor.

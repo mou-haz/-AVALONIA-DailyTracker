@@ -1,6 +1,4 @@
 using System.ComponentModel;
-using Avalonia;
-using Avalonia.Interactivity;
 
 namespace DailyTracker.Infrastructure.TESTING;
 

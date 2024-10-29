@@ -5,14 +5,6 @@ namespace DailyTracker.Controls;
 
 public sealed class NotificationTreeControl : TemplatedControl
 {
-    protected override void OnApplyTemplate(TemplateAppliedEventArgs args)
-    {
-        //var treeView = args.NameScope.Find<CustomTreeView>("treeView");
-        //treeView.SelectionChanged += (_, _) => SelectedItems = treeView.CustomSelectedItems;
-
-        base.OnApplyTemplate(args);
-    }
-
     public TooltipItemDecoy Root
     {
         get => GetValue(RootProperty);

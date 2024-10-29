@@ -9,6 +9,8 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
 
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/AppTitleBar/AppTitleBar.axaml" />
+
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/TabHolderPage/TabHolderPage.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/HeaderedContentControl/HeaderedContentControl.axaml" />

@@ -7,13 +7,6 @@ public sealed partial class ShellView : UserControl, IPageWithViewModel<ShellVie
     public ShellView()
     {
         InitializeComponent();
-        
-        // var _context = Ioc.Default.GetService<ShellViewModel>();
-        //
-        // _context.InitializeNavigationService(rootFrame);
-        // var _dialogSerivce = Ioc.Default.GetService<IDialogService>();
-        // _dialogSerivce.Initialize(() => TopLevel.GetTopLevel(this));
-        //DataContext = _context;
     }
 
     private void OnUnlockClick(object sender, RoutedEventArgs e)
@@ -29,7 +22,7 @@ public sealed partial class ShellView : UserControl, IPageWithViewModel<ShellVie
             return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
         }
 
-        InitializeNavigation();
+        viewModel.InitializeNavigationService(rootFrame);
         //InitializeDialog();
 
         DataContext = viewModel;
@@ -39,11 +32,6 @@ public sealed partial class ShellView : UserControl, IPageWithViewModel<ShellVie
 
     public ShellViewModel PageViewModelImpl => DataContext as ShellViewModel;
     
-    private void InitializeNavigation()
-    {
-        PageViewModelImpl.InitializeNavigationService(rootFrame);
-    }
-
     private void InitializeDialog()
     {
         var _dialogSerivce = Ioc.Default.GetService<IDialogService>();

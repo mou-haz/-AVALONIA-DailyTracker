@@ -21,10 +21,10 @@ public static class AttachedBehaviorsEx
         obj.SetValue(AttachedBehaviorsProperty, value);
     }
 
-    public static readonly AvaloniaProperty<DataTemplate> AttachedBehaviorsProperty =
-        AvaloniaProperty.RegisterAttached<Control, DataTemplate>("AttachedBehaviors", typeof(AttachedBehaviorsEx));
+    public static readonly AvaloniaProperty<ITemplate> AttachedBehaviorsProperty =
+        AvaloniaProperty.RegisterAttached<Control, ITemplate>("AttachedBehaviors", typeof(AttachedBehaviorsEx));
 
-    private static void Callback(AvaloniaPropertyChangedEventArgs<DataTemplate> propertyChangedEventArgs)
+    private static void Callback(AvaloniaPropertyChangedEventArgs<ITemplate> propertyChangedEventArgs)
     {
         if (propertyChangedEventArgs is null)
         {
@@ -35,7 +35,7 @@ public static class AttachedBehaviorsEx
 
         BehaviorCollection GetBehaviorCollection()
         {
-            if (propertyChangedEventArgs.NewValue.Value is not ITemplate template)
+            if (propertyChangedEventArgs.NewValue.Value is not { } template)
             {
                 return null;
             }
@@ -43,8 +43,8 @@ public static class AttachedBehaviorsEx
             var content = template.Build();
             var collection = content switch
             {
-                var a when a is BehaviorCollection _collection => _collection,
-                var a when a is Behavior behavior => new BehaviorCollection { behavior },
+                BehaviorCollection _collection => _collection,
+                Behavior behavior => [behavior],
                 _ => throw new Exception("AttachedBehaviors should be a BehaviorCollection or an IBehavior."),
             };
 

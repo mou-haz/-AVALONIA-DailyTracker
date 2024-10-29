@@ -8,27 +8,35 @@
     x:DataType="viewModel:NotificationFlyoutViewModel"
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
+    xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:viewModel="clr-namespace:DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;assembly=DailyTracker.Application"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Grid.Resources>
-
-        <ControlTheme
-            BasedOn="{StaticResource {x:Type Button}}"
-            TargetType="Button"
-            x:Key="MenuButtonStyle">
+    <Grid.Styles>
+        <Style Selector="myControls|FontIconButton">
             <Setter Property="MinWidth" Value="50" />
-            <Setter Property="Margin" Value="5,2,5,2" />
+            <Setter Property="Margin" Value="5,2" />
             <Setter Property="Padding" Value="5" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
-        </ControlTheme>
-
-    </Grid.Resources>
+            <Setter Property="Width" Value="NaN" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="styles:AttachedBehaviorsEx.AttachedBehaviors">
+                <Setter.Value>
+                    <BehaviorCollectionTemplate>
+                        <BehaviorCollection>
+                            <behaviours:ControlIsEnabledChangedBehaviours />
+                        </BehaviorCollection>
+                    </BehaviorCollectionTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Grid.Styles>
 
     <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
@@ -42,11 +50,14 @@
         </ColumnDefinition>
     </Grid.ColumnDefinitions>
 
-    <Button
+    <myControls:FontIconButton
+        Classes="DefaultButton"
         Command="{Binding DeleteSelectionCommand}"
+        Content="&#xE107;"
+        Foreground="Red"
         Grid.Column="0"
         Grid.Row="0"
-        Theme="{StaticResource MenuButtonStyle}"
+        Margin="7.5,0"
         x:Name="deleteSelectionButton">
 
         <Button.IsVisible>
@@ -66,18 +77,17 @@
                 <Binding Mode="OneWay" Path="#upcomingTreeView.SelectedItems" />
             </MultiBinding>
         </Button.CommandParameter>
-        <controls:SymbolIcon
-            FontSize="22"
-            Foreground="Red"
-            Symbol="Delete" />
-    </Button>
+    </myControls:FontIconButton>
 
-    <Button
+    <myControls:FontIconButton
+        Classes="DefaultButton"
         Command="{Binding MarkSelectionDoneCommand}"
         CommandParameter="{Binding #requiredTreeView.SelectedItems, Mode=OneWay}"
+        Content="&#xE10B;"
+        Foreground="Green"
         Grid.Column="1"
         Grid.Row="0"
-        Theme="{StaticResource MenuButtonStyle}"
+        Margin="0,0,7.5,0"
         x:Name="markSelectionButton">
 
         <Button.IsVisible>
@@ -87,11 +97,7 @@
             </MultiBinding>
         </Button.IsVisible>
 
-        <controls:SymbolIcon
-            FontSize="22"
-            Foreground="Green"
-            Symbol="Accept" />
-    </Button>
+    </myControls:FontIconButton>
 
     <TabControl
         Grid.Column="0"
@@ -139,7 +145,6 @@
 
                 <myControls:NotificationTreeControl
                     IsExpandedAtStart="True"
-                    RefreshOperation="{Binding RefreshRequiredNotificationsOperation}"
                     Root="{Binding AlertsNotificationsNode}"
                     x:Name="alertsTreeView" />
 

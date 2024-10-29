@@ -443,23 +443,4 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
     }
     
     private static readonly IList<string> categoryAxisLabels = new List<string>();
-
-    /*
-    private async void Start(object sender, RoutedEventArgs e)
-    {
-        var StopWatch = Stopwatch.StartNew();
-
-        await ViewModel.LoadResultCommand.TryExecuteAsync();
-
-        startOne.Text = "Elapsed_1: " + StopWatch.ElapsedMilliseconds + " ms";
-    }
-
-    private async void Start_2(object sender, RoutedEventArgs e)
-    {
-        var StopWatch = Stopwatch.StartNew();
-
-        await ViewModel.LoadResult_2Command.TryExecuteAsync();
-
-        startTwo.Text = "Elapsed_2: " + StopWatch.ElapsedMilliseconds + " ms";
-    }*/
 }

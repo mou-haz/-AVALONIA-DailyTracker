@@ -15,13 +15,20 @@ internal sealed class ControlIsEnabledChangedBehaviours : Behavior<Button>
             _command.CanExecuteChanged += OnCanCommandExecuteChanged;
         }
 
-        AssociatedObject.Loaded -= CheckButtonCommandOnLoaded;
+        if (AssociatedObject is not null)
+        {
+            AssociatedObject.Loaded -= CheckButtonCommandOnLoaded;
+        }
     }
 
     private async void OnCanCommandExecuteChanged(object sender, EventArgs e)
     {
-        Button button = sender as Button;
-        button.IsEnabled = button.Command.CanExecute(button.CommandParameter);
+        if (AssociatedObject is null)
+        {
+            return;
+        }
+        
+        AssociatedObject.IsEnabled = AssociatedObject.Command.CanExecute(AssociatedObject.CommandParameter);
     }
 
     protected override void OnDetaching()

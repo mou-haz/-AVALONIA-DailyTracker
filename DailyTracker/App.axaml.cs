@@ -1,10 +1,8 @@
 ﻿using System.IO;
 using System.Runtime.InteropServices;
-using Avalonia;
 using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Common.Services.Activation;
-using DailyTracker.Application.Common.Services.SettingService;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
@@ -99,14 +97,29 @@ public partial class App : Avalonia.Application, IStartupControl
                     retainedFileCountLimit: 5))*/
                 //.WriteTo.AppCenter(Serilog.Events.LogEventLevel.Verbose)
 
-                if (!Design.IsDesignMode && !RuntimeInformation.FrameworkDescription.Contains("WebAssembly"))
+                if (Design.IsDesignMode || RuntimeInformation.FrameworkDescription.Contains("WebAssembly"))
                 {
+                    return;
+                }
+                
+                try
+                {
+                    var loggingPath = Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                        "LoggingDb.db");
+
+                    Console.WriteLine($"LogginService Init: Logging path: {loggingPath}");
+                    
                     loggerConfiguration.WriteTo.Async(_ => _.UseDbLogService(
                         WeakReferenceMessenger.Default,
-                        Path.Combine(Environment.CurrentDirectory, "LoggingDb.db"),
                         restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
+                        logDbPath: loggingPath,
                         outputTemplate: serilogIOutputTemplate,
                         maxDatabaseSizeinBytes: 15 * 1024 * 1024));
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine($"LogginService Init: Failed With Exception: {e.GetExceptionDescription()}");
                 }
             })
             .ConfigureAppConfiguration((_, configurationBuilder) =>

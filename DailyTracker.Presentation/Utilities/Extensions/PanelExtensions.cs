@@ -31,8 +31,10 @@ public class PanelExtensions
         AvaloniaProperty.RegisterAttached<PanelExtensions, Panel, IDataTemplate>(
             "ItemTemplate",
             defaultBindingMode: BindingMode.OneWay);
+
     public static IDataTemplate GetItemTemplate(Panel panel) => panel.GetValue(ItemTemplateProperty);
     public static void SetItemTemplate(Panel panel, DataTemplate value) => panel.SetValue(ItemTemplateProperty, value);
+
     #endregion
 
     private static void HandlePanelRepeatedItems(Panel panel, AvaloniaPropertyChangedEventArgs args)

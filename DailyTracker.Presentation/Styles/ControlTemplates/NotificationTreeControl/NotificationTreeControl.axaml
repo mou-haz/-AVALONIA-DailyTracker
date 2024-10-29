@@ -177,7 +177,7 @@
 
                                 <Interaction.Behaviors>
                                     <EventTriggerBehavior EventName="SelectionChanged">
-                                        <InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectionChangedCommand, Mode=OneWay}" />
+                                        <InvokeCommandAction Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=SelectionChangedCommand, Mode=OneWay}" />
                                     </EventTriggerBehavior>
 
                                     <styles:ExpandCollapseTreeViewAccelerator />

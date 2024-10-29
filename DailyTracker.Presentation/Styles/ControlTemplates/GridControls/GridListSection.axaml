@@ -1,112 +1,790 @@
 ﻿<ResourceDictionary
+    mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:collections="clr-namespace:Avalonia.Collections;assembly=Avalonia.Base"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!--  Not working in Debug ???  -->
-<!--
-    <Style TargetType="myControls:GridListSection">
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel>
+                <TextBlock Text="First Test" />
+
+                <controls:AdaptiveGridView DesiredWidth="50" HorizontalAlignment="Stretch">
+
+                    <controls:AdaptiveGridView.ItemsSource>
+                        <collections:AvaloniaList x:TypeArguments="system:String">
+                            <system:String>Text 1</system:String>
+                            <system:String>Text 2</system:String>
+                            <system:String>Text 3</system:String>
+                            <system:String>Text 4</system:String>
+                            <system:String>Text 5</system:String>
+                        </collections:AvaloniaList>
+                    </controls:AdaptiveGridView.ItemsSource>
+
+                    <controls:AdaptiveGridView.ItemTemplate>
+                        <DataTemplate>
+                            <ContentPresenter Content="{Binding .}" />
+                        </DataTemplate>
+                    </controls:AdaptiveGridView.ItemTemplate>
+
+                    <controls:AdaptiveGridView.ItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem">
+                            <Setter Property="Margin" Value="5" />
+                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="{TemplateBinding CornerRadius}">
+                                            <Grid
+                                                Background="{TemplateBinding Background}"
+                                                HorizontalAlignment="Stretch"
+                                                RenderTransformOrigin="0.5,0.5"
+                                                VerticalAlignment="Stretch"
+                                                x:Name="ContentBorder">
+                                                <Grid.RenderTransform>
+                                                    <ScaleTransform />
+                                                </Grid.RenderTransform>
+                                                <ContentPresenter
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    Margin="{TemplateBinding Padding}"
+                                                    Transitions="{TemplateBinding Transitions}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                    x:Name="ContentPresenter" />
+
+                                                <TextBlock
+                                                    AutomationProperties.AccessibilityView="Raw"
+                                                    Foreground="{x:Null}"
+                                                    IsHitTestVisible="False"
+                                                    IsVisible="False"
+                                                    Margin="{TemplateBinding Padding}"
+                                                    Text="Xg"
+                                                    x:Name="PlaceholderTextBlock" />
+                                                <Rectangle
+                                                    Fill="#3FFFFFFF"
+                                                    IsVisible="False"
+                                                    x:Name="PlaceholderRect" />
+                                                <Border
+                                                    Background="{Binding RelativeSource={RelativeSource Mode=Self}, Path=BorderBrush, Mode=OneWay}"
+                                                    BorderBrush="{StaticResource SystemControlHighlightListAccentLowBrush}"
+                                                    BorderThickness="2"
+                                                    CornerRadius="{Binding RelativeSource={RelativeSource AncestorType=controls:GridListSection}, Path=ItemCornerRadius, Mode=OneWay}"
+                                                    IsHitTestVisible="False"
+                                                    Opacity="0"
+                                                    x:Name="BorderRectangle" />
+                                                <Border
+                                                    Background="{StaticResource SystemControlBackgroundChromeMediumBrush}"
+                                                    Height="20"
+                                                    HorizontalAlignment="Right"
+                                                    IsVisible="False"
+                                                    Margin="0,2,2,0"
+                                                    VerticalAlignment="Top"
+                                                    Width="20"
+                                                    x:Name="MultiSelectSquare">
+                                                    <ContentPresenter
+                                                        Classes="FontIcon"
+                                                        Content="&#xE73E;"
+                                                        Foreground="{StaticResource SystemControlForegroundBaseMediumHighBrush}"
+                                                        Opacity="0"
+                                                        x:Name="MultiSelectCheck" />
+                                                </Border>
+
+                                                <Border
+                                                    Background="{StaticResource SystemControlBackgroundAccentBrush}"
+                                                    BorderBrush="{StaticResource SystemControlBackgroundChromeWhiteBrush}"
+                                                    BorderThickness="2"
+                                                    Height="20"
+                                                    HorizontalAlignment="Center"
+                                                    IsHitTestVisible="False"
+                                                    MinWidth="20"
+                                                    Opacity="0"
+                                                    VerticalAlignment="Center"
+                                                    x:Name="MultiArrangeOverlayTextBorder">
+                                                    <TextBlock
+                                                        AutomationProperties.AccessibilityView="Raw"
+                                                        HorizontalAlignment="Center"
+                                                        IsHitTestVisible="False"
+                                                        Opacity="0"
+                                                        Theme="{StaticResource CaptionTextBlockStyle}"
+                                                        VerticalAlignment="Center"
+                                                        x:Name="MultiArrangeOverlayText" />
+                                                </Border>
+
+                                            </Grid>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+
+                            <Style Selector="^:focused /template/ Border#BorderRectangle">
+                                <Setter Property="IsVisible" Value="False" />
+                            </Style>
+
+
+                            <Style Selector="^:pointerover /template/ Border#BorderRectangle">
+                                <Setter Property="Opacity" Value="1" />
+                                <Setter Property="BorderBrush" Value="{StaticResource SystemControlHighlightListLowBrush}" />
+                            </Style>
+
+                            <Style Selector="^:pointerover /template/ ContentPresenter#ContentPresenter">
+                                <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundBaseHighBrush}" />
+                            </Style>
+
+
+                            <Style Selector="^:pressed /template/ Border#BorderRectangle">
+                                <Setter Property="Opacity" Value="1" />
+                                <Setter Property="BorderBrush" Value="{StaticResource SystemControlHighlightListMediumBrush}" />
+                            </Style>
+
+                            <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
+                                <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundBaseHighBrush}" />
+                            </Style>
+
+
+                            <Style Selector="^:selected">
+
+                                <Style Selector="^ /template/ ContentPresenter#MultiSelectCheck">
+                                    <Setter Property="Opacity" Value="1" />
+                                </Style>
+
+                                <Style Selector="^ /template/ Border#BorderRectangle">
+                                    <Setter Property="Opacity" Value="1" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource SystemControlHighlightAccentBrush}" />
+                                </Style>
+
+                                <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
+                                    <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundBaseHighBrush}" />
+                                </Style>
+
+                                <Style Selector="^ /template/ Border#MultiSelectSquare">
+                                    <Setter Property="Background" Value="{StaticResource SystemControlHighlightAccentBrush}" />
+                                </Style>
+
+
+                                <Style Selector="^:pointerover /template/ Border#BorderRectangle">
+                                    <Setter Property="Opacity" Value="1" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource SystemControlHighlightListAccentMediumBrush}" />
+                                </Style>
+
+                                <Style Selector="^:pointerover /template/ ContentPresenter#MultiSelectCheck">
+                                    <Setter Property="Opacity" Value="1" />
+                                </Style>
+
+                                <Style Selector="^:pointerover /template/ Border#MultiSelectSquare">
+                                    <Setter Property="Background" Value="{StaticResource SystemControlHighlightAccentBrush}" />
+                                </Style>
+
+                                <Style Selector="^:pointerover /template/ ContentPresenter#ContentPresenter">
+                                    <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundBaseHighBrush}" />
+                                </Style>
+
+
+                                <Style Selector="^:pressed /template/ Border#BorderRectangle">
+                                    <Setter Property="Opacity" Value="1" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource SystemControlHighlightListAccentHighBrush}" />
+                                </Style>
+
+                                <Style Selector="^:pressed /template/ ContentPresenter#MultiSelectCheck">
+                                    <Setter Property="Opacity" Value="1" />
+                                </Style>
+
+                                <Style Selector="^:pressed /template/ Border#MultiSelectSquare">
+                                    <Setter Property="Background" Value="{StaticResource SystemControlHighlightAccentBrush}" />
+                                </Style>
+
+                                <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
+                                    <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundBaseHighBrush}" />
+                                </Style>
+
+                            </Style>
+
+
+                            <Style Selector="^:disabled /template/ Border#ContentBorder">
+                                <Setter Property="Opacity" Value="0.25" />
+                            </Style>
+
+                        </ControlTheme>
+                    </controls:AdaptiveGridView.ItemContainerTheme>
+
+                </controls:AdaptiveGridView>
+
+                <controls:AdaptiveGridView>
+                    <controls:AdaptiveGridView.ItemsSource>
+                        <collections:AvaloniaList x:TypeArguments="system:String">
+                            <system:String>Text 1</system:String>
+                            <system:String>Text 2</system:String>
+                            <system:String>Text 3</system:String>
+                            <system:String>Text 4</system:String>
+                            <system:String>Text 5</system:String>
+                        </collections:AvaloniaList>
+                    </controls:AdaptiveGridView.ItemsSource>
+
+                    <controls:AdaptiveGridView.ItemTemplate>
+                        <DataTemplate>
+                            <ContentPresenter Content="{Binding .}" />
+                        </DataTemplate>
+                    </controls:AdaptiveGridView.ItemTemplate>
+                </controls:AdaptiveGridView>
+
+                <TextBlock Text="First 2 Test" />
+
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme TargetType="controls:GridListSection" x:Key="{x:Type controls:GridListSection}">
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="myControls:GridListSection">
+                <ControlTemplate TargetType="controls:GridListSection">
 
-                    <controls:DockPanel LastChildFill="True">
-                        <controls:DockPanel
-                            Margin="0,0,0,5"
-                            Padding="5,0"
+                    <DockPanel LastChildFill="True">
+                        <DockPanel
+                            DockPanel.Dock="Top"
                             HorizontalAlignment="Stretch"
-                            VerticalAlignment="Center"
-                            controls:DockPanel.Dock="Top"
-                            LastChildFill="False">
+                            LastChildFill="True"
+                            Margin="0,0,0,5"
+                            VerticalAlignment="Center">
 
                             <ToggleButton
-                                x:Name="filterMenuButton"
+                                DockPanel.Dock="Left"
                                 Margin="5,0"
-                                controls:DockPanel.Dock="Left">
+                                x:Name="filterMenuButton">
                                 <ToggleButton.Content>
-                                    <StackPanel
-                                        Background="{StaticResource CardBackgroundFillColorDefault}"
-                                        Orientation="Horizontal"
-                                        Spacing="10">
-                                        <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE71C;" />
-                                        <TextBlock FontFamily="Cairo" Text="Filters" />
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <ContentPresenter Classes="FontIcon" Content="&#xE71C;" />
+                                        <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Filter}" />
                                     </StackPanel>
                                 </ToggleButton.Content>
                             </ToggleButton>
 
                             <Button
-                                controls:DockPanel.Dock="Right"
                                 Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToItemCommand, Mode=OneWay}"
                                 CommandParameter="{x:Null}"
                                 CornerRadius="9"
+                                DockPanel.Dock="Right"
                                 Foreground="OrangeRed"
-                                Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}">
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}"
+                                Margin="5,0,0,0">
                                 <StackPanel Orientation="Horizontal" Spacing="5">
-                                    <TextBlock FontFamily="Cairo" Text="إضافة" />
-                                    <FontIcon Glyph="&#xF8AA;" />
+                                    <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Add}" />
+                                    <ContentPresenter Classes="FontIcon" Content="&#xF8AA;" />
                                 </StackPanel>
                             </Button>
 
-                            <Button
-                                Margin="5,0"
-                                HorizontalAlignment="Center"
-                                controls:DockPanel.Dock="Right"
+                            <controls:FontIconButton
+                                Classes="DefaultButton"
                                 Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToDataGridCommand, Mode=OneWay}"
+                                Content="&#xE179;"
                                 CornerRadius="9"
-                                Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToDataGridCommand, Mode=OneWay, Converter={StaticResource NonNullToVisibilityConverter}}">
-                                <SymbolIcon Symbol="AllApps" />
-                            </Button>
+                                DockPanel.Dock="Right"
+                                FontSize="20"
+                                HorizontalAlignment="Center"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToDataGrid, Mode=OneWay}"
+                                Margin="5,0,0,0" />
 
                             <Button
-                                Margin="5,0,0,0"
-                                HorizontalAlignment="Center"
-                                controls:DockPanel.Dock="Right"
                                 Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToChartingCommand, Mode=OneWay}"
                                 CornerRadius="9"
-                                Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToCharting, Mode=OneWay}">
+                                DockPanel.Dock="Right"
+                                HorizontalAlignment="Center"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToCharting, Mode=OneWay}"
+                                Margin="5,0,0,0">
                                 <StackPanel Orientation="Horizontal" Spacing="5">
-                                    <TextBlock FontFamily="Cairo" Text="رسوم بيانية" />
-                                    <FontIcon Glyph="&#xE9D2;" />
+                                    <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Charting}" />
+                                    <ContentPresenter Classes="FontIcon" Content="&#xE9D2;" />
                                 </StackPanel>
                             </Button>
 
-                        </controls:DockPanel>
+                        </DockPanel>
 
-                        <myControls:FilterControl
-                            Margin="3,5"
-                            controls:DockPanel.Dock="Top"
+                        <controls:FilterControl
+                            DockPanel.Dock="Top"
                             Filter="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.ListFilter, Mode=OneWay}"
-                            SubmitFilterCommand="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SubmitFilterCommand, Mode=OneWay}"
-                            Visibility="{Binding ElementName=filterMenuButton, Path=IsChecked, Mode=OneWay}" />
+                            IsVisible="{Binding ElementName=filterMenuButton, Path=IsChecked, Mode=OneWay}"
+                            Margin="3,5"
+                            SubmitFilterCommand="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SubmitFilterCommand, Mode=OneWay}" />
 
-                        <controls:AdaptiveGridView
-                            Height="700"
+                        <controls:OperationBusyContentSwitcher
+                            BaseOperation="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshItemsOperation, Mode=OneWay}"
                             HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            VerticalContentAlignment="Stretch"
-                            DataFetchSize="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=DataFetchSize, Mode=OneWay}"
-                            DesiredWidth="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=DesiredWidth, Mode=OneWay}"
-                            IncrementalLoadingThreshold="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IncrementalLoadingThreshold, Mode=OneWay}"
-                            IncrementalLoadingTrigger="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IncrementalLoadingTrigger, Mode=OneWay}"
-                            IsItemClickEnabled="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsItemClickEnabled, Mode=OneWay}"
-                            ItemHeight="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ItemHeight, Mode=OneWay}"
-                            ItemTemplate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ItemTemplate, Mode=OneWay}"
-                            ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.Items, Mode=OneWay}"
-                            SelectionMode="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectionMode, Mode=OneWay}">
+                            LoadingMode="LoadingTemplateCoveringContent"
+                            VerticalAlignment="Stretch">
 
-                            <controls:AdaptiveGridView.ItemContainerStyle>
-                                <Style TargetType="GridViewItem">
-                                    <Setter Property="Margin" Value="5" />
-                                </Style>
-                            </controls:AdaptiveGridView.ItemContainerStyle>
+                            <controls:OperationBusyContentSwitcher.LoadingControl>
 
-                    </controls:DockPanel>
+                                <controls:Loading
+                                    Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshItemsOperation.LoadingItem, Mode=OneWay}"
+                                    ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                                    CornerRadius="9"
+                                    IsLoading="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshItemsOperation.InProgress, Mode=OneWay}" />
+
+                            </controls:OperationBusyContentSwitcher.LoadingControl>
+
+                            <controls:AdaptiveGridView
+                                DesiredWidth="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=DesiredWidth, Mode=OneWay}"
+                                HorizontalAlignment="Stretch"
+                                ItemTemplate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ItemTemplate, Mode=OneWay}"
+                                ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.Items, Mode=OneWay}"
+                                SelectionMode="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectionMode, Mode=OneWay}">
+
+                                <controls:AdaptiveGridView.ItemContainerTheme>
+                                    <ControlTheme TargetType="ListBoxItem">
+                                        <Setter Property="Margin" Value="5" />
+                                        <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <Border
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="{TemplateBinding CornerRadius}">
+                                                        <Grid
+                                                            Background="{TemplateBinding Background}"
+                                                            HorizontalAlignment="Stretch"
+                                                            RenderTransformOrigin="0.5,0.5"
+                                                            VerticalAlignment="Stretch"
+                                                            x:Name="ContentBorder">
+                                                            <Grid.RenderTransform>
+                                                                <ScaleTransform />
+                                                            </Grid.RenderTransform>
+                                                            <ContentPresenter
+                                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                Margin="{TemplateBinding Padding}"
+                                                                Transitions="{TemplateBinding Transitions}"
+                                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                                x:Name="ContentPresenter" />
+
+                                                            <TextBlock
+                                                                AutomationProperties.AccessibilityView="Raw"
+                                                                Foreground="{x:Null}"
+                                                                IsHitTestVisible="False"
+                                                                IsVisible="False"
+                                                                Margin="{TemplateBinding Padding}"
+                                                                Text="Xg"
+                                                                x:Name="PlaceholderTextBlock" />
+                                                            <Rectangle
+                                                                Fill="#3FFFFFFF"
+                                                                IsVisible="False"
+                                                                x:Name="PlaceholderRect" />
+                                                            <Border
+                                                                Background="{Binding RelativeSource={RelativeSource Mode=Self}, Path=BorderBrush, Mode=OneWay}"
+                                                                BorderBrush="{StaticResource SystemControlHighlightListAccentLowBrush}"
+                                                                BorderThickness="2"
+                                                                CornerRadius="{Binding RelativeSource={RelativeSource AncestorType=controls:GridListSection}, Path=ItemCornerRadius, Mode=OneWay}"
+                                                                IsHitTestVisible="False"
+                                                                Opacity="0"
+                                                                x:Name="BorderRectangle" />
+                                                            <Border
+                                                                Background="{StaticResource SystemControlBackgroundChromeMediumBrush}"
+                                                                Height="20"
+                                                                HorizontalAlignment="Right"
+                                                                IsVisible="False"
+                                                                Margin="0,2,2,0"
+                                                                VerticalAlignment="Top"
+                                                                Width="20"
+                                                                x:Name="MultiSelectSquare">
+                                                                <ContentPresenter
+                                                                    Classes="FontIcon"
+                                                                    Content="&#xE73E;"
+                                                                    Foreground="{StaticResource SystemControlForegroundBaseMediumHighBrush}"
+                                                                    Opacity="0"
+                                                                    x:Name="MultiSelectCheck" />
+                                                            </Border>
+
+                                                            <Border
+                                                                Background="{StaticResource SystemControlBackgroundAccentBrush}"
+                                                                BorderBrush="{StaticResource SystemControlBackgroundChromeWhiteBrush}"
+                                                                BorderThickness="2"
+                                                                Height="20"
+                                                                HorizontalAlignment="Center"
+                                                                IsHitTestVisible="False"
+                                                                MinWidth="20"
+                                                                Opacity="0"
+                                                                VerticalAlignment="Center"
+                                                                x:Name="MultiArrangeOverlayTextBorder">
+                                                                <TextBlock
+                                                                    AutomationProperties.AccessibilityView="Raw"
+                                                                    HorizontalAlignment="Center"
+                                                                    IsHitTestVisible="False"
+                                                                    Opacity="0"
+                                                                    Theme="{StaticResource CaptionTextBlockStyle}"
+                                                                    VerticalAlignment="Center"
+                                                                    x:Name="MultiArrangeOverlayText" />
+                                                            </Border>
+
+                                                        </Grid>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+
+                                        <Style Selector="^:focused /template/ Border#BorderRectangle">
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </Style>
+
+
+                                        <Style Selector="^:pointerover /template/ Border#BorderRectangle">
+                                            <Setter Property="Opacity" Value="1" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource SystemControlHighlightListLowBrush}" />
+                                        </Style>
+
+                                        <Style Selector="^:pointerover /template/ ContentPresenter#ContentPresenter">
+                                            <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundBaseHighBrush}" />
+                                        </Style>
+
+
+                                        <Style Selector="^:pressed /template/ Border#BorderRectangle">
+                                            <Setter Property="Opacity" Value="1" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource SystemControlHighlightListMediumBrush}" />
+                                        </Style>
+
+                                        <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
+                                            <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundBaseHighBrush}" />
+                                        </Style>
+
+
+                                        <Style Selector="^:selected">
+
+                                            <Style Selector="^ /template/ ContentPresenter#MultiSelectCheck">
+                                                <Setter Property="Opacity" Value="1" />
+                                            </Style>
+
+                                            <Style Selector="^ /template/ Border#BorderRectangle">
+                                                <Setter Property="Opacity" Value="1" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource SystemControlHighlightAccentBrush}" />
+                                            </Style>
+
+                                            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
+                                                <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundBaseHighBrush}" />
+                                            </Style>
+
+                                            <Style Selector="^ /template/ Border#MultiSelectSquare">
+                                                <Setter Property="Background" Value="{StaticResource SystemControlHighlightAccentBrush}" />
+                                            </Style>
+
+
+                                            <Style Selector="^:pointerover /template/ Border#BorderRectangle">
+                                                <Setter Property="Opacity" Value="1" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource SystemControlHighlightListAccentMediumBrush}" />
+                                            </Style>
+
+                                            <Style Selector="^:pointerover /template/ ContentPresenter#MultiSelectCheck">
+                                                <Setter Property="Opacity" Value="1" />
+                                            </Style>
+
+                                            <Style Selector="^:pointerover /template/ Border#MultiSelectSquare">
+                                                <Setter Property="Background" Value="{StaticResource SystemControlHighlightAccentBrush}" />
+                                            </Style>
+
+                                            <Style Selector="^:pointerover /template/ ContentPresenter#ContentPresenter">
+                                                <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundBaseHighBrush}" />
+                                            </Style>
+
+
+                                            <Style Selector="^:pressed /template/ Border#BorderRectangle">
+                                                <Setter Property="Opacity" Value="1" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource SystemControlHighlightListAccentHighBrush}" />
+                                            </Style>
+
+                                            <Style Selector="^:pressed /template/ ContentPresenter#MultiSelectCheck">
+                                                <Setter Property="Opacity" Value="1" />
+                                            </Style>
+
+                                            <Style Selector="^:pressed /template/ Border#MultiSelectSquare">
+                                                <Setter Property="Background" Value="{StaticResource SystemControlHighlightAccentBrush}" />
+                                            </Style>
+
+                                            <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
+                                                <Setter Property="Foreground" Value="{StaticResource SystemControlForegroundBaseHighBrush}" />
+                                            </Style>
+
+                                        </Style>
+
+
+                                        <Style Selector="^:disabled /template/ Border#ContentBorder">
+                                            <Setter Property="Opacity" Value="0.25" />
+                                        </Style>
+
+
+                                        <!--
+                                                            <VisualStateManager.VisualStateGroups>
+
+                                                                ~1~
+                                                                <VisualStateGroup x:Name="CommonStates">
+                                                                    <VisualState x:Name="Normal">
+
+                                                                        <Storyboard>
+                                                                            <PointerUpThemeAnimation Storyboard.TargetName="ContentPresenter" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    pointerOver
+                                                                    <PointerUpThemeAnimation Storyboard.TargetName="ContentPresenter" />
+  @1@
+                                                                <VisualStateGroup x:Name="MultiSelectStates">
+                                                                    <VisualState x:Name="MultiSelectDisabled">
+
+                                                                        <Storyboard>
+                                                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectSquare" Storyboard.TargetProperty="Visibility">
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                                                <DiscreteObjectKeyFrame KeyTime="0:0:0.333" Value="Collapsed" />
+                                                                            </ObjectAnimationUsingKeyFrames>
+                                                                            <FadeOutThemeAnimation TargetName="MultiSelectSquare" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualState x:Name="MultiSelectEnabled">
+
+                                                                        <Storyboard>
+                                                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectSquare" Storyboard.TargetProperty="Visibility">
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                                            </ObjectAnimationUsingKeyFrames>
+                                                                            <FadeInThemeAnimation TargetName="MultiSelectSquare" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                </VisualStateGroup>
+
+                                                                <VisualStateGroup x:Name="DataVirtualizationStates">
+                                                                    <VisualState x:Name="DataAvailable" />
+
+                                                                    <VisualState x:Name="DataPlaceholder">
+
+                                                                        <Storyboard>
+                                                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PlaceholderTextBlock" Storyboard.TargetProperty="Visibility">
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                                            </ObjectAnimationUsingKeyFrames>
+                                                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PlaceholderRect" Storyboard.TargetProperty="Visibility">
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                                            </ObjectAnimationUsingKeyFrames>
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                </VisualStateGroup>
+
+                                                                <VisualStateGroup x:Name="ReorderHintStates">
+                                                                    <VisualState x:Name="NoReorderHint" />
+
+                                                                    <VisualState x:Name="BottomReorderHint">
+
+                                                                        <Storyboard>
+                                                                            <DragOverThemeAnimation
+                                                                                Direction="Bottom"
+                                                                                TargetName="ContentBorder"
+                                                                                ToOffset="{StaticResource GridViewItemReorderHintThemeOffset}" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualState x:Name="TopReorderHint">
+
+                                                                        <Storyboard>
+                                                                            <DragOverThemeAnimation
+                                                                                Direction="Top"
+                                                                                TargetName="ContentBorder"
+                                                                                ToOffset="{StaticResource GridViewItemReorderHintThemeOffset}" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualState x:Name="RightReorderHint">
+
+                                                                        <Storyboard>
+                                                                            <DragOverThemeAnimation
+                                                                                Direction="Right"
+                                                                                TargetName="ContentBorder"
+                                                                                ToOffset="{StaticResource GridViewItemReorderHintThemeOffset}" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualState x:Name="LeftReorderHint">
+
+                                                                        <Storyboard>
+                                                                            <DragOverThemeAnimation
+                                                                                Direction="Left"
+                                                                                TargetName="ContentBorder"
+                                                                                ToOffset="{StaticResource GridViewItemReorderHintThemeOffset}" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualStateGroup.Transitions>
+                                                                        <VisualTransition GeneratedDuration="0:0:0.2" To="NoReorderHint" />
+                                                                    </VisualStateGroup.Transitions>
+
+                                                                </VisualStateGroup>
+
+                                                                <VisualStateGroup x:Name="DragStates">
+                                                                    <VisualState x:Name="NotDragging" />
+
+                                                                    <VisualState x:Name="Dragging">
+
+                                                                        <Storyboard>
+                                                                            <DoubleAnimation
+                                                                                Duration="0"
+                                                                                Storyboard.TargetName="ContentBorder"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="{StaticResource ListViewItemDragThemeOpacity}" />
+                                                                            <DragItemThemeAnimation TargetName="ContentBorder" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualState x:Name="DraggingTarget" />
+
+                                                                    <VisualState x:Name="MultipleDraggingPrimary">
+
+                                                                        <Storyboard>
+                                                                            ~1~
+                                                                                These two Opacity animations are required - the FadeInThemeAnimations
+                                                                                on the same elements animate an internal Opacity.
+                                                                            @1@
+                                                                            <DoubleAnimation
+                                                                                Duration="0"
+                                                                                Storyboard.TargetName="MultiArrangeOverlayText"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="1" />
+                                                                            <DoubleAnimation
+                                                                                Duration="0"
+                                                                                Storyboard.TargetName="MultiArrangeOverlayTextBorder"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="1" />
+                                                                            <DoubleAnimation
+                                                                                Duration="0"
+                                                                                Storyboard.TargetName="MultiSelectSquare"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="0" />
+                                                                            <DoubleAnimation
+                                                                                Duration="0"
+                                                                                Storyboard.TargetName="MultiSelectCheck"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="0" />
+                                                                            <DoubleAnimation
+                                                                                Duration="0"
+                                                                                Storyboard.TargetName="ContentBorder"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="{StaticResource ListViewItemDragThemeOpacity}" />
+                                                                            <FadeInThemeAnimation TargetName="MultiArrangeOverlayText" />
+                                                                            <FadeInThemeAnimation TargetName="MultiArrangeOverlayTextBorder" />
+                                                                            <DragItemThemeAnimation TargetName="ContentBorder" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualState x:Name="MultipleDraggingSecondary" />
+
+                                                                    <VisualState x:Name="DraggedPlaceholder" />
+
+                                                                    <VisualState x:Name="Reordering">
+
+                                                                        <Storyboard>
+                                                                            <DoubleAnimation
+                                                                                Duration="0:0:0.240"
+                                                                                Storyboard.TargetName="ContentBorder"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="{StaticResource ListViewItemReorderThemeOpacity}" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualState x:Name="ReorderingTarget">
+
+                                                                        <Storyboard>
+                                                                            <DoubleAnimation
+                                                                                Duration="0:0:0.240"
+                                                                                Storyboard.TargetName="ContentBorder"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="{StaticResource ListViewItemReorderTargetThemeOpacity}" />
+                                                                            <DoubleAnimation
+                                                                                Duration="0:0:0.240"
+                                                                                Storyboard.TargetName="ContentBorderScale"
+                                                                                Storyboard.TargetProperty="ScaleX"
+                                                                                To="{StaticResource ListViewItemReorderTargetThemeScale}" />
+                                                                            <DoubleAnimation
+                                                                                Duration="0:0:0.240"
+                                                                                Storyboard.TargetName="ContentBorderScale"
+                                                                                Storyboard.TargetProperty="ScaleY"
+                                                                                To="{StaticResource ListViewItemReorderTargetThemeScale}" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualState x:Name="MultipleReorderingPrimary">
+
+                                                                        <Storyboard>
+                                                                            ~1~
+                                                                                These two Opacity animations are required - the FadeInThemeAnimations
+                                                                                on the same elements animate an internal Opacity.
+                                                                            @1@
+                                                                            <DoubleAnimation
+                                                                                Duration="0"
+                                                                                Storyboard.TargetName="MultiArrangeOverlayText"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="1" />
+                                                                            <DoubleAnimation
+                                                                                Duration="0"
+                                                                                Storyboard.TargetName="MultiArrangeOverlayTextBorder"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="1" />
+                                                                            <DoubleAnimation
+                                                                                Duration="0"
+                                                                                Storyboard.TargetName="MultiSelectSquare"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="0" />
+                                                                            <DoubleAnimation
+                                                                                Duration="0"
+                                                                                Storyboard.TargetName="MultiSelectCheck"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="0" />
+                                                                            <DoubleAnimation
+                                                                                Duration="0:0:0.240"
+                                                                                Storyboard.TargetName="ContentBorder"
+                                                                                Storyboard.TargetProperty="Opacity"
+                                                                                To="{StaticResource ListViewItemDragThemeOpacity}" />
+                                                                            <FadeInThemeAnimation TargetName="MultiArrangeOverlayText" />
+                                                                            <FadeInThemeAnimation TargetName="MultiArrangeOverlayTextBorder" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualState x:Name="ReorderedPlaceholder">
+
+                                                                        <Storyboard>
+                                                                            <FadeOutThemeAnimation TargetName="ContentBorder" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualState x:Name="DragOver">
+
+                                                                        <Storyboard>
+                                                                            <DropTargetItemThemeAnimation TargetName="ContentBorder" />
+                                                                        </Storyboard>
+                                                                    </VisualState>
+
+                                                                    <VisualStateGroup.Transitions>
+                                                                        <VisualTransition GeneratedDuration="0:0:0.2" To="NotDragging" />
+                                                                    </VisualStateGroup.Transitions>
+
+                                                                </VisualStateGroup>
+
+                                                            </VisualStateManager.VisualStateGroups>-->
+                                    </ControlTheme>
+                                </controls:AdaptiveGridView.ItemContainerTheme>
+
+                            </controls:AdaptiveGridView>
+
+                        </controls:OperationBusyContentSwitcher>
+
+                        <!--
+                        <ContentPresenter
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            DockPanel.Dock="Top" />-->
+                    </DockPanel>
 
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-    </Style>
--->
+    </ControlTheme>
 </ResourceDictionary>

@@ -11,21 +11,74 @@
     xmlns:view="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <UserControl.Resources>
-        <DataTemplate x:DataType="x:String" x:Key="ListHeaderTemplate">
-            <TextBlock FontSize="18" Margin="6,4,0,0">
-                <Run Text="{local:Localize Key=FinancesCount}" />
-                <Run Foreground="Gray" Text="{Binding .}" />
-            </TextBlock>
-        </DataTemplate>
-    </UserControl.Resources>
+    <controls:ListViewModelContainer CountLabel="{local:Localize Key=FinancesCount}" ViewModel="{Binding ., Mode=OneWay}">
+        <controls:ListViewModelContainer.HeaderFoot>
 
-    <controls:Section
-        Header="{Binding Title, Mode=OneWay}"
-        HeaderTemplate="{StaticResource ListHeaderTemplate}"
-        IsBusy="{Binding IsBusy, Mode=OneWay}"
-        LoadingItem="{Binding LoadingItem, Mode=OneWay}">
-        <view:FinanceList DataContext="{Binding ., Mode=OneWay}" x:Name="listSection" />
-    </controls:Section>
+            <StackPanel
+                Grid.Column="1"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal"
+                Spacing="5">
+
+                <Button
+                    Background="{DynamicResource InfoBarSuccessSeverityBackgroundBrush}"
+                    Command="{Binding FilterIncomesOnlyCommand, Mode=OneWay}"
+                    CornerRadius="9">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock FontFamily="Cairo" Text="{local:Localize Key=Income}" />
+                        <ContentPresenter
+                            Classes="FontIcon"
+                            Content="&#xF0AE;"
+                            Foreground="{DynamicResource InfoBarSuccessSeverityIconBackground}" />
+                    </StackPanel>
+                </Button>
+
+                <Button
+                    Background="{DynamicResource InfoBarErrorSeverityBackgroundBrush}"
+                    Command="{Binding FilterExpensesOnlyCommand, Mode=OneWay}"
+                    CornerRadius="9">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock FontFamily="Cairo" Text="{local:Localize Key=Expense}" />
+                        <ContentPresenter
+                            Classes="FontIcon"
+                            Content="&#xF0AD;"
+                            Foreground="{DynamicResource InfoBarErrorSeverityIconBackground}" />
+                    </StackPanel>
+                </Button>
+
+                <Button
+                    Background="{DynamicResource InfoBarWarningSeverityBackgroundBrush}"
+                    Command="{Binding FilterTransfersOnlyCommand, Mode=OneWay}"
+                    CornerRadius="9">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock FontFamily="Cairo" Text="{local:Localize Key=Transfer}" />
+                        <ContentPresenter
+                            Classes="FontIcon"
+                            Content="&#xE84F;"
+                            Foreground="{DynamicResource InfoBarWarningSeverityIconBackground}" />
+                    </StackPanel>
+                </Button>
+
+                <Button
+                    Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
+                    Command="{Binding FilterLastMonthOnlyCommand, Mode=OneWay}"
+                    CornerRadius="9">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock FontFamily="Cairo" Text="{local:Localize Key=LastMonthOnly}" />
+                        <ContentPresenter
+                            Classes="FontIcon"
+                            Content="&#xE787;"
+                            Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
+                    </StackPanel>
+                </Button>
+
+            </StackPanel>
+
+        </controls:ListViewModelContainer.HeaderFoot>
+
+        <view:FinanceList DataContext="{Binding ., Mode=OneWay}" />
+
+    </controls:ListViewModelContainer>
+
 
 </UserControl>

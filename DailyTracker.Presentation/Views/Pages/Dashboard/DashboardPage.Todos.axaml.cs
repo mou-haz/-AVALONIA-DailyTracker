@@ -12,6 +12,8 @@ namespace DailyTracker.Views;
 
 public sealed partial class TodosDashboardPage : UserControl, IPageWithViewModel
 {
+    const string LRM = "\u200E";
+    
     public TodosDashboardPage()
     {
         InitializeComponent();
@@ -43,7 +45,7 @@ public sealed partial class TodosDashboardPage : UserControl, IPageWithViewModel
                 Name = chartPoint.Name.ToString(),
 
                 ToolTipLabelFormatter = point =>
-                    chartPoint.Name + ": { " + GetAngleAsPiePercent(point.Visual.SweepAngle) + " }" +
+                    chartPoint.Name + ": { " + LRM + GetAngleAsPiePercent(point.Visual.SweepAngle) + LRM + " }" +
                     Environment.NewLine +
                     TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(point.Model)),
 

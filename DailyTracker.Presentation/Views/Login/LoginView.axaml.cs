@@ -1,5 +1,4 @@
 ﻿using DailyTracker.Application.Login;
-using DailyTracker.Base.Application.Services.LoginService.LoginArguments;
 
 namespace DailyTracker.Views;
 

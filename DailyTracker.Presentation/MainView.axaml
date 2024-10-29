@@ -14,6 +14,20 @@
 
     <UserControl.Styles>
 
+        <Style Selector="TextBlock.FontIcon">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="{StaticResource IconsFont}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="18" />
+        </Style>
+
+        <Style Selector="ContentPresenter.FontIcon">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="{StaticResource IconsFont}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="18" />
+        </Style>
+
         <Style Selector="HeaderedContentControl ContentPresenter#PART_HeaderPresenter">
             <Style.Setters>
                 <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundAccentBrush}" />
@@ -33,7 +47,7 @@
 
     <Grid RowDefinitions="Auto,Auto,*" VerticalAlignment="Stretch">
 
-        <myControls:TitleBar
+        <myControls:AppTitleBar
             AppTitleText="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[AppName], Mode=OneWay}"
             VerticalAlignment="Top"
             x:Name="titleBar" />

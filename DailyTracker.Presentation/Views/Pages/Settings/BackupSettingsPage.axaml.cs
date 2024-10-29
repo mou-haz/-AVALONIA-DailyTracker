@@ -3,13 +3,23 @@ using DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewMo
 
 namespace DailyTracker.Views;
 
-public sealed partial class BackupSettingsPage : UserControl, IPageWithViewModel
+public sealed partial class BackupSettingsPage : UserControl, IPageWithViewModel<BackupSettingsViewModel>
 {
     public BackupSettingsPage()
     {
         InitializeComponent();
-        DataContext = Ioc.Default.GetService<BackupSettingsViewModel>();
     }
 
-    public object PageViewModel => DataContext;
+    public BackupSettingsViewModel PageViewModelImpl => DataContext as BackupSettingsViewModel;
+    public Task SetViewModelImpl(BackupSettingsViewModel viewModel)
+    {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
+        }
+
+        DataContext = viewModel;
+
+        return Task.CompletedTask;
+    }
 }

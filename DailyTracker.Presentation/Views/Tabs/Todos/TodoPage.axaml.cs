@@ -53,7 +53,7 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
     private VisualElement<SkiaSharpDrawingContext>? titleElement;
 
     public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement ??=
-        DefaultLiveChart.GetTitleVisual(LocalizationManager.Instance["TodosPerMonth"].ToString());
+        DefaultLiveChart.GetTitleVisual(LocalizationManager.Instance["DurationPerMonthForTodosGroups"].ToString());
 
     private Axis[]? _yAxes;
 

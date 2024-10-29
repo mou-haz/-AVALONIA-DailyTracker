@@ -17,6 +17,7 @@ namespace DailyTracker;
 
 public static class DefaultLiveChart
 {
+    const string LRM = "\u200E";
     private static SolidColorPaint? _seriesColorPaint;
 
     public static SolidColorPaint DefaultSeriesColorPaint => _seriesColorPaint ??= new SolidColorPaint()
@@ -95,7 +96,7 @@ public static class DefaultLiveChart
                 Fill = fillPaint,
 
                 DataLabelsFormatter = point =>
-                    $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + point.Model.Value,
+                    $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.Value+ LRM,
             }
         ];
     }
@@ -124,13 +125,8 @@ public static class DefaultLiveChart
             {
                 LineSmoothness = 8,
 
-                GeometrySvg = SVGPoints.Circle,
-                
-                // GeometrySvg =/*new SVGPathGeometry()
-                // {
-                //     SVGPath =*/ SVGPoints.Pin
-                // /*}*/,
-                
+                GeometrySvg = "M 50,10 A 40,40 0 1,1 49.9,10 Z",
+
                 Stroke = strokePaint,
 
                 Values = chartSeries.Points,
@@ -144,9 +140,9 @@ public static class DefaultLiveChart
                 GeometryFill = fillGeometryPaint,
 
                 GeometryStroke = geometryStrokePaint,
-                
+
                 DataLabelsFormatter = point =>
-                    $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + point.Model.Value,
+                    $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.Value + LRM,
             }
         ];
     }

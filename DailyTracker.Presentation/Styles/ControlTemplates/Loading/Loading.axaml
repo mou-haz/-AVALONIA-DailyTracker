@@ -15,55 +15,6 @@
                     Text="Some Test Test"
                     VerticalAlignment="Center" />
 
-                <ListBox>
-
-                    <ListBox.ItemContainerTheme>
-                        <ControlTheme TargetType="ListBoxItem" />
-                    </ListBox.ItemContainerTheme>
-                    <StackPanel>
-                        <TextBlock
-                            AutomationProperties.AccessibilityView="Raw"
-                            Text="Title"
-                            Theme="{StaticResource TitleTextBlockStyle}" />
-                        <ListBox SelectionMode="Single">
-                            <ListBox.ItemsSource>
-                                <collections:AvaloniaList x:TypeArguments="x:String">
-                                    <x:String>Some String 1</x:String>
-                                    <x:String>Some String 2</x:String>
-                                    <x:String>Some String 3</x:String>
-                                </collections:AvaloniaList>
-                            </ListBox.ItemsSource>
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding ., Mode=OneWay}" />
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-                    </StackPanel>
-
-                    <StackPanel>
-                        <TextBlock
-                            AutomationProperties.AccessibilityView="Raw"
-                            Text="Title"
-                            Theme="{StaticResource TitleTextBlockStyle}" />
-                        <ListBox SelectionMode="Single">
-                            <ListBox.ItemsSource>
-                                <collections:AvaloniaList x:TypeArguments="x:String">
-                                    <x:String>Some 10</x:String>
-                                    <x:String>Some 20</x:String>
-                                    <x:String>Some 30</x:String>
-                                </collections:AvaloniaList>
-                            </ListBox.ItemsSource>
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding ., Mode=OneWay}" />
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-                    </StackPanel>
-
-                </ListBox>
-
                 <myControls:Loading
                     BlurAmount="3"
                     IsLoading="True"
@@ -126,20 +77,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:Loading">
-                    <Border
-                        Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TintColor, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding CornerRadius}"
-                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
-                        IsVisible="False"
-                        Opacity="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TintOpacity, Mode=OneWay}"
-                        VerticalAlignment="{TemplateBinding VerticalAlignment}"
-                        x:Name="RootGrid">
-                        <Border.Effect>
-                            <BlurEffect Radius="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BlurAmount, Mode=OneWay}" />
-                        </Border.Effect>
-
+                    <Grid IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsLoading, Mode=OneWay}">
                         <ContentPresenter
                             Content="{TemplateBinding Content}"
                             ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -147,12 +85,28 @@
                             HorizontalContentAlignment="Center"
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                             VerticalContentAlignment="Center"
+                            ZIndex="1"
                             x:Name="ContentGrid">
                             <ContentPresenter.RenderTransform>
                                 <TranslateTransform />
                             </ContentPresenter.RenderTransform>
                         </ContentPresenter>
-                    </Border>
+                        <Border
+                            Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TintColor, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                            IsVisible="False"
+                            Opacity="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TintOpacity, Mode=OneWay}"
+                            VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                            ZIndex="0"
+                            x:Name="RootGrid">
+                            <Border.Effect>
+                                <BlurEffect Radius="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BlurAmount, Mode=OneWay}" />
+                            </Border.Effect>
+                        </Border>
+                    </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

@@ -1,0 +1,16 @@
+using DailyTracker.Base.Application.Services.NotificationService;
+
+namespace DailyTracker.Presentation.Utilities.Decoys;
+
+public sealed class DecoyNotifService : INotificationService
+{
+    public void UpdateRoot(object root)
+    {
+        
+    }
+
+    public ValueTask ShowActionAsync(ActionNotification actionNotification)
+    {
+        return ValueTask.CompletedTask;
+    }
+}

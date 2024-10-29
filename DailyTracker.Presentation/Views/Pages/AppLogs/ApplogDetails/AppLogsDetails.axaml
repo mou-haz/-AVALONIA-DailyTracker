@@ -14,30 +14,34 @@
 
         <DataTemplate x:DataType="applogModel:ApplogModel" x:Key="DetailsTemplate">
 
-            <Grid ColumnDefinitions="*,260" RowDefinitions="*,*">
+            <Grid ColumnDefinitions="*,6,260" RowDefinitions="*,*">
 
-                <TextBox
-                    DockPanel.Dock="Top"
+                <HeaderedContentControl
                     Grid.Column="0"
                     Grid.Row="0"
-                    IsReadOnly="True"
-                    Margin="0,0,0,6"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    Text="{Binding Message, Mode=OneWay}"
-                    TextWrapping="Wrap" />
+                    Header="{dailyTracker:Localize Key=LogMessage}">
+                    <TextBox
+                        IsReadOnly="True"
+                        Margin="0,0,0,6"
+                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                        Text="{Binding Message, Mode=OneWay}"
+                        TextWrapping="Wrap" />
+                </HeaderedContentControl>
 
-                <TextBox
-                    DockPanel.Dock="Top"
+                <HeaderedContentControl
                     Grid.Column="0"
                     Grid.Row="1"
-                    IsReadOnly="True"
-                    Margin="0,0,0,6"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    Text="{Binding Description, Mode=OneWay}"
-                    TextWrapping="Wrap" />
+                    Header="{dailyTracker:Localize Key=LogDescription}">
+                    <TextBox
+                        IsReadOnly="True"
+                        Margin="0,0,0,6"
+                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                        Text="{Binding Description, Mode=OneWay}"
+                        TextWrapping="Wrap" />
+                </HeaderedContentControl>
 
                 <StackPanel
-                    Grid.Column="1"
+                    Grid.Column="2"
                     Grid.Row="0"
                     Grid.RowSpan="2"
                     Margin="12,12,0,12">
@@ -46,12 +50,12 @@
                         HorizontalAlignment="Left"
                         Margin="0,12"
                         Orientation="Horizontal">
-                        <fluControls:FontIcon
+                        <TextBlock
                             FontFamily="Segoe MDL2 Assets"
                             FontSize="32"
                             Foreground="{Binding Type, Mode=OneWay, Converter={StaticResource LogTypeToBrushConverter}}"
-                            Glyph="{Binding Type, Converter={StaticResource LogTypeToGlyphConverter}}"
-                            Margin="0,0,12,6" />
+                            Margin="0,0,12,6"
+                            Text="{Binding Type, Converter={StaticResource LogTypeToGlyphConverter}}" />
 
                         <TextBlock
                             Text="{Binding Type, Mode=OneWay}"
@@ -68,31 +72,9 @@
                     <TextBlock Text="{dailyTracker:Localize Key=LogDatetime}" Theme="{StaticResource CardHeader}" />
                     <TextBlock
                         Margin="0,0,0,6"
-                        Text="{Binding Datetime, StringFormat='g', Mode=OneWay}"
+                        Text="{Binding Datetime, StringFormat='dd-MMMM-yyyy hh:mm tt', Mode=OneWay}"
                         TextAlignment="Center"
                         TextWrapping="Wrap" />
-
-                    <!--
-                    <dxe:DateEdit
-                        x:Name="datetimeDateEdit"
-                        HorizontalAlignment="Stretch"
-                        DisplayFormatString="yyyy-MMMM-dd hh:mm tt"
-                        EditValue="{Binding Datetime, Mode=OneWay}"
-                        Header="التاريخ"
-                        IsEnabled="False"
-                        IsReadOnly="True"
-                        ShowClearButton="False"
-                        ShowDefaultButtons="False"
-                        Style="{StaticResource DateEditWithHeaderTemplate}">
-                        <dxe:DateEdit.TextInputSettings>
-                            <dxe:TextInputMaskSettings Mask="dddd, MM/dd/yyyy hh:mm tt" MaskType="DateTimeAdvancingCaret" />
-                        </dxe:DateEdit.TextInputSettings>
-
-                    </dxe:DateEdit>
-                    <TextBlock Text="مصدر السجل" Theme="{StaticResource CardHeader}" />
-                    <TextBlock Text="{Binding Source, Mode=OneWay}" Theme="{StaticResource CardText}" />
-                    <TextBlock Text="العملية" Theme="{StaticResource CardHeader}" />
-                    <TextBlock Text="{Binding Operation, Mode=OneWay}" Theme="{StaticResource CardText}" />-->
                 </StackPanel>
 
             </Grid>

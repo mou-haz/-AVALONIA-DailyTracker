@@ -1,14 +1,14 @@
+using System.Numerics;
 using DailyTracker.Application.TitleBar;
 using FluentAvalonia.UI.Windowing;
 
 namespace DailyTracker.Controls;
 
-public partial class TitleBar : UserControl
+public partial class AppTitleBar : TemplatedControl
 {
-    public TitleBar()
+    public AppTitleBar()
     {
-        InitializeComponent();
-        WrapWindowAsTitlebar(null);
+        WrapWindowAsTitlebar( /*null*/);
     }
 
     #region BarHeight
@@ -20,7 +20,7 @@ public partial class TitleBar : UserControl
     }
 
     public static readonly StyledProperty<int> BarHeightProperty =
-        AvaloniaProperty.Register<TitleBar, int>(nameof(BarHeight), 48);
+        AvaloniaProperty.Register<AppTitleBar, int>(nameof(BarHeight), 48);
 
     #endregion
 
@@ -33,17 +33,27 @@ public partial class TitleBar : UserControl
     }
 
     public static readonly StyledProperty<string> AppTitleTextProperty =
-        AvaloniaProperty.Register<TitleBar, string>(nameof(AppTitleText), string.Empty);
+        AvaloniaProperty.Register<AppTitleBar, string>(nameof(AppTitleText), string.Empty);
 
     #endregion
 
-    private TitlebarViewModel ViewModel => DataContext as TitlebarViewModel;
+    #region ViewModel
 
-    public void WrapWindowAsTitlebar(AppWindowTitleBar titleBar)
+    public TitlebarViewModel ViewModel
     {
-        DataContext ??= Ioc.Default.GetService<TitlebarViewModel>();
+        get => GetValue(ViewModelProperty);
+        set => SetValue(ViewModelProperty, value);
+    }
 
-        var _weakListener = new WeakEventListener<TitleBar, object, PropertyChangedEventArgs>(this)
+    public static readonly StyledProperty<TitlebarViewModel> ViewModelProperty =
+        AvaloniaProperty.Register<AppTitleBar, TitlebarViewModel>(nameof(ViewModel),
+            Ioc.Default.GetService<TitlebarViewModel>());
+
+    #endregion
+
+    public void WrapWindowAsTitlebar( /*AppWindowTitleBar titleBar*/)
+    {
+        var _weakListener = new WeakEventListener<AppTitleBar, object, PropertyChangedEventArgs>(this)
         {
             OnEventAction = (_, _, args) =>
             {
@@ -57,7 +67,7 @@ public partial class TitleBar : UserControl
 
         ViewModel.PropertyChanged += _weakListener.OnEvent;
 
-        UpdateTitleBar(titleBar);
+        //UpdateTitleBar(titleBar);
     }
 
     private static void UpdateBadgeIcon(int _newRequiredCount)
@@ -120,42 +130,6 @@ public partial class TitleBar : UserControl
         //});
     }
 
-    private void NotificationsButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is not Button button)
-        {
-            return;
-        }
-
-        button.Flyout?.Hide();
-
-        button.Flyout = new Flyout()
-        {
-            ShowMode = FlyoutShowMode.Standard,
-            //Content = new NotificationsFlyout()
-        };
-
-        button.Flyout.ShowAt(button);
-    }
-
-    private void ShortcutButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is not Button button)
-        {
-            return;
-        }
-
-        button.Flyout?.Hide();
-
-        button.Flyout = new Flyout()
-        {
-            ShowMode = FlyoutShowMode.Standard,
-            //Content = new ShortcutsFlyout()
-        };
-
-        button.Flyout.ShowAt(button);
-    }
-
     private void TitlebarFillerRect_OnPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         var window = TopLevel.GetTopLevel(this) as Window;
@@ -178,4 +152,7 @@ public partial class TitleBar : UserControl
             _ when value.Equals(NotificationState.WarningAndAlert) => AlertWarning,
             _ => Information
         });
+
+    public static FuncValueConverter<Vector3, double> VectorToXTranslationConverter = new(
+        vector3 => vector3.X);
 }

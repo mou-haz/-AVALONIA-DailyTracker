@@ -2,16 +2,25 @@
 
 namespace DailyTracker.Views;
 
-public sealed partial class SettingsPage : UserControl,IPageWithViewModel
+public sealed partial class SettingsPage : UserControl, IPageWithViewModel<SettingsViewModel>
 {
     public SettingsPage()
     {
         InitializeComponent();
-
-        var ViewModel = Ioc.Default.GetService<SettingsViewModel>();
-        ViewModel.OnInitialiazeNavigation(rootFrame);
-        DataContext = ViewModel;
     }
 
-    public object PageViewModel => DataContext;
+    public SettingsViewModel PageViewModelImpl => DataContext as SettingsViewModel;
+
+    public Task SetViewModelImpl(SettingsViewModel viewModel)
+    {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
+        }
+
+        viewModel.OnInitialiazeNavigation(rootFrame);
+        DataContext = viewModel;
+
+        return Task.CompletedTask;
+    }
 }

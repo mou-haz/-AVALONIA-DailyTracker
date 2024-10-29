@@ -1,7 +1,9 @@
 ﻿<ResourceDictionary
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
+    xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
@@ -26,8 +28,8 @@
                                 x:Name="filterMenuButton">
                                 <ToggleButton.Content>
                                     <StackPanel Orientation="Horizontal" Spacing="10">
-                                        <fluControls:FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE71C;" />
-                                        <TextBlock FontFamily="Cairo" Text="Filters" />
+                                        <ContentPresenter Classes="FontIcon" Content="&#xE71C;" />
+                                        <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Filter}" />
                                     </StackPanel>
                                 </ToggleButton.Content>
                             </ToggleButton>
@@ -40,39 +42,56 @@
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}"
                                 Margin="5,0,0,0">
                                 <DropDownButton.Content>
-                                    <fluControls:SymbolIcon FontSize="20" Symbol="OpenFile" />
+                                    <ContentPresenter
+                                        Classes="FontIcon"
+                                        Content="&#xE1A5;"
+                                        FontSize="20" />
                                 </DropDownButton.Content>
+
                                 <DropDownButton.Flyout>
 
                                     <MenuFlyout Placement="Bottom">
-                                        <fluControls:MenuFlyoutItem
+                                        <MenuItem
                                             Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToItemCommand, Mode=OneWay}"
                                             CommandParameter="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SelectedItem, Mode=OneWay}"
-                                            Text="عرض في نفس التبويب">
+                                            Header="{dailyTracker:Localize Key=OpenInSameTab}"
+                                            HotKey="Cmd+O">
 
-                                            <fluControls:MenuFlyoutItem.IconSource>
-                                                <fluControls:FontIconSource FontSize="20" Glyph="&#xE72A;" />
-                                            </fluControls:MenuFlyoutItem.IconSource>
-                                        </fluControls:MenuFlyoutItem>
+                                            <MenuItem.Icon>
+                                                <ContentPresenter
+                                                    Classes="FontIcon"
+                                                    Content="&#xE72A;"
+                                                    FontSize="20" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
 
-                                        <fluControls:MenuFlyoutItem
+                                        <MenuItem
                                             Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.OpenItemInNewTabCommand, Mode=OneWay}"
                                             CommandParameter="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SelectedItem, Mode=OneWay}"
-                                            Text="عرض في تبويب جديد">
+                                            Header="{dailyTracker:Localize Key=OpenInNewTab}"
+                                            HotKey="Ctrl+O">
 
-                                            <fluControls:MenuFlyoutItem.IconSource>
-                                                <fluControls:FontIconSource FontSize="20" Glyph="&#xE7FD;" />
-                                            </fluControls:MenuFlyoutItem.IconSource>
-                                        </fluControls:MenuFlyoutItem>
+                                            <MenuItem.Icon>
+                                                <ContentPresenter
+                                                    Classes="FontIcon"
+                                                    Content="&#xE7FD;"
+                                                    FontSize="20" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
 
-                                        <fluControls:MenuFlyoutItem
+                                        <MenuItem
                                             Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.OpenItemInNewWindowCommand, Mode=OneWay}"
                                             CommandParameter="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.SelectedItem, Mode=OneWay}"
-                                            Text="عرض في نافذة جديدة">
-                                            <fluControls:MenuFlyoutItem.IconSource>
-                                                <fluControls:FontIconSource FontSize="20" Glyph="&#xE8A7;" />
-                                            </fluControls:MenuFlyoutItem.IconSource>
-                                        </fluControls:MenuFlyoutItem>
+                                            Header="{dailyTracker:Localize Key=OpenInNewWindow}"
+                                            HotKey="Ctrl+O">
+                                            <MenuItem.Icon>
+                                                <ContentPresenter
+                                                    Classes="FontIcon"
+                                                    Content="&#xE8A7;"
+                                                    FontSize="20" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+
                                     </MenuFlyout>
                                 </DropDownButton.Flyout>
                             </DropDownButton>
@@ -86,20 +105,21 @@
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}"
                                 Margin="5,0,0,0">
                                 <StackPanel Orientation="Horizontal" Spacing="5">
-                                    <TextBlock FontFamily="Cairo" Text="إضافة" />
-                                    <fluControls:FontIcon Glyph="&#xF8AA;" />
+                                    <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Add}" />
+                                    <ContentPresenter Classes="FontIcon" Content="&#xF8AA;" />
                                 </StackPanel>
                             </Button>
 
-                            <Button
+                            <myControls:FontIconButton
+                                Classes="DefaultButton"
                                 Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToGridCommand, Mode=OneWay}"
+                                Content="&#xF0E2;"
                                 CornerRadius="9"
                                 DockPanel.Dock="Right"
+                                FontSize="18"
                                 HorizontalAlignment="Center"
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToGrid, Mode=OneWay}"
-                                Margin="5,0,0,0">
-                                <fluControls:FontIcon FontSize="20" Glyph="&#xF0E2;" />
-                            </Button>
+                                Margin="5,0,0,0" />
 
                             <Button
                                 Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToChartingCommand, Mode=OneWay}"
@@ -109,27 +129,26 @@
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToCharting, Mode=OneWay}"
                                 Margin="5,0,0,0">
                                 <StackPanel Orientation="Horizontal" Spacing="5">
-                                    <TextBlock FontFamily="Cairo" Text="رسوم بيانية" />
-                                    <fluControls:FontIcon Glyph="&#xE9D2;" />
+                                    <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Charting}" />
+                                    <ContentPresenter Classes="FontIcon" Content="&#xE9D2;" />
                                 </StackPanel>
                             </Button>
 
-                            <Button
+                            <myControls:FontIconButton
+                                Classes="DefaultButton"
                                 Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.DeleteSelectionCommand, Mode=OneWay}"
                                 CommandParameter="{TemplateBinding SelectedItems}"
+                                Content="&#xE107;"
                                 DockPanel.Dock="Right"
+                                FontSize="18"
+                                Foreground="Red"
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.DeleteSelectionCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
                                 Margin="5"
                                 MinWidth="50">
-                                <fluControls:SymbolIcon
-                                    FontSize="20"
-                                    Foreground="Red"
-                                    Symbol="Delete" />
-                                <!-- Causing lot of animation problems comment for now
-                                <interactivity:Interaction.Behaviors>
+                                <Interaction.Behaviors>
                                     <behaviours:ControlIsEnabledChangedBehaviours />
-                                </interactivity:Interaction.Behaviors>-->
-                            </Button>
+                                </Interaction.Behaviors>
+                            </myControls:FontIconButton>
 
                             <TextBox
                                 DockPanel.Dock="Right"
@@ -137,7 +156,7 @@
                                 Margin="5,0,0,0"
                                 Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SearchString, Mode=TwoWay}"
                                 VerticalAlignment="Center"
-                                Watermark="بحث"
+                                Watermark="{dailyTracker:Localize Key=Search}"
                                 x:Name="SearchTokenBox" />
 
                         </DockPanel>

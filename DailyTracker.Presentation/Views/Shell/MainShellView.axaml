@@ -5,19 +5,13 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:i="using:Avalonia.Xaml.Interactivity"
-    xmlns:ic="using:Avalonia.Xaml.Interactions.Core"
     xmlns:mainShellViewModel="clr-namespace:DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.Application"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid>
-
-        <!--  (DON'T DELETE) margin for top of navigation view content
-        <Grid.Resources>
-            <Thickness x:Key="NavigationViewContentMargin">0,48,0,0</Thickness>
-        </Grid.Resources>  ..-->
 
         <fluControls:NavigationView
             FooterMenuItemsSource="{Binding FooterItems, Mode=OneWay}"
@@ -44,15 +38,23 @@
                 <AutoCompleteBox
                     VerticalAlignment="Center"
                     Watermark="Search"
-                    x:Name="tabsSearchBox" />
+                    x:Name="tabsSearchBox">
+                    <AutoCompleteBox.InnerRightContent>
+                        <ContentPresenter Classes="FontIcon" Content="&#xE71E;" />
+                    </AutoCompleteBox.InnerRightContent>
+                </AutoCompleteBox>
             </fluControls:NavigationView.AutoCompleteBox>
 
             <Grid RowDefinitions="*,Auto">
 
-                <fluControls:Frame
-                    Background="{DynamicResource SystemChromeMediumColor}"
-                    IsEnabled="{Binding IsEnabled, Mode=OneWay}"
-                    x:Name="rootFrame" />
+                <Grid>
+                    <fluControls:Frame IsEnabled="{Binding IsEnabled, Mode=OneWay}" x:Name="rootFrame" />
+
+                    <controls:Loading
+                        Content="{Binding LoadingItem, Mode=OneWay}"
+                        ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+                        IsLoading="{Binding IsBusy, Mode=OneWay}" />
+                </Grid>
 
                 <controls:NotificationControl
                     Grid.Row="0"
@@ -65,26 +67,24 @@
                 <Grid Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToBackColorConverter}}" Grid.Row="1">
                     <TextBlock
                         Foreground="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToForeColorConverter}}"
+                        HorizontalAlignment="Right"
                         Margin="5,2.5"
                         Text="{Binding Message, Mode=OneWay}"
                         TextAlignment="End" />
+
+                    <Button
+                        Background="Firebrick"
+                        Command="{Binding MessageCommand, Mode=OneWay}"
+                        Content="{dailyTracker:Localize Key=Undo}"
+                        FontSize="10"
+                        Foreground="Black"
+                        HorizontalAlignment="Left"
+                        IsVisible="{Binding MessageCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
+                        Margin="5,0"
+                        VerticalAlignment="Center" />
                 </Grid>
             </Grid>
 
         </fluControls:NavigationView>
-
-        <!--<controls:Loading
-            Grid.Row="0"
-            Grid.RowSpan="2"
-            Content="{Binding LoadingItem, Mode=OneWay}"
-            ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
-            IsLoading="{Binding IsBusy, Mode=OneWay}">
-            <controls:Loading.Background>
-                <brushes:AcrylicBrush
-                    BlurAmount="8"
-                    TintColor="Black"
-                    TintOpacity="0.4" />
-            </controls:Loading.Background>
-        </controls:Loading>-->
     </Grid>
 </UserControl>

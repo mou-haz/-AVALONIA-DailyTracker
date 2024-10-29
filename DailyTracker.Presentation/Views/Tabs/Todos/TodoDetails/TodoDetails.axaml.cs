@@ -83,6 +83,7 @@ public sealed partial class TodoDetails : UserControl
                 }
                 
                 var auxillaryViewModel = Ioc.Default.GetService<GenericAuxillaryViewModel<TodoModel, TodoEntity>>();
+                
                 auxillaryViewModel.UpdateUnitChannelId(viewModel.GetCommonMessageChannelId);
 
                 _ = auxillaryViewModel.LoadAsync();

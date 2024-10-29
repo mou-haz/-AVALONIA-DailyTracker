@@ -39,7 +39,6 @@ using DailyTracker.Application.Welcome;
 using DailyTracker.Base.Application.Utilities.Navigation.NavigableInterfaces;
 using DailyTracker.Base.Application.ViewModels.Base.ShellViewModel;
 using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
-using DailyTracker.Controls;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Domain.Entities.ApplogEntity;
 using DailyTracker.Domain.Entities.FinanceEntity;
@@ -71,6 +70,13 @@ internal sealed class NavigationModule : IModule
         builder.Register<INavigationInstance, NavigationService>(reuse: Reuse.Transient);
 
         builder.Register<ShellView>(Reuse.Singleton);
+        builder.Register<MainShellView>(Reuse.Transient);
+
+        builder.Register<LoginView>(Reuse.Transient);
+        builder.Register<MainTabHolderPage>(Reuse.Transient);
+        builder.Register<AuxTabHolderPage>(Reuse.Transient);
+        builder.Register<DashboardPage>(Reuse.Transient);
+        builder.Register<AppLogsPage>(Reuse.Transient);
 
         builder.RegisterInstance(GetStartupControl());
 
@@ -169,7 +175,7 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<ApplogDataGridListViewModel, AppLogsPage>();
         PageService.Configure<AppLogsViewModel, AppLogsPage>();
         //Configure<ApplogListViewModel, ApplogListView>();
-        PageService.Configure<GenericDataGridViewModel<ApplogModel, ApplogEntity>, ApplogDataGridListView>();
+        //PageService.Configure<GenericDataGridViewModel<ApplogModel, ApplogEntity>, ApplogDataGridListView>();
         //Configure<GenericListViewModel<ApplogModel, ApplogEntity>, ApplogListView>();
         PageService.Configure<GenericDetailsViewModel<ApplogModel, ApplogEntity>, AppLogsPage>();
 
