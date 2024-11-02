@@ -57,6 +57,22 @@
         </Border>
     </Design.PreviewWith>
 
+    <ControlTheme
+        BasedOn="{StaticResource {x:Type myControls:FontIconButton}}"
+        TargetType="myControls:FontIconButton"
+        x:Key="DefaultButtonTheme">
+        <Setter Property="Background" Value="{DynamicResource ButtonBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource ButtonForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ButtonBorderThemeThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="{DynamicResource ButtonPadding}" />
+        <Setter Property="Margin" Value="0" />
+
+        <Setter Property="Width" Value="NaN" />
+        <Setter Property="Height" Value="NaN" />
+    </ControlTheme>
+
     <ControlTheme TargetType="myControls:FontIconButton" x:Key="{x:Type myControls:FontIconButton}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource ButtonForeground}" />

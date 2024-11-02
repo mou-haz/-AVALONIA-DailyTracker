@@ -63,6 +63,8 @@
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/NotificationTreeControl/NotificationTreeControl.axaml" />
 
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Separator/Separator.axaml" />
+
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>

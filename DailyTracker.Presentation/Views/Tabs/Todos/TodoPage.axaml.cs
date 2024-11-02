@@ -57,17 +57,48 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
 
     private Axis[]? _yAxes;
 
-    public Axis[] YAxis => _yAxes ??=
-    [
-        DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Duration"].ToString(),
-            value => TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(value)))
-    ];
+    public Axis[] YAxis
+    {
+        get
+        {
+            if (_yAxes is not null)
+            {
+                return _yAxes;
+            }
 
+            var monthSpan = TimeSpan.FromDays(7);
+
+            Axis newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Duration"].ToString(),
+                value => TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(value)));
+
+            newValue.LabelsAlignment = Align.Start;
+            newValue.UnitWidth = monthSpan.TotalMinutes;
+            newValue.NamePadding = new(5, 0);
+            
+            _yAxes = [newValue];
+            return _yAxes;
+        }
+    }
+    
     private Axis[]? _xAxes;
 
-    public Axis[] XAxis => _xAxes ??=
-    [
-        DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),
-            TimeSpan.FromDays(30.4375), dateTime => dateTime.ToString("MMM - yy"))
-    ];
+    public Axis[] XAxis
+    {
+        get
+        {
+            if (_xAxes is not null)
+            {
+                return _xAxes;
+            }
+
+            Axis newValue = DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),
+                TimeSpan.FromDays(30.4375), dateTime => dateTime.ToString("MMM - yy"));
+
+            newValue.NamePadding = new(0, 5);
+            
+            _xAxes = [newValue];
+            return _xAxes;
+        }
+    }
+
 }

@@ -33,11 +33,13 @@
             HotKey="Ctrl+E"
             x:Key="editItemInNewWindowCommand" />
 
+        <CornerRadius x:Key="ItemCornerRadius">20</CornerRadius>
+
         <DataTemplate x:DataType="financeModels:FinanceModel" x:Key="FinanceItemTemplate">
             <Border
                 BorderBrush="{Binding CompletionState, Mode=OneWay, Converter={StaticResource CompletionStateToBrushConverter}}"
                 BorderThickness="2"
-                CornerRadius="20"
+                CornerRadius="{StaticResource ItemCornerRadius}"
                 HorizontalAlignment="Stretch"
                 Padding="5,3,5,10"
                 VerticalAlignment="Stretch">
@@ -46,71 +48,13 @@
                     VerticalAlignment="Stretch"
                     x:Name="itemGrid">
 
-                    <!--
-                    <styles:AttachedBehaviorsEx.AttachedBehaviors>
-                        <BehaviorCollectionTemplate>
-                            <BehaviorCollection>
-                                ~1~<EventTriggerBehavior EventName="PointerEntered">
-                                    <AddClassAction ClassName="PointerOver" StyledElement="editItemButton" RemoveIfExists="True"/>
-                                </EventTriggerBehavior>
-                                <EventTriggerBehavior EventName="PointerExited">
-                                    <RemoveClassAction ClassName="PointerOver" StyledElement="{Binding}"/>
-                                </EventTriggerBehavior>@1@
-                            </BehaviorCollection>
-                        </BehaviorCollectionTemplate>
-                    </styles:AttachedBehaviorsEx.AttachedBehaviors>
-                    -->
-
                     <DropDownButton
                         HorizontalAlignment="Left"
                         Margin="5,5,0,0"
                         Name="editItemButton"
-                        Opacity="0"
                         ToolTip.Tip="{local:Localize Key=EditItem}"
                         VerticalAlignment="Top"
                         x:Name="editItemButton">
-                        <!--  ToolTipService.ToolTip="{local:Localize Key=EditItem}"  -->
-
-                        <!--
-                        <DropDownButton.Styles>
-                            <Style Selector="^.PointerOver">
-                                <Style.Animations>
-                                    <Animation Duration="0:0:0.333">
-                                        <KeyFrame Cue="0%">
-                                            <Setter Property="TranslateTransform.Y" Value="0" />
-                                        </KeyFrame>
-                                        <KeyFrame Cue="100%">
-                                            <Setter Property="TranslateTransform.Y" Value="{Binding $self.Bounds.Height}" />
-                                        </KeyFrame>
-                                    </Animation>
-
-                                </Style.Animations>
-                            </Style>
-                        </DropDownButton.Styles>-->
-
-                        <!--
-                        <animations:Explicit.Animations>
-                            <animations:AnimationSet x:Name="EditButtonFadeAnimation">
-                                <animations:OpacityAnimation
-                                    Delay="0"
-                                    EasingMode="EaseOut"
-                                    EasingType="Linear"
-                                    From="1"
-                                    To="0"
-                                    Duration="0:0:0.5" />
-                            </animations:AnimationSet>
-
-                            <animations:AnimationSet x:Name="EditButtonAppearAnimation">
-                                <animations:OpacityAnimation
-                                    Delay="0"
-                                    EasingMode="EaseOut"
-                                    EasingType="Linear"
-                                    From="0"
-                                    To="1"
-                                    Duration="0:0:0.5" />
-                            </animations:AnimationSet>
-                        </animations:Explicit.Animations>
-                        -->
 
                         <DropDownButton.Content>
                             <controls:SymbolIcon Symbol="Edit" />

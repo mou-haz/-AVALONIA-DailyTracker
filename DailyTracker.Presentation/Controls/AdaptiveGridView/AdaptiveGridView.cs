@@ -5,18 +5,10 @@ using Avalonia.Styling;
 
 namespace DailyTracker.Controls;
 
-// <summary>
-// The AdaptiveGridView control allows to present information within a Grid View perfectly adjusting the
-// total display available space. It reacts to changes in the layout as well as the content so it can adapt
-// to different form factors automatically.
-// </summary>
-// <remarks>
-// The number and the width of items are calculated based on the
-// screen resolution in order to fully leverage the available screen space. The property ItemsHeight define
-// the items fixed height and the property DesiredWidth sets the minimum width for the elements to add a
-// new column.</remarks>
-public partial class AdaptiveGridView : ListBox
+public sealed partial class AdaptiveGridView : ListBox
 {
+    protected override Type StyleKeyOverride => typeof(ListBox);
+    
     private bool _isLoaded;
     private ScrollBarVisibility _savedVerticalScrollBarVisibility;
     private ScrollBarVisibility _savedHorizontalScrollBarVisibility;
@@ -74,7 +66,7 @@ public partial class AdaptiveGridView : ListBox
         }
     }
 
-    protected virtual double CalculateItemWidth(double containerWidth)
+    private double CalculateItemWidth(double containerWidth)
     {
         if (double.IsNaN(DesiredWidth))
         {
@@ -159,7 +151,7 @@ public partial class AdaptiveGridView : ListBox
     {
         if (_isLoaded)
         {
-            var itemsWrapGridPanel = ItemsPanelRoot as StackPanel;
+            var itemsWrapGridPanel = ItemsPanelRoot as VirtualizingStackPanel;
 
             if (OneRowModeEnabled)
             {
@@ -210,8 +202,7 @@ public partial class AdaptiveGridView : ListBox
 
     private void RecalculateLayout(double containerWidth)
     {
-        var itemsPanel = ItemsPanelRoot as Panel;
-        var panelMargin = itemsPanel != null ?
+        var panelMargin = ItemsPanelRoot is { } itemsPanel ?
                           itemsPanel.Margin.Left + itemsPanel.Margin.Right :
                           0;
         var padding = Padding.Left + Padding.Right;

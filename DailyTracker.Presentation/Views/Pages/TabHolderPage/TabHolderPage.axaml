@@ -1,10 +1,10 @@
 <UserControl
+    Background="{DynamicResource SolidBackgroundFillColorBase}"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.TabHolderPage"
     x:DataType="tabHolderViewModel:MainTabsHolderViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:genericTabViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;assembly=DailyTracker.Application"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
@@ -108,6 +108,7 @@
     <fluControls:TabView
         AddTabButtonCommand="{Binding AddTabCommand}"
         Margin="0,0,0,0"
+        Padding="0"
         SelectedItem="{Binding SelectedTab, Mode=TwoWay}"
         TabItemTemplate="{StaticResource TabTemplate}"
         TabItems="{Binding TabsList, Mode=OneWay}"

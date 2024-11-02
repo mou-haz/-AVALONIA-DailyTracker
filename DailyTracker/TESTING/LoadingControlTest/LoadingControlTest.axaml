@@ -9,6 +9,7 @@
     xmlns:local="clr-namespace:DailyTracker;assembly=DailyTracker.Presentation"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    xmlns:shimmer="using:SimpleShimmer"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Styles>
@@ -36,7 +37,7 @@
                     RadiusX="4"
                     RadiusY="4"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.IsActive="True" />
+                    shimmer:ShimmerExtensions.IsActive="True" />
 
                 <Rectangle
                     Fill="#7f7f7f7f"
@@ -46,7 +47,7 @@
                     RadiusX="4"
                     RadiusY="4"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.IsActive="True" />
+                    shimmer:ShimmerExtensions.IsActive="True" />
             </StackPanel>
         </DataTemplate>
 
@@ -64,8 +65,8 @@
                     RadiusX="4"
                     RadiusY="4"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Color="#7f7f7f7f"
-                    local:ShimmerExtensions.IsActive="True" />
+                    shimmer:ShimmerExtensions.Color="#7f7f7f7f"
+                    shimmer:ShimmerExtensions.IsActive="True" />
 
                 <Rectangle
                     Fill="Red"
@@ -75,8 +76,8 @@
                     RadiusX="4"
                     RadiusY="4"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Color="#7f7f7f7f"
-                    local:ShimmerExtensions.IsActive="True" />
+                    shimmer:ShimmerExtensions.Color="#7f7f7f7f"
+                    shimmer:ShimmerExtensions.IsActive="True" />
 
                 <TextBlock
                     FontSize="24"
@@ -87,7 +88,7 @@
                     Text="Some Test Text"
                     TextAlignment="Center"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.IsActive="True" />
+                    shimmer:ShimmerExtensions.IsActive="True" />
 
                 <TextBlock
                     FontSize="24"
@@ -98,8 +99,8 @@
                     Text="Some Test Text"
                     TextAlignment="End"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Duration="0:0:7"
-                    local:ShimmerExtensions.IsActive="True" />
+                    shimmer:ShimmerExtensions.Duration="0:0:7"
+                    shimmer:ShimmerExtensions.IsActive="True" />
 
                 <Button
                     Background="Red"
@@ -110,7 +111,7 @@
                     Margin="10,0"
                     MinHeight="20"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.IsActive="True" />
+                    shimmer:ShimmerExtensions.IsActive="True" />
 
                 <Button
                     Background="Red"
@@ -121,7 +122,7 @@
                     Margin="10,0"
                     MinHeight="20"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.IsActive="True" />
+                    shimmer:ShimmerExtensions.IsActive="True" />
 
                 <Rectangle
                     Fill="#7f7f7f7f"
@@ -132,7 +133,7 @@
                     RadiusX="7"
                     RadiusY="7"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.IsActive="True" />
+                    shimmer:ShimmerExtensions.IsActive="True" />
 
             </StackPanel>
         </DataTemplate>
@@ -152,8 +153,8 @@
                     RadiusX="4"
                     RadiusY="4"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Duration="0:0:10"
-                    local:ShimmerExtensions.IsActive="{Binding ., Mode=OneWay}" />
+                    shimmer:ShimmerExtensions.Duration="0:0:10"
+                    shimmer:ShimmerExtensions.IsActive="{Binding ., Mode=OneWay}" />
 
                 <TextBlock
                     FontSize="24"
@@ -164,8 +165,8 @@
                     Text="Some Test Text"
                     TextAlignment="Justify"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Color="Green"
-                    local:ShimmerExtensions.IsActive="{Binding ., Mode=OneWay}" />
+                    shimmer:ShimmerExtensions.Color="Green"
+                    shimmer:ShimmerExtensions.IsActive="{Binding ., Mode=OneWay}" />
 
                 <TextBlock
                     FontSize="24"
@@ -175,8 +176,8 @@
                     MinHeight="20"
                     Text="Some Test Text"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Duration="0:0:7"
-                    local:ShimmerExtensions.IsActive="{Binding}" />
+                    shimmer:ShimmerExtensions.Duration="0:0:7"
+                    shimmer:ShimmerExtensions.IsActive="{Binding}" />
 
                 <Button
                     Background="Red"
@@ -187,8 +188,8 @@
                     Margin="10,0"
                     MinHeight="20"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Duration="0:0:8"
-                    local:ShimmerExtensions.IsActive="{Binding}" />
+                    shimmer:ShimmerExtensions.Duration="0:0:8"
+                    shimmer:ShimmerExtensions.IsActive="{Binding}" />
 
                 <Button
                     Background="Red"
@@ -199,7 +200,7 @@
                     Margin="10,0"
                     MinHeight="20"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.IsActive="{Binding}" />
+                    shimmer:ShimmerExtensions.IsActive="{Binding}" />
 
                 <Rectangle
                     Fill="#7f7f7f7f"
@@ -210,8 +211,8 @@
                     RadiusX="7"
                     RadiusY="7"
                     VerticalAlignment="Center"
-                    local:ShimmerExtensions.Duration="0:0:15"
-                    local:ShimmerExtensions.IsActive="{Binding}" />
+                    shimmer:ShimmerExtensions.Duration="0:0:15"
+                    shimmer:ShimmerExtensions.IsActive="{Binding}" />
 
             </StackPanel>
         </DataTemplate>
@@ -224,9 +225,9 @@
             <DockPanel
                 HorizontalAlignment="Stretch"
                 LastChildFill="False"
-                local:ShimmerExtensions.Color="Green"
-                local:ShimmerExtensions.Duration="0:0:5"
-                local:ShimmerExtensions.IsActive="True">
+                shimmer:ShimmerExtensions.Color="Green"
+                shimmer:ShimmerExtensions.Duration="0:0:5"
+                shimmer:ShimmerExtensions.IsActive="True">
 
                 <Ellipse
                     DockPanel.Dock="Left"
@@ -282,9 +283,9 @@
                 FontWeight="Bold"
                 HorizontalAlignment="Center"
                 Text="someTest Text"
-                local:ShimmerExtensions.Color="Chartreuse"
-                local:ShimmerExtensions.Duration="0:0:3"
-                local:ShimmerExtensions.IsActive="True"
+                shimmer:ShimmerExtensions.Color="Chartreuse"
+                shimmer:ShimmerExtensions.Duration="0:0:3"
+                shimmer:ShimmerExtensions.IsActive="True"
                 x:Name="testBlock" />
 
             <Button
@@ -296,10 +297,10 @@
                 Margin="10,0"
                 MinHeight="20"
                 VerticalAlignment="Center"
-                local:ShimmerExtensions.Duration="0:0:4"
-                local:ShimmerExtensions.IsActive="True"
+                shimmer:ShimmerExtensions.Duration="0:0:4"
+                shimmer:ShimmerExtensions.IsActive="True"
                 x:Name="testButton">
-                <local:ShimmerExtensions.Brush>
+                <shimmer:ShimmerExtensions.Brush>
                     <LinearGradientBrush EndPoint="100%,0%" StartPoint="0%,0%">
                         <GradientStops>
                             <GradientStop Color="Green" Offset="0" />
@@ -311,15 +312,15 @@
                             <GradientStop Color="Green" Offset="1" />
                         </GradientStops>
                     </LinearGradientBrush>
-                </local:ShimmerExtensions.Brush>
+                </shimmer:ShimmerExtensions.Brush>
             </Button>
 
             <DockPanel
                 HorizontalAlignment="Stretch"
                 LastChildFill="False"
-                local:ShimmerExtensions.Color="RosyBrown"
-                local:ShimmerExtensions.Duration="0:0:3"
-                local:ShimmerExtensions.IsActive="True"
+                shimmer:ShimmerExtensions.Color="RosyBrown"
+                shimmer:ShimmerExtensions.Duration="0:0:3"
+                shimmer:ShimmerExtensions.IsActive="True"
                 x:Name="fault">
                 <Ellipse
                     DockPanel.Dock="Left"
@@ -345,8 +346,8 @@
                 Margin="10,0"
                 MinHeight="20"
                 VerticalAlignment="Center"
-                local:ShimmerExtensions.Duration="0:0:2"
-                local:ShimmerExtensions.IsActive="True" />
+                shimmer:ShimmerExtensions.Duration="0:0:2"
+                shimmer:ShimmerExtensions.IsActive="True" />
 
             <Button
                 Background="Red"
@@ -357,8 +358,8 @@
                 Margin="20,0"
                 MinHeight="20"
                 VerticalAlignment="Center"
-                local:ShimmerExtensions.Duration="0:0:2"
-                local:ShimmerExtensions.IsActive="True" />
+                shimmer:ShimmerExtensions.Duration="0:0:2"
+                shimmer:ShimmerExtensions.IsActive="True" />
 
             <Button
                 Background="Red"
@@ -369,17 +370,17 @@
                 MinHeight="20"
                 Padding="10,0"
                 VerticalAlignment="Center"
-                local:ShimmerExtensions.Duration="0:0:2"
-                local:ShimmerExtensions.IsActive="True" />
+                shimmer:ShimmerExtensions.Duration="0:0:2"
+                shimmer:ShimmerExtensions.IsActive="True" />
 
             <DockPanel
                 HorizontalAlignment="Stretch"
                 LastChildFill="False"
                 MinHeight="100"
                 VerticalAlignment="Stretch"
-                local:ShimmerExtensions.Color="Blue"
-                local:ShimmerExtensions.Duration="0:0:3"
-                local:ShimmerExtensions.IsActive="True">
+                shimmer:ShimmerExtensions.Color="Blue"
+                shimmer:ShimmerExtensions.Duration="0:0:3"
+                shimmer:ShimmerExtensions.IsActive="True">
                 <Ellipse
                     DockPanel.Dock="Left"
                     Fill="White"
@@ -402,9 +403,9 @@
                 Margin="10,0"
                 MinHeight="20"
                 VerticalAlignment="Center"
-                local:ShimmerExtensions.Color="Gold"
-                local:ShimmerExtensions.Duration="0:0:7"
-                local:ShimmerExtensions.IsActive="True" />
+                shimmer:ShimmerExtensions.Color="Gold"
+                shimmer:ShimmerExtensions.Duration="0:0:7"
+                shimmer:ShimmerExtensions.IsActive="True" />
 
             <TextBlock Padding="0,15,0,0" Text="This is shimmer Control" />
             <controls:Shimmer

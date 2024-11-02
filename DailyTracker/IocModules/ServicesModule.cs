@@ -1,6 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using Avalonia.Threading;
 using DailyTracker.Application.Applogs.ApplogModel;
+using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
 using DailyTracker.Application.Common.Services.Activation;
 using DailyTracker.Application.Common.Services.FilePickerService;
 using DailyTracker.Application.Common.Services.LocalizationService;
@@ -80,18 +81,18 @@ internal sealed class ServicesModule : IModule
         builder.Register<IApplicationLifeTimeService, RestartService>(Reuse.Transient);
 
         //builder.Register(typeof(IAsyncSourceAdapter<,>), typeof(VirtualizingSource<,>), Reuse.Transient);
-        builder.Register<IAsyncSourceAdapter<ApplogModel, ApplogEntity>, ApplogVirtualizingSource>(Reuse.Transient);
-        builder.Register<IAsyncSourceAdapter<TodoModel, TodoEntity>, TodoVirtualizingSource>(Reuse.Transient);
-        builder.Register<IAsyncSourceAdapter<FinanceModel, FinanceEntity>, FinanceVirtualizingSource>(Reuse.Transient);
-        builder.Register<IAsyncSourceAdapter<NoteModel, NoteEntity>, NoteVirtualizingSource>(Reuse.Transient);
-        builder.Register<IAsyncSourceAdapter<ProcessModel, ProcessEntity>, ProcessVirtualizingSource>(Reuse.Transient);
-        builder.Register<IAsyncSourceAdapter<ShortcutModel, ShortcutEntity>, ShortcutVirtualizingSource>(
+        builder.Register<IDataGridAsyncSourceAdapter<ApplogModel, ApplogEntity>, ApplogVirtualizingSource>(Reuse.Transient);
+        builder.Register<IDataGridAsyncSourceAdapter<TodoModel, TodoEntity>, TodoVirtualizingSource>(Reuse.Transient);
+        builder.Register<IDataGridAsyncSourceAdapter<FinanceModel, FinanceEntity>, FinanceVirtualizingSource>(Reuse.Transient);
+        builder.Register<IDataGridAsyncSourceAdapter<NoteModel, NoteEntity>, NoteVirtualizingSource>(Reuse.Transient);
+        builder.Register<IDataGridAsyncSourceAdapter<ProcessModel, ProcessEntity>, ProcessVirtualizingSource>(Reuse.Transient);
+        builder.Register<IDataGridAsyncSourceAdapter<ShortcutModel, ShortcutEntity>, ShortcutVirtualizingSource>(
             Reuse.Transient);
-        builder.Register<IAsyncSourceAdapter<WalletModel, WalletEntity>, WalletVirtualizingSource>(Reuse.Transient);
-        builder.Register<IAsyncSourceAdapter<NotificationModel, NotificationEntity>, NotificationVirtualizingSource>(
+        builder.Register<IDataGridAsyncSourceAdapter<WalletModel, WalletEntity>, WalletVirtualizingSource>(Reuse.Transient);
+        builder.Register<IDataGridAsyncSourceAdapter<NotificationModel, NotificationEntity>, NotificationVirtualizingSource>(
             Reuse.Transient);
 
-        //builder.Register(typeof(IAsyncSourceAdapter<,>), typeof(DefaultAsyncIncrementalSource<,>), Reuse.Transient);
+        builder.Register(typeof(IAsyncSourceAdapter<,>), typeof(DefaultAsyncIncrementalSource<,>), Reuse.Transient);
     }
 
     public static bool IsWasmRuntime()

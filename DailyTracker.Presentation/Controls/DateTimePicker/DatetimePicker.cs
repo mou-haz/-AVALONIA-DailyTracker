@@ -1,4 +1,6 @@
-﻿namespace DailyTracker.Controls;
+﻿using DryIoc.ImTools;
+
+namespace DailyTracker.Controls;
 
 public sealed partial class DateTimePicker : TemplatedControl
 {
@@ -31,25 +33,14 @@ public sealed partial class DateTimePicker : TemplatedControl
         
         CheckTextboxText();
 
-        textbox.TextChanged += (sender, args) =>
+        textbox.TextChanged += (_, _) =>
         {
             textChanged = true;
             shouldSkip = true;
         };
 
-        //textbox.SelectionChanging += HandleSelectionChanging;
-        listener = textbox.GetPropertyChangedObservable(TextBox.SelectionStartProperty).Subscribe(
-            eventArgs =>
-            {
-                if (eventArgs.NewValue is not int _newStart || eventArgs.Sender is not TextBox _textBox)
-                {
-                    return;
-                }
+        listener = textbox.GetPropertyChangedObservable(TextBox.SelectionEndProperty).Subscribe(HandleSelectionEndChanged);
 
-                var length = Math.Max(_textBox.SelectionEnd - _newStart, 0);
-                HandleSelectionChanging(_newStart, length);
-            });
-        
         textbox.GotFocus += HandleTextboxFocus;
 
         textbox.LostFocus += HandleTextboxLosingFocus;
@@ -61,6 +52,7 @@ public sealed partial class DateTimePicker : TemplatedControl
     {
         if (SelectedValue is not null || AllowNullInput)
         {
+            textbox.Text = SelectedValue?.ToString(DisplayFormat);
             return;
         }
 

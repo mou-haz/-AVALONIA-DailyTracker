@@ -10,20 +10,26 @@
     xmlns:listViewModels="clr-namespace:DailyTracker.Application.Finances.ViewModels.ListViewModels;assembly=DailyTracker.Application"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:simpleShimmer="clr-namespace:SimpleShimmer;assembly=SimpleShimmer"
+    xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>
         <DataTemplate x:DataType="financeModels:FinanceModel" x:Key="{x:Static dailyTracker:FinanceFlatTreeGridSource.walletColumnTemplateResourceKey}">
-            <ComboBox
-                DisplayMemberBinding="{Binding Name, Mode=OneWay}"
+            <TextBlock
                 HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
-                IsEnabled="False"
-                ItemsSource="{Binding #root.((listViewModels:FinanceDataGridListViewModel)DataContext).WalletSuggested, Mode=OneWay}"
-                SelectedValue="{Binding WalletId, Mode=OneWay}"
-                SelectedValueBinding="{Binding Id, Mode=OneWay}"
-                VerticalAlignment="Center"
-                VerticalContentAlignment="Center" />
+                TextAlignment="Center"
+                VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <MultiBinding Converter="{x:Static views:FinanceDataGridList.GetWalletName}">
+                        <Binding
+                            ElementName="root"
+                            Mode="OneWay"
+                            Path="((listViewModels:FinanceDataGridListViewModel)DataContext).WalletSuggested" />
+                        <Binding Mode="OneWay" Path="WalletId" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
         </DataTemplate>
     </UserControl.Resources>
 
@@ -33,11 +39,103 @@
         ViewModel="{Binding ., Mode=OneWay}"
         x:Name="dataGridListSection">
 
-        <TreeDataGrid
-            CanUserSortColumns="true"
-            Margin="3,0,3,0"
-            Source="{Binding Items, Mode=OneWay}"
-            x:Name="listGrid" />
+        <Grid RowDefinitions="*,5,Auto">
+            <TreeDataGrid
+                CanUserSortColumns="true"
+                Margin="3,0,3,0"
+                Source="{Binding Items, Mode=OneWay}"
+                x:Name="listGrid" />
+
+            <DockPanel
+                Grid.Row="2"
+                LastChildFill="False"
+                Margin="10,5">
+
+                <StackPanel
+                    DockPanel.Dock="Left"
+                    Margin="10,0,7.5,0"
+                    Orientation="Vertical">
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        Text="{dailyTracker:Localize Key=AverageDue}"
+                        Theme="{StaticResource BaseTextBlockStyle}" />
+                    <TextBlock
+                        Theme="{StaticResource CaptionTextBlockStyle}"
+                        simpleShimmer:ShimmerExtensions.Color="DimGray"
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static views:FinanceDataGridList.DoubleValueConverter}">
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="AverageDue" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel
+                    DockPanel.Dock="Left"
+                    Margin="7.5,0"
+                    Orientation="Vertical">
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        Text="{dailyTracker:Localize Key=TotalDue}"
+                        Theme="{StaticResource BaseTextBlockStyle}" />
+                    <TextBlock
+                        Theme="{StaticResource CaptionTextBlockStyle}"
+                        simpleShimmer:ShimmerExtensions.Color="DimGray"
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static views:FinanceDataGridList.DoubleValueConverter}">
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="TotalDue" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel
+                    DockPanel.Dock="Right"
+                    Margin="7.5,0,10,0"
+                    Orientation="Vertical">
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        Text="{dailyTracker:Localize Key=AveragePaid}"
+                        Theme="{StaticResource BaseTextBlockStyle}" />
+                    <TextBlock
+                        Theme="{StaticResource CaptionTextBlockStyle}"
+                        simpleShimmer:ShimmerExtensions.Color="DimGray"
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static views:FinanceDataGridList.DoubleValueConverter}">
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="AveragePaid" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel
+                    DockPanel.Dock="Right"
+                    Margin="7.5,0"
+                    Orientation="Vertical">
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        Text="{dailyTracker:Localize Key=TotalPaid}"
+                        Theme="{StaticResource BaseTextBlockStyle}" />
+                    <TextBlock
+                        Theme="{StaticResource CaptionTextBlockStyle}"
+                        simpleShimmer:ShimmerExtensions.Color="DimGray"
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static views:FinanceDataGridList.DoubleValueConverter}">
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="TotalPaid" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+            </DockPanel>
+        </Grid>
 
     </myControls:DataGridListControl>
 

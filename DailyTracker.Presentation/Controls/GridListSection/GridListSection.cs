@@ -1,4 +1,6 @@
-﻿using Avalonia.Markup.Xaml.Templates;
+﻿using System.Collections.Specialized;
+using Avalonia.Layout;
+using Avalonia.Markup.Xaml.Templates;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels;
 
 namespace DailyTracker.Controls;
@@ -16,7 +18,7 @@ public sealed class GridListSection : TemplatedControl
     }
 
     public static readonly StyledProperty<ListViewModelBase> ViewModelProperty =
-        AvaloniaProperty.Register<DataGridListControl, ListViewModelBase>(nameof(ViewModel), null);
+        AvaloniaProperty.Register<DataGridListControl, ListViewModelBase>(nameof(ViewModel));
 
     #endregion
 
@@ -76,6 +78,7 @@ public sealed class GridListSection : TemplatedControl
     #endregion
 
     #region ItemCornerRadius
+
     public CornerRadius ItemCornerRadius
     {
         get => GetValue(ItemCornerRadiusProperty);
@@ -85,6 +88,7 @@ public sealed class GridListSection : TemplatedControl
     public static readonly StyledProperty<CornerRadius> ItemCornerRadiusProperty =
         AvaloniaProperty.Register<GridListSection, CornerRadius>(nameof(ItemCornerRadius),
             new CornerRadius(9));
+
     #endregion
 
     #region IsItemClickEnabled
@@ -127,4 +131,51 @@ public sealed class GridListSection : TemplatedControl
             nameof(SelectionMode));
 
     #endregion
+
+    public static FuncMultiValueConverter<object, double> AdaptiveWidthConverter = new(
+        args =>
+        {
+            var argArray = args.AsArray();
+            double desiredWidth = argArray[0] as double? ?? 0;
+            double containerWidth = argArray[1] as double? ?? 0;
+            Thickness panelMargin = argArray[2] as Thickness? ?? new(0);
+            int childrenCount = argArray[3] as int? ?? 0;
+
+            containerWidth -= (panelMargin.Left + panelMargin.Right);
+            if (containerWidth <= 0)
+            {
+                return 0;
+            }
+            
+            var newWidth = CalculateItemWidth(childrenCount, containerWidth, desiredWidth);
+            return Math.Floor(newWidth);
+        });
+    
+    private static double CalculateItemWidth(int childrenCount, double containerWidth,
+        double desiredWidth)
+    {
+        if (double.IsNaN(desiredWidth))
+        {
+            return desiredWidth;
+        }
+
+        var columns = CalculateColumns(containerWidth, desiredWidth);
+        if (childrenCount > 0 && childrenCount < columns)
+        {
+            columns = childrenCount;
+        }
+
+        return (containerWidth / columns);
+    }
+    
+    private static int CalculateColumns(double containerWidth, double itemWidth)
+    {
+        var columns = (int)Math.Round(containerWidth / itemWidth);
+        if (columns == 0)
+        {
+            columns = 1;
+        }
+
+        return columns;
+    }
 }

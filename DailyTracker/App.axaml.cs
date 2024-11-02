@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System.Runtime.InteropServices;
+using Avalonia;
 using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Common.Services.Activation;
@@ -150,7 +151,7 @@ public partial class App : Avalonia.Application, IStartupControl
 
                 desktop.MainWindow = mainWindow;
 #if DEBUG
-                //mainWindow.AttachDevTools();
+                mainWindow.AttachDevTools();
 #endif
                 break;
             }

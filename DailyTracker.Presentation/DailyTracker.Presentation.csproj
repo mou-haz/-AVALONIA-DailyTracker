@@ -64,6 +64,7 @@
 
   <ItemGroup>
     <AdditionalFiles Remove="Views\Tabs\Todos\TodoTimelineScheduler\**" />
+    <AdditionalFiles Include="Styles\ControlTemplates\Separator\Separator.axaml" />
   </ItemGroup>
 
   <ItemGroup>

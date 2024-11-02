@@ -2,15 +2,66 @@
 
 public sealed partial class DateTimePicker
 {
-    private void HandleSelectionChanging(int SelectionStart, int SelectionLength)
+    private int tempSelectionStart;
+    private int tempSelectionEnd;
+    private bool handlingSelectionChange;
+
+    private void HandleSelectionEndChanged(AvaloniaPropertyChangedEventArgs eventArgs)
     {
-        if (SelectionStart >= textbox.SelectionStart && SelectionStart < textbox.SelectionEnd)
+        if (handlingSelectionChange || eventArgs.NewValue is not int newEnd)
+        {
+            return;
+        }
+
+        if (newEnd >= textbox.Text.Length)
+        {
+            newEnd = textbox.Text.Length - 1;
+        }
+
+        handlingSelectionChange = true;
+        var start = GetSelectionStart();
+        var newLength = GetSelectionLength(newEnd, start);
+
+        HandleSelectionChanging(start, newLength);
+
+        handlingSelectionChange = false;
+        tempSelectionStart = textbox.SelectionStart;
+        tempSelectionEnd = textbox.SelectionEnd;
+
+        int GetSelectionStart()
+        {
+            var i = textbox.SelectionStart;
+            if (i >= textbox.Text.Length)
+            {
+                i = textbox.Text.Length - 1;
+            }
+
+            return i;
+        }
+
+        static int GetSelectionLength(int end, int start)
+        {
+            var length = end - start;
+            if (length < 0)
+            {
+                length = 0;
+            }
+
+            return length;
+        }
+    }
+
+    private void HandleSelectionChanging(int newSelectionStart, int newSelectionLength)
+    {
+        if (newSelectionStart >= tempSelectionStart && newSelectionStart < tempSelectionEnd)
         {
             return;
         }
 
         var adjustedFormat = AdjustedDisplayFormat;
-        var selectedDistinct = adjustedFormat.Substring(SelectionStart, SelectionLength).Where(char.IsLetter).Distinct()
+        var selectedDistinct = adjustedFormat.Substring(newSelectionStart, newSelectionLength)
+            .Where(char.IsLetter)
+            .Distinct()
             .Count();
 
         switch (selectedDistinct)
@@ -18,48 +69,19 @@ public sealed partial class DateTimePicker
             case 1:
                 return;
             case 0:
-            {
-                var toSelectBefore = FindFirstDifferentBeforeIndex(adjustedFormat, SelectionStart,
-                    index => !char.IsLetter(adjustedFormat[index]));
-                var toSelectAfter = FindFirstDifferentAfterIndex(adjustedFormat, SelectionStart,
-                    index => !char.IsLetter(adjustedFormat[index]));
-
-                // Handle selection based on the indexes found
-                var toSelect = DetermineSelectionIndex(SelectionStart, toSelectBefore, toSelectAfter);
-                if (toSelect < 0)
-                {
-                    return;
-                }
-
-                SelectForIndex(textbox, adjustedFormat, toSelect);
-                return;
-            }
+                SelectForIndex(textbox, adjustedFormat, newSelectionStart);
+                break;
         }
 
         return;
 
-        static int DetermineSelectionIndex(int selectedIndex, int toSelectBefore, int toSelectAfter)
+        void SelectForIndex(TextBox _textbox, string _adjustedFormat, int toSelect)
         {
-            if (toSelectBefore < 0)
-            {
-                return toSelectAfter;
-            }
+            toSelect = FindBeggining(_adjustedFormat, toSelect);
+            var end = FindSequenceEnd(_adjustedFormat, toSelect) + 1;
 
-            if (toSelectAfter < 0)
-            {
-                return toSelectBefore;
-            }
-
-            return Math.Abs(toSelectBefore - selectedIndex) < Math.Abs(toSelectAfter - selectedIndex)
-                ? toSelectBefore
-                : toSelectAfter;
-        }
-
-        static void SelectForIndex(TextBox textbox, string adjustedFormat, int toSelect)
-        {
-            toSelect = FindBeggining(adjustedFormat, toSelect);
-            var end = FindSequenceEnd(adjustedFormat, toSelect) + 1;
-            (textbox.SelectionStart, textbox.SelectionEnd) = (toSelect, end);
+            _textbox.SetCurrentValue(TextBox.SelectionStartProperty, toSelect);
+            _textbox.SetCurrentValue(TextBox.SelectionEndProperty, end);
         }
     }
 }

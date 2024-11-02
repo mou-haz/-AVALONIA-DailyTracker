@@ -54,10 +54,10 @@ public sealed partial class NotePage : UserControl, IPageWithViewModel<NoteViewM
         DefaultLiveChart.GetTitleVisual("Notepoints Datetime / Values");
 
     private Axis[]? _yAxes;
+
     public Axis[] YAxis => _yAxes ??=
     [
-        DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Value"].ToString(), value =>
-            Labelers.FormatCurrency(Math.Round(value, 2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol))
+        DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Value"].ToString())
     ];
 
     private Axis[]? _xAxes;

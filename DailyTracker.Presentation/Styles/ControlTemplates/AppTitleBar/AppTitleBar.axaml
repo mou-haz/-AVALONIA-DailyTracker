@@ -1,6 +1,6 @@
 <ResourceDictionary
-    mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:behaviours="clr-namespace:DailyTracker.Presentation.Utilities.Behaviours"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
@@ -9,7 +9,7 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:views="clr-namespace:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    mc:Ignorable="d">
 
     <Design.PreviewWith>
         <Border Padding="20">
@@ -31,18 +31,18 @@
     <system:String x:Key="ShortcutsButtonGlyph">&#xE8AD;</system:String>
     <system:String x:Key="NotificationsButtonGlyph">&#xE8D0;</system:String>
 
-    <ControlTheme TargetType="myControls:AppTitleBar" x:Key="{x:Type myControls:AppTitleBar}">
+    <ControlTheme x:Key="{x:Type myControls:AppTitleBar}" TargetType="myControls:AppTitleBar">
 
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:AppTitleBar">
 
                     <Grid
-                        Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Background, Mode=OneWay}"
-                        ColumnDefinitions="0,Auto,Auto,*,Auto,Auto,Auto,0"
                         Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BarHeight, Mode=OneWay}"
                         HorizontalAlignment="Stretch"
-                        VerticalAlignment="Top">
+                        VerticalAlignment="Top"
+                        Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Background, Mode=OneWay}"
+                        ColumnDefinitions="0,Auto,Auto,*,Auto,Auto,Auto,0">
 
                         <Grid.Styles>
                             <Style Selector="myControls|FontIconButton.NavigationButton">
@@ -59,7 +59,7 @@
                                 <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
                                 <Setter Property="FontWeight" Value="Normal" />
                                 <Setter Property="Width" Value="61" />
-                                <Setter Property="Height" Value="Nan" />
+                                <Setter Property="Height" Value="NaN" />
                                 <Setter Property="VerticalAlignment" Value="Stretch" />
                                 <Setter Property="HorizontalAlignment" Value="Left" />
                                 <Setter Property="FontSize" Value="16" />
@@ -68,12 +68,12 @@
                         </Grid.Styles>
 
                         <StackPanel
+                            x:Name="navigationPanel"
                             Grid.Column="1"
                             HorizontalAlignment="Left"
                             IsHitTestVisible="True"
                             Orientation="Horizontal"
-                            Spacing="5"
-                            x:Name="navigationPanel">
+                            Spacing="5">
 
                             <myControls:FontIconButton
                                 Classes="NavigationButton"
@@ -96,59 +96,59 @@
                         </StackPanel>
 
                         <StackPanel
+                            x:Name="TitlePanel"
                             Grid.Column="2"
-                            HorizontalAlignment="Left"
-                            IsHitTestVisible="True"
                             Margin="0,5"
-                            Orientation="Horizontal"
+                            HorizontalAlignment="Left"
                             dailyTracker:TransformExtensions.TransformFormat="translateX(#px)"
                             dailyTracker:TransformExtensions.Value="{Binding RelativeSource={RelativeSource AncestorType=myControls:AppTitleBar}, Path=ViewModel.Translation, Mode=OneWay, Converter={x:Static myControls:AppTitleBar.VectorToXTranslationConverter}}"
-                            x:Name="TitlePanel">
+                            IsHitTestVisible="True"
+                            Orientation="Horizontal">
 
                             <StackPanel.Transitions>
                                 <Transitions>
                                     <TransformOperationsTransition
-                                        Duration="0:0:0.25"
                                         Easing="LinearEasing"
-                                        Property="RenderTransform" />
+                                        Property="RenderTransform"
+                                        Duration="0:0:0.25" />
                                 </Transitions>
                             </StackPanel.Transitions>
 
-                            <PathIcon Data="{StaticResource AppIconPath}" Margin="5,0,10,0" />
+                            <PathIcon Margin="5,0,10,0" Data="{StaticResource AppIconPath}" />
 
                             <TextBlock
                                 Margin="0,0,5,0"
+                                VerticalAlignment="Center"
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=AppTitleText, Mode=OneWay}"
                                 TextWrapping="NoWrap"
-                                Theme="{StaticResource CaptionTextBlockStyle}"
-                                VerticalAlignment="Center" />
+                                Theme="{StaticResource CaptionTextBlockStyle}" />
 
                             <myControls:FontIconButton
+                                Margin="0"
+                                VerticalAlignment="Center"
                                 Classes="CommandButton"
                                 Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.RefreshCommand}"
                                 Content="{StaticResource RefreshButtonGlyph}"
                                 FontSize="18"
-                                IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
-                                Margin="0"
-                                VerticalAlignment="Center" />
+                                IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}" />
                         </StackPanel>
 
                         <Rectangle
+                            x:Name="TitlebarFillerRect"
                             Grid.Column="3"
                             HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            x:Name="TitlebarFillerRect" />
+                            VerticalAlignment="Stretch" />
 
                         <Grid
+                            x:Name="shortcutsButtonRegion"
                             Grid.Column="4"
-                            IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
                             Margin="2.5,5"
-                            x:Name="shortcutsButtonRegion">
+                            IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}">
                             <myControls:FontIconButton
-                                Classes="CommandButton"
-                                Content="{StaticResource ShortcutsButtonGlyph}"
+                                x:Name="shortcutFlyoutPopupButton"
                                 Margin="0,0,0,3"
-                                x:Name="shortcutFlyoutPopupButton">
+                                Classes="CommandButton"
+                                Content="{StaticResource ShortcutsButtonGlyph}">
                                 <Interaction.Behaviors>
                                     <EventTriggerBehavior EventName="Click">
                                         <ChangePropertyAction
@@ -160,42 +160,42 @@
                             </myControls:FontIconButton>
 
                             <Popup
+                                x:Name="shortcutFlyoutPopup"
+                                Width="600"
+                                MaxWidth="600"
+                                MaxHeight="500"
+                                Margin="{StaticResource PopupContentPadding}"
                                 IsLightDismissEnabled="True"
                                 IsOpen="False"
-                                Margin="{StaticResource PopupContentPadding}"
-                                MaxHeight="500"
-                                MaxWidth="600"
                                 Placement="TopEdgeAlignedRight"
                                 PlacementTarget="{Binding #shortcutFlyoutPopupButton}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                Width="600"
-                                x:Name="shortcutFlyoutPopup">
+                                ScrollViewer.VerticalScrollBarVisibility="Auto">
 
                                 <Border
+                                    Padding="{StaticResource PopupContentPadding}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
                                     Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                                     BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
                                     BorderThickness="{DynamicResource PopupBorderThemeThickness}"
-                                    CornerRadius="{DynamicResource OverlayCornerRadius}"
-                                    HorizontalAlignment="Stretch"
-                                    Padding="{StaticResource PopupContentPadding}"
-                                    VerticalAlignment="Stretch">
-                                    <views:ShortcutsFlyoutContent Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" x:Name="mainContent" />
+                                    CornerRadius="{DynamicResource OverlayCornerRadius}">
+                                    <views:ShortcutsFlyoutContent x:Name="mainContent" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
                                 </Border>
                             </Popup>
                         </Grid>
 
                         <Grid
+                            x:Name="notificationButtonRegion"
                             Grid.Column="5"
-                            IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
                             Margin="2.5,5"
-                            x:Name="notificationButtonRegion">
+                            IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}">
                             <myControls:FontIconButton
+                                x:Name="notificationFlyoutPopupButton"
+                                Margin="0,0,0,3"
                                 Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TitlebarNotificationState, Mode=OneWay, Converter={x:Static myControls:AppTitleBar.NotificationStateToBackgroundConverter}}"
                                 Classes="CommandButton"
-                                Content="{StaticResource NotificationsButtonGlyph}"
-                                Margin="0,0,0,3"
-                                x:Name="notificationFlyoutPopupButton">
+                                Content="{StaticResource NotificationsButtonGlyph}">
                                 <Interaction.Behaviors>
                                     <EventTriggerBehavior EventName="Click">
                                         <ChangePropertyAction
@@ -207,62 +207,62 @@
                             </myControls:FontIconButton>
 
                             <TextBlock
+                                Margin="0,0,3,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
                                 FontSize="14"
                                 FontWeight="Bold"
                                 Foreground="White"
-                                HorizontalAlignment="Right"
-                                Margin="0,0,3,0"
-                                Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.RequiredCount, Mode=OneWay}"
-                                VerticalAlignment="Top" />
+                                Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.RequiredCount, Mode=OneWay}" />
 
                             <TextBlock
+                                Margin="0,0,3,3"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
                                 FontSize="14"
                                 FontWeight="Bold"
                                 Foreground="White"
-                                HorizontalAlignment="Right"
-                                Margin="0,0,3,3"
-                                Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.AlertCount, Mode=OneWay}"
-                                VerticalAlignment="Bottom" />
+                                Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.AlertCount, Mode=OneWay}" />
 
                             <Popup
+                                x:Name="notificationsFlyoutPopup"
+                                Width="600"
+                                MaxWidth="600"
+                                MaxHeight="500"
+                                Margin="{StaticResource PopupContentPadding}"
                                 IsLightDismissEnabled="True"
                                 IsOpen="False"
-                                Margin="{StaticResource PopupContentPadding}"
-                                MaxHeight="500"
-                                MaxWidth="600"
                                 Opacity="1"
                                 Placement="TopEdgeAlignedRight"
                                 PlacementTarget="{Binding #notificationFlyoutPopupButton}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
                                 Topmost="False"
-                                Width="600"
-                                WindowManagerAddShadowHint="True"
-                                x:Name="notificationsFlyoutPopup">
+                                WindowManagerAddShadowHint="True">
 
                                 <Border
+                                    Padding="{StaticResource PopupContentPadding}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
                                     Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                                     BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
                                     BorderThickness="{DynamicResource PopupBorderThemeThickness}"
-                                    CornerRadius="{DynamicResource OverlayCornerRadius}"
-                                    HorizontalAlignment="Stretch"
-                                    Padding="{StaticResource PopupContentPadding}"
-                                    VerticalAlignment="Stretch">
+                                    CornerRadius="{DynamicResource OverlayCornerRadius}">
                                     <views:NotificationsFlyoutContent Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
                                 </Border>
                             </Popup>
                         </Grid>
 
                         <Ellipse
-                            Fill="Gray"
+                            x:Name="personPic"
                             Grid.Column="6"
                             Height="45"
-                            HorizontalAlignment="Right"
-                            IsHitTestVisible="True"
-                            IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
                             Margin="10,0,0,0"
+                            HorizontalAlignment="Right"
                             VerticalAlignment="Center"
-                            x:Name="personPic" />
+                            Fill="Gray"
+                            IsHitTestVisible="True"
+                            IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}" />
                         <!--<TextBlock Text="USER NAME" />
                         -->
 

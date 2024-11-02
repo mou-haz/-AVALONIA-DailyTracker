@@ -1,5 +1,11 @@
 ﻿using System.Text;
 using CommunityToolkit.Mvvm.Messaging;
+using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericGridListViewModel;
+using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelConstructorArgs;
+using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
+using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
+using DailyTracker.Application.Common.Helpers;
+using DailyTracker.Application.Common.Helpers.StreamResolver;
 using DailyTracker.Application.Common.Services.SettingService;
 using DailyTracker.Application.Dashboard;
 using DailyTracker.Application.Dashboard.FinancesDashboard;
@@ -7,15 +13,22 @@ using DailyTracker.Application.Dashboard.TodosDashboard;
 using DailyTracker.Application.Finances.ViewModels.DetailsViewModel;
 using DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;
 using DailyTracker.Application.TitleBar;
+using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
+using DailyTracker.Application.Todos.ViewModels.ListViewModels;
+using DailyTracker.Base.Application.Extensions;
 using DailyTracker.Base.Application.Services.CommonServices;
 using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Base.Application.Services.NotificationService;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
+using DailyTracker.Base.Application.Utilities.DomainEntityFilter.DecoyMethods;
+using DailyTracker.Base.Application.Utilities.DomainEntityFilter.FilterCriteriaItem;
 using DailyTracker.Base.Application.Utilities.Enums;
 using DailyTracker.Base.Application.Utilities.Operation;
 using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
+using DailyTracker.Domain.Entities.TodoEntity;
+using DailyTracker.Domain.RepositoryConfig;
 using MinimalMediator.Abstractions.Mediator;
 
 namespace DailyTracker.Presentation.Utilities.Decoys;
@@ -93,4 +106,70 @@ internal static class Decoys
             new ChartLineSeries("Net", [new ChartDataPoint(new DateTime(2024,1,1),100)],ChartType.Column),
         ])
     };
+
+    internal static DecoyGridListViewModel DecoyGridListViewModel = new(
+        new CommonListViewModelArgs<TodoModel, TodoEntity>(
+            DecoyCommonServices,
+            new DefaultAsyncIncrementalSource<TodoModel, TodoEntity>(DecoyDispatcher,
+                new TodoModelsItemsSource(DecoyMediator)),
+            new DomainEntityFilter<TodoEntity>(new StreamResolver(DecoyMediator))));
+    
+}
+
+public sealed partial class DecoyGridListViewModel : GenericListViewModel<TodoModel, TodoEntity>
+{
+    public override string ViewName => "DECOY GRIDLIST TEST";
+
+    public DecoyGridListViewModel(ICommonListViewModelArgs<TodoModel, TodoEntity> commonListViewModelArgs)
+        : base(commonListViewModelArgs)
+    {
+        commonListViewModelArgs.ItemsAdapter.ConfigureAdditonalConfig(() => new TodoAdditionalConfig(true));
+        Items = new List<TodoModel>()
+        {
+            new TodoModel()
+            {
+                Todo = "Test 1",
+                Dueto = "Dueto 1",
+            },
+            
+            new TodoModel()
+            {
+                Todo = "Test 2",
+                Dueto = "Dueto 2",
+            },
+            
+            new TodoModel()
+            {
+                Todo = "Test 3",
+                Dueto = "Dueto 3",
+            }, 
+        };
+    }
+
+    [RelayCommand]
+    private Task OnFilterLastMonthOnly()
+    {
+        var now = DateTime.Now;
+
+        ListFilter.UpdateFilter(
+        [
+            new FilterCriteriaItem(
+                typeof(TodoEntity).GetProperty(nameof(TodoEntity.DoneDate))!,
+                null,
+                GreaterThanOrEqualsMethod.InstanceWithDisplayName,
+                now.RoundedToDay().AddMonths(-1),
+                null,
+                false),
+
+            new FilterCriteriaItem(
+                typeof(TodoEntity).GetProperty(nameof(TodoEntity.DoneDate))!,
+                null,
+                LessThanOrEqualsMethod.InstanceWithDisplayName,
+                now,
+                FilterItemsConcatationMethod.And,
+                false),
+        ]);
+
+        return SubmitFilterCommand.TryExecuteAsync();
+    }
 }

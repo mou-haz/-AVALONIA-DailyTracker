@@ -1,6 +1,4 @@
-﻿using System.Globalization;
-
-namespace DailyTracker.Controls;
+﻿namespace DailyTracker.Controls;
 
 public sealed partial class DateTimePicker
 {
@@ -63,7 +61,7 @@ public sealed partial class DateTimePicker
 
     private static int FindFirstDifferentBeforeIndex(string source, int index, Func<int, bool> notDesiredPredicate)
     {
-        var minIndex = 0;
+        const int minIndex = 0;
         if (index < minIndex || index > source.Length - 1)
         {
             throw new ArgumentOutOfRangeException(nameof(index),

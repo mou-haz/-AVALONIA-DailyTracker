@@ -137,7 +137,6 @@
 
                     <myControls:LiveChartWrapper
                         FontFamily="El Messiri"
-                        HorizontalAlignment="Stretch"
                         IsVisible="{Binding HaveLineChartSeries, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
                         Margin="0,10,15,0"
@@ -148,9 +147,9 @@
 
                         <avalonia:CartesianChart
                             LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
-                            Name="financeChart"
                             Title="{Binding #root.TitleElement}"
-                            TooltipFindingStrategy="Automatic"
+                            TooltipFindingStrategy="CompareAll"
+                            TooltipPosition="Auto"
                             TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
                             XAxes="{Binding #root.XAxis}"
                             YAxes="{Binding #root.YAxis}"

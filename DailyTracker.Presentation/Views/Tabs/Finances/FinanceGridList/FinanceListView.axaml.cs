@@ -20,5 +20,5 @@ public sealed partial class FinanceListView : UserControl, IPageWithViewModel<Fi
         return Task.CompletedTask;
     }
 
-    public FinanceGridListViewModel PageViewModelImpl => (FinanceGridListViewModel)DataContext;
+    public FinanceGridListViewModel PageViewModelImpl => DataContext as FinanceGridListViewModel;
 }

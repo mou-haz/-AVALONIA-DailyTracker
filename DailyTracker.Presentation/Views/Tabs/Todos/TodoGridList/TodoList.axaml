@@ -4,13 +4,11 @@
     x:DataType="listViewModels:TodoGridListViewModel"
     x:Name="listViewPage"
     xmlns="https://github.com/avaloniaui"
-    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:listViewModels="clr-namespace:DailyTracker.Application.Todos.ViewModels.ListViewModels;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:models="using:DailyTracker.Application.Models"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:todoModel="clr-namespace:DailyTracker.Application.Todos.Models.TodoModels;assembly=DailyTracker.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -105,7 +103,7 @@
                             Text="{Binding Category, Mode=OneWay}"
                             TextAlignment="Center"
                             TextWrapping="Wrap"
-                            Theme="{StaticResource PageTitleTheme}" />
+                            Theme="{StaticResource PageTitleStyle}" />
 
                         <TextBlock
                             DockPanel.Dock="Top"
@@ -113,13 +111,13 @@
                             Text="{Binding Todo, Mode=OneWay}"
                             TextAlignment="Center"
                             TextWrapping="Wrap"
-                            Theme="{StaticResource PageSubTitleTheme}" />
+                            Theme="{StaticResource PageSubTitleStyle}" />
 
                         <DockPanel DockPanel.Dock="Top">
                             <TextBlock
                                 DockPanel.Dock="Left"
                                 TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextTheme}">
+                                Theme="{StaticResource BodyTextStyle}">
                                 <Run
                                     FontFamily="Times New Roman"
                                     Foreground="DarkGray"
@@ -134,7 +132,7 @@
                                 DockPanel.Dock="Right"
                                 TextAlignment="Center"
                                 TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextTheme}">
+                                Theme="{StaticResource BodyTextStyle}">
                                 <Run Text="{Binding Dueto, Mode=OneWay}" />
                                 <Run
                                     FontFamily="Times New Roman"
@@ -150,7 +148,7 @@
                             <TextBlock
                                 DockPanel.Dock="Left"
                                 TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextTheme}">
+                                Theme="{StaticResource BodyTextStyle}">
                                 <Run
                                     FontFamily="Times New Roman"
                                     Foreground="DarkGray"
@@ -165,7 +163,7 @@
                                 DockPanel.Dock="Right"
                                 TextAlignment="Center"
                                 TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextTheme}">
+                                Theme="{StaticResource BodyTextStyle}">
 
                                 <Run Text="{Binding AddedDate, Mode=OneWay}" />
                                 <LineBreak />
@@ -177,7 +175,7 @@
                             <TextBlock
                                 DockPanel.Dock="Left"
                                 TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextTheme}">
+                                Theme="{StaticResource BodyTextStyle}">
                                 <Run
                                     FontFamily="Times New Roman"
                                     Foreground="DarkGray"
@@ -192,7 +190,7 @@
                                 DockPanel.Dock="Right"
                                 TextAlignment="Center"
                                 TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextTheme}">
+                                Theme="{StaticResource BodyTextStyle}">
                                 <Run Text="{Binding LastModified, Mode=OneWay}" />
                                 <LineBreak />
                             </TextBlock>
@@ -202,13 +200,13 @@
                         <myControls:ComparableRange
                             DockPanel.Dock="Top"
                             HorizontalAlignment="Stretch"
-                            Margin="15,0"
+                            Margin="25,0"
+                            Orientation="Horizontal"
                             Source="{Binding Timeline, Mode=OneWay}"
                             ToolTip.Tip="{Binding Duration, Mode=OneWay, Converter={StaticResource DatetimeConverter}}"
-                            VerticalAlignment="Stretch" />
+                            VerticalAlignment="Center" />
 
                     </DockPanel>
-
                 </Grid>
 
             </Border>
@@ -217,8 +215,9 @@
     </UserControl.Resources>
 
     <myControls:GridListSection
-        DataContext="{Binding ., Mode=OneWay}"
+        DesiredWidth="385"
         ItemCornerRadius="{StaticResource ItemCornerRadius}"
-        ItemTemplate="{StaticResource TodoItemTemplate}" />
+        ItemTemplate="{StaticResource TodoItemTemplate}"
+        ViewModel="{Binding ., Mode=OneWay}" />
 
 </UserControl>

@@ -13,6 +13,14 @@
 
                 <myControls:DateTimePicker
                     AllowNullInput="True"
+                    Classes="ReadOnly"
+                    EmptyPlaceholder="Test Placeholder"
+                    IsEnabled="False" />
+
+                <myControls:DateTimePicker Classes="ReadOnly" EmptyPlaceholder="Test Placeholder" />
+
+                <myControls:DateTimePicker
+                    AllowNullInput="True"
                     EmptyPlaceholder="Test Placeholder"
                     Header="SomeHeader" />
 
@@ -74,6 +82,15 @@
                             Watermark="{TemplateBinding EmptyPlaceholder}"
                             x:Name="PART_TextBox">
 
+                            <TextBox.Styles>
+                                <Style Selector="TextBox[IsReadOnly=True] /template/ Border#PART_BorderElement">
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                </Style>
+                            </TextBox.Styles>
+                            <!--<Setter Property="Classes.ReadOnly" Value="True" />
+                            -->
+
                             <TextBox.InnerRightContent>
                                 <StackPanel IsHitTestVisible="True" Orientation="Horizontal">
                                     <Button
@@ -114,6 +131,14 @@
         <Style Selector="^[IsEnabled=False] /template/ TextBox#PART_TextBox">
             <Setter Property="InnerRightContent" Value="{x:Null}" />
         </Style>
+
+        <Style Selector="^.ReadOnly /template/ TextBox#PART_TextBox">
+            <Setter Property="InnerRightContent" Value="{x:Null}" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+
     </ControlTheme>
 
 </ResourceDictionary>

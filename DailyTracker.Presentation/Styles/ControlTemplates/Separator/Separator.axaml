@@ -1,0 +1,48 @@
+﻿<ResourceDictionary
+    d:DesignHeight="150"
+    d:DesignWidth="100"
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel>
+                <TextBlock Text="Some Test Text" />
+
+                <TextBlock MinHeight="50" Text="Not working ?" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme TargetType="myControls:Separator" x:Key="{x:Type myControls:Separator}">
+        <Setter Property="Background" Value="#323232" />
+        <Setter Property="BorderThickness" Value="1" />
+
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Width" Value="1" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:Separator">
+                    <Line
+                        Fill="{TemplateBinding Background}"
+                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        Margin="0,3,0,4"
+                        Name="SeparatorLine"
+                        Stroke="{TemplateBinding BorderBrush}"
+                        StrokeThickness="{TemplateBinding BorderThickness}"
+                        VerticalAlignment="{TemplateBinding VerticalAlignment}" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style Selector="^[Orientation=Horizontal]">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

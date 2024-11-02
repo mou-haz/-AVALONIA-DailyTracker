@@ -1,5 +1,6 @@
 //using Bogus;
 
+using DailyTracker.Application.Todos.ViewModels.ListViewModels;
 using OxyPlot;
 using OxyPlot.Avalonia.Converters;
 using OxyPlot.Series;
@@ -10,6 +11,8 @@ public sealed partial class DecoyWindow : UserControl, IStartupControl
 {
     public static readonly OxyColorConverter OxyColorConverter = new OxyColorConverter();
 
+    public static TodoGridListViewModel TestVM = Ioc.Default.GetService<TodoGridListViewModel>();
+    
     //private readonly int _counter = 0;
     private readonly List<Type> PagesTypes = new()
     {
@@ -18,7 +21,6 @@ public sealed partial class DecoyWindow : UserControl, IStartupControl
     {
         InitializeComponent();
         DataContext = new Context();
-        
     }
     
     public ValueTask PrepareForDisplay() => ValueTask.CompletedTask;

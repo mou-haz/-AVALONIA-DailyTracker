@@ -22,10 +22,10 @@
                     x:Name="CellBorder">
                     <myControls:DateTimePicker
                         AllowNullInput="{TemplateBinding AllowNullInput}"
+                        Classes.ReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
                         DisplayFormat="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DisplayFormat, Mode=OneWay}"
                         EmptyPlaceholder="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=NullText, Mode=OneWay}"
                         HorizontalAlignment="Stretch"
-                        IsEnabled="{Binding !IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
                         SelectedValue="{TemplateBinding Value,
                                                         Mode=TwoWay}"
                         VerticalAlignment="Stretch" />

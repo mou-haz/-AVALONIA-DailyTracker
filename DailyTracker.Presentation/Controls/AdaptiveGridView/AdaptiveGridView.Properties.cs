@@ -1,6 +1,6 @@
 namespace DailyTracker.Controls;
 
-public partial class AdaptiveGridView
+public sealed partial class AdaptiveGridView
 {
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
@@ -127,19 +127,6 @@ public partial class AdaptiveGridView
         get { return GetValue(OneRowModeEnabledProperty); }
         set { SetValue(OneRowModeEnabledProperty, value); }
     }
-
-    /// <summary>
-    /// Gets the template that defines the panel that controls the layout of items.
-    /// </summary>
-    /// <remarks>
-    /// This property overrides the base ItemsPanel to prevent changing it.
-    /// </remarks>
-    /// <returns>
-    /// An ItemsPanelTemplate that defines the panel to use for the layout of the items.
-    /// The default value for the ItemsControl is an ItemsPanelTemplate that specifies
-    /// a StackPanel.
-    /// </returns>
-    public new ITemplate<Panel> ItemsPanel => base.ItemsPanel;
 
     private double ItemWidth
     {

@@ -21,6 +21,7 @@
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:shimmer="using:SimpleShimmer"
     xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
     xmlns:todosDashboard="clr-namespace:DailyTracker.Application.Dashboard.TodosDashboard;assembly=DailyTracker.Application"
     xmlns:views="clr-namespace:DailyTracker.Views"
@@ -57,9 +58,9 @@
                         RadiusX="4"
                         RadiusY="4"
                         VerticalAlignment="Top"
-                        local:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                        local:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                        local:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
+                        shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
+                        shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
+                        shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
 
                     <Border Padding="10,0,10,0">
 
@@ -75,9 +76,9 @@
                                 RadiusX="4"
                                 RadiusY="4"
                                 Width="40"
-                                local:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                                local:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                                local:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
+                                shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
+                                shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
+                                shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
 
                             <Rectangle
                                 Fill="#7f7f7f7f"
@@ -87,9 +88,9 @@
                                 RadiusX="4"
                                 RadiusY="4"
                                 Width="40"
-                                local:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                                local:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                                local:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
+                                shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
+                                shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
+                                shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
                         </StackPanel>
                     </Border>
 
@@ -110,9 +111,9 @@
                                 RadiusX="4"
                                 RadiusY="4"
                                 VerticalAlignment="Top"
-                                local:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                                local:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                                local:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
+                                shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
+                                shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
+                                shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
 
                             <Border Padding="10,0,10,0">
                                 <StackPanel
@@ -128,9 +129,9 @@
                                         RadiusX="4"
                                         RadiusY="4"
                                         Width="40"
-                                        local:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                                        local:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                                        local:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
+                                        shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
+                                        shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
+                                        shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
 
                                     <Rectangle
                                         Fill="#7f7f7f7f"
@@ -140,9 +141,9 @@
                                         RadiusX="4"
                                         RadiusY="4"
                                         Width="40"
-                                        local:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                                        local:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                                        local:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
+                                        shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
+                                        shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
+                                        shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
                                 </StackPanel>
                             </Border>
 
@@ -340,10 +341,14 @@
                     Command="{Binding MarkTodosAsDoneCommand, Mode=OneWay}"
                     CommandParameter="{Binding #requiredTodosListview.SelectedItems, Mode=OneWay}"
                     Content="&#xE10B;"
+                    CornerRadius="5"
+                    FontSize="18"
                     Foreground="Green"
                     Grid.Row="0"
+                    Height="32"
                     HorizontalAlignment="Right"
-                    VerticalAlignment="Top">
+                    VerticalAlignment="Top"
+                    Width="45">
 
                     <interactivity:Interaction.Behaviors>
                         <behaviours:ControlIsEnabledChangedBehaviours />

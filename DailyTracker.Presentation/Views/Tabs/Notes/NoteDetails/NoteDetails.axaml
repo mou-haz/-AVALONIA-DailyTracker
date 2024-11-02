@@ -170,69 +170,63 @@
                                                 Height="40"
                                                 HorizontalAlignment="Stretch">
 
-                                                <Button
+                                                <myControls:FontIconButton
+                                                    Classes="DefaultButton"
                                                     Command="{Binding NotepointsHelper.AddCommand}"
+                                                    Content="&#xECC8;"
+                                                    FontSize="20"
+                                                    Foreground="Green"
                                                     HorizontalAlignment="Stretch"
                                                     Padding="2"
-                                                    VerticalAlignment="Stretch">
-                                                    <controls:FontIcon
-                                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                                        Foreground="Green"
-                                                        Glyph="&#xECC8;"
-                                                        HorizontalAlignment="Center" />
-                                                </Button>
+                                                    VerticalAlignment="Stretch" />
 
                                                 <ToggleButton
+                                                    FontSize="20"
+                                                    Foreground="Red"
                                                     Grid.Column="2"
                                                     HorizontalAlignment="Stretch"
+                                                    IsChecked="{Binding #root.CanEdit, Mode=TwoWay}"
                                                     Padding="2"
                                                     VerticalAlignment="Stretch"
+                                                    VerticalContentAlignment="Stretch"
                                                     x:Name="toggleEdit">
-                                                    <controls:FontIcon
-                                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                                        Foreground="Red"
-                                                        Glyph="&#xEB7E;"
-                                                        HorizontalAlignment="Center" />
+                                                    <ContentPresenter Classes="FontIcon" Content="&#xEB7E;" />
                                                 </ToggleButton>
 
-                                                <Button
+                                                <myControls:FontIconButton
+                                                    Classes="DefaultButton"
                                                     Command="{Binding NotepointsHelper.DeleteCommand}"
+                                                    CommandParameter="{Binding #detailsGrid.RowSelection.SelectedItems, Mode=OneWay, FallbackValue={x:Null}}"
+                                                    Content="&#xE74D;"
+                                                    FontSize="20"
+                                                    Foreground="Red"
                                                     Grid.Column="4"
                                                     HorizontalAlignment="Stretch"
                                                     Padding="2"
                                                     VerticalAlignment="Stretch"
-                                                    x:Name="deleteButton">
-                                                    <controls:FontIcon
-                                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                                        Foreground="Red"
-                                                        Glyph="&#xE74D;"
-                                                        HorizontalAlignment="Center" />
-                                                    <Interaction.Behaviors>
-                                                        <behaviours:ControlIsEnabledChangedBehaviours />
-                                                    </Interaction.Behaviors>
-                                                </Button>
+                                                    x:Name="deleteButton" />
 
                                                 <TextBox
                                                     Grid.Column="6"
                                                     HorizontalAlignment="Stretch"
                                                     Watermark="{local:Localize Key=Search}"
-                                                    x:Name="NotepointsGridSearch" />
+                                                    x:Name="productGridSearch" />
 
-                                                <Button
+                                                <myControls:FontIconButton
+                                                    Classes="DefaultButton"
                                                     Command="{Binding NotepointsHelper.ClearCommand}"
+                                                    Content="&#xE894;"
+                                                    FontSize="20"
                                                     Grid.Column="8"
                                                     HorizontalAlignment="Stretch"
-                                                    Padding="2"
+                                                    Margin="0"
+                                                    Padding="0"
                                                     VerticalAlignment="Stretch"
                                                     x:Name="clearButton">
-                                                    <controls:FontIcon
-                                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                                        Glyph="&#xE894;"
-                                                        HorizontalAlignment="Center" />
                                                     <Interaction.Behaviors>
                                                         <behaviours:ControlIsEnabledChangedBehaviours />
                                                     </Interaction.Behaviors>
-                                                </Button>
+                                                </myControls:FontIconButton>
                                             </Grid>
                                         </Border>
                                         <Grid>
@@ -275,7 +269,7 @@
                                                     TooltipFindingStrategy="Automatic"
                                                     TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
                                                     XAxes="{Binding #root.XAxis}"
-                                                    YAxes="{Binding #root.XAxis}"
+                                                    YAxes="{Binding #root.YAxis}"
                                                     ZoomMode="X" />
                                             </myControls:LiveChartWrapper>
 
@@ -294,14 +288,25 @@
                     Grid.Row="0"
                     Orientation="Vertical"
                     Spacing="7">
-
-                    <Button
-                        Click="OnShowAuxillary"
-                        Content="{local:SymbolIcon Symbol=More}"
+                    <myControls:FontIconButton
+                        Classes="DefaultButton"
+                        Content="&#xE10C;"
+                        FontSize="22"
                         HorizontalAlignment="Left"
                         HorizontalContentAlignment="Center"
+                        ToolTip.Tip="{local:Localize Key=EditItem}"
                         VerticalAlignment="Top"
-                        Width="47" />
+                        Width="47"
+                        x:Name="showAuxillaryButton">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Click">
+                                <ChangePropertyAction
+                                    PropertyName="IsOpen"
+                                    TargetObject="auxillaryPopup"
+                                    Value="{Binding !#auxillaryPopup.IsOpen, Mode=OneWay}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                    </myControls:FontIconButton>
 
                     <Button
                         Command="{Binding NavigateToListCommand, Mode=OneWay}"
@@ -320,6 +325,19 @@
                         VerticalAlignment="Top"
                         Width="47" />
 
+                    <Popup
+                        IsLightDismissEnabled="True"
+                        Placement="LeftEdgeAlignedTop"
+                        PlacementTarget="{Binding #showAuxillaryButton, Mode=OneWay}"
+                        WindowManagerAddShadowHint="True"
+                        x:Name="auxillaryPopup">
+                        <ContentControl
+                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            Content="{Binding ., Mode=OneWay, Converter={x:Static views:TodoDetails.DetailsViewModelToAuxillaryPanelConverter}}"
+                            Padding="10" />
+                    </Popup>
                 </StackPanel>
 
             </Grid>

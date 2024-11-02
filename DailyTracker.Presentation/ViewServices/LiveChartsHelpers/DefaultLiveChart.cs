@@ -41,24 +41,26 @@ public static class DefaultLiveChart
 
     private static SolidColorPaint? _axisColorPaint;
 
-    public static Axis GetDoubleAxis(string title, Func<double, string>? labeller = null) => new Axis
+    public static Axis GetDoubleAxis(string title, Func<double, string>? labeller = null, Padding? namePadding = null) => new Axis
     {
         Labeler = labeller ?? Labelers.Default,
-
         LabelsPaint = _axisColorPaint ??= GetDefaultAxisPaint(),
-
+        LabelsAlignment = Align.Middle,
+        
         Name = title,
-        CrosshairSnapEnabled = true,
+        Padding = new(0),
+        NamePadding = namePadding ?? new (5)
     };
 
-    public static Axis GetDatetimeAxis(string title, TimeSpan interval, Func<DateTime, string>? labeller = null) =>
+    public static Axis GetDatetimeAxis(string title, TimeSpan interval, Func<DateTime, string>? labeller = null, Padding? namePadding = null) =>
         new DateTimeAxis(interval, labeller ?? (dateTime => dateTime.ToString("yy - MMM - dd , hh tt")))
         {
             LabelsPaint = _axisColorPaint ??= GetDefaultAxisPaint(),
             Name = title,
             LabelsAlignment = Align.Middle,
             Position = AxisPosition.Start,
-            Padding = new Padding(5, 0)
+            Padding = new Padding(0),
+            NamePadding = namePadding ?? new (5)
         };
 
     private static SolidColorPaint GetDefaultAxisPaint() =>
@@ -94,7 +96,7 @@ public static class DefaultLiveChart
                 Mapping = (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value),
 
                 Fill = fillPaint,
-
+                
                 DataLabelsFormatter = point =>
                     $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.Value+ LRM,
             }

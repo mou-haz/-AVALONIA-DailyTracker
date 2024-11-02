@@ -111,15 +111,17 @@
                             </Button>
 
                             <myControls:FontIconButton
-                                Classes="DefaultButton"
                                 Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToGridCommand, Mode=OneWay}"
                                 Content="&#xF0E2;"
                                 CornerRadius="9"
                                 DockPanel.Dock="Right"
                                 FontSize="18"
+                                Height="35"
                                 HorizontalAlignment="Center"
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToGrid, Mode=OneWay}"
-                                Margin="5,0,0,0" />
+                                Padding="7"
+                                Theme="{StaticResource DefaultButtonTheme}"
+                                Width="35" />
 
                             <Button
                                 Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.NavigateToChartingCommand, Mode=OneWay}"
@@ -127,7 +129,7 @@
                                 DockPanel.Dock="Right"
                                 HorizontalAlignment="Center"
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToCharting, Mode=OneWay}"
-                                Margin="5,0,0,0">
+                                Margin="5,0">
                                 <StackPanel Orientation="Horizontal" Spacing="5">
                                     <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Charting}" />
                                     <ContentPresenter Classes="FontIcon" Content="&#xE9D2;" />
@@ -135,16 +137,19 @@
                             </Button>
 
                             <myControls:FontIconButton
-                                Classes="DefaultButton"
                                 Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.DeleteSelectionCommand, Mode=OneWay}"
                                 CommandParameter="{TemplateBinding SelectedItems}"
                                 Content="&#xE107;"
+                                CornerRadius="7"
                                 DockPanel.Dock="Right"
                                 FontSize="18"
                                 Foreground="Red"
+                                Height="35"
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.DeleteSelectionCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
-                                Margin="5"
-                                MinWidth="50">
+                                Padding="5"
+                                Theme="{StaticResource DefaultButtonTheme}"
+                                VerticalAlignment="Center"
+                                Width="45">
                                 <Interaction.Behaviors>
                                     <behaviours:ControlIsEnabledChangedBehaviours />
                                 </Interaction.Behaviors>
@@ -153,7 +158,7 @@
                             <TextBox
                                 DockPanel.Dock="Right"
                                 HorizontalAlignment="Stretch"
-                                Margin="5,0,0,0"
+                                Margin="5,0"
                                 Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SearchString, Mode=TwoWay}"
                                 VerticalAlignment="Center"
                                 Watermark="{dailyTracker:Localize Key=Search}"

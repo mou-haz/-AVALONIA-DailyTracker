@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shimmer="using:SimpleShimmer"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <DataTemplate x:DataType="controls:BaseShimmerInfo" x:Key="GenericLabelShimmer">
@@ -17,13 +18,15 @@
             RadiusX="4"
             RadiusY="4"
             VerticalAlignment="Center"
-            dailyTracker:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-            dailyTracker:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-            dailyTracker:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
+            shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
+            shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
+            shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
 
     </DataTemplate>
 
+    <!--
     <x:Double x:Key="TextControlThemeMinHeight">30</x:Double>
+    -->
 
     <Color x:Key="SurfaceStrokeColorFlyout">#33000000</Color>
     <SolidColorBrush Color="{StaticResource SurfaceStrokeColorFlyout}" x:Key="SurfaceStrokeColorFlyoutBrush" />

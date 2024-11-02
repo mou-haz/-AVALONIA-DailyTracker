@@ -14,7 +14,7 @@ public class ComparableRange : TemplatedControl
     private const double lineThicknessFactor = 2d / 3;
     private double rectTop = ellipseLineTopDifference * DefaultEllipseSize;
     private Canvas canvas;
-    private const double endSafeMarginPercent = 0.03;
+    private const double endSafeMarginPercent = 0.05;
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {

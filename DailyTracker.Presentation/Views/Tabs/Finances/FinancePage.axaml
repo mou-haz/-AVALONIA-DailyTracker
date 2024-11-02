@@ -65,10 +65,11 @@
 
                         <myControls:FontIconButton
                             Background="{DynamicResource DefaultButtonBackground}"
+                            Classes="DefaultButton"
                             Command="{Binding LoadQuickSearchResultsCommand}"
                             CommandParameter="{Binding #quickSearchTerm.Text, Mode=OneWay}"
                             Content="&#xE11A;"
-                            FontSize="22"
+                            FontSize="20"
                             Grid.Column="2"
                             Grid.Row="0" />
 
@@ -155,7 +156,7 @@
                             LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
                             Name="financeChart"
                             Title="{Binding #root.TitleElement}"
-                            TooltipFindingStrategy="Automatic"
+                            TooltipFindingStrategy="CompareAll"
                             TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
                             XAxes="{Binding #root.XAxis}"
                             YAxes="{Binding #root.YAxis}"

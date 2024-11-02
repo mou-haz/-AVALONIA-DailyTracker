@@ -60,6 +60,12 @@
                             DockPanel.Dock="Bottom"
                             ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedPropertyExtension, Converter={StaticResource ObjectToEnumerableObjectConverter}}">
 
+                            <TreeView.Styles>
+                                <Style Selector="^ /template/ Rectangle#Selectionlndicator">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </Style>
+                            </TreeView.Styles>
+
                             <TreeView.Resources>
                                 <SolidColorBrush Color="Transparent" x:Key="TreeViewItemForegroundPressed" />
                                 <SolidColorBrush Color="Transparent" x:Key="TreeViewItemBackgroundPressed" />

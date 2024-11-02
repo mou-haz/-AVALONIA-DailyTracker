@@ -10,7 +10,10 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <myControls:DataGridListControl ViewModel="{Binding ., Mode=OneWay}" x:Name="dataGridListSection">
+    <myControls:DataGridListControl
+        SelectedItems="{Binding #listGrid.RowSelection.SelectedItems, Mode=OneWay}"
+        ViewModel="{Binding ., Mode=OneWay}"
+        x:Name="dataGridListSection">
 
         <TreeDataGrid
             CanUserSortColumns="true"
@@ -18,38 +21,6 @@
             Name="listGrid"
             Source="{Binding Items, Mode=OneWay}" />
 
-        <!--<myControls:CustomGrid
-            x:Name="listGrid"
-            Margin="3,0,3,0"
-            AlternationCount="2"
-            AutoGenerateColumns="False"
-            DataContext="{x:Bind ViewModel}"
-            FilterCriteria="{Binding RelativeSource={RelativeSource Mode=Self}, Path=DataContext.Filter, Mode=TwoWay}"
-            ItemsSource="{x:Bind ViewModel.Items, Mode=OneWay}"
-            SearchString="{x:Bind dataGridListSection.SearchString, Mode=OneWay}"
-            SelectedItem="{x:Bind ViewModel.SelectedItem, Mode=TwoWay}"
-            SelectionMode="RowExtended"
-            ShowFixedTotalSummary="True">
-            <dx:Interaction.Behaviors>
-                <dx:EventToCommand Command="{x:Bind ViewModel.RefreshCommand, Mode=OneWay}" EventName="FilterChanged" />
-            </dx:Interaction.Behaviors>
-            ~1~  ShowAutoFilterRow="True"  @1@
-
-            <myControls:CustomGrid.Columns>
-                <dxg:GridTextColumn
-                    MinWidth="300"
-                    AllowFiltering="True"
-                    AllowSorting="True"
-                    CellHorizontalContentAlignment="Center"
-                    CustomColumnFilterPopupTemplate="{StaticResource StringEditor}"
-                    FieldName="Title"
-                    FilterPopupMode="Custom"
-                    Header="{local:Localize Key=Title}"
-                    HeaderHorizontalContentAlignment="Center" />
-
-            </myControls:CustomGrid.Columns>
-
-        </myControls:CustomGrid>-->
     </myControls:DataGridListControl>
 
 

@@ -39,10 +39,10 @@ public sealed class AutoSuggestBoxWithSelectionCommandSuggestionSource: Behavior
     {
         base.OnAttached();
 
-        AssociatedObject.AsyncPopulator = Populator;
-        AssociatedObject.MinimumPopulateDelay = TimeSpan.FromSeconds(.75);
+        //AssociatedObject.AsyncPopulator = Populator;
+        //AssociatedObject.MinimumPopulateDelay = TimeSpan.FromSeconds(.75);
         
-        //AssociatedObject.TextChanged += OnTextChanged;
+        AssociatedObject.TextChanged += OnTextChanged;
         AssociatedObject.SelectionChanged += OnSuggestionChosen;
     }
 

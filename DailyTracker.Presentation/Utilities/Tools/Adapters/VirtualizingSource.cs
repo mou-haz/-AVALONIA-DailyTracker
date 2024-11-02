@@ -6,12 +6,14 @@ using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewMo
 using DailyTracker.Base.Application.BaseModels;
 using DailyTracker.Base.Application.Extensions;
 using DailyTracker.Base.Application.Services.DispatcherService;
+using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
 using DailyTracker.Base.Domain.Attributes;
 using DailyTracker.Base.Domain.Entities.BaseEntity;
 
 namespace DailyTracker;
 
-public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSource<TModel, TEntity>
+public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSource<TModel, TEntity>,
+    IDataGridAsyncSourceAdapter<TModel, TEntity>
     where TModel : BaseEntityViewWrapper<TEntity>, new()
     where TEntity : class, IBaseEntity
 {
@@ -19,18 +21,18 @@ public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSour
 
     private readonly WeakEventListener<VirtualizingSource<TModel, TEntity>, object, NotifyCollectionChangedEventArgs>
         _weakListener;
-    
+
     public VirtualizingSource(IDispatcherService dispatcherService, ModelItemsSource<TModel, TEntity> itemsLoader)
         : base(itemsLoader)
     {
         _itemsImpl = new SourceWithIndexMonitor<TModel, TEntity>(dispatcherService, itemsLoader);
 
-        _weakListener = new (this)
+        _weakListener = new(this)
         {
             OnEventAction = (instance, source, args) =>
             {
                 var _sourceCasted = source as SourceWithIndexMonitor<TModel, TEntity>;
-                
+
                 instance.NotifyCollectionChanged(args);
                 instance.NotifyItemsLoaded(_sourceCasted.Count);
 
@@ -51,16 +53,37 @@ public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSour
     }
 
     protected abstract IList<TModel> GetFlatTreeDataGridSource(SourceWithIndexMonitor<TModel, TEntity> source);
-    
+
     ~VirtualizingSource()
     {
         _itemsImpl.CollectionChanged -= _weakListener.OnEvent!;
     }
-    
-    public override Task LoadPageAsync(int _pageSize = 15, CancellationToken cancellationToken = default) => _itemsImpl.LoadPageAsync(_pageSize, cancellationToken);
+
+    public override Task LoadPageAsync(int _pageSize = 15, CancellationToken cancellationToken = default) =>
+        _itemsImpl.LoadPageAsync(_pageSize, cancellationToken);
 
     protected override void ClearItems()
     {
         _itemsImpl.Clear();
+    }
+
+    public ValueTask<double?> GetMaxAsync(string propertyName, CancellationToken cancellationToken)
+    {
+        return _itemsLoader.GetMaxAsync(propertyName, cancellationToken);
+    }
+
+    public ValueTask<double?> GetMinAsync(string propertyName, CancellationToken cancellationToken)
+    {
+        return _itemsLoader.GetMinAsync(propertyName, cancellationToken);
+    }
+
+    public ValueTask<double?> GetSumAsync(string propertyName, CancellationToken cancellationToken)
+    {
+        return _itemsLoader.GetSumAsync(propertyName, cancellationToken);
+    }
+
+    public ValueTask<double?> GetAverageAsync(string propertyName, CancellationToken cancellationToken)
+    {
+        return _itemsLoader.GetAverageAsync(propertyName, cancellationToken);
     }
 }
