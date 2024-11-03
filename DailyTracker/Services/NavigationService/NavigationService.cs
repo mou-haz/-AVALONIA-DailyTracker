@@ -64,6 +64,7 @@ public sealed class NavigationService : INavigationService
             return;
         }
 
+        //Frame.NavigationPageFactory = new CustomNavigationFactory();
         Frame.CacheSize = Frame.CacheSize > 4 ? 4 : Frame.CacheSize;
 
         if (!ClearHistory)
@@ -189,6 +190,8 @@ public sealed class NavigationService : INavigationService
             throw new InvalidOperationException("Navigation frame not initialized.");
         }
 
+        //var view = Ioc.Default.GetService(_pageService.GetPageType(viewModelType));
+        //var result = frame.NavigateFromObject(view, new FluentAvalonia.UI.Navigation.FrameNavigationOptions() { IsNavigationStackEnabled = true, TransitionInfoOverride = navigationTransitionInfo });
         var result = frame.Navigate(_pageService.GetPageType(viewModelType), parameter, navigationTransitionInfo);
         GetContentViewModelType = viewModelType;
 
@@ -297,4 +300,17 @@ public sealed class NavigationService : INavigationService
 
     public Task CloseViewAsync() => throw new NotImplementedException();
     public Task UpdateUILanguage() => throw new NotImplementedException();
+}
+
+public sealed class CustomNavigationFactory : INavigationPageFactory
+{
+    public Control GetPage(Type srcType)
+    {
+        return Ioc.Default.GetService(srcType) as Control;
+    }
+
+    public Control GetPageFromObject(object target)
+    {
+        return null;
+    }
 }

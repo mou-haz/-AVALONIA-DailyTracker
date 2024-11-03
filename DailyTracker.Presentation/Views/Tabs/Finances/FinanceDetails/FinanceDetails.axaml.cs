@@ -88,43 +88,27 @@ public sealed partial class FinanceDetails : UserControl
             return result;
         });
 
-    public async void OnShowAuxillary(object sender, RoutedEventArgs e)
-    {
-        if (sender is not Control button)
-        {
-            return;
-        }
-
-        _auxillaryFlyout ??= new Flyout()
-        {
-            Content = new AuxillaryPanel()
+    public static FuncValueConverter<FinanceDetailsViewModel, Control> DetailsViewModelToAuxillaryPanelConverter =
+        new(
+            viewModel =>
             {
-                ViewModel = await GetViewModelAsync()
-            }
-        };
+                if (viewModel is null)
+                {
+                    return null;
+                }
+                
+                var auxillaryViewModel = Ioc.Default.GetService<GenericAuxillaryViewModel<FinanceModel, FinanceEntity>>();
+                
+                auxillaryViewModel.UpdateUnitChannelId(viewModel.GetCommonMessageChannelId);
 
-        _auxillaryFlyout.ShowAt(button, true);
-    }
+                _ = auxillaryViewModel.LoadAsync();
 
-    private Flyout? _auxillaryFlyout = null;
-
-    private static GenericAuxillaryViewModel<FinanceModel, FinanceEntity> auxillaryViewModel;
-
-    async Task<GenericAuxillaryViewModel<FinanceModel, FinanceEntity>> GetViewModelAsync()
-    {
-        if (auxillaryViewModel is not null)
-        {
-            return auxillaryViewModel;
-        }
-
-        auxillaryViewModel = Ioc.Default.GetService<GenericAuxillaryViewModel<FinanceModel, FinanceEntity>>();
-        auxillaryViewModel.UpdateUnitChannelId(((FinanceDetailsViewModel)DataContext).GetCommonMessageChannelId);
-
-        await auxillaryViewModel.LoadAsync();
-
-        return auxillaryViewModel;
-    }
-
+                return new AuxillaryPanel
+                {
+                    ViewModel = auxillaryViewModel
+                };
+            });
+    
     public static FuncValueConverter<ProductStates, Brush> StateToBrushConverter = new(
         state => state switch
         {

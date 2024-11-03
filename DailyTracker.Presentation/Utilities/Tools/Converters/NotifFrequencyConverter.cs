@@ -20,11 +20,11 @@ public sealed class NotifFrequencyConverter : IValueConverter
         {
             return value switch
             {
-                var e when e.Equals(NotificationFrequency.Yearly) => YearlyColor,
-                var e when e.Equals(NotificationFrequency.Monthly) => MonthlyColor,
-                var e when e.Equals(NotificationFrequency.Weekly) => WeeklyColor,
-                var e when e.Equals(NotificationFrequency.Daily) => DailyColor,
-                var e when e.Equals(NotificationFrequency.Other) => OtherColor,
+                _ when value.Equals(NotificationFrequency.Yearly) => YearlyColor,
+                _ when value.Equals(NotificationFrequency.Monthly) => MonthlyColor,
+                _ when value.Equals(NotificationFrequency.Weekly) => WeeklyColor,
+                _ when value.Equals(NotificationFrequency.Daily) => DailyColor,
+                _ when value.Equals(NotificationFrequency.Other) => OtherColor,
                 _ => OtherColor
             };
         }

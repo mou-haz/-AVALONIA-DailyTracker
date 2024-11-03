@@ -12,41 +12,25 @@ public sealed partial class ShortcutDetails : UserControl
         InitializeComponent();
     }
 
-    public async void OnShowAuxillary(object sender, RoutedEventArgs e)
-    {
-        if (sender is not Control button)
-        {
-            return;
-        }
-
-        _auxillaryFlyout ??= new Flyout()
-        {
-            Content = new AuxillaryPanel()
+    public static FuncValueConverter<ShortcutDetailsViewModel, Control> DetailsViewModelToAuxillaryPanelConverter =
+        new(
+            viewModel =>
             {
-                ViewModel = await GetViewModelAsync()
-            }
-        };
+                if (viewModel is null)
+                {
+                    return null;
+                }
 
-        _auxillaryFlyout.ShowAt(button, true);
+                var auxillaryViewModel =
+                    Ioc.Default.GetService<GenericAuxillaryViewModel<ShortcutModel, ShortcutEntity>>();
 
-    }
+                auxillaryViewModel.UpdateUnitChannelId(viewModel.GetCommonMessageChannelId);
 
-    private Flyout? _auxillaryFlyout = null;
+                _ = auxillaryViewModel.LoadAsync();
 
-    private static GenericAuxillaryViewModel<ShortcutModel, ShortcutEntity> auxillaryViewModel;
-
-    async Task<GenericAuxillaryViewModel<ShortcutModel, ShortcutEntity>> GetViewModelAsync()
-    {
-        if (auxillaryViewModel is not null)
-        {
-            return auxillaryViewModel;
-        }
-
-        auxillaryViewModel = Ioc.Default.GetService<GenericAuxillaryViewModel<ShortcutModel, ShortcutEntity>>();
-        auxillaryViewModel.UpdateUnitChannelId(((ShortcutDetailsViewModel)DataContext).GetCommonMessageChannelId);
-
-        await auxillaryViewModel.LoadAsync();
-
-        return auxillaryViewModel;
-    }
+                return new AuxillaryPanel
+                {
+                    ViewModel = auxillaryViewModel
+                };
+            });
 }

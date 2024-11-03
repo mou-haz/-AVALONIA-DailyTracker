@@ -1,5 +1,6 @@
 ﻿<UserControl
     Name="RootControl"
+    Padding="0,4"
     mc:Ignorable="d"
     x:Class="DailyTracker.Controls.DetailToolbar"
     xmlns="https://github.com/avaloniaui"

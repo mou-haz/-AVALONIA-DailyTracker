@@ -4,8 +4,9 @@ namespace DailyTracker.Views;
 
 public sealed partial class DashboardPage : UserControl, IPageWithViewModel<DashboardViewModel>
 {
-    public DashboardPage()
+    public DashboardPage(/*DashboardViewModel viewModel*/)
     {
+        //DataContext = viewModel;
         InitializeComponent();
     }
 

@@ -64,7 +64,7 @@
                             <MenuFlyout Placement="Bottom">
                                 <MenuItem
                                     Command="{StaticResource editItemCommand}"
-                                    CommandParameter="{Binding (financeModels:FinanceModel)}"
+                                    CommandParameter="{Binding .}"
                                     Header="{local:Localize Key=EditInSameTab}">
                                     <MenuItem.Icon>
                                         <ContentPresenter Classes="FontIcon" Content="&#xE72A;" />
@@ -72,7 +72,7 @@
                                 </MenuItem>
                                 <MenuItem
                                     Command="{StaticResource editItemInNewTabCommand}"
-                                    CommandParameter="{Binding (financeModels:FinanceModel)}"
+                                    CommandParameter="{Binding .}"
                                     Header="{local:Localize Key=EditInNewTab}">
                                     <MenuItem.Icon>
                                         <ContentPresenter Classes="FontIcon" Content="&#xE7FD;" />
@@ -80,7 +80,7 @@
                                 </MenuItem>
                                 <MenuItem
                                     Command="{StaticResource editItemInNewWindowCommand}"
-                                    CommandParameter="{Binding (financeModels:FinanceModel)}"
+                                    CommandParameter="{Binding .}"
                                     Header="{local:Localize Key=EditInNewWindow}">
                                     <MenuItem.Icon>
                                         <ContentPresenter Classes="FontIcon" Content="&#xE8A7;" />

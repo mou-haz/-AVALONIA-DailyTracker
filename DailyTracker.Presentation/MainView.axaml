@@ -54,7 +54,6 @@
         </Style>
 
         <Style Selector="TreeDataGridCell">
-            <Setter Property="Padding" Value="2" />
             <Setter Property="BorderThickness" Value="1,0" />
             <Setter Property="BorderBrush" Value="{StaticResource defaultTreeGridBorderBrush}" />
         </Style>

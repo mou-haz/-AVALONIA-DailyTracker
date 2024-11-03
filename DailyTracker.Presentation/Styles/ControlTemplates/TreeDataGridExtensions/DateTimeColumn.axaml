@@ -16,7 +16,6 @@
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding CornerRadius}"
                     HorizontalAlignment="Stretch"
-                    IsEnabled="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=!IsReadOnly, Mode=OneWay}"
                     Padding="{TemplateBinding Padding}"
                     VerticalAlignment="Stretch"
                     x:Name="CellBorder">

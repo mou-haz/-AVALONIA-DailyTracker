@@ -35,13 +35,16 @@
             HotKey="Ctrl+E"
             x:Key="editItemInNewWindowCommand" />
 
+        <CornerRadius x:Key="ItemCornerRadius">20</CornerRadius>
+
         <DataTemplate x:DataType="walletModels:WalletModel" x:Key="WalletItemTemplate">
 
             <Border
                 BorderBrush="Gray"
                 BorderThickness="2"
-                CornerRadius="20"
+                CornerRadius="{StaticResource ItemCornerRadius}"
                 HorizontalAlignment="Stretch"
+                MinHeight="150"
                 Padding="5,3,5,10"
                 VerticalAlignment="Stretch">
                 <Grid
@@ -63,30 +66,30 @@
 
                         <DropDownButton.Flyout>
                             <MenuFlyout Placement="Bottom">
-                                <controls:MenuFlyoutItem
+                                <MenuItem
                                     Command="{StaticResource editItemCommand}"
                                     CommandParameter="{Binding .}"
-                                    Text="{local:Localize Key=EditInSameTab}">
-                                    <controls:MenuFlyoutItem.IconSource>
-                                        <controls:FontIconSource Glyph="&#xE72A;" />
-                                    </controls:MenuFlyoutItem.IconSource>
-                                </controls:MenuFlyoutItem>
-                                <controls:MenuFlyoutItem
+                                    Header="{local:Localize Key=EditInSameTab}">
+                                    <MenuItem.Icon>
+                                        <ContentPresenter Classes="FontIcon" Content="&#xE72A;" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem
                                     Command="{StaticResource editItemInNewTabCommand}"
                                     CommandParameter="{Binding .}"
-                                    Text="{local:Localize Key=EditInNewTab}">
-                                    <controls:MenuFlyoutItem.IconSource>
-                                        <controls:FontIconSource Glyph="&#xE7FD;" />
-                                    </controls:MenuFlyoutItem.IconSource>
-                                </controls:MenuFlyoutItem>
-                                <controls:MenuFlyoutItem
+                                    Header="{local:Localize Key=EditInNewTab}">
+                                    <MenuItem.Icon>
+                                        <ContentPresenter Classes="FontIcon" Content="&#xE7FD;" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem
                                     Command="{StaticResource editItemInNewWindowCommand}"
                                     CommandParameter="{Binding .}"
-                                    Text="{local:Localize Key=EditInNewWindow}">
-                                    <controls:MenuFlyoutItem.IconSource>
-                                        <controls:FontIconSource Glyph="&#xE8A7;" />
-                                    </controls:MenuFlyoutItem.IconSource>
-                                </controls:MenuFlyoutItem>
+                                    Header="{local:Localize Key=EditInNewWindow}">
+                                    <MenuItem.Icon>
+                                        <ContentPresenter Classes="FontIcon" Content="&#xE8A7;" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
                             </MenuFlyout>
                         </DropDownButton.Flyout>
 
@@ -100,28 +103,37 @@
                         x:Name="itemPanel">
 
                         <TextBlock
-                            IsHitTestVisible="True"
+                            HorizontalAlignment="Stretch"
                             Text="{Binding Name, Mode=OneWay}"
                             TextAlignment="Center"
                             TextWrapping="Wrap"
                             Theme="{StaticResource PageTitleStyle}" />
 
-                        <TextBlock
-                            TextAlignment="Left"
-                            TextWrapping="Wrap"
-                            Theme="{StaticResource BodyTextStyle}">
-                            <Run
-                                FontFamily="Times New Roman"
-                                Foreground="DarkGray"
-                                Text="{local:Localize Key=Credit}" />
-                            <Run
-                                FontFamily="Times New Roman"
-                                Foreground="DarkGray"
-                                Text=" : " />
-                            <Run Text="{Binding Credit, Mode=OneWay}" />
-                            <Run Text="{Binding Id, Mode=OneWay}" />
-                            <LineBreak />
-                        </TextBlock>
+                        <DockPanel>
+                            <TextBlock
+                                DockPanel.Dock="Left"
+                                TextWrapping="Wrap"
+                                Theme="{StaticResource BodyTextStyle}">
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text="{local:Localize Key=Credit}" />
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text=" : " />
+                                <LineBreak />
+                            </TextBlock>
+                            <TextBlock
+                                DockPanel.Dock="Right"
+                                TextAlignment="Right"
+                                TextWrapping="Wrap"
+                                Theme="{StaticResource BodyTextStyle}">
+                                <Run Text="{Binding Credit, Mode=OneWay, Converter={StaticResource ToStringConverter}, ConverterParameter='#.##'}" />
+                                <LineBreak />
+                            </TextBlock>
+
+                        </DockPanel>
 
                     </StackPanel>
 
@@ -131,6 +143,9 @@
 
     </UserControl.Resources>
 
-    <myControls:GridListSection ItemTemplate="{StaticResource WalletItemTemplate}" ViewModel="{Binding ., Mode=OneWay}" />
+    <myControls:GridListSection
+        ItemCornerRadius="{StaticResource ItemCornerRadius}"
+        ItemTemplate="{StaticResource WalletItemTemplate}"
+        ViewModel="{Binding ., Mode=OneWay}" />
 
 </UserControl>

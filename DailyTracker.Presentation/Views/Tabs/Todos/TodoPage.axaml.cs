@@ -91,8 +91,9 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
                 return _xAxes;
             }
 
-            Axis newValue = DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),
-                TimeSpan.FromDays(30.4375), dateTime => dateTime.ToString("MMM - yy"));
+            Axis newValue = DefaultLiveChart.GetDatetimeAxis(
+                LocalizationManager.Instance["DatetimeRange"].ToString(), 
+                dateTime => dateTime.ToString("MMM - yy"));
 
             newValue.NamePadding = new(0, 5);
             

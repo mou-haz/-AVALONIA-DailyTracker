@@ -26,6 +26,11 @@
             MenuItemsSource="{Binding Items, Mode=OneWay}"
             SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
 
+            <fluControls:NavigationView.Resources>
+                <!--  ReSharper disable once Xaml.RedundantResource  -->
+                <SolidColorBrush Color="Transparent" x:Key="NavigationViewContentBackground" />
+            </fluControls:NavigationView.Resources>
+
             <Interaction.Behaviors>
 
                 <EventTriggerBehavior EventName="BackRequested">

@@ -15,19 +15,22 @@
     <UserControl.Resources>
         <DataTemplate x:DataType="shortcutModels:ShortcutModel" x:Key="{x:Static dailyTracker:ShortcutFlatTreeGridSource.shortcutProcessColumnTemplateResourceKey}">
             <ComboBox
+                DisplayMemberBinding="{Binding Name, Mode=OneWay}"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Center"
-                VerticalAlignment="Center"
-                VerticalContentAlignment="Center"
-                DisplayMemberBinding="{Binding Name, Mode=OneWay}"
                 IsEnabled="False"
                 ItemsSource="{Binding #root.((listViewModels:ShortcutDataGridListViewModel)DataContext).ProcessSuggested, Mode=OneWay}"
                 SelectedValue="{Binding ProcessId, Mode=OneWay}"
-                SelectedValueBinding="{Binding Id, Mode=OneWay}" />
+                SelectedValueBinding="{Binding Id, Mode=OneWay}"
+                VerticalAlignment="Center"
+                VerticalContentAlignment="Center" />
         </DataTemplate>
     </UserControl.Resources>
 
-    <myControls:DataGridListControl ViewModel="{Binding ., Mode=OneWay}" x:Name="dataGridListSection">
+    <myControls:DataGridListControl
+        SelectedItems="{Binding #listGrid.RowSelection.SelectedItems, Mode=OneWay}"
+        ViewModel="{Binding ., Mode=OneWay}"
+        x:Name="dataGridListSection">
 
         <TreeDataGrid
             CanUserSortColumns="true"

@@ -407,7 +407,7 @@
                             Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                             BorderBrush="Black"
                             BorderThickness="1"
-                            Content="{Binding ., Mode=OneWay, Converter={x:Static views:TodoDetails.DetailsViewModelToAuxillaryPanelConverter}}"
+                            Content="{Binding ., Mode=OneWay, Converter={x:Static views:FinanceDetails.DetailsViewModelToAuxillaryPanelConverter}}"
                             Padding="10" />
                     </Popup>
 

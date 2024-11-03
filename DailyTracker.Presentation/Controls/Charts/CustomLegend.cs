@@ -56,36 +56,36 @@ public class CustomLegend : IChartLegend<SkiaSharpDrawingContext>
 
         foreach (var series in chart.Series.Where(x => x.IsVisibleAtLegend))
         {
-            var panel = new StackPanel<RectangleGeometry, SkiaSharpDrawingContext>
+          var panel = new StackPanel<RectangleGeometry, SkiaSharpDrawingContext>
+          {
+            Padding = new Padding(12, 6),
+            VerticalAlignment = Align.Middle,
+            HorizontalAlignment = Align.Middle,
+            Children =
             {
-                Padding = new Padding(12, 6),
-                VerticalAlignment = Align.Middle,
-                HorizontalAlignment = Align.Middle,
-                Children =
+              new SVGVisual
+              {
+                Path = SKPath.ParseSvgPathData(series.GeometrySvg),
+                Width = 25,
+                Height = 25,
+                ClippingMode = ClipMode.None, // required on legends 
+                Fill = new SolidColorPaint(theme.GetSeriesColor(series).AsSKColor())
                 {
-                    new SVGVisual
-                    {
-                        Path = SKPath.ParseSvgPathData(SVGPoints.Pin),
-                        Width = 25,
-                        Height = 25,
-                        ClippingMode = ClipMode.None, // required on legends 
-                        Fill = new SolidColorPaint(theme.GetSeriesColor(series).AsSKColor())
-                        {
-                            ZIndex = s_zIndex + 1
-                        }
-                    },
-                    new LabelVisual
-                    {
-                        Text = series.Name ?? string.Empty,
-                        Paint = _fontPaint,
-                        TextSize = 15,
-                        ClippingMode = ClipMode.None, // required on legends 
-                        Padding = new Padding(8, 0, 0, 0),
-                        VerticalAlignment = Align.Start,
-                        HorizontalAlignment = Align.Start
-                    }
+                  ZIndex = s_zIndex + 1
                 }
-            };
+              },
+              new LabelVisual
+              {
+                Text = series.Name ?? string.Empty,
+                Paint = _fontPaint,
+                TextSize = 15,
+                ClippingMode = ClipMode.None, // required on legends 
+                Padding = new Padding(8, 0, 0, 0),
+                VerticalAlignment = Align.Start,
+                HorizontalAlignment = Align.Start
+              }
+            }
+          };
 
             panel.PointerDown += GetPointerDownHandler(series);
             _stackPanel.Children.Add(panel);

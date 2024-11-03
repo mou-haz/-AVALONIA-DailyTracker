@@ -15,225 +15,180 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:reflection="using:System.Reflection"
+    xmlns:views="clr-namespace:DailyTracker.Presentation.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Grid>
-        <Grid Margin="0,5,0,0" RowDefinitions="Auto,Auto,*">
-            <!--  Visibility="{Binding IsBusy, Mode=OneWay, Converter={StaticResource NegativeBoolToVisibilityConverter}}"  -->
+    <Grid Margin="0,5,0,0" RowDefinitions="Auto,Auto,*">
 
-            <DockPanel>
+        <DockPanel LastChildFill="True">
 
-                <ToggleButton
-                    DockPanel.Dock="Left"
-                    Margin="5,0"
-                    VerticalAlignment="Center"
-                    VerticalContentAlignment="Center"
-                    x:Name="filterMenuButton">
-                    <ToggleButton.Content>
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <ContentPresenter Classes="FontIcon" Content="&#xE71C;" />
-                            <TextBlock FontFamily="Cairo" Text="{local:Localize Key=Filter}" />
-                        </StackPanel>
-                    </ToggleButton.Content>
-                </ToggleButton>
-
-                <Button
-                    Command="{Binding LoadResultCommand}"
-                    Content="{local:Localize Key=ShowChart}"
-                    DockPanel.Dock="Right"
-                    Margin="15,0"
-                    VerticalAlignment="Center" />
-
-                <ScrollViewer HorizontalScrollBarVisibility="Auto">
-                    <StackPanel Orientation="Horizontal">
-
-                        <HeaderedContentControl Header="{local:Localize Key=ChartType}">
-                            <ComboBox
-                                ItemsSource="{local:EnumValues Type=enums:ChartType}"
-                                Margin="10,0"
-                                SelectedItem="{Binding SelectedChartType, Mode=TwoWay}" />
-                        </HeaderedContentControl>
-
-                        <HeaderedContentControl Header="{local:Localize Key=XAxis}">
-                            <ComboBox
-                                IsVisible="{Binding IsCartesian, Mode=OneWay}"
-                                ItemsSource="{Binding ModelProperties, Mode=OneWay}"
-                                Margin="10,0"
-                                SelectedItem="{Binding XAxisProperty, Mode=TwoWay}">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate x:DataType="reflection:PropertyInfo">
-                                        <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
-                        </HeaderedContentControl>
-
-                        <HeaderedContentControl Header="{local:Localize Key=GroupBy}">
-                            <ComboBox
-                                ItemsSource="{Binding ModelProperties, Mode=OneWay}"
-                                Margin="10,0"
-                                SelectedItem="{Binding GroupProperty, Mode=TwoWay}">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate x:DataType="reflection:PropertyInfo">
-                                        <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
-                        </HeaderedContentControl>
-
-                        <HeaderedContentControl Header="{local:Localize Key=Rank}">
-                            <ComboBox
-                                ItemsSource="{Binding SortProperties, Mode=OneWay}"
-                                Margin="10,0"
-                                SelectedItem="{Binding SortProperty, Mode=TwoWay}">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate x:DataType="reflection:PropertyInfo">
-                                        <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
-                        </HeaderedContentControl>
-
-                        <HeaderedContentControl Header="{local:Localize Key=DateRangeGrouping}">
-                            <ComboBox
-                                IsVisible="{Binding CanSelectPercision, Mode=OneWay}"
-                                ItemsSource="{local:EnumValues Type=enums1:DateTimePercision}"
-                                Margin="10,0"
-                                SelectedItem="{Binding Percision, Mode=TwoWay}" />
-                        </HeaderedContentControl>
-
-                        <controls:NumberBox
-                            Header="{local:Localize Key=Rounding}"
-                            IsVisible="{Binding CanSelectRounding, Mode=OneWay}"
-                            LargeChange="3"
-                            Margin="10,0"
-                            Minimum="0"
-                            PlaceholderText="0"
-                            SimpleNumberFormat="#"
-                            SmallChange="1"
-                            Value="{Binding Rounding, Mode=TwoWay}" />
-
-                        <controls:NumberBox
-                            Header="{local:Localize Key=MaxChartCount}"
-                            LargeChange="3"
-                            Margin="10,0"
-                            Minimum="0"
-                            PlaceholderText="0"
-                            SimpleNumberFormat="#"
-                            SmallChange="1"
-                            ToolTip.Tip="{local:Localize Key=MaxChartCountTooltip}"
-                            Value="{Binding MaxCount, Mode=TwoWay}" />
-
+            <ToggleButton
+                DockPanel.Dock="Left"
+                Margin="5,0"
+                VerticalAlignment="Center"
+                VerticalContentAlignment="Center"
+                x:Name="filterMenuButton">
+                <ToggleButton.Content>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <ContentPresenter Classes="FontIcon" Content="&#xE71C;" />
+                        <TextBlock FontFamily="Cairo" Text="{local:Localize Key=Filter}" />
                     </StackPanel>
-                </ScrollViewer>
-            </DockPanel>
+                </ToggleButton.Content>
+            </ToggleButton>
 
-            <custom:FilterControl
-                Filter="{Binding ChartFilter, Mode=OneWay}"
-                Grid.Row="1"
-                IsVisible="{Binding #filterMenuButton.IsChecked, Mode=OneWay}"
-                Margin="3,5" />
+            <Button
+                Command="{Binding LoadResultCommand}"
+                Content="{local:Localize Key=ShowChart}"
+                DockPanel.Dock="Right"
+                Margin="15,0"
+                VerticalAlignment="Center" />
 
-            <custom:LiveChartWrapper
-                Grid.Row="2"
-                IsVisible="{Binding IsCartesian, Mode=OneWay}"
-                LegendPositionAdjusted="Bottom"
-                Margin="0,10,20,0"
-                SeriesGetter="{Binding #root.SeriesGetter, Mode=OneWay}"
-                Source="{Binding ChartSeries, Mode=OneWay}">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                <StackPanel Orientation="Horizontal">
 
-                <avalonia:CartesianChart
-                    XAxes="{Binding #root.XAxes, Mode=OneWay}"
-                    YAxes="{Binding #root.YAxes, Mode=OneWay}"
-                    ZoomMode="Both">
+                    <HeaderedContentControl Header="{local:Localize Key=ChartType}">
+                        <ComboBox
+                            ItemsSource="{local:EnumValues Type=enums:ChartType}"
+                            Margin="10,0"
+                            SelectedItem="{Binding SelectedChartType, Mode=TwoWay}" />
+                    </HeaderedContentControl>
 
-                    <!--
-                    <avalonia:CartesianChart.Title>
-                        <visualElements:LabelVisual Text="{Binding SeriesChartXAxis, Mode=OneWay}"/>
-                    </avalonia:CartesianChart.Title>
-                    -->
+                    <HeaderedContentControl
+                        Header="{local:Localize Key=XAxis}"
+                        IsVisible="{Binding IsCartesian, Mode=OneWay}"
+                        Margin="10,0">
+                        <ComboBox ItemsSource="{Binding ModelProperties, Mode=OneWay}" SelectedItem="{Binding XAxisProperty, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="reflection:PropertyInfo">
+                                    <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </HeaderedContentControl>
 
-                    <!--<avalonia:CartesianChart.YAxes>
-                        <skiaSharpView:Axis Name="{Binding SeriesChartYAxis, Mode=OneWay}" >
-                            <skiaSharpView:Axis.LabelsPaint>
-                                <painting:SolidColorPaint StrokeThickness="8" Color="{x:Static skiaSharp:SKColors.Wheat}"/>
-                            </skiaSharpView:Axis.LabelsPaint>
-                        </skiaSharpView:Axis>
-                    </avalonia:CartesianChart.YAxes>-->
-                </avalonia:CartesianChart>
+                    <HeaderedContentControl Header="{local:Localize Key=GroupBy}" Margin="10,0">
+                        <ComboBox ItemsSource="{Binding ModelProperties, Mode=OneWay}" SelectedItem="{Binding GroupProperty, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="reflection:PropertyInfo">
+                                    <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </HeaderedContentControl>
 
-            </custom:LiveChartWrapper>
+                    <HeaderedContentControl Header="{local:Localize Key=Rank}" Margin="10,0">
+                        <ComboBox ItemsSource="{Binding SortProperties, Mode=OneWay}" SelectedItem="{Binding SortProperty, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="reflection:PropertyInfo">
+                                    <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </HeaderedContentControl>
 
-            <!--
-                <custom:SfCartesianChartExt.TrackballBehavior>
-                    <chart:ChartTrackballBehavior />
-                </custom:SfCartesianChartExt.TrackballBehavior>
+                    <HeaderedContentControl
+                        Header="{local:Localize Key=DateRangeGrouping}"
+                        IsVisible="{Binding CanSelectPercision, Mode=OneWay}"
+                        Margin="10,0">
+                        <ComboBox ItemsSource="{local:EnumValues Type=enums1:DateTimePercision}" SelectedItem="{Binding Percision, Mode=TwoWay}" />
+                    </HeaderedContentControl>
 
-                <custom:SfCartesianChartExt.Legend>
-                    <chart:ChartLegend
-                        IconHeight="15"
-                        IconVisibility="Visible"
-                        IconWidth="15"
-                        Placement="Bottom"
-                        ToggleSeriesVisibility="True" />
-                </custom:SfCartesianChartExt.Legend>
+                    <controls:NumberBox
+                        Header="{local:Localize Key=Rounding}"
+                        IsVisible="{Binding CanSelectRounding, Mode=OneWay}"
+                        LargeChange="3"
+                        Margin="10,0"
+                        Minimum="0"
+                        PlaceholderText="0"
+                        SimpleNumberFormat="#"
+                        SmallChange="1"
+                        Value="{Binding Rounding, Mode=TwoWay}" />
 
-                <custom:SfCartesianChartExt.TooltipBehavior>
-                    <chart:ChartTooltipBehavior EnableAnimation="True" Style="{StaticResource Tip_LabelStyle}" />
-                </custom:SfCartesianChartExt.TooltipBehavior>
-            -->
-            <custom:LiveChartWrapper
-                Grid.Row="2"
-                IsVisible="{Binding IsPie, Mode=OneWay}"
-                LegendPositionAdjusted="Bottom"
-                SeriesGetter="{Binding #root.SeriesGetter, Mode=OneWay}"
-                Source="{Binding #root.PieSource, Mode=OneWay}">
+                    <controls:NumberBox
+                        Header="{local:Localize Key=MaxChartCount}"
+                        LargeChange="3"
+                        Margin="10,0"
+                        Minimum="0"
+                        PlaceholderText="0"
+                        SimpleNumberFormat="#"
+                        SmallChange="1"
+                        ToolTip.Tip="{local:Localize Key=MaxChartCountTooltip}"
+                        Value="{Binding MaxCount, Mode=TwoWay}" />
 
-                <avalonia:PieChart
-                    LegendBackgroundPaint="{Binding #root.LabelBackgroundPaint}"
-                    LegendTextPaint="{Binding #root.LabelPaint}"
-                    MaxAngle="360"
-                    TooltipBackgroundPaint="{Binding #root.LabelBackgroundPaint}"
-                    TooltipTextPaint="{Binding #root.LabelPaint}">
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
 
-                    <!--
-                    <avalonia:PieChart.Title>
-                        <visualElements:LabelVisual Text="{Binding PieChartLabel, Mode=OneWay}"/>
-                    </avalonia:PieChart.Title>
-                    -->
+        <custom:FilterControl
+            Filter="{Binding ChartFilter, Mode=OneWay}"
+            Grid.Row="1"
+            IsVisible="{Binding #filterMenuButton.IsChecked, Mode=OneWay}"
+            Margin="3,5" />
 
-                </avalonia:PieChart>
+        <custom:SwitchPresenter
+            Grid.Row="2"
+            Margin="0,10,20,0"
+            Value="{Binding SelectedChartType, Mode=OneWay}">
 
-            </custom:LiveChartWrapper>
+            <custom:SwitchPresenter.SwitchCases>
 
-            <!--
-            <custom:SfCircularChartExt>
-                <custom:SfCircularChartExt.Legend>
+                <custom:Case IsActive="{Binding IsCartesian, Mode=OneWay}">
 
-                    <chart:ChartLegend Placement="Bottom" ToggleSeriesVisibility="True">
-                        <chart:ChartLegend.Header>
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Top"
-                                FontFamily="El Messiri"
-                                FontSize="10"
-                                FontWeight="Bold"
-                                Text="{Binding PieChartLabel, Mode=OneWay}" />
-                        </chart:ChartLegend.Header>
-                    </chart:ChartLegend>
+                    <custom:LiveChartWrapper
+                        LegendPositionAdjusted="Bottom"
+                        SeriesGetter="{Binding #root.CartesianSeriesGetter, Mode=OneWay}"
+                        Source="{Binding ChartSeries, Mode=OneWay}">
 
-                </custom:SfCircularChartExt.Legend>
-                <custom:SfCircularChartExt.TooltipBehavior>
-                    <chart:ChartTooltipBehavior Style="{StaticResource Tip_LabelStyle}" />
-                </custom:SfCircularChartExt.TooltipBehavior>
-            </custom:SfCircularChartExt>
-            -->
+                        <avalonia:CartesianChart
+                            AnimationsSpeed="0:0:0.5"
+                            LegendBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
+                            LegendPosition="Bottom"
+                            LegendTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
+                            Title="{Binding SeriesChartXAxis, Mode=OneWay, Converter={x:Static local:DefaultLiveChart.StringToTitleConverter}}"
+                            TooltipBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
+                            TooltipFindingStrategy="CompareAll"
+                            TooltipTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
+                            YAxes="{Binding SeriesChartYAxis, Converter={x:Static views:ChartFlyoutPage.YAxisGetter}, Mode=OneWay}"
+                            ZoomMode="Both">
 
-        </Grid>
+                            <avalonia:CartesianChart.XAxes>
+                                <MultiBinding Converter="{x:Static views:ChartFlyoutPage.PropertyToAxisConverter}">
+                                    <Binding Mode="OneWay" Path="XAxisProperty" />
+                                    <Binding Mode="OneWay" Path="Percision" />
+                                    <Binding ElementName="root" Mode="OneWay" />
+                                </MultiBinding>
+                            </avalonia:CartesianChart.XAxes>
+
+                        </avalonia:CartesianChart>
+
+                    </custom:LiveChartWrapper>
+                </custom:Case>
+
+                <custom:Case IsActive="{Binding IsPie, Mode=OneWay}">
+                    <custom:LiveChartWrapper
+                        LegendPositionAdjusted="Bottom"
+                        SeriesGetter="{Binding #root.PieSeriesGetter, Mode=OneWay}"
+                        Source="{Binding ChartSeries[0].Points, Mode=OneWay}">
+
+                        <avalonia:PieChart
+                            LegendBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
+                            LegendTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
+                            MaxAngle="360"
+                            Title="{Binding PieChartLabel, Mode=OneWay, Converter={x:Static local:DefaultLiveChart.StringToTitleConverter}}"
+                            TooltipBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
+                            TooltipPosition="Auto"
+                            TooltipTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}" />
+
+                    </custom:LiveChartWrapper>
+                </custom:Case>
+
+            </custom:SwitchPresenter.SwitchCases>
+        </custom:SwitchPresenter>
 
         <myControls:Loading
             Content="{Binding LoadingItem, Mode=OneWay}"
             ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+            Grid.Row="2"
             IsLoading="{Binding IsBusy, Mode=OneWay}" />
     </Grid>
 </UserControl>

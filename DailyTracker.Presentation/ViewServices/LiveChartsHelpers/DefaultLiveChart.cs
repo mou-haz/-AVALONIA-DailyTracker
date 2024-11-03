@@ -1,7 +1,6 @@
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
 using DailyTracker.Presentation.Utilities.Extensions;
-using LiveChartsCore;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
@@ -10,14 +9,27 @@ using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Drawing.Geometries;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.VisualElements;
-using LiveChartsCore.VisualElements;
 using SkiaSharp;
 
 namespace DailyTracker;
 
 public static class DefaultLiveChart
 {
-    const string LRM = "\u200E";
+    internal const string LRM = "\u200E";
+    
+    private static SolidColorPaint? _labelPaint;
+    public static SolidColorPaint LabelPaint => _labelPaint ??= new SolidColorPaint(SKColors.Black)
+    {
+        SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold)
+    };
+
+    private static SolidColorPaint? _labelBackgroundPaint;
+    public static SolidColorPaint LabelBackgroundPaint => _labelBackgroundPaint ??=
+        new SolidColorPaint(SKColors.LightGreen)
+        {
+            SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold)
+        };
+
     private static SolidColorPaint? _seriesColorPaint;
 
     public static SolidColorPaint DefaultSeriesColorPaint => _seriesColorPaint ??= new SolidColorPaint()
@@ -34,52 +46,92 @@ public static class DefaultLiveChart
         Color = SKColors.White,
     };
 
-    public static VisualElement<SkiaSharpDrawingContext> GetTitleVisual(string title) => new LabelVisual()
+    public static FuncValueConverter<string?, LabelVisual> StringToTitleConverter = new(GetTitleVisual);
+    
+    public static LabelVisual GetTitleVisual(string? title) => new LabelVisual()
     {
         Text = title,
     };
 
     private static SolidColorPaint? _axisColorPaint;
 
-    public static Axis GetDoubleAxis(string title, Func<double, string>? labeller = null, Padding? namePadding = null) => new Axis
+    private static SolidColorPaint DefaultAxisPaint => _axisColorPaint ??= new(SKColors.Wheat, 8)
     {
-        Labeler = labeller ?? Labelers.Default,
-        LabelsPaint = _axisColorPaint ??= GetDefaultAxisPaint(),
-        LabelsAlignment = Align.Middle,
-        
-        Name = title,
-        Padding = new(0),
-        NamePadding = namePadding ?? new (5)
+        SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
+            SKFontStyleSlant.Upright)
     };
 
-    public static Axis GetDatetimeAxis(string title, TimeSpan interval, Func<DateTime, string>? labeller = null, Padding? namePadding = null) =>
-        new DateTimeAxis(interval, labeller ?? (dateTime => dateTime.ToString("yy - MMM - dd , hh tt")))
+    public static Axis GetStringAxis(string title, Padding? padding = null, Padding? namePadding = null) => new Axis
+    {
+        LabelsPaint = _axisColorPaint ??= DefaultAxisPaint,
+        LabelsAlignment = Align.Middle,
+        Name = title,
+        Padding = padding ?? new(0),
+        NamePadding = namePadding ?? new(5),
+    };
+
+    public static Axis GetDoubleAxis(string title, Func<double, string>? labeller = null, Padding? namePadding = null,
+        Padding? padding = null)
+    {
+        var axis = new Axis
         {
-            LabelsPaint = _axisColorPaint ??= GetDefaultAxisPaint(),
+            LabelsPaint = _axisColorPaint ??= DefaultAxisPaint,
+            LabelsAlignment = Align.Middle,
+
+            Name = title,
+            Padding = padding ?? new(0),
+            NamePadding = namePadding ?? new(5),
+
+            CrosshairSnapEnabled = true,
+        };
+
+        if (labeller is not null)
+        {
+            axis.Labeler = labeller;
+        }
+        
+        return axis;
+    }
+
+    public static Axis GetDatetimeAxis(string title, Func<DateTime, string>? labeller = null,
+        Padding? padding = null,
+        Padding? namePadding = null) =>
+        GetDatetimeAxis(title, TimeSpan.FromDays(30.4375), labeller, padding, namePadding);
+
+    public static Axis GetDatetimeAxis(string title, TimeSpan interval, Func<DateTime, string>? labeller = null,
+        Padding? padding = null,
+        Padding? namePadding = null) =>
+        new DateTimeAxis(
+            interval, 
+            labeller ?? (dateTime => dateTime.ToString("yy - MMM - dd , hh tt")))
+        {
+            LabelsPaint = _axisColorPaint ??= DefaultAxisPaint,
             Name = title,
             LabelsAlignment = Align.Middle,
             Position = AxisPosition.Start,
-            Padding = new Padding(0),
-            NamePadding = namePadding ?? new (5)
+            Padding = padding ?? new Padding(0),
+            NamePadding = namePadding ?? new (5),
+            ShowSeparatorLines = true,
         };
 
-    private static SolidColorPaint GetDefaultAxisPaint() =>
-        new(SKColors.Wheat, 8)
-        {
-            SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
-                SKFontStyleSlant.Upright)
-        };
-
-    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]> DefaultColumnSeriesGetter =>
+    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]?> DefaultColumnSeriesGetter =>
         DefaultColumnSeriesGetterImpl;
 
-    public static ColumnSeries<ChartDataPoint>[] DefaultColumnSeriesGetterImpl(object obj)
+    public static ColumnSeries<ChartDataPoint>[]? DefaultColumnSeriesGetterImpl(object obj)
     {
-        if (obj is not ChartLineSeries chartSeries)
-        {
-            return null;
-        }
+        return obj is not ChartLineSeries chartSeries 
+            ? null 
+            : GetDefaultColumnSeries(chartSeries);
+    }
 
+    public static ColumnSeries<ChartDataPoint>[] GetDefaultColumnSeries(ChartLineSeries chartSeries)
+    {
+        return GetDefaultColumnSeries(chartSeries,
+            (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value));
+    }
+
+    public static ColumnSeries<ChartDataPoint>[] GetDefaultColumnSeries(ChartLineSeries chartSeries, Func<ChartDataPoint,int,Coordinate>? mapping)
+    {
         var fillColor = Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
         var fillPaint = new SolidColorPaint(fillColor.AsSKColor(), 7);
 
@@ -93,26 +145,36 @@ public static class DefaultLiveChart
 
                 Name = chartSeries.DisplayName,
 
-                Mapping = (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value),
+                //DataLabelsPaint = LabelPaint, 
+
+                Mapping = mapping,
 
                 Fill = fillPaint,
-                
+
                 DataLabelsFormatter = point =>
-                    $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.Value+ LRM,
+                    $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.ValueString + LRM,
             }
         ];
     }
 
-    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]> DefaultLineSeriesGetter =>
+    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]?> DefaultLineSeriesGetter =>
         DefaultLineSeriesGetterImpl;
 
-    public static LineSeries<ChartDataPoint, SVGPathGeometry>[] DefaultLineSeriesGetterImpl(object obj)
+    public static LineSeries<ChartDataPoint, SVGPathGeometry>[]? DefaultLineSeriesGetterImpl(object obj)
     {
-        if (obj is not ChartLineSeries chartSeries)
-        {
-            return null;
-        }
+        return obj is not ChartLineSeries chartSeries
+            ? null
+            : GetDefaultLineSeries(chartSeries);
+    }
 
+    public static LineSeries<ChartDataPoint, SVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries)
+    {
+        return GetDefaultLineSeries(chartSeries,
+            (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value));
+    }
+    
+    public static LineSeries<ChartDataPoint, SVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries, Func<ChartDataPoint,int,Coordinate>? mapping, double smoothness = 8)
+    {
         var strokeColor = Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
         var strokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 2.5f);
         var geometryStrokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 4f);
@@ -125,7 +187,9 @@ public static class DefaultLiveChart
         [
             new LineSeries<ChartDataPoint, SVGPathGeometry>
             {
-                LineSmoothness = 8,
+                LineSmoothness = smoothness,
+
+                GeometrySize = 12,
 
                 GeometrySvg = "M 50,10 A 40,40 0 1,1 49.9,10 Z",
 
@@ -135,7 +199,7 @@ public static class DefaultLiveChart
 
                 Name = chartSeries.DisplayName,
 
-                Mapping = (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value),
+                Mapping = mapping,
 
                 Fill = fillPaint,
 
@@ -143,9 +207,62 @@ public static class DefaultLiveChart
 
                 GeometryStroke = geometryStrokePaint,
 
+                // DataLabelsPaint = LabelPaint,
+                
                 DataLabelsFormatter = point =>
-                    $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.Value + LRM,
+                    $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.ValueString + LRM,
             }
         ];
+    }
+    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]> DefaultPieSeriesGetter =>
+        DefaultPieSeriesGetterImpl;
+
+    public static PieSeries<double>[] DefaultPieSeriesGetterImpl(object obj)
+    {
+        if (obj is not ChartDataPoint point)
+        {
+            return null;
+        }
+
+        var pieFillColor = Base.Domain.Common.Extensions.Extensions.StringToColor(point.Name.ToString());
+        var pieFillPaint = new SolidColorPaint(pieFillColor.AsSKColor())
+        {
+            SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold)
+        };
+
+        var tipFormatter = LabelFormatter(point);
+        return
+        [
+            new PieSeries<double>
+            {
+                Values = new[] { point.Value },
+
+                Name = point.Name.ToString(),
+
+                Fill = pieFillPaint,
+
+                DataLabelsPaint = DefaultLiveChart.LabelPaint,
+
+                ToolTipLabelFormatter = tipFormatter,
+                
+                DataLabelsFormatter = tipFormatter,
+            }
+        ];
+
+        static Func<ChartPoint<double, DoughnutGeometry, LabelGeometry>, string>? LabelFormatter(ChartDataPoint point)
+        {
+            return chartPoint =>
+                point.Name + ": { " +
+                DefaultLiveChart.LRM + GetAngleAsPiePercent(chartPoint.Visual.SweepAngle) + DefaultLiveChart.LRM +
+                " }" +
+                Environment.NewLine +
+                point.ValueString;
+        }
+    }
+
+    public static string GetAngleAsPiePercent(double angle)
+    {
+        var result = angle / 360;
+        return result.ToString("P2");
     }
 }

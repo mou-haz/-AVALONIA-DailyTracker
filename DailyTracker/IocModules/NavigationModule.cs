@@ -27,6 +27,7 @@ using DailyTracker.Application.Shortcut.ViewModels.DetailsViewModel;
 using DailyTracker.Application.Shortcut.ViewModels.HomeViewModel;
 using DailyTracker.Application.Shortcut.ViewModels.ListViewModels;
 using DailyTracker.Application.Todos.Models.TodoModels;
+using DailyTracker.Application.Todos.ViewModels.ChartViewModel;
 using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
 using DailyTracker.Application.Todos.ViewModels.HomeViewModel;
 using DailyTracker.Application.Todos.ViewModels.ListViewModels;
@@ -129,6 +130,7 @@ internal sealed class NavigationModule : IModule
         //PageService.Configure<TodoSchedulerViewModel, TodoTimelineSchedulerPage>();
         //Configure<GenericListViewModel<TodoModel,TodoEntity>, TodoGridListView>();
         PageService.Configure<GenericDetailsViewModel<TodoModel, TodoEntity>, TodoView>();
+        PageService.Configure<TodoChartViewModel, ChartFlyoutPage>();
 
         PageService.Configure<NoteViewModel, NotePage>();
         PageService.Configure<NoteDetailsViewModel, NoteView>();

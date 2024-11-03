@@ -15,39 +15,58 @@
     <UserControl.Resources>
 
         <DataTemplate x:DataType="detailsViewModel:WalletDetailsViewModel" x:Key="DetailsTemplate">
+            <Grid ColumnDefinitions="*,10,42">
 
-            <Border
-                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                CornerRadius="9"
-                HorizontalAlignment="Stretch"
-                Padding="25,5,25,10"
-                VerticalAlignment="Stretch">
-                <StackPanel Orientation="Vertical">
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
+                    HorizontalAlignment="Stretch"
+                    Padding="25,5,25,10"
+                    VerticalAlignment="Stretch">
+                    <StackPanel Orientation="Vertical">
 
-                    <HeaderedContentControl Header="{local:Localize Key=WalletName}">
+                        <HeaderedContentControl Header="{local:Localize Key=WalletName}">
 
-                        <AutoCompleteBox Text="{Binding EditableItem.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=WalletName}">
-                            <Interaction.Behaviors>
-                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                    BoundPropertyName="Name"
-                                    SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                    SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                            </Interaction.Behaviors>
-                        </AutoCompleteBox>
-                    </HeaderedContentControl>
+                            <AutoCompleteBox Text="{Binding EditableItem.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=WalletName}">
+                                <Interaction.Behaviors>
+                                    <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Name"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </AutoCompleteBox>
+                        </HeaderedContentControl>
 
-                    <controls1:NumberBox
-                        Header="{local:Localize Key=WalletCredit}"
-                        LargeChange="10"
-                        Minimum="0"
-                        PlaceholderText="1.00"
-                        SimpleNumberFormat="F"
-                        SmallChange="1"
-                        SpinButtonPlacementMode="Inline"
-                        Value="{Binding EditableItem.Credit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <controls1:NumberBox
+                            Header="{local:Localize Key=WalletCredit}"
+                            HorizontalAlignment="Stretch"
+                            LargeChange="10"
+                            Minimum="0"
+                            PlaceholderText="1.00"
+                            SimpleNumberFormat="#.##"
+                            SmallChange="1"
+                            SpinButtonPlacementMode="Inline"
+                            Value="{Binding EditableItem.Credit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                    </StackPanel>
+                </Border>
+
+                <StackPanel
+                    Grid.Column="2"
+                    Grid.Row="0"
+                    Orientation="Vertical"
+                    Spacing="7">
+
+                    <Button
+                        Command="{Binding NavigateToListCommand, Mode=OneWay}"
+                        Content="{local:FontIcon Glyph=&#xEA37;}"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        VerticalAlignment="Top"
+                        Width="47" />
 
                 </StackPanel>
-            </Border>
+            </Grid>
 
         </DataTemplate>
     </UserControl.Resources>

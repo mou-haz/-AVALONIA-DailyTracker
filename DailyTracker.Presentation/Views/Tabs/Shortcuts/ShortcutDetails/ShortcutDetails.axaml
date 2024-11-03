@@ -10,6 +10,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:shortcutDetailsViewModel1="clr-namespace:DailyTracker.Application.Shortcut.ViewModels.DetailsViewModel;assembly=DailyTracker.Application"
     xmlns:styles="using:DailyTracker.Styles"
+    xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>
@@ -30,9 +31,9 @@
                     HorizontalAlignment="Stretch"
                     Padding="30,5,30,10"
                     VerticalAlignment="Stretch">
-                    <StackPanel Orientation="Vertical">
+                    <DockPanel LastChildFill="True">
 
-                        <HeaderedContentControl Header="{local:Localize Key=ParentShortcut}">
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=ParentShortcut}">
                             <ComboBox
                                 DisplayMemberBinding="{Binding Name}"
                                 HorizontalAlignment="Stretch"
@@ -44,7 +45,7 @@
                                 SelectedValueBinding="{Binding Id}" />
                         </HeaderedContentControl>
 
-                        <HeaderedContentControl Header="{local:Localize Key=ShortcutName}">
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=ShortcutName}">
                             <AutoCompleteBox Text="{Binding EditableItem.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=ShortcutName}">
                                 <Interaction.Behaviors>
                                     <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
@@ -55,7 +56,7 @@
                             </AutoCompleteBox>
                         </HeaderedContentControl>
 
-                        <HeaderedContentControl Header="{local:Localize Key=ShortcutProcess}">
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=ShortcutProcess}">
                             <ComboBox
                                 DisplayMemberBinding="{Binding Name}"
                                 HorizontalAlignment="Stretch"
@@ -67,7 +68,7 @@
                                 SelectedValueBinding="{Binding Id}" />
                         </HeaderedContentControl>
 
-                        <HeaderedContentControl Header="{local:Localize Key=ShortcutInfo}">
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=ShortcutInfo}">
                             <AutoCompleteBox Text="{Binding EditableItem.Info, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=ShortcutInfo}">
                                 <Interaction.Behaviors>
                                     <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
@@ -78,21 +79,58 @@
                             </AutoCompleteBox>
                         </HeaderedContentControl>
 
-                    </StackPanel>
+                    </DockPanel>
 
                 </Border>
 
-                <Button
-                    Click="OnShowAuxillary"
-                    Content="{local:SymbolIcon Symbol=More}"
-                    Grid.Column="1"
+                <StackPanel
+                    Grid.Column="2"
                     Grid.Row="0"
-                    HorizontalAlignment="Left"
-                    HorizontalContentAlignment="Center"
-                    ToolTip.Tip="{local:Localize Key=EditItem}"
-                    VerticalAlignment="Top"
-                    Width="47" />
+                    Orientation="Vertical"
+                    Spacing="7">
 
+                    <controls:FontIconButton
+                        Classes="DefaultButton"
+                        Content="&#xE10C;"
+                        FontSize="22"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        ToolTip.Tip="{local:Localize Key=EditItem}"
+                        VerticalAlignment="Top"
+                        Width="47"
+                        x:Name="showAuxillaryButton">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Click">
+                                <ChangePropertyAction
+                                    PropertyName="IsOpen"
+                                    TargetObject="auxillaryPopup"
+                                    Value="{Binding !#auxillaryPopup.IsOpen, Mode=OneWay}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                    </controls:FontIconButton>
+
+                    <Button
+                        Command="{Binding NavigateToListCommand, Mode=OneWay}"
+                        Content="{local:FontIcon Glyph=&#xEA37;}"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        VerticalAlignment="Top"
+                        Width="47" />
+
+                    <Popup
+                        IsLightDismissEnabled="True"
+                        Placement="LeftEdgeAlignedTop"
+                        PlacementTarget="{Binding #showAuxillaryButton, Mode=OneWay}"
+                        WindowManagerAddShadowHint="True"
+                        x:Name="auxillaryPopup">
+                        <ContentControl
+                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            Content="{Binding ., Mode=OneWay, Converter={x:Static views:ShortcutDetails.DetailsViewModelToAuxillaryPanelConverter}}"
+                            Padding="10" />
+                    </Popup>
+                </StackPanel>
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
