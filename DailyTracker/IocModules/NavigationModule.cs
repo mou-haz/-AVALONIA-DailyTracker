@@ -31,6 +31,7 @@ using DailyTracker.Application.Todos.ViewModels.ChartViewModel;
 using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
 using DailyTracker.Application.Todos.ViewModels.HomeViewModel;
 using DailyTracker.Application.Todos.ViewModels.ListViewModels;
+using DailyTracker.Application.Todos.ViewModels.TrackingViewModel;
 using DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;
 using DailyTracker.Application.Wallet.ViewModels.DetailsViewModel;
 using DailyTracker.Application.Wallet.ViewModels.HomeViewModel;
@@ -131,6 +132,7 @@ internal sealed class NavigationModule : IModule
         //Configure<GenericListViewModel<TodoModel,TodoEntity>, TodoGridListView>();
         PageService.Configure<GenericDetailsViewModel<TodoModel, TodoEntity>, TodoView>();
         PageService.Configure<TodoChartViewModel, ChartFlyoutPage>();
+        PageService.Configure<TrackingViewModel, TodoTrackingPage>();
 
         PageService.Configure<NoteViewModel, NotePage>();
         PageService.Configure<NoteDetailsViewModel, NoteView>();

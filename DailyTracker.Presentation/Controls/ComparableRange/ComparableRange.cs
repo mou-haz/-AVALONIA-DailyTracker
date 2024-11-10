@@ -14,7 +14,7 @@ public class ComparableRange : TemplatedControl
     private const double lineThicknessFactor = 2d / 3;
     private double rectTop = ellipseLineTopDifference * DefaultEllipseSize;
     private Canvas canvas;
-    private const double endSafeMarginPercent = 0.05;
+    private const double _endSafeMarginPercent = 0.04;
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -53,6 +53,19 @@ public class ComparableRange : TemplatedControl
             OnEllipseSizeChanged((double)change.NewValue);
         }
     }
+
+    #region EndMarginPercent
+    public double EndMarginPercent
+    {
+        get => GetValue(EndMarginPercentProperty);
+        set => SetValue(EndMarginPercentProperty, value);
+    }
+
+    public static readonly StyledProperty<double> EndMarginPercentProperty =
+        AvaloniaProperty.Register<ComparableRange, double>(
+            nameof(EndMarginPercent),
+            _endSafeMarginPercent);
+    #endregion
 
     #region Orientation
     public Orientation Orientation
@@ -191,8 +204,8 @@ public class ComparableRange : TemplatedControl
 
     protected (double, Action<double, double, Layoutable>, Action<double, Layoutable>) GetOrientationSpecifics() => Orientation switch
     {
-        Orientation.Horizontal => (canvas.Bounds.Width * (1 - endSafeMarginPercent), ArrangeRectangleForHorizontal, ArrangeEllipseHorizontal),
-        Orientation.Vertical => (canvas.Bounds.Height * (1 - endSafeMarginPercent), ArrangeRectangleForVertical, ArrangeEllipseVertical),
+        Orientation.Horizontal => (canvas.Bounds.Width * (1 - EndMarginPercent), ArrangeRectangleForHorizontal, ArrangeEllipseHorizontal),
+        Orientation.Vertical => (canvas.Bounds.Height * (1 - EndMarginPercent), ArrangeRectangleForVertical, ArrangeEllipseVertical),
         _ => throw new Exception("[ComparableRange] Non handled Orientation")
     };
 

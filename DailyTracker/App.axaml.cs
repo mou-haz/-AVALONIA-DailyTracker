@@ -42,7 +42,7 @@ public partial class App : Avalonia.Application, IStartupControl
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);
 
-#if false
+#if true
 
         PrepareAppHost(serilogIOutputTemplate);
 

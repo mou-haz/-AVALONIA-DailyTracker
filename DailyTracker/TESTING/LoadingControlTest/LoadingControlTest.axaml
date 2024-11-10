@@ -8,8 +8,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:DailyTracker;assembly=DailyTracker.Presentation"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:shimmer="using:SimpleShimmer"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Styles>
@@ -303,13 +303,15 @@
                 <shimmer:ShimmerExtensions.Brush>
                     <LinearGradientBrush EndPoint="100%,0%" StartPoint="0%,0%">
                         <GradientStops>
-                            <GradientStop Color="Green" Offset="0" />
+                            <GradientStop Color="Transparent" Offset="0" />
+                            <GradientStop Color="Green" Offset="0.05" />
                             <GradientStop Color="Blue" Offset="0.15" />
                             <GradientStop Color="Red" Offset="0.25" />
                             <GradientStop Color="Yellow" Offset="0.4" />
                             <GradientStop Color="Red" Offset="0.65" />
                             <GradientStop Color="Blue" Offset="0.85" />
-                            <GradientStop Color="Green" Offset="1" />
+                            <GradientStop Color="Green" Offset="0.95" />
+                            <GradientStop Color="Transparent" Offset="1" />
                         </GradientStops>
                     </LinearGradientBrush>
                 </shimmer:ShimmerExtensions.Brush>

@@ -1,4 +1,4 @@
-﻿using DailyTracker.Presentation.Strings;
+﻿using DailyTracker.SharedUI.Strings;
 
 namespace DailyTracker;
 
