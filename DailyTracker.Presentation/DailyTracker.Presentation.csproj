@@ -40,20 +40,11 @@
   </ItemGroup>
   
   <ItemGroup>
-    <ProjectReference Include="..\..\..\MultiPlatform.DailyTracker.Core\DailyTracker.Core\DailyTracker.Core\DailyTracker.Core.csproj" />
+    <ProjectReference Include="..\..\..\WINUI3.DailyTracker\DailyTracker\DailyTracker.SharedUI\DailyTracker.SharedUI.csproj" />
     <ProjectReference Include="..\..\SimpleShimmer\SimpleShimmer.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-      <Compile Update="Strings\Resources.Designer.cs">
-          <DesignTime>True</DesignTime>
-          <AutoGen>True</AutoGen>
-          <DependentUpon>Resources.resx</DependentUpon>
-      </Compile>
-      <EmbeddedResource Update="Strings\Resources.resx">
-          <Generator>PublicResXFileCodeGenerator</Generator>
-          <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-      </EmbeddedResource>
     <Compile Remove="Views\Tabs\Todos\TodoTimelineScheduler\**" />
     <EmbeddedResource Remove="Views\Tabs\Todos\TodoTimelineScheduler\**" />
   </ItemGroup>
@@ -64,7 +55,6 @@
 
   <ItemGroup>
     <AdditionalFiles Remove="Views\Tabs\Todos\TodoTimelineScheduler\**" />
-    <AdditionalFiles Include="Styles\ControlTemplates\Separator\Separator.axaml" />
   </ItemGroup>
 
   <ItemGroup>

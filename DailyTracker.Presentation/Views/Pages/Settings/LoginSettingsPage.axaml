@@ -28,7 +28,7 @@
                     ItemsSource="{Binding LoginHandlerDecoys}">
                     <myControls:SettingsExpander.ItemTemplate>
                         <DataTemplate x:DataType="loginSettings:LoginHandlerDecoy">
-                            <myControls:SettingsCard Header="{Binding FriendlyName}">
+                            <myControls:SettingsCard ContentAlignment="Right" Header="{Binding FriendlyName}">
                                 <myControls:SettingsCard.HeaderIcon>
                                     <fluControls:FontIcon Glyph="&#xE1F6;" />
                                 </myControls:SettingsCard.HeaderIcon>
@@ -43,7 +43,10 @@
                     Header="{local:Localize Key=PasswordSettingsSection.Header}"
                     IsExpanded="True">
                     <myControls:SettingsExpander.Items>
-                        <StackPanel HorizontalAlignment="Stretch" Orientation="Vertical">
+                        <StackPanel
+                            HorizontalAlignment="Stretch"
+                            Margin="0,0,0,5"
+                            Orientation="Vertical">
 
                             <DockPanel IsVisible="{Binding IncludeOldPasswordSupport, Mode=OneWay}" LastChildFill="True">
 

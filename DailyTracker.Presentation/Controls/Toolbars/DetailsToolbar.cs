@@ -2,13 +2,13 @@
 
 namespace DailyTracker.Controls;
 
-public sealed partial class DetailToolbar : UserControl, INotifyPropertyChanged
+public sealed partial class DetailsToolbar : TemplatedControl, INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler PropertyChanged;
 
-    public DetailToolbar()
+    protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
-        InitializeComponent();
+        base.OnApplyTemplate(e);
         UpdateControl();
     }
 
@@ -20,7 +20,7 @@ public sealed partial class DetailToolbar : UserControl, INotifyPropertyChanged
     }
 
     public static readonly StyledProperty<IDetailToolbarHandler> EntityDetailsToolbarHandlerProperty = AvaloniaProperty
-        .Register<DetailToolbar,IDetailToolbarHandler>(nameof(EntityDetailsToolbarHandler));
+        .Register<DetailsToolbar,IDetailToolbarHandler>(nameof(EntityDetailsToolbarHandler));
     #endregion
 
     #region ToolbarMode
@@ -36,7 +36,7 @@ public sealed partial class DetailToolbar : UserControl, INotifyPropertyChanged
     }
 
     public static readonly StyledProperty<DetailToolbarMode> ToolbarModeProperty = AvaloniaProperty
-        .Register<DetailToolbar,DetailToolbarMode>(nameof(ToolbarMode));
+        .Register<DetailsToolbar,DetailToolbarMode>(nameof(ToolbarMode));
     #endregion
 
     public bool IsAddButtonEnabled => ToolbarMode == DetailToolbarMode.Add;

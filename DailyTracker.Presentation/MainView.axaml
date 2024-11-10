@@ -1,5 +1,6 @@
 <UserControl
     Background="{Binding #mainFrame.Content, Mode=OneWay, Converter={x:Static views:MainView.ContentBrushConverter}}"
+    Focusable="True"
     Margin="0"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.MainView"
@@ -17,20 +18,6 @@
     </UserControl.Resources>
 
     <UserControl.Styles>
-
-        <Style Selector="TextBlock.FontIcon">
-            <Setter Property="HorizontalAlignment" Value="Center" />
-            <Setter Property="FontFamily" Value="{StaticResource IconsFont}" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="FontSize" Value="18" />
-        </Style>
-
-        <Style Selector="ContentPresenter.FontIcon">
-            <Setter Property="HorizontalAlignment" Value="Center" />
-            <Setter Property="FontFamily" Value="{StaticResource IconsFont}" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="FontSize" Value="18" />
-        </Style>
 
         <Style Selector="HeaderedContentControl ContentPresenter#PART_HeaderPresenter">
             <Style.Setters>

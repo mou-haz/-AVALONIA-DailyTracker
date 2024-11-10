@@ -21,7 +21,7 @@
 
                 <TextBlock Text="{local:Localize Key=GeneralSettingsOptions.Text}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                <myControls:SettingsCard Header="{local:Localize Key=LocalizationSettingsOption.Header}">
+                <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=LocalizationSettingsOption.Header}">
                     <myControls:SettingsCard.HeaderIcon>
                         <fluControls:FontIcon Glyph="&#xF2B7;" />
                     </myControls:SettingsCard.HeaderIcon>
@@ -31,19 +31,25 @@
                         SelectedItem="{Binding Locality, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
-                <myControls:SettingsCard Description="{local:Localize Key=CachingDescription}" Header="{local:Localize Key=Caching}">
+                <myControls:SettingsCard
+                    ContentAlignment="Right"
+                    Description="{local:Localize Key=CachingDescription}"
+                    Header="{local:Localize Key=Caching}">
                     <ToggleSwitch IsChecked="{Binding IsCachingEnabled, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
-                <myControls:SettingsCard Description="{local:Localize Key=ShowLandingPageSettingsCard.Description}" Header="{local:Localize Key=ShowLandingPageSettingsCard.Header}">
+                <myControls:SettingsCard
+                    ContentAlignment="Right"
+                    Description="{local:Localize Key=ShowLandingPageSettingsCard.Description}"
+                    Header="{local:Localize Key=ShowLandingPageSettingsCard.Header}">
                     <ToggleSwitch IsChecked="{Binding ShowLandingPageForMainTabs, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
-                <myControls:SettingsCard Header="{local:Localize Key=NotificationRefreshFrequencySettingsCard.Header}">
+                <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=NotificationRefreshFrequencySettingsCard.Header}">
                     <fluControls:NumberBox Minimum="1" Value="{Binding NotificationRefreshMins, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
-                <myControls:SettingsCard Header="{local:Localize Key=RecentCountSettingsCard.Header}">
+                <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=RecentCountSettingsCard.Header}">
                     <fluControls:NumberBox Minimum="1" Value="{Binding RecentCount, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 

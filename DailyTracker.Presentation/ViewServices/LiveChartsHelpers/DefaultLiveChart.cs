@@ -16,18 +16,22 @@ namespace DailyTracker;
 public static class DefaultLiveChart
 {
     internal const string LRM = "\u200E";
-    
+    internal const double daysInMonth = 30.4375;
+
     private static SolidColorPaint? _labelPaint;
     public static SolidColorPaint LabelPaint => _labelPaint ??= new SolidColorPaint(SKColors.Black)
     {
-        SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold)
+        SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold),
+        IsStroke = true,
+        StrokeThickness = 3
     };
 
     private static SolidColorPaint? _labelBackgroundPaint;
     public static SolidColorPaint LabelBackgroundPaint => _labelBackgroundPaint ??=
         new SolidColorPaint(SKColors.LightGreen)
         {
-            SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold)
+            SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold),
+          
         };
 
     private static SolidColorPaint? _seriesColorPaint;
@@ -70,7 +74,7 @@ public static class DefaultLiveChart
         NamePadding = namePadding ?? new(5),
     };
 
-    public static Axis GetDoubleAxis(string title, Func<double, string>? labeller = null, Padding? namePadding = null,
+    public static Axis GetDoubleAxis(string? title, Func<double, string>? labeller = null, Padding? namePadding = null,
         Padding? padding = null)
     {
         var axis = new Axis
@@ -95,8 +99,10 @@ public static class DefaultLiveChart
 
     public static Axis GetDatetimeAxis(string title, Func<DateTime, string>? labeller = null,
         Padding? padding = null,
-        Padding? namePadding = null) =>
-        GetDatetimeAxis(title, TimeSpan.FromDays(30.4375), labeller, padding, namePadding);
+        Padding? namePadding = null)
+    {
+        return GetDatetimeAxis(title, TimeSpan.FromDays(daysInMonth), labeller, padding, namePadding);
+    }
 
     public static Axis GetDatetimeAxis(string title, TimeSpan interval, Func<DateTime, string>? labeller = null,
         Padding? padding = null,
@@ -151,6 +157,8 @@ public static class DefaultLiveChart
 
                 Fill = fillPaint,
 
+                YToolTipLabelFormatter = point => point.Model?.ValueString ?? string.Empty,
+                
                 DataLabelsFormatter = point =>
                     $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.ValueString + LRM,
             }
@@ -207,6 +215,8 @@ public static class DefaultLiveChart
 
                 GeometryStroke = geometryStrokePaint,
 
+                YToolTipLabelFormatter = point => point.Model?.ValueString ?? string.Empty,
+
                 // DataLabelsPaint = LabelPaint,
                 
                 DataLabelsFormatter = point =>
@@ -214,6 +224,7 @@ public static class DefaultLiveChart
             }
         ];
     }
+    
     public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]> DefaultPieSeriesGetter =>
         DefaultPieSeriesGetterImpl;
 
@@ -245,7 +256,7 @@ public static class DefaultLiveChart
 
                 ToolTipLabelFormatter = tipFormatter,
                 
-                DataLabelsFormatter = tipFormatter,
+                DataLabelsFormatter = _ => point.Name?.ToString() ?? string.Empty,
             }
         ];
 

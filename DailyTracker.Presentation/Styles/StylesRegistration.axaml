@@ -7,6 +7,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/FontIconStyle/FontIcon.axaml" />
+    <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/TextBlock/TextBlock.Styles.axaml" />
 
     <Styles.Resources>
 
@@ -15,7 +16,7 @@
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/General/GeneralDictionary.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/General/Cards.axaml" />
 
-                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/TextBlock.axaml" />
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/TextBlock/TextBlock.Themes.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/Popup.axaml" />
 

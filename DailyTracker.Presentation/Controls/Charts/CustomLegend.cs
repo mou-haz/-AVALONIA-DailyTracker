@@ -65,7 +65,8 @@ public class CustomLegend : IChartLegend<SkiaSharpDrawingContext>
             {
               new SVGVisual
               {
-                Path = SKPath.ParseSvgPathData(series.GeometrySvg),
+                //Path = SKPath.ParseSvgPathData(series.GeometrySvg),
+                Path = SKPath.ParseSvgPathData(SVGPoints.Pin),
                 Width = 25,
                 Height = 25,
                 ClippingMode = ClipMode.None, // required on legends 

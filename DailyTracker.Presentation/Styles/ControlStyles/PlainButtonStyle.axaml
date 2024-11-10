@@ -123,6 +123,35 @@
         </Style>-->
     </ControlTheme>
 
+    <ControlTheme TargetType="ToggleButton" x:Key="HyperlinkToggleButton">
+        <Setter Property="Foreground" Value="{DynamicResource ToggleButtonCheckedBackgroundThemeBrush}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="RenderTransform" Value="none" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Duration="0:0:.075" Property="RenderTransform" />
+            </Transitions>
+        </Setter>
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <TextBlock
+                    Background="{TemplateBinding Background}"
+                    FontWeight="SemiBold"
+                    Foreground="{TemplateBinding Foreground}"
+                    Padding="{TemplateBinding Padding}"
+                    Text="{TemplateBinding Content}">
+                    <TextBlock.TextDecorations>
+                        <TextDecoration Location="Underline" />
+                    </TextBlock.TextDecorations>
+                </TextBlock>
+            </ControlTemplate>
+        </Setter>
+
+    </ControlTheme>
+
     <ControlTheme TargetType="Button" x:Key="SimpleButtonStyleWithNoAdditions">
         <Setter Property="Padding" Value="0" />
         <Setter Property="Background" Value="Transparent" />

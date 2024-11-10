@@ -1,5 +1,4 @@
-﻿using System.IO;
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using Avalonia;
 using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
@@ -29,10 +28,8 @@ public partial class App : Avalonia.Application, IStartupControl
 
         LiveCharts.Configure(config =>
                 config
-                    // you can override the theme 
                     .AddDarkTheme()
                     .HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))
-            //.UseRightToLeftSettings() // Enables right to left tooltips 
         );
     }
 
@@ -45,7 +42,7 @@ public partial class App : Avalonia.Application, IStartupControl
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);
 
-#if true
+#if false
 
         PrepareAppHost(serilogIOutputTemplate);
 
@@ -73,7 +70,7 @@ public partial class App : Avalonia.Application, IStartupControl
         base.OnFrameworkInitializationCompleted();
     }
 
-    private static IHost _host;
+    private static IHost? _host;
 
     private static void PrepareAppHost(string serilogIOutputTemplate)
     {
@@ -85,43 +82,25 @@ public partial class App : Avalonia.Application, IStartupControl
             {
                 loggerConfiguration
                     .Enrich.FromLogContext()
-                    .WriteTo.Async(_ => _.Debug(
+                    .WriteTo.Async(configuration => configuration.Debug(
                         restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
                         outputTemplate: serilogIOutputTemplate));
-                /*.WriteTo.Async(_ => _.File(
-                    $"Logging.txt".GetFullPath(),
-                    restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
-                    rollingInterval: RollingInterval.Day,
-                    outputTemplate: serilogIOutputTemplate,
-                    fileSizeLimitBytes: 10 * 1024 * 1024,
-                    rollOnFileSizeLimit: true,
-                    retainedFileCountLimit: 5))*/
-                //.WriteTo.AppCenter(Serilog.Events.LogEventLevel.Verbose)
 
-                if (Design.IsDesignMode || RuntimeInformation.FrameworkDescription.Contains("WebAssembly"))
+                if (Design.IsDesignMode || OperatingSystem.IsBrowser())
                 {
                     return;
                 }
-                
-                try
-                {
-                    var loggingPath = Path.Combine(
-                        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                        "LoggingDb.db");
 
-                    Console.WriteLine($"LogginService Init: Logging path: {loggingPath}");
-                    
-                    loggerConfiguration.WriteTo.Async(_ => _.UseDbLogService(
-                        WeakReferenceMessenger.Default,
-                        restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
-                        logDbPath: loggingPath,
-                        outputTemplate: serilogIOutputTemplate,
-                        maxDatabaseSizeinBytes: 15 * 1024 * 1024));
-                }
-                catch (Exception e)
-                {
-                    Console.WriteLine($"LogginService Init: Failed With Exception: {e.GetExceptionDescription()}");
-                }
+                var loggingPath = System.IO.Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "LoggingDb.db");
+
+                loggerConfiguration.WriteTo.Async(_ => _.UseDbLogService(
+                    WeakReferenceMessenger.Default,
+                    restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
+                    logDbPath: loggingPath,
+                    outputTemplate: serilogIOutputTemplate,
+                    maxDatabaseSizeinBytes: 15 * 1024 * 1024));
             })
             .ConfigureAppConfiguration((_, configurationBuilder) =>
                 configurationBuilder.AddJsonFile("appsettings.json", optional: true))
@@ -178,11 +157,6 @@ public partial class App : Avalonia.Application, IStartupControl
         {
             case IClassicDesktopStyleApplicationLifetime desktop:
                 desktop.MainWindow = new MainWindow();
-                desktop.Exit += async (_, _) =>
-                {
-                    await _host.StopAsync();
-                    _host.Dispose();
-                };
                 break;
             case ISingleViewApplicationLifetime singleViewPlatform:
                 singleViewPlatform.MainView = new MainView();

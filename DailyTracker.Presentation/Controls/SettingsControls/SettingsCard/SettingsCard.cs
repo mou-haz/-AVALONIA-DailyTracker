@@ -17,7 +17,7 @@ namespace DailyTracker.Controls;
 [TemplatePart(Name = HeaderPresenter, Type = typeof(ContentPresenter))]
 [TemplatePart(Name = DescriptionPresenter, Type = typeof(ContentPresenter))]
 [TemplatePart(Name = HeaderIconPresenterHolder, Type = typeof(Viewbox))]
-public partial class SettingsCard : Button
+public partial class SettingsCard : ContentControl
 {
     internal const string ActionIconPresenterHolder = "PART_ActionIconPresenterHolder";
     internal const string HeaderPresenter = "PART_HeaderPresenter";
@@ -84,7 +84,7 @@ public partial class SettingsCard : Button
 
     protected override void OnKeyUp(KeyEventArgs e)
     {
-        if (e.Key == Key.Enter || e.Key == Key.Space /* && focused is settings card*/)
+        if (e.Key is Key.Enter or Key.Space /* && focused is settings card*/)
         {
             PseudoClasses.Set(":pressed", false);
         }
@@ -94,7 +94,7 @@ public partial class SettingsCard : Button
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
-        if (e.Key == Key.Enter || e.Key == Key.Space)
+        if (e.Key is Key.Enter or Key.Space)
         {
             PseudoClasses.Set(":pressed", true);
         }
@@ -220,4 +220,18 @@ public partial class SettingsCard : Button
     }
 
     private Func<string, object> GetTemplateChild = _ => null;
+
+    public static FuncValueConverter<ContentAlignment, GridLength> AlignmentToContentColumnWidthConverter = new(
+        alignment => alignment switch
+        {
+            ContentAlignment.Horizontal => GridLength.Star,
+            _ => GridLength.Auto
+        });
+    
+    public static FuncValueConverter<ContentAlignment, GridLength> AlignmentToHeaderColumnWidthConverter = new(
+        alignment => alignment switch
+        {
+            ContentAlignment.Horizontal => GridLength.Auto,
+            _ => GridLength.Star
+        });
 }

@@ -15,7 +15,7 @@ public sealed class LocalizationManager : INotifyPropertyChanged
     {
         get
         {
-            if (resourceKey == "Quantity")
+            if (resourceKey == nameof(Resources.EnableAutoFilling))
             {
                 
             }

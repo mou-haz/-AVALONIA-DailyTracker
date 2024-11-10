@@ -13,7 +13,7 @@ internal sealed partial class Program
     private static Task Main(string[] args)
     {
         SQLitePCL.Batteries.Init();
-        
+
         return BuildAvaloniaApp()
             .WithInterFont()
             .StartBrowserAppAsync("out");

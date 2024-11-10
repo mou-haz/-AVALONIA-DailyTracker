@@ -29,7 +29,7 @@
                     </controls:SettingsExpander.HeaderIcon>
 
                     <controls:SettingsExpander.ItemsFooter>
-                        <DockPanel Margin="0,10">
+                        <DockPanel Margin="10">
                             <Button
                                 Background="Firebrick"
                                 Command="{Binding ResetLocalDataCommand}"
@@ -45,11 +45,28 @@
                     </controls:SettingsExpander.ItemsFooter>
                     <controls:SettingsExpander.Items>
 
-                        <controls:SettingsCard Header="{local:Localize Key=DbProviderTypeSettingsCard.Header}">
-                            <ComboBox ItemsSource="{local:EnumValues Type=enums:DataProviderType}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
+                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=DbProviderTypeSettingsCard.Header}">
+
+                            <StackPanel Orientation="Vertical">
+                                <ComboBox ItemsSource="{local:EnumValues Type=enums:DataProviderType}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
+                                <ToggleButton
+                                    Content="{local:Localize Key=AdvancedSettings}"
+                                    IsChecked="False"
+                                    x:Name="advancedSettingsToggle" />
+                            </StackPanel>
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard Header="{local:Localize Key=DbConnectionStringSettingsCard.Header}" IsVisible="{Binding NeedConnectionString, Mode=OneWay}">
+                        <controls:SettingsCard Header="{local:Localize Key=DbConnectionStringSettingsCard.Header}">
+                            <controls:SettingsCard.IsVisible>
+                                <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                                    <Binding Mode="OneWay" Path="NeedConnectionString" />
+                                    <Binding
+                                        ElementName="advancedSettingsToggle"
+                                        Mode="OneWay"
+                                        Path="IsChecked" />
+                                </MultiBinding>
+                            </controls:SettingsCard.IsVisible>
+
                             <DockPanel LastChildFill="True" ScrollViewer.HorizontalScrollBarVisibility="Auto">
                                 <Button
                                     Command="{Binding ValidateSqlConnectionCommand}"
@@ -72,7 +89,7 @@
                                 <TextBox
                                     HorizontalAlignment="Stretch"
                                     HorizontalContentAlignment="Stretch"
-                                    MaxWidth="600"
+                                    Margin="5,0"
                                     Text="{Binding ConnectionString, Mode=TwoWay}"
                                     TextWrapping="Wrap" />
                             </DockPanel>

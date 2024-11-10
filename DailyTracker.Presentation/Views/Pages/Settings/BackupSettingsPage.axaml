@@ -34,7 +34,7 @@
                         OnContent="{local:Localize Key=RegularBackupToogleSwitch.OnContent}" />
 
                     <controls:SettingsExpander.ItemsFooter>
-                        <DockPanel Margin="0,10">
+                        <DockPanel Margin="10">
                             <Button
                                 Command="{Binding SaveChangesCommand}"
                                 Content="{local:Localize Key=SaveBackupSettingsButton.Content}"
@@ -45,23 +45,26 @@
 
                     <controls:SettingsExpander.Items>
 
-                        <controls:SettingsCard Description="{local:Localize Key=RestoreFromLastBackupSettings.Description}" Header="{local:Localize Key=RestoreFromLastBackupSettings.Header}">
+                        <controls:SettingsCard
+                            ContentAlignment="Right"
+                            Description="{local:Localize Key=RestoreFromLastBackupSettings.Description}"
+                            Header="{local:Localize Key=RestoreFromLastBackupSettings.Header}">
                             <ToggleSwitch IsChecked="{Binding RestoreFromLastBackup, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard Header="{local:Localize Key=RestoreFromLastBackupSettings.Header}">
+                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=RestoreFromLastBackupSettings.Header}">
                             <controls:SettingsCard.HeaderIcon>
                                 <controls1:FontIcon Glyph="&#xE916;" />
                             </controls:SettingsCard.HeaderIcon>
                             <controls1:NumberBox Minimum="1" Value="{Binding BackupInterval, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard Header="{local:Localize Key=DbProviderTypeSettingsCard.Header}">
+                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=DbProviderTypeSettingsCard.Header}">
                             <ComboBox ItemsSource="{local:EnumValues Type=enums:DataProviderType}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
                         <controls:SettingsCard
-                            ContentAlignment="Vertical"
+                            ContentAlignment="Horizontal"
                             Header="{local:Localize Key=CurrentBackupLocationSettings.Header}"
                             IsVisible="{Binding IsLocalProvider, Mode=OneWay}">
                             <!--  Description="{Binding ConnectionString, Mode=OneWay}"  -->
@@ -69,7 +72,7 @@
                             <controls:SettingsCard.HeaderIcon>
                                 <controls1:FontIcon Glyph="&#xE1F6;" />
                             </controls:SettingsCard.HeaderIcon>
-                            <StackPanel Orientation="Vertical">
+                            <StackPanel HorizontalAlignment="Right" Orientation="Vertical">
                                 <Button
                                     Command="{Binding SelectBackupPathCommand, Mode=OneWay}"
                                     Content="{local:Localize Key=SelectBackupPathButton.Content}"
@@ -112,7 +115,6 @@
                                 <TextBox
                                     HorizontalAlignment="Stretch"
                                     HorizontalContentAlignment="Stretch"
-                                    MaxWidth="600"
                                     Text="{Binding ConnectionString, Mode=TwoWay}"
                                     TextWrapping="Wrap" />
                             </DockPanel>
@@ -131,7 +133,7 @@
 
                     <controls:SettingsExpander.Items>
 
-                        <controls:SettingsCard Header="{local:Localize Key=BackupCommandSettingsCard.Header}">
+                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=BackupCommandSettingsCard.Header}">
                             <Button Command="{Binding BackupCommand, Mode=OneWay}" Content="{local:Localize Key=BackupCommandButton.Content}" />
                         </controls:SettingsCard>
 

@@ -1,0 +1,151 @@
+﻿<ResourceDictionary
+    d:DesignHeight="150"
+    d:DesignWidth="100"
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Spacing="20">
+
+                <TextBox>Left</TextBox>
+
+                <TextBox
+                    FontSize="13"
+                    Height="27"
+                    MinHeight="2"
+                    TextAlignment="Center">
+                    Center
+                </TextBox>
+
+                <myControls:DetailsToolbar />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme TargetType="myControls:DetailsToolbar" x:Key="{x:Type myControls:DetailsToolbar}">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:DetailsToolbar">
+
+                    <DockPanel LastChildFill="True">
+
+                        <controls:CommandBar
+                            Background="Transparent"
+                            DefaultLabelPosition="Bottom"
+                            DockPanel.Dock="Left"
+                            OverflowButtonVisibility="Collapsed"
+                            VerticalAlignment="Top"
+                            x:Name="commandBar">
+                            <controls:CommandBar.PrimaryCommands>
+
+                                <controls:CommandBarButton
+                                    Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.CancelCommand, Mode=OneWay}"
+                                    HorizontalAlignment="Left"
+                                    IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=IsCancelButtonEnabled, Mode=OneWay}"
+                                    Label="Cancel"
+                                    VerticalAlignment="Top"
+                                    x:Name="buttonCancel">
+                                    <controls:CommandBarButton.IconSource>
+                                        <controls:SymbolIconSource Symbol="Cancel" />
+                                    </controls:CommandBarButton.IconSource>
+                                </controls:CommandBarButton>
+
+                                <controls:CommandBarButton
+                                    Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.ResetCommand, Mode=OneWay}"
+                                    HorizontalAlignment="Left"
+                                    Label="Redo"
+                                    VerticalAlignment="Top"
+                                    x:Name="buttonReset">
+                                    <controls:CommandBarButton.IconSource>
+                                        <controls:SymbolIconSource Symbol="Redo" />
+                                    </controls:CommandBarButton.IconSource>
+                                </controls:CommandBarButton>
+
+                                <controls:CommandBarSeparator IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=IsDeleteButtonEnabled, Mode=OneWay}" />
+
+                                <controls:CommandBarButton
+                                    Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.DeleteCommand, Mode=OneWay}"
+                                    Foreground="Red"
+                                    HorizontalAlignment="Left"
+                                    IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=IsDeleteButtonEnabled, Mode=OneWay}"
+                                    Label="Delete"
+                                    VerticalAlignment="Top"
+                                    x:Name="buttonDelete">
+                                    <controls:CommandBarButton.IconSource>
+                                        <controls:SymbolIconSource Symbol="Delete" />
+                                    </controls:CommandBarButton.IconSource>
+                                </controls:CommandBarButton>
+
+                                <controls:CommandBarButton
+                                    Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.EditCommand, Mode=OneWay}"
+                                    HorizontalAlignment="Left"
+                                    IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=IsEditButtonEnabled, Mode=OneWay}"
+                                    Label="Edit"
+                                    VerticalAlignment="Top"
+                                    x:Name="buttonEdit">
+                                    <controls:CommandBarButton.IconSource>
+                                        <controls:SymbolIconSource Symbol="Edit" />
+                                    </controls:CommandBarButton.IconSource>
+                                </controls:CommandBarButton>
+
+                                <controls:CommandBarSeparator IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=IsSaveButtonEnabled, Mode=OneWay}" />
+
+                                <controls:CommandBarButton
+                                    Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.SaveCommand, Mode=OneWay}"
+                                    HorizontalAlignment="Left"
+                                    IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=IsSaveButtonEnabled, Mode=OneWay}"
+                                    Label="Save"
+                                    VerticalAlignment="Top"
+                                    x:Name="buttonSave">
+                                    <controls:CommandBarButton.IconSource>
+                                        <controls:SymbolIconSource Symbol="Save" />
+                                    </controls:CommandBarButton.IconSource>
+                                </controls:CommandBarButton>
+
+                                <controls:CommandBarSeparator IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=IsAddButtonEnabled, Mode=OneWay}" />
+
+                                <controls:CommandBarButton
+                                    Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.AddCommand, Mode=OneWay}"
+                                    IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=IsAddButtonEnabled, Mode=OneWay}"
+                                    Label="Add"
+                                    VerticalAlignment="Top"
+                                    x:Name="buttonAdd">
+                                    <controls:CommandBarButton.IconSource>
+                                        <controls:SymbolIconSource Symbol="Add" />
+                                    </controls:CommandBarButton.IconSource>
+                                </controls:CommandBarButton>
+
+                            </controls:CommandBar.PrimaryCommands>
+                        </controls:CommandBar>
+
+                        <myControls:FontIconButton
+                            Classes="DefaultButton"
+                            Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.OpenInNewWindowCommand, Mode=OneWay}"
+                            Content="&#xE17C;"
+                            DockPanel.Dock="Right"
+                            IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.OpenInNewWindowCommand, Converter={StaticResource NonNullConverter}}"
+                            VerticalAlignment="Center" />
+
+                        <CheckBox
+                            Content="{local:Localize Key=EnableAutoFilling}"
+                            DockPanel.Dock="Right"
+                            IsChecked="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.IsAutoFillEnabled, Mode=TwoWay}"
+                            Margin="5,0"
+                            VerticalAlignment="Center" />
+
+                        <myControls:ValidationControl ViewModel="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.Entity, Mode=OneWay}" />
+
+                    </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

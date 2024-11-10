@@ -256,8 +256,6 @@
                             LegendTextPaint="{Binding #root.SeriesColorPaint}"
                             Name="financeChart"
                             Title="{Binding #root.TitleElement}"
-                            TooltipFindingStrategy="Automatic"
-                            TooltipTextPaint="{Binding #root.SeriesColorPaint}"
                             XAxes="{Binding #root.FinanceXAxis}"
                             YAxes="{Binding #root.FinanceYAxis}"
                             ZoomMode="None" />

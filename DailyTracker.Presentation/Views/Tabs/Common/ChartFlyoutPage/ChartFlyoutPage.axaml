@@ -6,6 +6,7 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:chartViewModelBase="clr-namespace:DailyTracker.Base.Application.ViewModels.ChartViewModelBase;assembly=BuildBase.Application"
+    xmlns:collections="clr-namespace:Avalonia.Collections;assembly=Avalonia.Base"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:custom="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -132,54 +133,69 @@
 
             <custom:SwitchPresenter.SwitchCases>
 
-                <custom:Case IsActive="{Binding IsCartesian, Mode=OneWay}">
+                <custom:Case>
 
-                    <custom:LiveChartWrapper
-                        LegendPositionAdjusted="Bottom"
-                        SeriesGetter="{Binding #root.CartesianSeriesGetter, Mode=OneWay}"
-                        Source="{Binding ChartSeries, Mode=OneWay}">
+                    <custom:Case.Values>
+                        <enums:ChartType>Column</enums:ChartType>
+                        <enums:ChartType>Line</enums:ChartType>
+                        <enums:ChartType>SPline</enums:ChartType>
+                        <enums:ChartType>Stacked</enums:ChartType>
+                        <enums:ChartType>Stacked100</enums:ChartType>
+                    </custom:Case.Values>
 
-                        <avalonia:CartesianChart
-                            AnimationsSpeed="0:0:0.5"
-                            LegendBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
-                            LegendPosition="Bottom"
-                            LegendTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
-                            Title="{Binding SeriesChartXAxis, Mode=OneWay, Converter={x:Static local:DefaultLiveChart.StringToTitleConverter}}"
-                            TooltipBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
-                            TooltipFindingStrategy="CompareAll"
-                            TooltipTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
-                            YAxes="{Binding SeriesChartYAxis, Converter={x:Static views:ChartFlyoutPage.YAxisGetter}, Mode=OneWay}"
-                            ZoomMode="Both">
+                    <custom:Case.Content>
+                        <custom:LiveChartWrapper
+                            LegendPositionAdjusted="Bottom"
+                            SeriesGetter="{Binding #root.CartesianSeriesGetter, Mode=OneWay}"
+                            Source="{Binding ChartSeries, Mode=OneWay}">
 
-                            <avalonia:CartesianChart.XAxes>
-                                <MultiBinding Converter="{x:Static views:ChartFlyoutPage.PropertyToAxisConverter}">
-                                    <Binding Mode="OneWay" Path="XAxisProperty" />
-                                    <Binding Mode="OneWay" Path="Percision" />
-                                    <Binding ElementName="root" Mode="OneWay" />
-                                </MultiBinding>
-                            </avalonia:CartesianChart.XAxes>
+                            <avalonia:CartesianChart
+                                LegendTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
+                                Title="{Binding SeriesChartXAxis, Mode=OneWay, Converter={x:Static local:DefaultLiveChart.StringToTitleConverter}}"
+                                TooltipBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
+                                TooltipFindingStrategy="CompareAll"
+                                TooltipPosition="Auto"
+                                TooltipTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
+                                YAxes="{Binding SeriesChartYAxis, Converter={x:Static views:ChartFlyoutPage.YAxisGetter}, Mode=OneWay}"
+                                ZoomMode="Both">
 
-                        </avalonia:CartesianChart>
+                                <avalonia:CartesianChart.XAxes>
+                                    <MultiBinding Converter="{x:Static views:ChartFlyoutPage.PropertyToAxisConverter}">
+                                        <Binding Mode="OneWay" Path="XAxisProperty" />
+                                        <Binding Mode="OneWay" Path="Percision" />
+                                        <Binding ElementName="root" Mode="OneWay" />
+                                    </MultiBinding>
+                                </avalonia:CartesianChart.XAxes>
 
-                    </custom:LiveChartWrapper>
+                            </avalonia:CartesianChart>
+
+                        </custom:LiveChartWrapper>
+                    </custom:Case.Content>
                 </custom:Case>
 
-                <custom:Case IsActive="{Binding IsPie, Mode=OneWay}">
-                    <custom:LiveChartWrapper
-                        LegendPositionAdjusted="Bottom"
-                        SeriesGetter="{Binding #root.PieSeriesGetter, Mode=OneWay}"
-                        Source="{Binding ChartSeries[0].Points, Mode=OneWay}">
+                <custom:Case>
+                    <custom:Case.Values>
+                        <enums:ChartType>Pie</enums:ChartType>
+                        <enums:ChartType>Dounghut</enums:ChartType>
+                    </custom:Case.Values>
 
-                        <avalonia:PieChart
-                            LegendBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
-                            LegendTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
-                            MaxAngle="360"
-                            Title="{Binding PieChartLabel, Mode=OneWay, Converter={x:Static local:DefaultLiveChart.StringToTitleConverter}}"
-                            TooltipBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
-                            TooltipPosition="Auto"
-                            TooltipTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}" />
+                    <custom:Case.Content>
+                        <custom:LiveChartWrapper
+                            LegendPositionAdjusted="Bottom"
+                            SeriesGetter="{Binding #root.PieSeriesGetter, Mode=OneWay}"
+                            Source="{Binding ChartSeries[0].Points, Mode=OneWay}">
 
-                    </custom:LiveChartWrapper>
+                            <avalonia:PieChart
+                                LegendBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
+                                LegendTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
+                                MaxAngle="360"
+                                Title="{Binding PieChartLabel, Mode=OneWay, Converter={x:Static local:DefaultLiveChart.StringToTitleConverter}}"
+                                TooltipBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
+                                TooltipPosition="Auto"
+                                TooltipTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}" />
+
+                        </custom:LiveChartWrapper>
+                    </custom:Case.Content>
                 </custom:Case>
 
             </custom:SwitchPresenter.SwitchCases>

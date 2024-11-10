@@ -1,6 +1,4 @@
 ﻿<ResourceDictionary
-    d:DesignHeight="150"
-    d:DesignWidth="100"
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -9,9 +7,36 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
-        <Border Padding="20">
+        <Border
+            Height="250"
+            Padding="20"
+            Width="250">
             <StackPanel>
                 <TextBlock Text="Some Test Text" />
+
+                <Separator
+                    Background="Green"
+                    Margin="0"
+                    MinHeight="50" />
+
+
+                <Rectangle
+                    Fill="Green"
+                    HorizontalAlignment="Stretch"
+                    Margin="3"
+                    MinHeight="3"
+                    MinWidth="3"
+                    StrokeThickness="0"
+                    VerticalAlignment="Stretch" />
+
+                <Line
+                    Fill="Green"
+                    HorizontalAlignment="Stretch"
+                    Margin="3"
+                    MinHeight="50"
+                    MinWidth="20"
+                    StrokeThickness="0"
+                    VerticalAlignment="Stretch" />
 
                 <TextBlock MinHeight="50" Text="Not working ?" />
             </StackPanel>
@@ -40,9 +65,5 @@
             </Setter.Value>
         </Setter>
 
-        <Style Selector="^[Orientation=Horizontal]">
-            <Setter Property="HorizontalAlignment" Value="Stretch" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
     </ControlTheme>
 </ResourceDictionary>

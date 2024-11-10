@@ -1,11 +1,36 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
-    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:notificationService="clr-namespace:DailyTracker.Base.Application.Services.NotificationService;assembly=BuildBase.Application"
     xmlns:tools="using:DailyTracker"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Spacing="5">
+
+                <TextBox>Left</TextBox>
+                <TextBox
+                    FontSize="13"
+                    Height="27"
+                    MinHeight="2"
+                    TextAlignment="Center">
+                    Center
+                </TextBox>
+
+                <myControls:StateInfoBadge Severity="Success" />
+                <myControls:StateInfoBadge Severity="Error" />
+                <myControls:StateInfoBadge Severity="Warning" />
+                <myControls:StateInfoBadge Severity="Information" />
+
+                <myControls:NotificationControl>
+                    <myControls:NotificationControl.NotificationItem>
+                        <notificationService:ActionNotification Content="Some Test Content" NotificationSeverity="Success" />
+                    </myControls:NotificationControl.NotificationItem>
+                </myControls:NotificationControl>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
 
     <ControlTheme TargetType="myControls:NotificationControl" x:Key="{x:Type myControls:NotificationControl}">
 

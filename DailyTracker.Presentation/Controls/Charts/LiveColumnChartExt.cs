@@ -13,9 +13,9 @@ public partial class LiveChartWrapper : TemplatedControl
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        
+
         OnWrappedChartChanged(change);
-        
+
         HandleSourceChanged(change);
         HandleSeriesTemplateChanged(change.Property);
         HandleIsVisibleChanged(change);
@@ -35,21 +35,23 @@ public partial class LiveChartWrapper : TemplatedControl
     }
 
     #region LegendTemplate
-    
-    public static readonly StyledProperty<IDataTemplate> LegendTemplateProperty = AvaloniaProperty.Register<LiveChartWrapper, IDataTemplate>(nameof (LegendTemplate));
-    
+
+    public static readonly StyledProperty<IDataTemplate> LegendTemplateProperty =
+        AvaloniaProperty.Register<LiveChartWrapper, IDataTemplate>(nameof(LegendTemplate));
+
     public IDataTemplate LegendTemplate
     {
         get => GetValue(LegendTemplateProperty);
         set => SetValue(LegendTemplateProperty, value);
     }
-    
+
     #endregion
-    
+
     #region AdjustedLegendPosition
-    
-    public static readonly StyledProperty<Dock> LegendPositionAdjustedProperty = AvaloniaProperty.Register<LiveChartWrapper, Dock>(nameof(LegendPositionAdjusted));
-    
+
+    public static readonly StyledProperty<Dock> LegendPositionAdjustedProperty =
+        AvaloniaProperty.Register<LiveChartWrapper, Dock>(nameof(LegendPositionAdjusted));
+
     public Dock LegendPositionAdjusted
     {
         get => GetValue(LegendPositionAdjustedProperty);
@@ -57,14 +59,21 @@ public partial class LiveChartWrapper : TemplatedControl
     }
 
     #endregion
-    
+
     #region Series
+
     public static readonly DirectProperty<LiveChartWrapper, IEnumerable<ISeries>> SeriesProperty =
         AvaloniaProperty.RegisterDirect<LiveChartWrapper, IEnumerable<ISeries>>(nameof(Series),
             owner => owner.Series);
-    
-    public IEnumerable<ISeries> Series { get; set; }
-    
+
+    private IEnumerable<ISeries> _series;
+
+    public IEnumerable<ISeries> Series
+    {
+        get => _series;
+        set => SetAndRaise(SeriesProperty, ref _series, value);
+    }
+
     private void HandleSeriesChanged(string property)
     {
         if (property != nameof(CartesianChart.Series))
@@ -90,9 +99,11 @@ public partial class LiveChartWrapper : TemplatedControl
     }
 
     #endregion
-    
+
     #region WrappedChart
-    public static readonly StyledProperty<IChartView<SkiaSharpDrawingContext>?> WrappedChartProperty = AvaloniaProperty.Register<LiveChartWrapper, IChartView<SkiaSharpDrawingContext>?>(nameof(WrappedChart));
+
+    public static readonly StyledProperty<IChartView<SkiaSharpDrawingContext>?> WrappedChartProperty =
+        AvaloniaProperty.Register<LiveChartWrapper, IChartView<SkiaSharpDrawingContext>?>(nameof(WrappedChart));
 
     [Content]
     public IChartView<SkiaSharpDrawingContext>? WrappedChart
@@ -107,7 +118,7 @@ public partial class LiveChartWrapper : TemplatedControl
         {
             oldInpc.PropertyChanged -= MonitorWrappedChart;
         }
-        
+
         if (WrappedChart is INotifyPropertyChanged inpc)
         {
             inpc.PropertyChanged += MonitorWrappedChart;
@@ -119,17 +130,20 @@ public partial class LiveChartWrapper : TemplatedControl
         HandleSeriesChanged(e.PropertyName);
         //HandleLegendPositionChanged(e.PropertyName);
     }
+
     #endregion
 
     #region Source
+
     public IEnumerable? Source
     {
         get => GetValue(SourceProperty);
         set => SetValue(SourceProperty, value);
     }
 
-    public static readonly StyledProperty<IEnumerable?> SourceProperty = AvaloniaProperty.Register<LiveChartWrapper,IEnumerable?>(nameof(Source));
-    
+    public static readonly StyledProperty<IEnumerable?> SourceProperty =
+        AvaloniaProperty.Register<LiveChartWrapper, IEnumerable?>(nameof(Source));
+
     private void HandleSourceChanged(AvaloniaPropertyChangedEventArgs args)
     {
         if (args.Property != SourceProperty)
@@ -146,7 +160,7 @@ public partial class LiveChartWrapper : TemplatedControl
         {
             oldCollection.CollectionChanged -= OnSourceCollectionChanged;
         }
-        
+
         if (Source is INotifyCollectionChanged collection)
         {
             collection.CollectionChanged += OnSourceCollectionChanged;
@@ -181,27 +195,31 @@ public partial class LiveChartWrapper : TemplatedControl
             }
         }
     }
-    
+
     private async void UpdateInternalSeries()
     {
         if (WrappedChart is null)
         {
             return;
         }
-        
+
         await GenerateSeries().ConfigureAwait(false);
     }
+
     #endregion
 
     #region SeriesGetter
+
     public Func<object, IChartSeries<SkiaSharpDrawingContext>[]> SeriesGetter
     {
         get => GetValue(SeriesGetterProperty);
         set => SetValue(SeriesGetterProperty, value);
     }
 
-    public static readonly StyledProperty<Func<object, IChartSeries<SkiaSharpDrawingContext>[]>> SeriesGetterProperty = AvaloniaProperty.Register<LiveChartWrapper,Func<object, IChartSeries<SkiaSharpDrawingContext>[]>>(nameof(SeriesGetter));
-    
+    public static readonly StyledProperty<Func<object, IChartSeries<SkiaSharpDrawingContext>[]>> SeriesGetterProperty =
+        AvaloniaProperty.Register<LiveChartWrapper, Func<object, IChartSeries<SkiaSharpDrawingContext>[]>>(
+            nameof(SeriesGetter));
+
     private void HandleSeriesTemplateChanged(AvaloniaProperty property)
     {
         if (property != SeriesGetterProperty)
@@ -216,8 +234,9 @@ public partial class LiveChartWrapper : TemplatedControl
     {
         await GenerateSeries().ConfigureAwait(false);
     }
+
     #endregion
-    
+
     private async Task GenerateSeries()
     {
         if (!Dispatcher.UIThread.CheckAccess())
@@ -230,7 +249,7 @@ public partial class LiveChartWrapper : TemplatedControl
         {
             return;
         }
-        
+
         switch (WrappedChart)
         {
             case CartesianChart cartesianChart:
@@ -251,7 +270,9 @@ public partial class LiveChartWrapper : TemplatedControl
         while (commonItemsSource.MoveNext())
         {
             await AddSeriesForItem(commonItemsSource.Current).ConfigureAwait(false);
-        };
+        }
+
+        ;
     }
 
     private Task AddSeriesForItem(object item)
@@ -274,7 +295,7 @@ public partial class LiveChartWrapper : TemplatedControl
                 await AddSeriesForItem(chartLineSeries).ConfigureAwait(false);
             };
         }
-        
+
         var series = SeriesGetter(item);
         foreach (var _series in series)
         {
@@ -312,7 +333,7 @@ public partial class LiveChartWrapper : TemplatedControl
             PolarChart polarChart => Series = polarChart.Series,
             _ => null
         };
-        
+
         if (chartSeries is not ICollection<ISeries> seriesList)
         {
             return false;

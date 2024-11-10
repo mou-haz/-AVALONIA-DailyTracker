@@ -422,9 +422,10 @@
                         LoadingItem="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.LoadingItem, Mode=OneWay}">
                         <DockPanel LastChildFill="True">
 
-                            <myControls:DetailToolbar
+                            <myControls:DetailsToolbar
                                 DockPanel.Dock="Top"
                                 EntityDetailsToolbarHandler="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel, Mode=OneWay}"
+                                Margin="0,7.5"
                                 ToolbarMode="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ToolbarMode, Mode=OneWay}" />
 
                             <ContentControl

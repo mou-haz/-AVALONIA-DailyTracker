@@ -8,25 +8,33 @@ public sealed partial class DateTimePicker
 
     private void HandleSelectionEndChanged(AvaloniaPropertyChangedEventArgs eventArgs)
     {
-        if (handlingSelectionChange || eventArgs.NewValue is not int newEnd)
+        try
         {
-            return;
-        }
+            if (handlingSelectionChange || eventArgs.NewValue is not int newEnd)
+            {
+                return;
+            }
 
-        if (newEnd >= textbox.Text.Length)
+            if (newEnd >= textbox.Text.Length)
+            {
+                newEnd = textbox.Text.Length - 1;
+            }
+
+            handlingSelectionChange = true;
+            var start = GetSelectionStart();
+            var newLength = GetSelectionLength(newEnd, start);
+
+            HandleSelectionChanging(start, newLength);
+
+            handlingSelectionChange = false;
+            tempSelectionStart = textbox.SelectionStart;
+            tempSelectionEnd = textbox.SelectionEnd;
+
+        }
+        catch (Exception ex)
         {
-            newEnd = textbox.Text.Length - 1;
+            Debug.WriteLine($"[DateTimePicker] SelectionChanginEventHandlerEx: {ex.GetExceptionDescription()}");
         }
-
-        handlingSelectionChange = true;
-        var start = GetSelectionStart();
-        var newLength = GetSelectionLength(newEnd, start);
-
-        HandleSelectionChanging(start, newLength);
-
-        handlingSelectionChange = false;
-        tempSelectionStart = textbox.SelectionStart;
-        tempSelectionEnd = textbox.SelectionEnd;
 
         int GetSelectionStart()
         {

@@ -9,22 +9,19 @@ public partial class SettingsCard
     /// The backing <see cref="AvaloniaProperty"/> for the <see cref="Header"/> property.
     /// </summary>
     public static readonly StyledProperty<object> HeaderProperty = AvaloniaProperty.Register<SettingsCard, object>(
-        nameof(Header),
-        null);
+        nameof(Header));
 
     /// <summary>
     /// The backing <see cref="AvaloniaProperty"/> for the <see cref="Description"/> property.
     /// </summary>
     public static readonly StyledProperty<object> DescriptionProperty = AvaloniaProperty.Register<SettingsCard, object>(
-        nameof(Description),
-        null);
+        nameof(Description));
 
     /// <summary>
     /// The backing <see cref="AvaloniaProperty"/> for the <see cref="HeaderIcon"/> property.
     /// </summary>
     public static readonly StyledProperty<object> HeaderIconProperty = AvaloniaProperty.Register<SettingsCard, object>(
-        nameof(HeaderIcon),
-        null);
+        nameof(HeaderIcon));
 
     /// <summary>
     /// The backing <see cref="AvaloniaProperty"/> for the <see cref="ActionIcon"/> property.
@@ -44,15 +41,14 @@ public partial class SettingsCard
     /// The backing <see cref="AvaloniaProperty"/> for the <see cref="IsClickEnabled"/> property.
     /// </summary>
     public static readonly StyledProperty<bool> IsClickEnabledProperty = AvaloniaProperty.Register<SettingsCard, bool>(
-        nameof(IsClickEnabled),
-        false);
+        nameof(IsClickEnabled));
 
     /// <summary>
     /// The backing <see cref="AvaloniaProperty"/> for the <see cref="ContentAlignment"/> property.
     /// </summary>
     public static readonly StyledProperty<ContentAlignment> ContentAlignmentProperty = AvaloniaProperty.Register<SettingsCard, ContentAlignment>(
         nameof(ContentAlignment),
-        ContentAlignment.Right);
+        ContentAlignment.Horizontal);
 
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="IsActionIconVisible"/> property.
@@ -145,5 +141,6 @@ public enum ContentAlignment
     /// <summary>
     /// The Content is vertically aligned.
     /// </summary>
-    Vertical
+    Vertical,
+    Horizontal
 }

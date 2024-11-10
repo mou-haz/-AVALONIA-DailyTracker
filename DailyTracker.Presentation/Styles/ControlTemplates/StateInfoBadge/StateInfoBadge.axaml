@@ -6,6 +6,28 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Spacing="5">
+
+                <TextBox>Left</TextBox>
+                <TextBox
+                    FontSize="13"
+                    Height="27"
+                    MinHeight="2"
+                    TextAlignment="Center">
+                    Center
+                </TextBox>
+
+                <myControls:StateInfoBadge Severity="Success" />
+                <myControls:StateInfoBadge Severity="Error" />
+                <myControls:StateInfoBadge Severity="Warning" />
+                <myControls:StateInfoBadge Severity="Information" />
+
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
     <ControlTheme TargetType="myControls:StateInfoBadge" x:Key="{x:Type myControls:StateInfoBadge}">
         <Setter Property="Template">
             <Setter.Value>
@@ -17,7 +39,7 @@
                         x:Name="ContentRoot">
                         <TextBlock
                             AutomationProperties.AccessibilityView="Raw"
-                            FontFamily="Segoe MDL2 Assets"
+                            Classes="FontIcon"
                             FontSize="{StaticResource InfoBarIconFontSize}"
                             HorizontalAlignment="Center"
                             Margin="{StaticResource InfoBarIconMargin}"
@@ -25,7 +47,7 @@
                             VerticalAlignment="Top"
                             x:Name="IconBackground" />
                         <TextBlock
-                            FontFamily="Segoe MDL2 Assets"
+                            Classes="FontIcon"
                             FontSize="{StaticResource InfoBarIconFontSize}"
                             Grid.Column="0"
                             HorizontalAlignment="Center"
