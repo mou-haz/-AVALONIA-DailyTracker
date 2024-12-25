@@ -10,7 +10,7 @@ public sealed partial class DateTimePicker
     {
         try
         {
-            if (handlingSelectionChange || eventArgs.NewValue is not int newEnd)
+            if (handlingSelectionChange || textbox?.Text?.Length is not > 0 || eventArgs.NewValue is not int newEnd)
             {
                 return;
             }
@@ -59,6 +59,23 @@ public sealed partial class DateTimePicker
         }
     }
 
+    static int DetermineSelectionIndex(int selectedIndex, int toSelectBefore, int toSelectAfter)
+    {
+        if (toSelectBefore < 0)
+        {
+            return toSelectAfter;
+        }
+
+        if (toSelectAfter < 0)
+        {
+            return toSelectBefore;
+        }
+
+        return Math.Abs(toSelectBefore - selectedIndex) < Math.Abs(toSelectAfter - selectedIndex)
+            ? toSelectBefore
+            : toSelectAfter;
+    }
+
     private void HandleSelectionChanging(int newSelectionStart, int newSelectionLength)
     {
         if (newSelectionStart >= tempSelectionStart && newSelectionStart < tempSelectionEnd)
@@ -80,16 +97,14 @@ public sealed partial class DateTimePicker
                 SelectForIndex(textbox, adjustedFormat, newSelectionStart);
                 break;
         }
+    }
 
-        return;
+    static void SelectForIndex(TextBox _textbox, string _adjustedFormat, int toSelect)
+    {
+        toSelect = FindBeggining(_adjustedFormat, toSelect);
+        var end = FindSequenceEnd(_adjustedFormat, toSelect) + 1;
 
-        void SelectForIndex(TextBox _textbox, string _adjustedFormat, int toSelect)
-        {
-            toSelect = FindBeggining(_adjustedFormat, toSelect);
-            var end = FindSequenceEnd(_adjustedFormat, toSelect) + 1;
-
-            _textbox.SetCurrentValue(TextBox.SelectionStartProperty, toSelect);
-            _textbox.SetCurrentValue(TextBox.SelectionEndProperty, end);
-        }
+        _textbox.SetCurrentValue(TextBox.SelectionStartProperty, toSelect);
+        _textbox.SetCurrentValue(TextBox.SelectionEndProperty, end);
     }
 }

@@ -10,6 +10,7 @@
     xmlns:localizationService="clr-namespace:DailyTracker.Application.Common.Services.LocalizationService;assembly=BuildBase.Application"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:settingService="clr-namespace:DailyTracker.Base.Application.Services.SettingService;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <ScrollViewer>
@@ -27,7 +28,7 @@
                     </myControls:SettingsCard.HeaderIcon>
                     <ComboBox
                         DisplayMemberBinding="{Binding Name}"
-                        ItemsSource="{x:Static localizationService:Localities.List}"
+                        ItemsSource="{x:Static settingService:Localities.List}"
                         SelectedItem="{Binding Locality, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 

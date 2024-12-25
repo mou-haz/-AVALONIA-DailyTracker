@@ -55,55 +55,29 @@
                     </HeaderedContentControl>
 
                     <HeaderedContentControl
+                        Content="{Binding XAxisProperty}"
+                        ContentTemplate="{StaticResource PropertySelectorTemplate}"
                         Header="{local:Localize Key=XAxis}"
-                        IsVisible="{Binding IsCartesian, Mode=OneWay}"
-                        Margin="10,0">
-                        <ComboBox ItemsSource="{Binding ModelProperties, Mode=OneWay}" SelectedItem="{Binding XAxisProperty, Mode=TwoWay}">
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate x:DataType="reflection:PropertyInfo">
-                                    <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-                    </HeaderedContentControl>
-
-                    <HeaderedContentControl Header="{local:Localize Key=GroupBy}" Margin="10,0">
-                        <ComboBox ItemsSource="{Binding ModelProperties, Mode=OneWay}" SelectedItem="{Binding GroupProperty, Mode=TwoWay}">
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate x:DataType="reflection:PropertyInfo">
-                                    <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-                    </HeaderedContentControl>
-
-                    <HeaderedContentControl Header="{local:Localize Key=Rank}" Margin="10,0">
-                        <ComboBox ItemsSource="{Binding SortProperties, Mode=OneWay}" SelectedItem="{Binding SortProperty, Mode=TwoWay}">
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate x:DataType="reflection:PropertyInfo">
-                                    <TextBlock Text="{Binding ., Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-                    </HeaderedContentControl>
+                        IsVisible="{Binding CurrentChartType, Mode=OneWay, Converter={x:Static views:ChartFlyoutPage.CanSelectXAxisProperty}}"
+                        Margin="10,0"
+                        VerticalAlignment="Center"
+                        VerticalContentAlignment="Center" />
 
                     <HeaderedContentControl
-                        Header="{local:Localize Key=DateRangeGrouping}"
-                        IsVisible="{Binding CanSelectPercision, Mode=OneWay}"
-                        Margin="10,0">
-                        <ComboBox ItemsSource="{local:EnumValues Type=enums1:DateTimePercision}" SelectedItem="{Binding Percision, Mode=TwoWay}" />
-                    </HeaderedContentControl>
-
-                    <controls:NumberBox
-                        Header="{local:Localize Key=Rounding}"
-                        IsVisible="{Binding CanSelectRounding, Mode=OneWay}"
-                        LargeChange="3"
+                        Content="{Binding GroupProperty}"
+                        ContentTemplate="{StaticResource PropertySelectorTemplate}"
+                        Header="{local:Localize Key=GroupBy}"
                         Margin="10,0"
-                        Minimum="0"
-                        PlaceholderText="0"
-                        SimpleNumberFormat="#"
-                        SmallChange="1"
-                        Value="{Binding Rounding, Mode=TwoWay}" />
+                        VerticalAlignment="Center"
+                        VerticalContentAlignment="Center" />
+
+                    <HeaderedContentControl
+                        Content="{Binding SortProperty}"
+                        ContentTemplate="{StaticResource PropertySelectorTemplate}"
+                        Header="{local:Localize Key=Rank}"
+                        Margin="10,0"
+                        VerticalAlignment="Center"
+                        VerticalContentAlignment="Center" />
 
                     <controls:NumberBox
                         Header="{local:Localize Key=MaxChartCount}"
@@ -162,7 +136,6 @@
                                 <avalonia:CartesianChart.XAxes>
                                     <MultiBinding Converter="{x:Static views:ChartFlyoutPage.PropertyToAxisConverter}">
                                         <Binding Mode="OneWay" Path="XAxisProperty" />
-                                        <Binding Mode="OneWay" Path="Percision" />
                                         <Binding ElementName="root" Mode="OneWay" />
                                     </MultiBinding>
                                 </avalonia:CartesianChart.XAxes>

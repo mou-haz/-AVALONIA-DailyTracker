@@ -21,17 +21,21 @@ public sealed partial class FinancesDashboardPage : UserControl, IPageWithViewMo
     public FinancesDashboardPage()
     {
         InitializeComponent();
-        //ViewModel ??= Ioc.Default.GetService<FinancesDashboardViewModel>();
     }
 
-    public Func<object, IChartSeries<SkiaSharpDrawingContext>[]> SeriesGetter => FinanceColumnSeriesGetter;
+    public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement;
 
-    public SolidColorPaint SeriesColorPaint => _seriesColorPaint; 
-    private SolidColorPaint _seriesColorPaint = new SolidColorPaint()
+    public VisualElement<SkiaSharpDrawingContext> titleElement = new LabelVisual()
     {
-        SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyle.Bold),
-        Color = new SKColor(Colors.Red.R,Colors.Red.G,Colors.Red.B)
+        Text = LocalizationManager.Instance["DurationByCategoryLabel"].ToString(),
+        Paint = new SolidColorPaint()
+        {
+            SKTypeface = SKTypeface.FromFamilyName("Noto", SKTypefaceStyle.Bold),
+            Color = SKColors.White,
+        }
     };
+    
+    public Func<object, IChartSeries<SkiaSharpDrawingContext>[]> SeriesGetter => FinanceColumnSeriesGetter;
 
     public static ColumnSeries<ChartDataPoint>[] FinanceColumnSeriesGetter(object obj)
     {
@@ -79,26 +83,18 @@ public sealed partial class FinancesDashboardPage : UserControl, IPageWithViewMo
         ];
     }
 
-    public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement;
-    public VisualElement<SkiaSharpDrawingContext> titleElement = new LabelVisual()
-    {
-        Text = LocalizationManager.Instance["DurationByCategoryLabel"].ToString(),
-        Paint = new SolidColorPaint()
-        {
-            SKTypeface = SKTypeface.FromFamilyName("Noto", SKTypefaceStyle.Bold),
-            Color = SKColors.White,
-        }
-    };
-    
     public Axis[] FinanceYAxis => YAxes;
-    private Axis[] YAxes = 
+
+    private Axis[] YAxes =
     [
         new Axis
         {
-            Labeler = value => Labelers.FormatCurrency(Math.Round(value,2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol),
-            LabelsPaint = new SolidColorPaint(SKColors.Wheat,8)
+            Labeler = value =>
+                Labelers.FormatCurrency(Math.Round(value, 2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol),
+            LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8)
             {
-                SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
+                SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
+                    SKFontStyleSlant.Upright)
             },
             Name = LocalizationManager.Instance["Sum"].ToString(),
             CrosshairLabelsBackground = SKColors.DarkOrange.AsLvcColor(),
@@ -110,22 +106,21 @@ public sealed partial class FinancesDashboardPage : UserControl, IPageWithViewMo
 
     private static readonly IList<string> XAxesLabelsList = new List<string>();
     public Axis[] FinanceXAxis => XAxes;
-    private Axis[] XAxes = 
+
+    private Axis[] XAxes =
     [
         new Axis
         {
             Labeler = index => index > XAxesLabelsList.Count || index < 0 ? string.Empty : XAxesLabelsList[(int)index],
-            LabelsPaint = new SolidColorPaint(SKColors.Wheat,8)
+            LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8)
             {
-                SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
+                SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
+                    SKFontStyleSlant.Upright)
             },
             Name = LocalizationManager.Instance["DatetimeRange"].ToString(),
-            //CrosshairLabelsBackground = SKColors.DarkOrange.AsLvcColor(),
             LabelsAlignment = Align.Middle,
-            //CrosshairLabelsPaint = new SolidColorPaint(SKColors.DarkRed, 1),
-            //CrosshairPaint = new SolidColorPaint(SKColors.DarkOrange, 1),
             Position = AxisPosition.Start,
-            Padding = new Padding(5,0),
+            Padding = new Padding(5, 0),
         }
     ];
 

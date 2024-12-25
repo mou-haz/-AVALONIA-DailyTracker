@@ -13,16 +13,12 @@ public sealed partial class DefaultLoginHandlerView : UserControl
     public Task TryLogin(CancellationToken cancellationToken = default)
     {
         var LoginCommand = (DataContext as LoginViewModel).LoginCommand;
-        switch (LoginCommand)
+        if (LoginCommand is AsyncRelayCommand<ILoginArgument> asyncLoginCommand)
         {
-            case null:
-                return Task.CompletedTask;
-            case AsyncRelayCommand<ILoginArgument> asyncLoginCommand:
-                return asyncLoginCommand.ExecuteAsync(new DefaultLoginArgument(passWord.Text));
-            default:
-                LoginCommand.Execute(new DefaultLoginArgument(passWord.Text));
-                return Task.CompletedTask;
+            return asyncLoginCommand.ExecuteAsync(new DefaultLoginArgument(passWord.Text));
         }
+
+        return Task.Run(() => LoginCommand.Execute(new DefaultLoginArgument(passWord.Text)), cancellationToken);
     }
 
     private async void OnKeyDown(object sender, KeyEventArgs e)

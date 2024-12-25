@@ -16,25 +16,35 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:AuxillaryPanel">
+                    <Grid>
+                        <TreeView
+                            ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TreeNodes, Mode=OneWay}"
+                            Margin="5"
+                            MaxHeight="350"
+                            MinWidth="250">
+                            <TreeView.ItemTemplate>
+                                <TreeDataTemplate ItemsSource="{Binding Children, Mode=OneWay}" x:DataType="stringDecoy:NodeStringDecoy">
+                                    <Button
+                                        Command="{Binding ClickCommand, Mode=OneWay}"
+                                        CommandParameter="{Binding .}"
+                                        Content="{Binding Text, Mode=OneWay}"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Stretch"
+                                        Padding="0"
+                                        Theme="{StaticResource SimpleButtonStyleWithNoAdditions}"
+                                        VerticalContentAlignment="Stretch" />
+                                </TreeDataTemplate>
+                            </TreeView.ItemTemplate>
+                        </TreeView>
 
-                    <TreeView
-                        ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TreeNodes, Mode=OneWay}"
-                        MaxHeight="350"
-                        MinWidth="250">
-                        <TreeView.ItemTemplate>
-                            <TreeDataTemplate ItemsSource="{Binding Children, Mode=OneWay}" x:DataType="stringDecoy:NodeStringDecoy">
-                                <Button
-                                    Command="{Binding ClickCommand, Mode=OneWay}"
-                                    CommandParameter="{Binding .}"
-                                    Content="{Binding Text, Mode=OneWay}"
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Stretch"
-                                    Padding="0"
-                                    Theme="{StaticResource SimpleButtonStyleWithNoAdditions}"
-                                    VerticalContentAlignment="Stretch" />
-                            </TreeDataTemplate>
-                        </TreeView.ItemTemplate>
-                    </TreeView>
+                        <myControls:Loading
+                            BlurAmount="3"
+                            Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.LoadingItem, Mode=OneWay}"
+                            ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+                            HorizontalAlignment="Stretch"
+                            IsLoading="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsBusy, Mode=OneWay}"
+                            TintOpacity="0.1" />
+                    </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

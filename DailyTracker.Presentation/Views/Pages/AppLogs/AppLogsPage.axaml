@@ -16,47 +16,7 @@
 
         <!--  APPLOGS LIST  -->
 
-        <myControls:ListViewModelContainer CountLabel="{dailyTracker:Localize Key=LogsCount}" ViewModel="{Binding ., Mode=OneWay}">
-            <myControls:ListViewModelContainer.HeaderFoot>
-                <StackPanel
-                    Grid.Column="1"
-                    HorizontalAlignment="Right"
-                    Orientation="Horizontal"
-                    Spacing="5">
-                    <Button
-                        Background="{DynamicResource InfoBarErrorSeverityBackgroundBrush}"
-                        Command="{Binding FilterErrorsOnlyCommand, Mode=OneWay}"
-                        CornerRadius="9">
-                        <StackPanel Orientation="Horizontal" Spacing="5">
-                            <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Errors}" />
-                            <controls:FontIcon Foreground="{DynamicResource InfoBarErrorSeverityIconBackground}" Glyph="&#xE783;" />
-                        </StackPanel>
-                    </Button>
-
-                    <Button
-                        Background="{DynamicResource InfoBarWarningSeverityBackgroundBrush}"
-                        Command="{Binding FilterWarningOnlyCommand, Mode=OneWay}"
-                        CornerRadius="9">
-                        <StackPanel Orientation="Horizontal" Spacing="5">
-                            <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Warnings}" />
-                            <controls:FontIcon Foreground="{DynamicResource InfoBarWarningSeverityIconBackground}" Glyph="&#xE7BA;" />
-                        </StackPanel>
-                    </Button>
-
-                    <Button
-                        Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
-                        Command="{Binding FilterInformationOnlyCommand, Mode=OneWay}"
-                        CornerRadius="9">
-                        <StackPanel Orientation="Horizontal" Spacing="5">
-                            <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Infos}" />
-                            <controls:FontIcon Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}" Glyph="&#xEA1F;" />
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
-
-            </myControls:ListViewModelContainer.HeaderFoot>
-            <views:ApplogDataGridList DataContext="{Binding ., Mode=OneWay}" />
-        </myControls:ListViewModelContainer>
+        <views:ApplogDataGridList DataContext="{Binding ., Mode=OneWay}" />
 
         <!--  APPLOGS Details  -->
 

@@ -4,10 +4,14 @@ public sealed partial class DateTimePicker
 {
     private void HandleTextboxLosingFocus(object sender, RoutedEventArgs args)
     {
-        var _textbox = (TextBox)sender;
-        textboxUpdateTimer.Stop();
-        textboxUpdateTimer = null;
+        if (textboxUpdateTimer is not null)
+        {
+            textboxUpdateTimer.Tick -= WeakUpdateTimerTickListener.OnEvent;
+            textboxUpdateTimer.Stop();
+            textboxUpdateTimer = null;
+        }
 
+        var _textbox = (TextBox)sender;
         if (string.IsNullOrWhiteSpace(_textbox.Text))
         {
             SelectedValue = null;

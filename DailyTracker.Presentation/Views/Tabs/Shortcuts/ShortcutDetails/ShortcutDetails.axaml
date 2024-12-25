@@ -61,10 +61,10 @@
                                 DisplayMemberBinding="{Binding Name}"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Center"
-                                ItemsSource="{Binding SuggestedShortcuts, Mode=OneWay}"
+                                ItemsSource="{Binding SuggestedProcesses, Mode=OneWay}"
                                 Margin="0,2,0,2"
                                 PlaceholderText="{local:Localize Key=ShortcutProcess}"
-                                SelectedValue="{Binding EditableItem.ParentId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                SelectedValue="{Binding EditableItem.ProcessId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                 SelectedValueBinding="{Binding Id}" />
                         </HeaderedContentControl>
 

@@ -2,6 +2,7 @@ using System.Reactive.Subjects;
 using Avalonia.Controls.Models;
 using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Data;
+using DailyTracker.Base.Application.Utilities.SuggestionsHelpers;
 
 namespace DailyTracker.Controls;
 
@@ -15,12 +16,12 @@ public class AutoCompleteCell : TextCell<string>
         bool isReadOnly,
         ITextCellOptions? options = null,
         string? boundPropertyName = null,
-        Func<string, string, IAsyncEnumerable<object>>? suggestionSource = null) : base(binding, isReadOnly, options)
+        IEntitySuggestionsHelper? suggestionSource = null) : base(binding, isReadOnly, options)
     {
         BoundPropertyName = boundPropertyName;
         SuggestionSource = suggestionSource;
     }
     
     public string? BoundPropertyName { get; }
-    public Func<string, string, IAsyncEnumerable<object>>? SuggestionSource { get; }
+    public IEntitySuggestionsHelper? SuggestionSource { get; }
 }

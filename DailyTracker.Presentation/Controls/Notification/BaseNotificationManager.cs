@@ -25,6 +25,11 @@ public sealed partial class NotificationControl
             _dismissTimer.Tick += OnTimerTick;
         }
 
+        ~BaseNotificationManager()
+        {
+            _dismissTimer.Tick -= OnTimerTick;
+        }
+
         protected abstract void AddNotification(ActionNotification notification);
 
         public void Remove(ActionNotification notification)
@@ -72,29 +77,32 @@ public sealed partial class NotificationControl
             StopTimer();
             _notificationControl.Pause();
 
-            if (_stackedNotifications.Count == 0)
+            if (_stackedNotifications.Count is 0)
             {
                 _currentNotification = null;
                 return;
             }
 
             var nextNotification = GetNextNotification();
-            _currentNotification = nextNotification;
+
+            _currentNotification = nextNotification.Duration is null
+                ? nextNotification with { Duration = _notificationControl.DefaultDuration }
+                : nextNotification;
 
             _notificationControl.Resume();
             _notificationControl.UpdateContent(_currentNotification);
 
-            StartTimer(nextNotification.Duration ?? _notificationControl.DefaultDuration);
+            StartTimer();
         }
 
         protected abstract ActionNotification GetNextNotification();
 
-        internal void StartTimer(TimeSpan duration)
+        internal void StartTimer()
         {
             _dismissTimer.Interval = progressBarUpdateInterval;
             _dismissTimer.Start();
 
-            _notificationControl.StartAnimation(duration);
+            _notificationControl.StartAnimation();
         }
 
         internal void StopTimer()
@@ -109,7 +117,7 @@ public sealed partial class NotificationControl
         {
             //to make sure pause/resume doesn't make things wrong
             _tempElapsed += progressBarUpdateInterval;
-            
+
             _notificationControl.UpdateProgress(_tempElapsed / _currentNotification.Duration.Value);
             if (_tempElapsed >= _currentNotification.Duration)
             {

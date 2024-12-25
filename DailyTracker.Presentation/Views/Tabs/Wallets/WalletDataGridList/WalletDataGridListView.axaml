@@ -11,23 +11,5 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <UserControl.Resources>
-
-        <DataTemplate x:DataType="x:String" x:Key="ListHeaderTemplate">
-            <TextBlock FontSize="18" Margin="6,4,0,0">
-                <Run Text="{local:Localize Key=TodosCount}" />
-                <Run Foreground="Gray" Text="{Binding}" />
-            </TextBlock>
-        </DataTemplate>
-
-    </UserControl.Resources>
-
-    <controls:Section
-        Header="{Binding Title, Mode=OneWay}"
-        HeaderTemplate="{StaticResource ListHeaderTemplate}"
-        IsBusy="{Binding IsBusy, Mode=OneWay}"
-        LoadingItem="{Binding LoadingItem, Mode=OneWay}"
-        x:Name="listSection">
-        <Views:WalletDataGridList DataContext="{Binding ., Mode=OneWay}" />
-    </controls:Section>
+    <controls:DataGridListControl CountLabel="{local:Localize Key=WalletsCount}" ViewModel="{Binding Mode=OneWay}" />
 </UserControl>

@@ -2,13 +2,14 @@
 <UserControl
     mc:Ignorable="d"
     x:Class="DailyTracker.Infrastructure.TESTING.ChartingExample"
-    x:DataType="testing:ChartingExViewModel"
+    x:DataType="chartViewModelBase:ChartFlyoutViewModelBase"
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:avalonia="http://oxyplot.org/avalonia"
     xmlns:avalonia1="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:chartDataPoint="clr-namespace:DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;assembly=BuildBase.Application"
     xmlns:chartLineSeries="clr-namespace:DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;assembly=BuildBase.Application"
+    xmlns:chartViewModelBase="clr-namespace:DailyTracker.Base.Application.ViewModels.ChartViewModelBase;assembly=BuildBase.Application"
     xmlns:controls="clr-namespace:DailyTracker.Controls;assembly=DailyTracker.Presentation"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -40,7 +41,7 @@
                 <controls:LiveChartWrapper
                     Grid.Column="0"
                     SeriesGetter="{Binding #root.SeriesGetter}"
-                    Source="{Binding PieChartPoints, Mode=OneWay}">
+                    Source="{Binding ChartSeries[0].Points, Mode=OneWay}">
                     <avalonia1:PieChart TooltipTextPaint="{Binding #root.SeriesColorPaint}">
                         <avalonia1:PieChart.Title>
                             <visualElements:LabelVisual Text="[Charting Ex] Title: LivePieChartExt" />
@@ -63,7 +64,7 @@
                             Background="Yellow"
                             FontFamily="El Messiri"
                             InsideLabelFormat=""
-                            ItemsSource="{Binding PieChartPoints, Mode=OneWay}"
+                            ItemsSource="{Binding ChartSeries[0].Points, Mode=OneWay}"
                             LabelField="Name"
                             LegendFormat="Legend For Series: $1"
                             OutsideLabelFormat=""
@@ -120,7 +121,7 @@
                     LegendPositionAdjusted="Bottom"
                     Padding="0"
                     SeriesGetter="{Binding #root.TodoLineSeriesGetter}"
-                    Source="{Binding TodosLineChartSeries, Mode=OneWay}"
+                    Source="{Binding ChartSeries, Mode=OneWay}"
                     VerticalAlignment="Stretch"
                     x:Name="todoLineChart2">
 
@@ -142,7 +143,7 @@
                     Margin="7,0"
                     Name="todoLineChart"
                     SeriesTemplate="{StaticResource LineSeriesTemplate}"
-                    Source="{Binding TodosLineChartSeries}"
+                    Source="{Binding ChartSeries}"
                     VerticalAlignment="Stretch">
                     <!--
                         Source="{Binding FinancesLineChartSeries}"
@@ -198,7 +199,7 @@
                     Grid.Row="0"
                     LegendPositionAdjusted="Left"
                     SeriesGetter="{Binding #root.FinanceSeriesGetter}"
-                    Source="{Binding FinancesLineChartSeries, Mode=OneWay}">
+                    Source="{Binding ChartSeries, Mode=OneWay}">
 
                     <avalonia1:CartesianChart
                         TooltipFindingStrategy="Automatic"
@@ -219,7 +220,7 @@
                     Margin="7,0"
                     Name="financeColumnChart"
                     SeriesTemplate="{StaticResource LineSeriesTemplate}"
-                    Source="{Binding FinancesLineChartSeries}"
+                    Source="{Binding ChartSeries}"
                     VerticalAlignment="Stretch">
                     <!--
                         Source="{Binding FinancesLineChartSeries}"
@@ -295,7 +296,7 @@
                     LegendPositionAdjusted="Bottom"
                     Padding="0"
                     SeriesGetter="{Binding #root.TodoPieSeriesGetter}"
-                    Source="{Binding TodosLineChartSeries, Mode=OneWay}"
+                    Source="{Binding ChartSeries, Mode=OneWay}"
                     VerticalAlignment="Stretch"
                     x:Name="categorySeries">
 

@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using CommunityToolkit.Mvvm.Messaging;
+using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel.DetailsViewModelConstructorArgs;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericGridListViewModel;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelConstructorArgs;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
@@ -20,14 +21,15 @@ using DailyTracker.Base.Application.Extensions;
 using DailyTracker.Base.Application.Services.CommonServices;
 using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Base.Application.Services.NotificationService;
+using DailyTracker.Base.Application.Services.SettingService;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
-using DailyTracker.Base.Application.Utilities.DomainEntityFilter.DecoyMethods;
-using DailyTracker.Base.Application.Utilities.DomainEntityFilter.FilterCriteriaItem;
+using DailyTracker.Base.Application.Utilities.DomainEntityFilter.FilterCriteriaItems;
 using DailyTracker.Base.Application.Utilities.Enums;
 using DailyTracker.Base.Application.Utilities.Operation;
 using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
-using DailyTracker.Domain.Entities.TodoEntity;
+using DailyTracker.Domain.Entities.FinanceEntities;
+using DailyTracker.Domain.Entities.TodoEntities;
 using DailyTracker.Domain.RepositoryConfig;
 using MinimalMediator.Abstractions.Mediator;
 
@@ -74,8 +76,8 @@ internal static class Decoys
     public static NotificationFlyoutViewModel DecoyNotificationFlyoutViewModel = new NotificationFlyoutViewModel(
         DecoyCommonServices, new DecoyNotificationsMonitor(), new DecoyAlertsMonitor());
     
-    internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new(DecoyCommonServices);
-    internal static TodoDetailsViewModel DecoyTodoDetailsViewModel = new(DecoyCommonServices);
+    internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new(new DetailsViewModelConstructorArg<FinanceEntity>(DecoyCommonServices, null));
+    internal static TodoDetailsViewModel DecoyTodoDetailsViewModel = new(new DetailsViewModelConstructorArg<TodoEntity>(DecoyCommonServices, null));
     internal static DecoyAuxillaryViewModel DecoyAuxillaryViewModel = new(DecoyCommonServices);
 
     internal static TodosDashboardViewModel DecoyTodoDashboardViewModel =
@@ -110,10 +112,10 @@ internal static class Decoys
     internal static DecoyGridListViewModel DecoyGridListViewModel = new(
         new CommonListViewModelArgs<TodoModel, TodoEntity>(
             DecoyCommonServices,
+            null,
             new DefaultAsyncIncrementalSource<TodoModel, TodoEntity>(DecoyDispatcher,
                 new TodoModelsItemsSource(DecoyMediator)),
-            new DomainEntityFilter<TodoEntity>(new StreamResolver(DecoyMediator))));
-    
+            new DomainEntityFilter<TodoEntity>(null)));
 }
 
 public sealed partial class DecoyGridListViewModel : GenericListViewModel<TodoModel, TodoEntity>
@@ -153,10 +155,10 @@ public sealed partial class DecoyGridListViewModel : GenericListViewModel<TodoMo
 
         ListFilter.UpdateFilter(
         [
-            new FilterCriteriaItem(
+            /*new FilterCriteriaItem(
                 typeof(TodoEntity).GetProperty(nameof(TodoEntity.DoneDate))!,
                 null,
-                GreaterThanOrEqualsMethod.InstanceWithDisplayName,
+                null,
                 now.RoundedToDay().AddMonths(-1),
                 null,
                 false),
@@ -164,10 +166,10 @@ public sealed partial class DecoyGridListViewModel : GenericListViewModel<TodoMo
             new FilterCriteriaItem(
                 typeof(TodoEntity).GetProperty(nameof(TodoEntity.DoneDate))!,
                 null,
-                LessThanOrEqualsMethod.InstanceWithDisplayName,
+                null,
                 now,
                 FilterItemsConcatationMethod.And,
-                false),
+                false),*/
         ]);
 
         return SubmitFilterCommand.TryExecuteAsync();

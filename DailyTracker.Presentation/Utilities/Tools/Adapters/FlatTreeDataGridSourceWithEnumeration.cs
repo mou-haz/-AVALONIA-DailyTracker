@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Base.Application.BaseModels;
+using DailyTracker.Base.Application.DerivedModels.ViewWrapper;
 using DailyTracker.Base.Application.Extensions;
 using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
 using DailyTracker.Base.Domain.Entities.BaseEntity;

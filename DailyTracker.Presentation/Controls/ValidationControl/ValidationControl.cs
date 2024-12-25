@@ -1,15 +1,10 @@
-﻿using DailyTracker.Base.Application.BaseModels.BaseModel;
+﻿using DailyTracker.Base.Application.BaseModels;
 using DailyTracker.Base.Domain.Entities.BaseEntity;
 
 namespace DailyTracker.Controls;
 
-public sealed partial class ValidationControl : Grid
+public sealed partial class ValidationControl : TemplatedControl
 {
-    public ValidationControl()
-    {
-        InitializeComponent();
-    }
-
     #region ViewModel
 
     public BaseModel ViewModel

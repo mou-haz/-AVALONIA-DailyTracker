@@ -130,7 +130,7 @@
                             DockPanel.Dock="Top"
                             Foreground="LightGreen"
                             HorizontalAlignment="Center"
-                            IsVisible="{Binding EditableItem.NotTransferOperation, Mode=OneWay}"
+                            IsVisible="{Binding !EditableItem.NotTransferOperation, Mode=OneWay}"
                             Margin="0,0,0,5"
                             x:Name="transferWalletCredit">
                             <Run Text="{local:Localize Key=WalletCredit}" />

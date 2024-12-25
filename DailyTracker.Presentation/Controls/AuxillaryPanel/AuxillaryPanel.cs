@@ -8,19 +8,25 @@ public sealed partial class AuxillaryPanel : TemplatedControl
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
-        
-        var weakLoadedListener = new WeakEventListener<AuxillaryPanel, object, RoutedEventArgs>(this)
+        Loaded += WeakLoadedListener.OnEvent;
+    }
+
+    ~AuxillaryPanel()
+    {
+        Loaded -= WeakLoadedListener.OnEvent;
+    }
+    
+    private WeakEventListener<AuxillaryPanel, object?, RoutedEventArgs>? _weakLoadedListener;
+
+    private WeakEventListener<AuxillaryPanel, object?, RoutedEventArgs> WeakLoadedListener => _weakLoadedListener ??=
+        new(this)
         {
-            OnEventAction = async (instance, sender, args) =>
+            OnEventAction = async void (instance, _, _) =>
             {
                 await instance.ViewModel.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
             },
-
             OnDetachAction = (listener) => Loaded -= listener.OnEvent
         };
-        
-        Loaded += weakLoadedListener.OnEvent;
-    }
 
     #region ViewModel
     public BaseAuxillaryViewModel ViewModel

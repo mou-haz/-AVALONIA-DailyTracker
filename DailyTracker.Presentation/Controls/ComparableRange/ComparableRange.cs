@@ -9,13 +9,16 @@ public class ComparableRange : TemplatedControl
 {
     protected record PointRangePair(SimplePoint Point, TimelineRange Range);
 
+    // Constants
     private const double DefaultEllipseSize = 20;
-    private const double ellipseLineTopDifference = .2;
-    private const double lineThicknessFactor = 2d / 3;
-    private double rectTop = ellipseLineTopDifference * DefaultEllipseSize;
-    private Canvas canvas;
-    private const double _endSafeMarginPercent = 0.04;
+    private const double EllipseLineTopDifference = 0.2;
+    private const double LineThicknessFactor = 2d / 3;
+    private const double DefaultEndMarginPercent = 0.03;
 
+    // Fields
+    private double rectTop = EllipseLineTopDifference * DefaultEllipseSize;
+    private Canvas canvas;
+    
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -64,7 +67,7 @@ public class ComparableRange : TemplatedControl
     public static readonly StyledProperty<double> EndMarginPercentProperty =
         AvaloniaProperty.Register<ComparableRange, double>(
             nameof(EndMarginPercent),
-            _endSafeMarginPercent);
+            DefaultEndMarginPercent);
     #endregion
 
     #region Orientation
@@ -80,13 +83,14 @@ public class ComparableRange : TemplatedControl
    
     private void OnOrientationChanged(Orientation value)
     {
-        Refresh();
         colorArrayToBrushConverter = value switch
         {
             Orientation.Horizontal => new ColorArrayToHorizontalLinearBrushConverter(),
             Orientation.Vertical => new ColorArrayToVerticalLinearBrushConverter(),
             _ => throw new Exception("[ComparableRange] Non handled Orientation")
         };
+        
+        Refresh();
     }
     #endregion
 
@@ -127,8 +131,8 @@ public class ComparableRange : TemplatedControl
   
     private void OnEllipseSizeChanged(double value)
     {
-        rectTop = ellipseLineTopDifference * value;
-        Thickness ??= value * lineThicknessFactor;
+        rectTop = EllipseLineTopDifference * value;
+        Thickness ??= value * LineThicknessFactor;
         UpdateCanvasMinSize();
     }
     #endregion
@@ -177,13 +181,12 @@ public class ComparableRange : TemplatedControl
 
         //11% of length end margin
         canvas.Children.Clear();
-        List<SimplePoint> currentlyHolding = [];
         ClearShapesCache();
 
-        HandleRanges(Ranges, currentlyHolding);
+        HandleRanges(Ranges);
     }
 
-    private void HandleRanges(ICollection<TimelineRange> Ranges, List<SimplePoint> currentlyHolding)
+    private void HandleRanges(ICollection<TimelineRange> Ranges)
     {
         (var maxSize, var arrangeLineAction, var arrangeEllipseAction) = GetOrientationSpecifics();
 
@@ -196,9 +199,21 @@ public class ComparableRange : TemplatedControl
             .AsSpan();
 
         double? previous = null;
+        List<SimplePoint> currentlyHolding = [];
+
         foreach (var point in points)
         {
-            previous = HandlePoint(currentlyHolding, previous, point, arrangeLineAction, arrangeEllipseAction);
+            //Key = ComparableValue * MaxSize / EllipseSize 
+            var current = point.Key * EllipseSize;
+
+            if (previous is not null)
+            {
+                ArrangeRectangle(currentlyHolding, point.Key, previous.Value, current, arrangeLineAction);
+            }
+            previous = current;
+
+            HandleCurrentlyHolding(currentlyHolding, point);
+            ArrangeEllipse(point, current, arrangeEllipseAction);
         }
     }
 
@@ -226,26 +241,7 @@ public class ComparableRange : TemplatedControl
     protected Dictionary<Shape, (WeakEventListener<Shape, object, PropertyChangedEventArgs>, IList<SimplePoint>)> shapesCache = [];
     protected SortedDictionary<int,IList<Shape>> comparableShapesDictionary = [];
 
-    private double? HandlePoint(List<SimplePoint> currentlyHolding, double? previous,
-        IGrouping<int, PointRangePair> point, Action<double, double, Layoutable> ArrangeLineAction,
-        Action<double, Layoutable> ArrangeEllipseAction)
-    {
-        //Key = ComparableValue * MaxSize / EllipseSize 
-        var current = point.Key * EllipseSize;
-
-        if (previous is not null)
-        {
-            ArrangeRectangle(currentlyHolding, point.Key, previous.Value, current, ArrangeLineAction);
-        }
-
-        previous = current;
-
-        HandleCurrentlyHolding(currentlyHolding, point);
-        ArrangeEllipse(point, current, ArrangeEllipseAction);
-
-        return previous;
-    }
-
+    
     protected static void HandleCurrentlyHolding(IList<SimplePoint> currentlyHolding, IGrouping<int, PointRangePair> point)
     {
         foreach (var pair in point)
@@ -386,7 +382,7 @@ public class ComparableRange : TemplatedControl
     private void ArrangeRectangleForHorizontal(double previousComparableAdjustedForSize, double comparableAdjustedForSize, Layoutable toAddLine)
     {
         toAddLine.Width = comparableAdjustedForSize - previousComparableAdjustedForSize;
-        toAddLine.Height = EllipseSize * lineThicknessFactor;
+        toAddLine.Height = EllipseSize * LineThicknessFactor;
 
         Canvas.SetLeft(toAddLine, previousComparableAdjustedForSize + (0.6 * EllipseSize));
         Canvas.SetTop(toAddLine, rectTop);
@@ -395,7 +391,7 @@ public class ComparableRange : TemplatedControl
 
     private void ArrangeRectangleForVertical(double previousComparableAdjustedForSize, double comparableAdjustedForSize, Layoutable toAddLine)
     {
-        toAddLine.Width = EllipseSize * lineThicknessFactor;
+        toAddLine.Width = EllipseSize * LineThicknessFactor;
         toAddLine.Height = comparableAdjustedForSize - previousComparableAdjustedForSize;
 
         Canvas.SetLeft(toAddLine, rectTop);

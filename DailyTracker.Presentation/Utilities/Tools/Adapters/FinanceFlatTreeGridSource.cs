@@ -2,7 +2,7 @@ using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
 using DailyTracker.Application.Common.Services.TimeConverterService;
 using DailyTracker.Application.Finances.Models.FinanceModels;
-using DailyTracker.Domain.Entities.FinanceEntity;
+using DailyTracker.Domain.Entities.FinanceEntities;
 
 namespace DailyTracker;
 

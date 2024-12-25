@@ -11,9 +11,9 @@ public sealed class FinanceTypeToStringConverter : IValueConverter
 
         return value switch
         {
-            _ when value.SafeEquals(FinanceType.Income) => char.ConvertFromUtf32(0xE946).ToString(),
-            _ when value.SafeEquals(FinanceType.Expense) => char.ConvertFromUtf32(0xEB90).ToString(),
-            _ when value.SafeEquals(FinanceType.Transfer) => char.ConvertFromUtf32(0xE814).ToString(),
+            _ when value.NullableEquals(FinanceType.Income) => char.ConvertFromUtf32(0xE946).ToString(),
+            _ when value.NullableEquals(FinanceType.Expense) => char.ConvertFromUtf32(0xEB90).ToString(),
+            _ when value.NullableEquals(FinanceType.Transfer) => char.ConvertFromUtf32(0xE814).ToString(),
             _ => char.ConvertFromUtf32(0xE946).ToString()
         };
     }

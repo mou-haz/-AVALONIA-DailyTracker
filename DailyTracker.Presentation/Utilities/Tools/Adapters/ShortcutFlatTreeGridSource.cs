@@ -1,7 +1,7 @@
 using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
 using DailyTracker.Application.Shortcut.Models.ShortcutModels;
-using DailyTracker.Domain.Entities.ShortcutEntity;
+using DailyTracker.Domain.Entities.ShortcutEntities;
 
 namespace DailyTracker;
 

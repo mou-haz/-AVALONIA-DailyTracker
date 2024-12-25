@@ -4,6 +4,7 @@ using DailyTracker.Application.Common.Services.TimeConverterService;
 using DailyTracker.Base.Application.Services.CommonServices;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
+using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
 using DailyTracker.Presentation.Utilities.Extensions;
 using LiveChartsCore;
 using LiveChartsCore.Drawing;
@@ -30,12 +31,12 @@ public sealed partial class ChartingExample : UserControl
 
         Loaded += ChartingExample_Loaded;
 
-        DataContext= new ChartingExViewModel(Ioc.Default.GetService<ICommonServices>());
+        //DataContext= new ChartingExViewModel(Ioc.Default.GetService<ICommonServices>());
     }
 
     private async void ChartingExample_Loaded(object? sender, RoutedEventArgs e)
     {
-        await ((ChartingExViewModel)DataContext).OnNavigatedTo(null);
+        //await ((ChartingExViewModel)DataContext).OnNavigatedTo(null);
     }
     
     public Func<object, IPieSeries<SkiaSharpDrawingContext>> SeriesGetter => TodoMainPieSeriesGetter;

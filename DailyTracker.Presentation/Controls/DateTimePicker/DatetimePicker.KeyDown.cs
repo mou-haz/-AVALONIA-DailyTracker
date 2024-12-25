@@ -6,6 +6,56 @@ namespace DailyTracker.Controls;
 
 public sealed partial class DateTimePicker
 {
+    private WeakEventListener<DateTimePicker, object?, PointerWheelEventArgs>? weakWheelListener;
+
+    private WeakEventListener<DateTimePicker, object?, PointerWheelEventArgs> WeakWheelListener =>
+        weakWheelListener ??= new(this)
+        {
+            OnEventAction = HandleWheelScrolled
+        };
+
+    private static void HandleWheelScrolled(DateTimePicker instance, object? sender, PointerWheelEventArgs args)
+    {
+        var props = args.GetCurrentPoint(instance.textbox!);
+
+        var underPointerIndex = instance.GetIndexFromPoint(props.Position);
+
+        if (underPointerIndex is not null)
+        {
+            var toSelectBefore = FindFirstDifferentBeforeIndex(instance.AdjustedDisplayFormat, underPointerIndex.Value,
+                index => !char.IsLetter(instance.AdjustedDisplayFormat[index]));
+            var toSelectAfter = FindFirstDifferentAfterIndex(instance.AdjustedDisplayFormat, underPointerIndex.Value,
+                index => !char.IsLetter(instance.AdjustedDisplayFormat[index]));
+
+            // Handle selection based on the indexes found
+            var toSelect = DetermineSelectionIndex(underPointerIndex.Value, toSelectBefore, toSelectAfter);
+            if (toSelect < 0)
+            {
+                return;
+            }
+
+            SelectForIndex(instance.textbox!, instance.AdjustedDisplayFormat, underPointerIndex.Value);
+        }
+
+        var delta = args.Delta.Y;
+
+        instance.UpdateSelectedValue(instance.textbox!, delta > 0 ? 1 : -1);
+    }
+
+    private int? GetIndexFromPoint(Point point)
+    {
+        // for (var index = 0; index < textbox!.Text.Length; index++)
+        // {
+        //     var charRect = textbox!.GetRectFromCharacterIndex(index, true);
+        //     if (charRect.Contains(point))
+        //     {
+        //         return index;
+        //     }
+        // }
+
+        return null;
+    }
+
     private WeakEventListener<TextBox, object, KeyEventArgs>? keydownWeakListener;
 
     private WeakEventListener<TextBox, object, KeyEventArgs> KeydownWeakListener => keydownWeakListener ??= new(textbox)

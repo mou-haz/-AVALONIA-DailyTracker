@@ -42,12 +42,8 @@ public sealed partial class NotificationControl
     /// </summary>
     public StackingBehavior StackingBehavior
     {
-        get => (StackingBehavior)GetValue(StackingBehaviorProperty);
-        set
-        {
-            SetValue(StackingBehaviorProperty, value);
-            UpdateNotificationManager();
-        }
+        get => GetValue(StackingBehaviorProperty);
+        set => SetValue(StackingBehaviorProperty, value);
     }
 
     public static readonly StyledProperty<StackingBehavior> StackingBehaviorProperty =
@@ -70,6 +66,15 @@ public sealed partial class NotificationControl
         AvaloniaProperty.Register<Controls.NotificationControl, TimeSpan>(nameof(DefaultDuration),
             TimeSpan.FromSeconds(10));
     #endregion
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        if (change.Property == StackingBehaviorProperty)
+        {
+            UpdateNotificationManager();
+        }
+        base.OnPropertyChanged(change);
+    }
 }
 
 public enum StackingBehavior

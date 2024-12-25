@@ -5,19 +5,7 @@ namespace DailyTracker.Presentation.Utilities.Decoys;
 
 sealed class DecoyAlertsMonitor : IAlertsMonitor
 {
-    public MonitorData TodosAlertData { get; } = new(
-        0,
-        null,
-        null,
-        () => ValueTask.FromResult(0),
-        () => ValueTask.FromResult<DateTime?>(null));
-
-    public MonitorData FinancesAlertData { get; } = new(
-        0,
-        null,
-        null,
-        () => ValueTask.FromResult(0),
-        () => ValueTask.FromResult<DateTime?>(null));
-    
+    public MonitorData TodosAlertData { get; }
+    public MonitorData FinancesAlertData { get; }
     public ValueTask LoadAsync(bool force = false) => ValueTask.CompletedTask;
 }

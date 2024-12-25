@@ -8,9 +8,9 @@ public sealed class FinanceTypeConverter : IValueConverter
         {
             return value switch
             {
-                var e when e.SafeEquals(FinanceType.Income) => char.ConvertFromUtf32(0xE946).ToString(),
-                var e when e.SafeEquals(FinanceType.Expense) => char.ConvertFromUtf32(0xEB90).ToString(),
-                var e when e.SafeEquals(FinanceType.Transfer) => char.ConvertFromUtf32(0xE814).ToString(),
+                var e when e.NullableEquals(FinanceType.Income) => char.ConvertFromUtf32(0xE946).ToString(),
+                var e when e.NullableEquals(FinanceType.Expense) => char.ConvertFromUtf32(0xEB90).ToString(),
+                var e when e.NullableEquals(FinanceType.Transfer) => char.ConvertFromUtf32(0xE814).ToString(),
                 _ => char.ConvertFromUtf32(0xE946).ToString()
             };
         }
@@ -19,9 +19,9 @@ public sealed class FinanceTypeConverter : IValueConverter
         {
             return value switch
             {
-                var e when e.SafeEquals(FinanceType.Income) => new SolidColorBrush(Colors.Green),
-                var e when e.SafeEquals(FinanceType.Expense) => new SolidColorBrush(Colors.IndianRed),
-                var e when e.SafeEquals(FinanceType.Transfer) => new SolidColorBrush(Colors.Navy),
+                var e when e.NullableEquals(FinanceType.Income) => new SolidColorBrush(Colors.Green),
+                var e when e.NullableEquals(FinanceType.Expense) => new SolidColorBrush(Colors.IndianRed),
+                var e when e.NullableEquals(FinanceType.Transfer) => new SolidColorBrush(Colors.Navy),
                 _ => new SolidColorBrush(Colors.Gray)
             };
         }

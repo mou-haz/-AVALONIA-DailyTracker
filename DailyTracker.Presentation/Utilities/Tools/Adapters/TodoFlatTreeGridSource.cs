@@ -2,7 +2,7 @@ using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
 using DailyTracker.Application.Common.Services.TimeConverterService;
 using DailyTracker.Application.Todos.Models.TodoModels;
-using DailyTracker.Domain.Entities.TodoEntity;
+using DailyTracker.Domain.Entities.TodoEntities;
 
 namespace DailyTracker;
 

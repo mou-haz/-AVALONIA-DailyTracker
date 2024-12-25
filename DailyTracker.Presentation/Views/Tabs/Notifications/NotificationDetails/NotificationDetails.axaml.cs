@@ -1,7 +1,7 @@
 ﻿using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
 using DailyTracker.Application.Notifications.Models.NotificationModel;
 using DailyTracker.Application.Notifications.ViewModel.DetailsViewModel;
-using DailyTracker.Domain.Entities.NotificationEntity;
+using DailyTracker.Domain.Entities.NotificationEntities;
 
 namespace DailyTracker.Views;
 

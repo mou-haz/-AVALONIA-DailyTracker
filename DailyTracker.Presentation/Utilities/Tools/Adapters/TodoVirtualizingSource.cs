@@ -2,7 +2,7 @@ using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewMo
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
 using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Base.Application.Services.DispatcherService;
-using DailyTracker.Domain.Entities.TodoEntity;
+using DailyTracker.Domain.Entities.TodoEntities;
 
 namespace DailyTracker;
 

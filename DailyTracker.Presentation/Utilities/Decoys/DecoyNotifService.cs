@@ -13,4 +13,9 @@ public sealed class DecoyNotifService : INotificationService
     {
         return ValueTask.CompletedTask;
     }
+
+    public ValueTask ShowPushNotificationAsync(PushNotification pushNotification)
+    {
+        return ValueTask.CompletedTask;
+    }
 }

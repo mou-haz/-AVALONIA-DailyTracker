@@ -177,23 +177,40 @@
                                 </Rectangle.Stroke>
                             </Rectangle>
 
-                            <Button
-                                Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=CloseCommand, Mode=OneWay}"
-                                Content="{tools:FontIcon Glyph=&#xE711;,
-                                                         FontSize=16,
-                                                         Foreground=Red}"
+                            <StackPanel
                                 HorizontalAlignment="Right"
-                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=CloseCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
-                                Margin="5"
-                                Padding="3"
-                                Theme="{StaticResource TransparentButton}"
+                                Orientation="Horizontal"
                                 VerticalAlignment="Top"
-                                ZIndex="9" />
+                                ZIndex="9">
+                                <ToggleButton
+                                    Content="{tools:FontIcon Glyph=&#xE921;,
+                                                             FontSize=16,
+                                                             Foreground=Gray}"
+                                    IsChecked="True"
+                                    Margin="5"
+                                    Padding="3"
+                                    Theme="{StaticResource PlainToggleButton}"
+                                    x:Name="minimizeButton" />
+
+                                <Button
+                                    Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=CloseCommand, Mode=OneWay}"
+                                    Content="{tools:FontIcon Glyph=&#xE711;,
+                                                             FontSize=16,
+                                                             Foreground=Red}"
+                                    HorizontalAlignment="Right"
+                                    IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=CloseCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
+                                    Margin="5"
+                                    Padding="3"
+                                    Theme="{StaticResource TransparentButton}"
+                                    VerticalAlignment="Top"
+                                    ZIndex="9" />
+                            </StackPanel>
 
                             <ContentControl
                                 Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=NotificationItem, Mode=OneWay}"
                                 ContentTemplate="{StaticResource actionNotificationTemplate}"
                                 HorizontalAlignment="Stretch"
+                                IsVisible="{Binding ElementName=minimizeButton, Mode=OneWay, Path=IsChecked}"
                                 Margin="4.5"
                                 VerticalAlignment="Center"
                                 x:Name="notificationControl">

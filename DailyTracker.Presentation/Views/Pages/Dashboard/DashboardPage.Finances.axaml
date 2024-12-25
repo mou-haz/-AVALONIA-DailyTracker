@@ -11,6 +11,7 @@
     xmlns:collections="clr-namespace:System.Collections;assembly=System.Runtime"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dashboardLabelSources="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericDashboardViewModel.DashboardLabelSources;assembly=DailyTracker.Application"
     xmlns:dashboardRecords="clr-namespace:DailyTracker.Base.Application.Utilities.DashboardRecords;assembly=BuildBase.Application"
     xmlns:financesDashboard="clr-namespace:DailyTracker.Application.Dashboard.FinancesDashboard;assembly=DailyTracker.Application"
     xmlns:interactions="using:Avalonia.Xaml.Interactions.Core"
@@ -20,6 +21,7 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:shimmer="using:SimpleShimmer"
     xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
+    xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>
@@ -140,13 +142,29 @@
         <DataTemplate DataType="collections:IEnumerable" x:Key="RepDashboardLabelsTemplate">
             <ItemsRepeater
                 HorizontalAlignment="Center"
+                ItemTemplate="{StaticResource DashboardLabelContainerTemplate}"
+                ItemsSource="{Binding}"
+                Layout="{StaticResource HorizontalStackLayout}"
+                VerticalAlignment="Top" />
+        </DataTemplate>
+
+        <DataTemplate x:DataType="dashboardLabelSources:IDefaultDashboardLabelSource" x:Key="DashboardLabelContainerTemplate">
+            <ContentControl
+                Content="{Binding DashboardLabel, Mode=OneWay}"
+                ContentTemplate="{StaticResource DashboardLabelTemplate}"
+                IsVisible="{Binding DashboardLabel, Mode=OneWay, Converter={StaticResource NonNullConverter}}" />
+        </DataTemplate>
+
+        <DataTemplate DataType="collections:IEnumerable" x:Key="DashboardLabelNodesTemplate">
+            <ItemsRepeater
+                HorizontalAlignment="Center"
                 ItemTemplate="{StaticResource DashboardLabelTemplate}"
                 ItemsSource="{Binding}"
                 Layout="{StaticResource HorizontalStackLayout}"
                 VerticalAlignment="Top" />
         </DataTemplate>
 
-        <DataTemplate DataType="dashboardRecords:DashboardLabelValue" x:Key="DashboardLabelTemplate">
+        <DataTemplate x:DataType="dashboardRecords:DashboardLabelValue" x:Key="DashboardLabelTemplate">
             <Border
                 Background="DimGray"
                 BorderBrush="DarkGray"
@@ -161,41 +179,40 @@
                             FontWeight="Medium"
                             Foreground="#F1F1F1"
                             HorizontalAlignment="Center"
-                            Margin="10,0,10,0"
+                            Margin="10,0"
                             Text="{Binding Label}"
                             TextAlignment="Center"
                             VerticalAlignment="Top" />
                     </Grid>
-                    <Border Padding="10,0,10,0">
+                    <Border Padding="10,0">
                         <StackPanel
                             HorizontalAlignment="Center"
                             Orientation="Horizontal"
                             VerticalAlignment="Bottom">
                             <TextBlock
-                                FontFamily="Noto"
+                                FontFamily="Helvetica"
                                 FontSize="14"
-                                FontWeight="Bold"
+                                FontWeight="ExtraBold"
                                 Foreground="#202020"
                                 HorizontalAlignment="Center"
-                                IsVisible="{Binding Value, Mode=OneWay, Converter={StaticResource StringToBoolConverter}}"
-                                Margin="3,0"
-                                Text="{Binding Value, Mode=OneWay}"
+                                IsVisible="{Binding Value, Converter={StaticResource NonNullConverter}}"
+                                Text="{Binding Value}"
                                 TextAlignment="Center" />
                             <TextBlock
-                                FontFamily="Noto"
+                                FontFamily="Helvetica"
                                 FontSize="14"
-                                FontWeight="Bold"
-                                Foreground="{Binding SecValueBrush, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
+                                FontWeight="ExtraBold"
+                                Foreground="{Binding SecValueBrush, Converter={StaticResource ColorToBrushConverter}}"
                                 HorizontalAlignment="Center"
-                                IsVisible="{Binding CommentValue, Mode=OneWay, Converter={StaticResource StringToBoolConverter}}"
+                                IsVisible="{Binding SecValue, Converter={StaticResource NonNullConverter}}"
                                 Margin="10,0,0,0"
-                                Text="{Binding SecValue, Mode=OneWay}"
+                                Text="{Binding SecValue}"
                                 TextAlignment="Center" />
                         </StackPanel>
                     </Border>
                     <ContentControl
-                        Content="{Binding Nodes, Mode=OneWay}"
-                        ContentTemplate="{StaticResource RepDashboardLabelsTemplate}"
+                        Content="{Binding Nodes}"
+                        ContentTemplate="{StaticResource DashboardLabelNodesTemplate}"
                         HorizontalAlignment="Center"
                         Padding="7,0,0,0" />
                 </StackPanel>
@@ -253,7 +270,7 @@
                         Source="{Binding LineChartSeries, Mode=OneWay}">
 
                         <avalonia:CartesianChart
-                            LegendTextPaint="{Binding #root.SeriesColorPaint}"
+                            LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
                             Name="financeChart"
                             Title="{Binding #root.TitleElement}"
                             XAxes="{Binding #root.FinanceXAxis}"

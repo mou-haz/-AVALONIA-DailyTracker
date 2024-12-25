@@ -110,6 +110,5 @@ public sealed class ModdedTreeViewItem : TreeViewItem
 
         LoadAsyncCommand.TryExecute(DataContext);
         return Task.CompletedTask;
-
     }
 }

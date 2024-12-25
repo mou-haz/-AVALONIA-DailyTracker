@@ -1,7 +1,7 @@
 ﻿using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
 using DailyTracker.Application.Shortcut.Models.ShortcutModels;
 using DailyTracker.Application.Shortcut.ViewModels.DetailsViewModel;
-using DailyTracker.Domain.Entities.ShortcutEntity;
+using DailyTracker.Domain.Entities.ShortcutEntities;
 
 namespace DailyTracker.Views;
 

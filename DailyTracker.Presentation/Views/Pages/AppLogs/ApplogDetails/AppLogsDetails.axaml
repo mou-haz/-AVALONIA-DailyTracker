@@ -3,7 +3,7 @@
     x:Class="DailyTracker.Views.AppLogsDetails"
     x:DataType="applogModel:ApplogModel"
     xmlns="https://github.com/avaloniaui"
-    xmlns:applogModel="clr-namespace:DailyTracker.Application.Applogs.ApplogModel;assembly=DailyTracker.Application"
+    xmlns:applogModel="clr-namespace:DailyTracker.Application.Applogs.Models;assembly=DailyTracker.Application"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
@@ -51,7 +51,7 @@
                         Margin="0,12"
                         Orientation="Horizontal">
                         <TextBlock
-                            FontFamily="Segoe MDL2 Assets"
+                            Classes="FontIcon"
                             FontSize="32"
                             Foreground="{Binding Type, Mode=OneWay, Converter={StaticResource LogTypeToBrushConverter}}"
                             Margin="0,0,12,6"

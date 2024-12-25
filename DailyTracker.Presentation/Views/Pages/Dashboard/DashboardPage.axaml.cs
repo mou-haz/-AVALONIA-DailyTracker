@@ -4,7 +4,7 @@ namespace DailyTracker.Views;
 
 public sealed partial class DashboardPage : UserControl, IPageWithViewModel<DashboardViewModel>
 {
-    public DashboardPage(/*DashboardViewModel viewModel*/)
+    public DashboardPage( /*DashboardViewModel viewModel*/)
     {
         //DataContext = viewModel;
         InitializeComponent();
@@ -20,7 +20,6 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
         }
 
         DataContext = viewModel;
-
         return Task.CompletedTask;
     }
 }

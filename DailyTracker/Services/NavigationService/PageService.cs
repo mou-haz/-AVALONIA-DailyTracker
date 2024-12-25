@@ -52,7 +52,7 @@ public sealed class PageService : IPageService, IDataTemplate
             return pageType.PageType;
         }
 
-        var altResult = _viewModelPagesMap.FirstOrDefault(_ => viewModelType.IsDerivedFromType(_.Key) && _.Value.ResolveForDerived).Value;
+        var altResult = _viewModelPagesMap.FirstOrDefault(_ => viewModelType.IsDerivedFromTypeOrNullableType(_.Key) && _.Value.ResolveForDerived).Value;
         if (altResult is not null)
         {
             return altResult.PageType;

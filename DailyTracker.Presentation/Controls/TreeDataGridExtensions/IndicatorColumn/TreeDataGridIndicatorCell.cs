@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Controls.Selection;
-using DailyTracker.Base.Application.BaseModels.BaseModel;
+using DailyTracker.Base.Application.BaseModels;
 using DailyTracker.Base.Domain.Entities.BaseEntity;
 
 namespace DailyTracker.Controls;

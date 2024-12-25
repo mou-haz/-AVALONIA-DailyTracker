@@ -51,8 +51,6 @@
             <local:ListModelToObjectConverter x:Key="listToObjectConverter" />
             <local:PropertyToDisplayNameConverter x:Key="PropertyToDisplayName" />
             <local:MethodToDisplayNameConverter x:Key="MethodToDisplayNameConverter" />
-            <local:DashboardLabelToStringConverter x:Key="DashboardLabelToStringConverter" />
-            <local:DashboardLabelToBrushConverter x:Key="DashboardLabelToBrushConverter" />
             <local:ListToAdvancedCollection x:Key="ListToAdvancedCollection" />
             <local:TargetTypeAsserterConverter x:Key="TargetTypeAsserterConverter" />
             <local:ObjectToEnumerableObjectConverter x:Key="ObjectToEnumerableObjectConverter" />

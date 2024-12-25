@@ -423,10 +423,11 @@
                         <DockPanel LastChildFill="True">
 
                             <myControls:DetailsToolbar
+                                Classes.IsEditMode="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.IsEditMode, Mode=OneWay}"
+                                Classes.IsItemSelected="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.IsItemSelected, Mode=OneWay}"
                                 DockPanel.Dock="Top"
                                 EntityDetailsToolbarHandler="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel, Mode=OneWay}"
-                                Margin="0,7.5"
-                                ToolbarMode="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ToolbarMode, Mode=OneWay}" />
+                                Margin="0,7.5" />
 
                             <ContentControl
                                 Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel, Mode=TwoWay}"

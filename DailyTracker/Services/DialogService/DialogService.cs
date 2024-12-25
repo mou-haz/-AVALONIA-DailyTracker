@@ -1,8 +1,8 @@
-﻿using System.Text;
-using Avalonia.Data;
+﻿using Avalonia.Data;
 using Avalonia.Threading;
-using DailyTracker.Base.Domain.Common.Extensions;
+using DailyTracker.Base.Application.Services.DialogService.DialogMessages;
 using DailyTracker.Base.Domain.Helpers.ResultRecords;
+using DailyTracker.Controls;
 using FluentAvalonia.UI.Controls;
 
 namespace DailyTracker.Application.Services;
@@ -16,223 +16,118 @@ public sealed class DialogService : IDialogService
         _topLevelFactory = App.GetTopLevel;
     }
 
-    public ValueTask<Result<bool>> ShowAsync(string title, Exception ex, string ok = "Ok", string cancel = null, object sender = null)
+    public async ValueTask<Result<bool>> ShowAsync(DialogMessage message)
     {
-        return ShowAsync(title, ex.Message, ok, cancel, sender);
+        var result = await CommonShowAsync(message, _message => _message.Content).ConfigureAwait(false);
+        return result.Item1 == ContentDialogResult.Primary;
     }
 
-    public ValueTask<Result<bool>> ShowAsync(Result result, string ok = "Ok", string cancel = null, object sender = null)
+    public async ValueTask<Result<string>> GetTextDialogAsync(TextInputDialogMessage message)
     {
-        return ShowAsync("Title", result.Message, ok, cancel, sender);
-    }
-
-    public async ValueTask<Result<bool>> ShowAsync(string title, string content, string ok = "Ok", string cancel = null, object sender = null)
-    {
-        return await CommonShowAsync(DialogValueTask, sender)
-            .ConfigureAwait(false);
-
-        async ValueTask<Result<bool>> DialogValueTask()
+        var result = await CommonShowAsync(message, _message => new TextBox
         {
-            var dialog = new ContentDialog()
-            {
-                Title = title,
-                Content = content,
-                PrimaryButtonText = ok,
-            };
+            AcceptsReturn = false,
+            Height = 32,
+            Watermark = _message.PlaceholderText,
+            Text = _message.DefaultValue,
+            SelectionStart = _message.DefaultValue.Length
+        }).ConfigureAwait(false);
 
-            if (cancel != null)
-            {
-                dialog.CloseButtonText = cancel;
-            }
-
-            var _result = await dialog.ShowAsync(_topLevelFactory());
-            return Result<bool>.Ok(_result == ContentDialogResult.Primary);
-        }
+        return result.Item1 == ContentDialogResult.Primary
+            ? Result<string>.Ok(await Dispatcher.UIThread.InvokeAsync(() =>result.Item2.Text))
+            : Result<string>.Error("Error : operation cancelled by user");
     }
 
-    public async ValueTask<Result<bool>> ShowAsync(string title, string content, string ok = "Ok", ICommand okCommand = null, string cancel = null, ICommand cancelCommand = null, object sender = null)
+    public async ValueTask<Result<double>> InputDigitDialogAsync(NumericInputDialogMessage message)
     {
-        return await CommonShowAsync(DialogValueTask, sender)
-            .ConfigureAwait(false);
-
-        async ValueTask<Result<bool>> DialogValueTask()
+        var result = await CommonShowAsync(message, _message => new NumberBox
         {
-            var dialog = new ContentDialog
-            {
-                Title = title,
-                Content = content,
-                PrimaryButtonText = ok,
-                PrimaryButtonCommand = okCommand
-            };
+            Height = 32,
+            PlaceholderText = _message.PlaceholderText,
+            Value = _message.DefaultValue,
+            Minimum = _message.Minimum,
+            Maximum = _message.Maximum,
+            SmallChange = _message.SmallChange,
+            LargeChange = _message.LargeChange,
+            SimpleNumberFormat = _message.DecimalPlaces == 0 ? "#" : "#." + Enumerable.Repeat("#", _message.DecimalPlaces),
+        }).ConfigureAwait(false);
 
-            if (cancel != null)
-            {
-                dialog.CloseButtonText = cancel;
-                dialog.CloseButtonCommand = cancelCommand;
-            }
-
-            var _result = await dialog.ShowAsync(_topLevelFactory());
-            return Result<bool>.Ok(_result == ContentDialogResult.Primary);
-        }
+        return result.Item1 == ContentDialogResult.Primary
+            ? Result<double>.Ok(await Dispatcher.UIThread.InvokeAsync(() => result.Item2.Value))
+            : Result<double>.Error("Error : operation cancelled by user");
     }
 
-    private async ValueTask<Result<T>> CommonShowAsync<T>(Func<ValueTask<Result<T>>> _dialogValueTask, object sender)
+    public async ValueTask<Result<DateTime?>> InputDateTimeDialogAsync(DatetimeInputDialogMessage message)
     {
+        var result = await CommonShowAsync(message, _message =>
+            new DateTimePicker
+            {
+                Height = 32,
+                AllowNullInput = _message.AllowNullInput,
+                SelectedValue = _message.DefaultValue,
+                EmptyPlaceholder = _message.PlaceholderText,
+                Header = _message.PlaceholderText,
+                DisplayFormat = _message.DisplayFormat
+            }).ConfigureAwait(false);
+
+        return result.Item1 == ContentDialogResult.Primary
+            ? Result<DateTime?>.Ok(await Dispatcher.UIThread.InvokeAsync(() => result.Item2.SelectedValue))
+            : Result<DateTime?>.Error("Error : operation cancelled by user");
+    }
+
+    public async ValueTask<Result<T>> InputClosedMultipleChoiceDialogAsync<T>(
+        ClosedEnumerationInputDialogMessage<T> message)
+    {
+        var result = await CommonShowAsync(message, _message =>
+            new ComboBox
+            {
+                Height = 45,
+                PlaceholderText = _message.PlaceholderText,
+                //Header = _message.PlaceholderText,
+                ItemsSource = _message.ItemSource,
+                SelectedItem = _message.DefaultValue,
+                DisplayMemberBinding = new Binding(_message.DisplayMemberPath, BindingMode.OneWay)
+            }).ConfigureAwait(false);
+
+        return result.Item1 == ContentDialogResult.Primary
+            ? Result<T>.Ok(await Dispatcher.UIThread.InvokeAsync(() => (T)result.Item2.SelectedItem))
+            : Result<T>.Error("Error : operation cancelled by user");
+    }
+
+    private Task<(ContentDialogResult, TContent)> CommonShowAsync<T, TContent>(T message,
+        Func<T, TContent> contentCreator) where T : DialogMessage
+    {
+        //Func<object> contentCreator
+        //so content is created on UI Thread
         try
         {
-            return await Dispatcher.UIThread.InvokeAsync(() => _dialogValueTask().AsTask()).ConfigureAwait(false);
+            var topRoot = _topLevelFactory();
+            if (topRoot is null)
+            {
+                return Task.FromException<(ContentDialogResult, TContent)>(new Exception("[DialogService] Can't get topLevel"));
+            }
+
+            return Dispatcher.UIThread.InvokeAsync(() => CommonDialogTaskImpl(message, topRoot));
         }
         catch (Exception ex)
         {
-            return Result<T>.Error(ex.GetExceptionDescription());
+            return Task.FromException<(ContentDialogResult, TContent)>(ex);
         }
-    }
 
-    public async ValueTask<Result<string>> InputStringDialogAsync(string title, string placeholderText, string defaultText, string okButtonText, string cancelButtonText, object sender = null)
-    {
-        return await CommonShowAsync(DialogValueTask, sender)
-           .ConfigureAwait(false);
-
-        async ValueTask<Result<string>> DialogValueTask()
+        async Task<(ContentDialogResult, TContent)> CommonDialogTaskImpl(T _message, TopLevel topLevel)
         {
-            var inputTextBox = new TextBox
-            {
-                AcceptsReturn = false,
-                Height = 32,
-                Watermark = placeholderText,
-                Text = defaultText,
-                SelectionStart = defaultText.Length
-            };
-
+            var content = contentCreator(_message);
             var dialog = new ContentDialog
             {
-                Content = inputTextBox,
-                Title = title,
-                IsSecondaryButtonEnabled = true,
-                PrimaryButtonText = okButtonText,
-                SecondaryButtonText = cancelButtonText,
+                Title = _message.Title,
+                Content = content,
+                PrimaryButtonText = _message.OkButtonText,
+                PrimaryButtonCommand = _message.OkButtonCommand,
+                SecondaryButtonText = _message.CancelButtonText,
+                SecondaryButtonCommand = _message.CancelButtonCommand,
             };
 
-            return await dialog.ShowAsync(_topLevelFactory()) == ContentDialogResult.Primary
-                ? Result<string>.Ok(inputTextBox.Text)
-                : Result<string>.Error("Error : operation cancelled by user");
-        };
-    }
-
-    public async ValueTask<Result<double>> InputDigitDialogAsync(string title, string placeholderText, double defaultValue, string okButtonText, string cancelButtonText, int decimalPlaces = 0, double minimum = 0, double maximum = double.MaxValue, double smallChange = 1, double largeChange = 1, object sender = null)
-    {
-        return await CommonShowAsync(DialogValueTask, sender)
-           .ConfigureAwait(false);
-
-        async ValueTask<Result<double>> DialogValueTask()
-        {
-            var inputNumberbox = new NumberBox
-            {
-                Height = 32,
-                PlaceholderText = placeholderText,
-                Value = defaultValue,
-                Minimum = minimum,
-                Maximum = maximum,
-                SmallChange = smallChange,
-                LargeChange = largeChange,
-                NumberFormatter = _ =>
-                {
-                    var formatBuilder = new StringBuilder();
-                    formatBuilder.Append("{0:0.");
-
-                    for (var counter = 0; counter < decimalPlaces; counter++)
-                    {
-                        formatBuilder.Append('#');
-                    }
-
-                    formatBuilder.Append('}');
-
-                    return string.Format(formatBuilder.ToString(), _);
-                },
-            };
-
-            var dialog = new ContentDialog
-            {
-                Content = inputNumberbox,
-                Title = title,
-                IsSecondaryButtonEnabled = true,
-                PrimaryButtonText = okButtonText,
-                SecondaryButtonText = cancelButtonText
-            };
-
-            return await dialog.ShowAsync(_topLevelFactory()) == ContentDialogResult.Primary
-                ? Result<double>.Ok(inputNumberbox.Value)
-                : Result<double>.Error("Error : operation cancelled by user");
-        }
-    }
-
-    public async ValueTask<Result<DateTime>> InputDateTimeDialogAsync(string title, string placeholderText, DateTime defaultDatetime, string okButtonText, string cancelButtonText, object sender = null)
-    {
-        return await CommonShowAsync(DialogValueTask, sender)
-           .ConfigureAwait(false);
-
-        async ValueTask<Result<DateTime>> DialogValueTask()
-        {
-            var intputDatetimeBox = new DatePicker()
-            {
-                Height = 32,
-                //AllowNullInput = false,
-                //NullText = placeholderText,
-                //EditValue = defaultDatetime,
-                //TextInputSettings = new TextInputMaskSettings()
-                //{
-                //    Mask = "MM/dd/yyyy hh:mm tt",
-                //    MaskType = MaskType.DateTimeAdvancingCaret
-                //},
-                //ShowDefaultButtons = true,
-                //ShowClearButton = false
-                //Header = placeholderText
-            };
-
-            var dialog = new ContentDialog
-            {
-                Content = intputDatetimeBox,
-                Title = title,
-                IsSecondaryButtonEnabled = true,
-                PrimaryButtonText = okButtonText,
-                SecondaryButtonText = cancelButtonText,
-            };
-
-            return await dialog.ShowAsync(_topLevelFactory()) == ContentDialogResult.Primary
-                ? Result<DateTime>.Ok(intputDatetimeBox.SelectedDate?.Date ?? DateTime.Now)
-                : Result<DateTime>.Error("Error : operation cancelled by user");
-        }
-    }
-
-    public async ValueTask<Result<T>> InputClosedMultipleChoiceDialogAsync<T>(string title, string placeholderText, IEnumerable<T> itemSource, string DisplayMemberName, T defaultItem, string okButtonText, string cancelButtonText, object sender = null)
-    {
-        return await CommonShowAsync(DialogValueTask, sender)
-           .ConfigureAwait(false);
-
-        async ValueTask<Result<T>> DialogValueTask()
-        {
-            var inputCombobox = new ComboBox
-            {
-                Height = 45,
-                PlaceholderText = placeholderText,
-                //Header = placeholderText,
-                ItemsSource = itemSource,
-                SelectedItem = defaultItem,
-                DisplayMemberBinding = new Binding(DisplayMemberName,BindingMode.OneWay)
-            };
-
-            var dialog = new ContentDialog
-            {
-                Content = inputCombobox,
-                Title = title,
-                IsSecondaryButtonEnabled = true,
-                PrimaryButtonText = okButtonText,
-                SecondaryButtonText = cancelButtonText
-            };
-
-            return await dialog.ShowAsync(_topLevelFactory()) == ContentDialogResult.Primary
-                ? Result<T>.Ok((T)inputCombobox.SelectedItem)
-                : Result<T>.Error("Error : operation cancelled by user");
+            return (await dialog.ShowAsync(topLevel), content);
         }
     }
 }

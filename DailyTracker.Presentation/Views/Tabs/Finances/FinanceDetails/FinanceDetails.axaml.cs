@@ -4,7 +4,7 @@ using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel
 using DailyTracker.Application.Finances.Models.FinanceModels;
 using DailyTracker.Application.Finances.Models.ProductModels;
 using DailyTracker.Application.Finances.ViewModels.DetailsViewModel;
-using DailyTracker.Domain.Entities.FinanceEntity;
+using DailyTracker.Domain.Entities.FinanceEntities;
 
 namespace DailyTracker.Views;
 

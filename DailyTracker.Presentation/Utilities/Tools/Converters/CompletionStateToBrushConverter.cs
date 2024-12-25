@@ -14,8 +14,8 @@ internal sealed class CompletionStateToBrushConverter : IValueConverter
 
         return state switch
         {
-            var e when e.SafeEquals(CompletionState.CompletedDone) => CompletedColor,
-            var e when e.SafeEquals(CompletionState.NotCompletedNotDone) => RequiredColor,
+            var e when e.NullableEquals(CompletionState.CompletedDone) => CompletedColor,
+            var e when e.NullableEquals(CompletionState.NotCompletedNotDone) => RequiredColor,
             _ => WarningColor
         };
     }

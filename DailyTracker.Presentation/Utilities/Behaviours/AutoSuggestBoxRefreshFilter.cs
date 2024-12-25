@@ -1,4 +1,5 @@
 ﻿using DailyTracker.Base.Application.Extensions;
+using DailyTracker.Base.Application.Utilities.SuggestionsHelpers;
 using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
 
 namespace DailyTracker.Styles;
@@ -26,31 +27,34 @@ public sealed class AutoSuggestBoxWithSelectionCommandSuggestionSource: Behavior
     #endregion
 
     #region SuggestionSource
-    public Func<string, string, IAsyncEnumerable<object>> SuggestionSource
+    public IEntitySuggestionsHelper? SuggestionSource
     {
         get => GetValue(SuggestionSourceProperty);
         set => SetValue(SuggestionSourceProperty, value);
     }
 
-    public static readonly StyledProperty<Func<string, string, IAsyncEnumerable<object>>> SuggestionSourceProperty = AvaloniaProperty.Register<AutoSuggestBoxWithSelectionCommandSuggestionSource, Func<string, string, IAsyncEnumerable<object>>>(nameof(SuggestionSource));
+    public static readonly StyledProperty<IEntitySuggestionsHelper?> SuggestionSourceProperty = AvaloniaProperty.Register<AutoSuggestBoxWithSelectionCommandSuggestionSource, IEntitySuggestionsHelper?>(nameof(SuggestionSource));
     #endregion
 
     protected override void OnAttached()
     {
         base.OnAttached();
 
-        //AssociatedObject.AsyncPopulator = Populator;
-        //AssociatedObject.MinimumPopulateDelay = TimeSpan.FromSeconds(.75);
+        AssociatedObject.FilterMode = AutoCompleteFilterMode.Contains;
+        AssociatedObject.AsyncPopulator = Populator;
+        AssociatedObject.MinimumPopulateDelay = TimeSpan.FromSeconds(.15);
         
-        AssociatedObject.TextChanged += OnTextChanged;
+        //AssociatedObject.TextChanged += OnTextChanged;
         AssociatedObject.SelectionChanged += OnSuggestionChosen;
     }
 
     private async Task<IEnumerable<object>> Populator(string text,CancellationToken ct)
     {
-        return await SuggestionSource(BoundPropertyName, AssociatedObject.Text ?? "")
-            .OrderBy(_ => _)
-            .ToArrayAsync(ct);
+        return SuggestionSource is not null
+            ? await SuggestionSource.GetSuggestionsStream(BoundPropertyName, text)
+                .OrderBy(_ => _)
+                .ToArrayAsync(ct)
+            : null;
     }
     
     private void OnSuggestionChosen(object? sender, SelectionChangedEventArgs e)
@@ -64,13 +68,13 @@ public sealed class AutoSuggestBoxWithSelectionCommandSuggestionSource: Behavior
 
     private async void OnTextChanged(object? sender, TextChangedEventArgs args)
     {
-        if (AssociatedObject.ItemsSource is not ObservableRangedCollection<object> _itemsSource)
+        if (AssociatedObject.ItemsSource is not ObservableRangedCollection<object>)
         {
-            AssociatedObject.ItemsSource = new ObservableRangedCollection<object>() { /*ShouldUseIndividualDelete = true*/ };
+            AssociatedObject.ItemsSource = new ObservableRangedCollection<object>();
         }
 
         var _newSource = SuggestionSource is not null && !string.IsNullOrWhiteSpace(BoundPropertyName) 
-            ? await SuggestionSource(BoundPropertyName, AssociatedObject.Text ?? "").OrderBy(_ => _)
+            ? await SuggestionSource.GetSuggestionsStream(BoundPropertyName, AssociatedObject.Text ?? string.Empty).OrderBy(o => o)
                 .ToArrayAsync()
                 .ConfigureAwait(false)
             : Enumerable.Empty<object>();

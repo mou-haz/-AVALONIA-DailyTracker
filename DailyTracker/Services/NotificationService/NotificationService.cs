@@ -78,4 +78,9 @@ public class NotificationService : INotificationService
             nofControl.ShowNotification(notification);
         }
     }
+
+    public ValueTask ShowPushNotificationAsync(PushNotification pushNotification)
+    {
+        return ValueTask.CompletedTask;
+    }
 }

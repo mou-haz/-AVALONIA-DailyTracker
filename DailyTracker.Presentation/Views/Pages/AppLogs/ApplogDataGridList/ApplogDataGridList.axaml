@@ -3,13 +3,14 @@
     x:Class="DailyTracker.Views.ApplogDataGridList"
     x:DataType="applogs:AppLogsViewModel"
     xmlns="https://github.com/avaloniaui"
-    xmlns:applogModel="clr-namespace:DailyTracker.Application.Applogs.ApplogModel;assembly=DailyTracker.Application"
+    xmlns:applogModel="clr-namespace:DailyTracker.Application.Applogs.Models;assembly=DailyTracker.Application"
     xmlns:applogs="clr-namespace:DailyTracker.Application.Applogs;assembly=DailyTracker.Application"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>
@@ -28,14 +29,72 @@
     </UserControl.Resources>
 
     <myControls:DataGridListControl
-        SelectedItems="{Binding #listGrid.RowSelection.SelectedItems, Mode=OneWay}"
+        CountLabel="{dailyTracker:Localize Key=LogsCount}"
         ViewModel="{Binding Mode=OneWay}"
         x:Name="dataGridListSection">
-        <TreeDataGrid
-            CanUserSortColumns="true"
-            Margin="3,0,3,0"
-            Name="listGrid"
-            Source="{Binding Items, Mode=OneWay}" />
+
+        <myControls:DataGridListControl.Styles>
+            <Style Selector="TreeDataGridRow">
+                <Setter Property="Background" x:DataType="applogModel:ApplogModel">
+                    <Setter.Value>
+                        <MultiBinding Converter="{x:Static views:ApplogDataGridList.ApplogModelToBackgroundBrushConverter}">
+                            <Binding Mode="OneWay" Path="Type" />
+                            <Binding Mode="OneWay" Path="$self.RowIndex" />
+                        </MultiBinding>
+                    </Setter.Value>
+                </Setter>
+
+                <Setter Property="Foreground" Value="{Binding Type, Mode=OneWay, Converter={x:Static views:ApplogDataGridList.ApplogModelToForegroundBrushConverter}}" x:DataType="applogModel:ApplogModel" />
+            </Style>
+        </myControls:DataGridListControl.Styles>
+
+        <myControls:DataGridListControl.HeaderFoot>
+            <StackPanel
+                Grid.Column="1"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal"
+                Spacing="5">
+                <Button
+                    Background="{DynamicResource InfoBarErrorSeverityBackgroundBrush}"
+                    Command="{Binding FilterErrorsOnlyCommand, Mode=OneWay}"
+                    CornerRadius="9">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Errors}" />
+                        <TextBlock
+                            Classes="FontIcon"
+                            Foreground="{DynamicResource InfoBarErrorSeverityIconBackground}"
+                            Text="&#xE783;" />
+                    </StackPanel>
+                </Button>
+
+                <Button
+                    Background="{DynamicResource InfoBarWarningSeverityBackgroundBrush}"
+                    Command="{Binding FilterWarningOnlyCommand, Mode=OneWay}"
+                    CornerRadius="9">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Warnings}" />
+                        <TextBlock
+                            Classes="FontIcon"
+                            Foreground="{DynamicResource InfoBarWarningSeverityIconBackground}"
+                            Text="&#xE7BA;" />
+                    </StackPanel>
+                </Button>
+
+                <Button
+                    Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
+                    Command="{Binding FilterInformationOnlyCommand, Mode=OneWay}"
+                    CornerRadius="9">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Infos}" />
+                        <TextBlock
+                            Classes="FontIcon"
+                            Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}"
+                            Text="&#xEA1F;" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+        </myControls:DataGridListControl.HeaderFoot>
     </myControls:DataGridListControl>
 
 </UserControl>

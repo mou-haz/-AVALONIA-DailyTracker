@@ -38,10 +38,6 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:Shimmer">
-                    <!--<TextBlock
-                        HorizontalAlignment="Center"
-                        Text="Shimmerrrinnng"
-                        VerticalAlignment="Center" />-->
                     <Border
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"

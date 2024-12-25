@@ -5,6 +5,7 @@ namespace DailyTracker.Controls;
 public sealed class DetailsCommandsBar : TemplatedControl
 {
     #region EntityDetailsToolbarHandler
+
     public IDetailToolbarHandler EntityDetailsToolbarHandler
     {
         get => GetValue(EntityDetailsToolbarHandlerProperty);
@@ -12,7 +13,7 @@ public sealed class DetailsCommandsBar : TemplatedControl
     }
 
     public static readonly StyledProperty<IDetailToolbarHandler> EntityDetailsToolbarHandlerProperty = AvaloniaProperty
-        .Register<DetailsCommandsBar,IDetailToolbarHandler>(nameof(EntityDetailsToolbarHandler));
-    #endregion
+        .Register<DetailsCommandsBar, IDetailToolbarHandler>(nameof(EntityDetailsToolbarHandler));
 
+    #endregion
 }

@@ -16,11 +16,10 @@ using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
 using DailyTracker.Base.Domain.Entities.BaseEntity;
 using DailyTracker.Base.Domain.Enums;
-using DailyTracker.Domain.Entities.FinanceEntity;
-using DailyTracker.Domain.Entities.TodoEntity;
 
 namespace DailyTracker.Infrastructure.TESTING;
 
+/*
 public sealed partial class ChartingExViewModel(ICommonServices commonServices) : ViewModelBase(commonServices), INavigatedTo
 {
     [ObservableProperty]
@@ -88,11 +87,11 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
 
         await FinancesLineChartSeries.SyncWithNewSourceAsync(
             sourceAggregated,
-            new ObservableRangedCollection<ChartLineSeries>.AsyncObservableRangedCollectionSyncSettings(
+            new AsyncObservableRangedCollectionSyncSettings<ChartLineSeries>(
                 ActionToUITask,
-                UpdateAction: (oldValue, newValue) => oldValue.SyncPointsAsync(newValue.Points,
-                    ActionToUITask,
-                    cancellationToken)),
+                UpdateAction: (oldValue, newValue) => oldValue.Points.SyncWithNewSourceAsync(newValue.Points,
+                    new(ActionToUITask),
+                    cancellationToken: cancellationToken)),
             new ChartSeriesEqualityByDisplayNameComparer(), cancellationToken).ConfigureAwait(false);
 
         if (FinancesLineChartSeries.Count > 0)
@@ -145,9 +144,9 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
             sourceAggregated,
             new(ActionToUiTask,
                 UpdateAction:
-                (oldValue, newValue) => oldValue.SyncPointsAsync(newValue.Points,
-                    ActionToUiTask,
-                    cancellationToken)),
+                (oldValue, newValue) => oldValue.Points.SyncWithNewSourceAsync(newValue.Points,
+                    new(ActionToUiTask),
+                    cancellationToken: cancellationToken)),
             new ChartSeriesEqualityByDisplayNameComparer(), cancellationToken);
         
         async Task ActionToUiTask(Action action)
@@ -253,4 +252,4 @@ public sealed partial class ChartingExViewModel(ICommonServices commonServices) 
             }, DispatcherPriority.Low).ConfigureAwait(false);
         }
     }
-}
+}*/

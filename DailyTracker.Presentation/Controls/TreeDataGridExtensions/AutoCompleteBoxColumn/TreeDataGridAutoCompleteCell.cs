@@ -1,5 +1,6 @@
 using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Controls.Selection;
+using DailyTracker.Base.Application.Utilities.SuggestionsHelpers;
 
 namespace DailyTracker.Controls;
 
@@ -12,8 +13,8 @@ public class TreeDataGridAutoCompleteCell : TreeDataGridTextCell
             o => o.BoundPropertyName,
             (o, v) => o.BoundPropertyName = v);
 
-    public static readonly DirectProperty<TreeDataGridAutoCompleteCell, Func<string, string, IAsyncEnumerable<object>>?> SuggestionSourceProperty =
-        AvaloniaProperty.RegisterDirect <TreeDataGridAutoCompleteCell, Func<string, string, IAsyncEnumerable<object>>?>(
+    public static readonly DirectProperty<TreeDataGridAutoCompleteCell, IEntitySuggestionsHelper?> SuggestionSourceProperty =
+        AvaloniaProperty.RegisterDirect <TreeDataGridAutoCompleteCell, IEntitySuggestionsHelper?>(
             nameof(SuggestionSource),
             o => o.SuggestionSource,
             (o,v)=> o.SuggestionSource = v);
@@ -25,8 +26,8 @@ public class TreeDataGridAutoCompleteCell : TreeDataGridTextCell
         set => SetAndRaise(BoundPropertyNameProperty, ref _boundPropertyName, value);
     }
 
-    private  Func<string, string, IAsyncEnumerable<object>>? _suggestionSource;
-    public  Func<string, string, IAsyncEnumerable<object>>? SuggestionSource
+    private  IEntitySuggestionsHelper? _suggestionSource;
+    public  IEntitySuggestionsHelper? SuggestionSource
     {
         get => _suggestionSource;
         set => SetAndRaise(SuggestionSourceProperty, ref _suggestionSource, value);

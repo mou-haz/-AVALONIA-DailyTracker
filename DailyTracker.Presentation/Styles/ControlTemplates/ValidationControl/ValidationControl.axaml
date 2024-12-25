@@ -1,0 +1,55 @@
+<ResourceDictionary
+    mc:Ignorable="d"
+    x:DataType="baseModel:BaseModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:baseModel="clr-namespace:DailyTracker.Base.Application.BaseModels;assembly=BuildBase.Application"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="clr-namespace:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:ValidationControl" x:Key="{x:Type myControls:ValidationControl}">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:ValidationControl">
+                    <Grid>
+                        <controls:InfoBar
+                            IsOpen="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.ValidationResult, Mode=OneWay, Converter={x:Static myControls:ValidationControl.SuccessConverter}}"
+                            Message="{dailyTracker:Localize Key='CorrectFilling'}"
+                            Severity="Success"
+                            Title="{dailyTracker:Localize Key='SuccessfulOperation'}" />
+
+                        <controls:InfoBar
+                            IsOpen="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.ValidationResult, Mode=OneWay, Converter={x:Static myControls:ValidationControl.FailConverter}}"
+                            Message="{dailyTracker:Localize Key='IncorrectFilling'}"
+                            Severity="Error"
+                            Title="{dailyTracker:Localize Key='FailedOperation'}">
+                            <controls:InfoBar.ActionButton>
+                                <ToggleButton
+                                    Content="{dailyTracker:Localize Key='IncorrectFillingShowErrors'}"
+                                    HorizontalAlignment="Right"
+                                    x:Name="showErrorsButton" />
+                            </controls:InfoBar.ActionButton>
+
+                            <ItemsControl
+                                IsVisible="{Binding #showErrorsButton.IsChecked, Mode=OneWay}"
+                                ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.ValidationResults, Mode=OneWay}"
+                                MaxHeight="100">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </controls:InfoBar>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

@@ -46,6 +46,7 @@ public sealed partial class DateTimePicker : TemplatedControl
         textbox.LostFocus += HandleTextboxLosingFocus;
 
         textbox.KeyUp += KeydownWeakListener.OnEvent;
+        textbox.PointerWheelChanged += WeakWheelListener.OnEvent;
     }
 
     private void CheckTextboxText()

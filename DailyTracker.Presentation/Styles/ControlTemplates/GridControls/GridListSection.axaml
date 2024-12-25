@@ -299,10 +299,13 @@
                             <controls:OperationBusyContentSwitcher.LoadingControl>
 
                                 <controls:Loading
+                                    BlurAmount="8"
                                     Content="{Binding RelativeSource={RelativeSource AncestorType=controls:GridListSection}, Path=ViewModel.RefreshItemsOperation.LoadingItem, Mode=OneWay}"
                                     ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
                                     CornerRadius="9"
-                                    IsLoading="{Binding RelativeSource={RelativeSource AncestorType=controls:GridListSection}, Path=ViewModel.RefreshItemsOperation.InProgress, Mode=OneWay}" />
+                                    IsLoading="{Binding RelativeSource={RelativeSource AncestorType=controls:GridListSection}, Path=ViewModel.RefreshItemsOperation.InProgress, Mode=OneWay}"
+                                    TintColor="Black"
+                                    TintOpacity="0.4" />
 
                             </controls:OperationBusyContentSwitcher.LoadingControl>
 

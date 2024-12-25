@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Experimental.Data;
-using DailyTracker.Base.Application.BaseModels.BaseModel;
+using DailyTracker.Base.Application.BaseModels;
 
 namespace DailyTracker.Controls;
 

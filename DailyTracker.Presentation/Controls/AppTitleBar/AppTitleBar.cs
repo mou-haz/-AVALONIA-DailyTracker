@@ -53,22 +53,24 @@ public partial class AppTitleBar : TemplatedControl
 
     public void WrapWindowAsTitlebar( /*AppWindowTitleBar titleBar*/)
     {
-        var _weakListener = new WeakEventListener<AppTitleBar, object, PropertyChangedEventArgs>(this)
-        {
-            OnEventAction = (_, _, args) =>
-            {
-                if (args.PropertyName == nameof(TitlebarViewModel.RequiredCount))
-                {
-                    UpdateBadgeIcon(ViewModel.RequiredCount);
-                }
-            },
-            OnDetachAction = (weakEventListener) => ViewModel.PropertyChanged -= weakEventListener.OnEvent,
-        };
-
-        ViewModel.PropertyChanged += _weakListener.OnEvent;
-
-        //UpdateTitleBar(titleBar);
+        ViewModel.PropertyChanged += WeakViewModelPropertyChangedListener.OnEvent;
     }
+
+    private WeakEventListener<AppTitleBar, object?, PropertyChangedEventArgs>? _weakViewModelPropertyChangedListener;
+
+    private WeakEventListener<AppTitleBar, object?, PropertyChangedEventArgs> WeakViewModelPropertyChangedListener =>
+        _weakViewModelPropertyChangedListener ??=
+            new(this)
+            {
+                OnEventAction = (instance, _, args) =>
+                {
+                    if (args.PropertyName == nameof(TitlebarViewModel.RequiredCount))
+                    {
+                        UpdateBadgeIcon(instance.ViewModel!.RequiredCount);
+                    }
+                },
+                OnDetachAction = (weakEventListener) => ViewModel.PropertyChanged -= weakEventListener.OnEvent,
+            };
 
     private static void UpdateBadgeIcon(int _newRequiredCount)
     {

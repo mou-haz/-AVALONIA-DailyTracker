@@ -69,17 +69,6 @@
                                 VerticalAlignment="Stretch"
                                 VerticalContentAlignment="Stretch">
 
-                                <!--
-                                Background="{DynamicResource ButtonBackground}"
-                                <fluControls:HyperlinkButton.Styles>
-                                    <Style Selector="fluControls|HyperlinkButton[IsPointerOver=True] ContentPresenter">
-                                        <Style.Setters>
-                                            <Setter Property="Background" Value="Transparent"/>
-                                        </Style.Setters>
-                                    </Style>
-                                </fluControls:HyperlinkButton.Styles>
-                                -->
-
                                 <Border
                                     CornerRadius="8"
                                     HorizontalAlignment="Stretch"
@@ -93,6 +82,7 @@
                                         <fluControls:FontIcon
                                             Glyph="&#xE8A7;"
                                             Grid.RowSpan="3"
+                                            HorizontalAlignment="Right"
                                             Margin="-12"
                                             Name="headerTileFontIcon"
                                             VerticalAlignment="Bottom" />
@@ -109,11 +99,13 @@
                                             Spacing="4">
                                             <TextBlock
                                                 FontSize="18"
+                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                 Text="{Binding Title, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}"
                                                 TextAlignment="Start"
                                                 Theme="{StaticResource BodyTextBlockStyle}"
                                                 x:Name="TitleText" />
                                             <TextBlock
+                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                 Text="{Binding Description, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}"
                                                 TextAlignment="Start"
                                                 Theme="{StaticResource CaptionTextBlockStyle}" />

@@ -2,7 +2,7 @@
 using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
 using DailyTracker.Application.Notes.Models;
 using DailyTracker.Application.Notes.ViewModels.DetailsViewModel;
-using DailyTracker.Domain.Entities.NoteEntity;
+using DailyTracker.Domain.Entities.NoteEntities;
 using DailyTracker.Presentation.Utilities.Extensions;
 using LiveChartsCore;
 using LiveChartsCore.Kernel;

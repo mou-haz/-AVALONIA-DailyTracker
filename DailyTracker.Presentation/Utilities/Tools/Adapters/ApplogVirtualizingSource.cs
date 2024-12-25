@@ -1,8 +1,8 @@
-using DailyTracker.Application.Applogs.ApplogModel;
+using DailyTracker.Application.Applogs.Models;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
 using DailyTracker.Base.Application.Services.DispatcherService;
-using DailyTracker.Domain.Entities.ApplogEntity;
+using DailyTracker.Domain.Entities.ApplogEntities;
 
 namespace DailyTracker;
 

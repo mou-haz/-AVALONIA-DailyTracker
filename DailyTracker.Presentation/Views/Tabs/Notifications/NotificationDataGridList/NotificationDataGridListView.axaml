@@ -8,13 +8,25 @@
     xmlns:listViewModels="clr-namespace:DailyTracker.Application.Notifications.ViewModel.ListViewModels;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:notificationModel="clr-namespace:DailyTracker.Application.Notifications.Models.NotificationModel;assembly=DailyTracker.Application"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <controls:ListViewModelContainer CountLabel="{local:Localize Key=NotificationsCount}" ViewModel="{Binding ., Mode=OneWay}">
+    <controls:DataGridListControl CountLabel="{local:Localize Key=NotificationsCount}" ViewModel="{Binding Mode=OneWay}">
+        <controls:DataGridListControl.Styles>
+            <Style Selector="TreeDataGridRow">
+                <Setter Property="Background" x:DataType="notificationModel:NotificationModel">
+                    <Setter.Value>
+                        <MultiBinding Converter="{x:Static views:NotificationDataGridListView.CompletionStateToBackgroundBrushConverter}">
+                            <Binding Mode="OneWay" Path="CompletionState" />
+                            <Binding Mode="OneWay" Path="$self.RowIndex" />
+                        </MultiBinding>
+                    </Setter.Value>
+                </Setter>
 
-        <views:NotificationDataGridList DataContext="{Binding ., Mode=OneWay}" />
-
-    </controls:ListViewModelContainer>
+                <Setter Property="Foreground" Value="{Binding CompletionState, Mode=OneWay, Converter={x:Static views:NotificationDataGridListView.CompletionStateToForegroundBrushConverter}}" x:DataType="notificationModel:NotificationModel" />
+            </Style>
+        </controls:DataGridListControl.Styles>
+    </controls:DataGridListControl>
 
 </UserControl>

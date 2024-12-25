@@ -23,24 +23,7 @@ public sealed partial class NotificationControl
 
     #region Loaded & Unloaded
 
-    private ICommand? _containerLoadedCommand;
-
-    public ICommand ContainerLoadedCommand
-    {
-        get
-        {
-            _containerLoadedCommand ??= new RelayCommand(OnContainerLoaded);
-            return _containerLoadedCommand;
-        }
-    }
-
-    public void OnNotificationControlLoaded(object sender, RoutedEventArgs e)
-    {
-        OnContainerLoaded();
-    }
-
-    private long? callbackToken;
-
+    [RelayCommand]
     private void OnContainerLoaded()
     {
         mainGrid.PropertyChanged += OnVisiblityChanged;
@@ -48,32 +31,14 @@ public sealed partial class NotificationControl
         notificationControl.PointerExited += OnPointedExited;
     }
 
-    public void OnNotificationControlUnloaded(object sender, RoutedEventArgs e)
-    {
-        OnContainerUnloaded();
-    }
-
+    [RelayCommand]
     private void OnContainerUnloaded()
     {
         NotificationManager.StopTimer();
-        if (callbackToken is not null)
-        {
-            mainGrid.PropertyChanged -= OnVisiblityChanged;
-        }
 
+        mainGrid.PropertyChanged -= OnVisiblityChanged;
         notificationControl.PointerEntered -= OnPointerEntered;
         notificationControl.PointerExited -= OnPointedExited;
-    }
-
-    private ICommand _containerUnloadedCommand;
-
-    public ICommand ContainerUnloadedCommand
-    {
-        get
-        {
-            _containerUnloadedCommand ??= new RelayCommand(OnContainerUnloaded);
-            return _containerUnloadedCommand;
-        }
     }
 
     #endregion
@@ -98,6 +63,6 @@ public sealed partial class NotificationControl
         NotificationManager.PauseTimer();
     }
 
-    private ICommand _buttonClickedCommand;
-    public ICommand ButtonClickedCommand => _buttonClickedCommand ??= new RelayCommand(() => CloseNotification());
+    private ICommand? _buttonClickedCommand;
+    public ICommand ButtonClickedCommand => _buttonClickedCommand ??= new RelayCommand(CloseNotification);
 }

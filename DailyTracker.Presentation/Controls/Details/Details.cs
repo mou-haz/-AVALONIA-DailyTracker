@@ -14,16 +14,16 @@ public sealed partial class Details : TemplatedControl
 
     public static readonly StyledProperty<BaseEntityDetailsViewModel> DetailsViewModelProperty = AvaloniaProperty
         .Register<Details,BaseEntityDetailsViewModel>(nameof(DetailsViewModel));
-    private void OnEntityDetailToolbarHandlerChanged()
-    {
-        DetailsViewModel.PropertyChanged += (sender, args) =>
-        {
-            if (ToolbarModeDependantOnProperty(args.PropertyName))
-            {
-                RaisePropertyChanged(ToolbarModeProperty, null, ToolbarMode);
-            }
-        };
-    }
+    // private void OnEntityDetailToolbarHandlerChanged()
+    // {
+    //     DetailsViewModel.PropertyChanged += (sender, args) =>
+    //     {
+    //         if (ToolbarModeDependantOnProperty(args.PropertyName))
+    //         {
+    //             RaisePropertyChanged(ToolbarModeProperty, null, ToolbarMode);
+    //         }
+    //     };
+    // }
     #endregion
 
     #region DetailsTemplate
@@ -37,7 +37,7 @@ public sealed partial class Details : TemplatedControl
         .Register<Details,DataTemplate>(nameof(DetailsTemplate));
     #endregion
 
-    public static readonly DirectProperty<Details, DetailToolbarMode?> ToolbarModeProperty =
+    /*public static readonly DirectProperty<Details, DetailToolbarMode?> ToolbarModeProperty =
         AvaloniaProperty.RegisterDirect<Details, DetailToolbarMode?>(nameof(ToolbarMode),
             owner => owner.ToolbarMode);
     
@@ -69,5 +69,5 @@ public sealed partial class Details : TemplatedControl
         {
             base.OnPropertyChanged(change);
         }
-    }
+    }*/
 }

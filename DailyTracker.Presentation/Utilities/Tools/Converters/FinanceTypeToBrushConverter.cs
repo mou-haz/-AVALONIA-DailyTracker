@@ -11,9 +11,9 @@ public sealed class FinanceTypeToBrushConverter : IValueConverter
 
         return value switch
         {
-            _ when value.SafeEquals(FinanceType.Income) => new SolidColorBrush(Colors.Green),
-            _ when value.SafeEquals(FinanceType.Expense) => new SolidColorBrush(Colors.IndianRed),
-            _ when value.SafeEquals(FinanceType.Transfer) => new SolidColorBrush(Colors.Navy),
+            _ when value.NullableEquals(FinanceType.Income) => new SolidColorBrush(Colors.Green),
+            _ when value.NullableEquals(FinanceType.Expense) => new SolidColorBrush(Colors.IndianRed),
+            _ when value.NullableEquals(FinanceType.Transfer) => new SolidColorBrush(Colors.Navy),
             _ => new SolidColorBrush(Colors.Gray)
         };
     }

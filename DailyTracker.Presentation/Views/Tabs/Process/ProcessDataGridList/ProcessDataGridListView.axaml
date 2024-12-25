@@ -8,11 +8,8 @@
     xmlns:listViewModels="clr-namespace:DailyTracker.Application.Process.ViewModel.ListViewModels;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <controls:ListViewModelContainer CountLabel="{local:Localize Key=ProcessesCount}" ViewModel="{Binding ., Mode=OneWay}">
-        <views:ProcessDataGridList DataContext="{Binding ., Mode=OneWay}" />
-    </controls:ListViewModelContainer>
+    <controls:DataGridListControl CountLabel="{local:Localize Key=ProcessesCount}" ViewModel="{Binding Mode=OneWay}" />
 
 </UserControl>

@@ -29,9 +29,5 @@ public sealed class DecoyAuxillaryViewModel(ICommonServices commonServices) : Ba
             clickCommand: new RelayCommand(() => Debug.WriteLine("Test Node With Children Got Clicked!"))),
     ];
     
-    protected override Task UpdateNodeChildren(NodeStringDecoy viewNode, CancellationToken token = default) => Task.CompletedTask;
-
-    protected override bool CanUpdateNodeChildren(NodeStringDecoy viewNode) => false;
-
     protected override Task OnViewIsRequested(CancellationToken cancellationToken) => Task.CompletedTask;
 }

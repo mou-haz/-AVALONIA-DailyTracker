@@ -449,6 +449,7 @@
                 local:PanelExtensions.ItemTemplate="{StaticResource ShimmeringNotificationDecoyWithBinding}"
                 local:PanelExtensions.ItemsCount="2" />
 
+            <!--
             <controls:ShimmerDecorator HorizontalAlignment="Stretch">
                 <Rectangle
                     Fill="Red"
@@ -456,6 +457,7 @@
                     MinHeight="40"
                     VerticalAlignment="Stretch" />
             </controls:ShimmerDecorator>
+            -->
 
         </StackPanel>
     </ScrollViewer>

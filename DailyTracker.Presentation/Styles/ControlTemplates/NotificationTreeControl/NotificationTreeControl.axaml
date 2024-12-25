@@ -3,9 +3,9 @@
     xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:local="using:DailyTracker"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:shimmer="using:SimpleShimmer"
     xmlns:stringDecoy="using:DailyTracker.Base.Application.Utilities.StringDecoy"
     xmlns:styles="using:DailyTracker.Styles"
-    xmlns:shimmer="using:SimpleShimmer"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
@@ -29,14 +29,14 @@
     <DataTemplate x:DataType="myControls:BaseShimmerInfo" x:Key="NotificationDecoyShimmer">
 
         <StackPanel
-            Margin="0,3,0,0"
+            Margin="0,8,0,5"
             Orientation="Vertical"
             Spacing="5">
             <Rectangle
                 Fill="#7f7f7f7f"
                 HorizontalAlignment="Stretch"
                 Margin="10,0"
-                MinHeight="27"
+                MinHeight="20"
                 RadiusX="4"
                 RadiusY="4"
                 VerticalAlignment="Center"
@@ -48,7 +48,7 @@
                 Fill="#7f7f7f7f"
                 HorizontalAlignment="Stretch"
                 Margin="10,0"
-                MinHeight="27"
+                MinHeight="20"
                 RadiusX="4"
                 RadiusY="4"
                 VerticalAlignment="Center"
@@ -110,8 +110,8 @@
                                 <DockPanel HorizontalAlignment="Stretch" LastChildFill="True">
                                     <TextBlock
                                         AutomationProperties.AccessibilityView="Raw"
+                                        Classes="FontIcon"
                                         DockPanel.Dock="Right"
-                                        FontFamily="{StaticResource SymbolThemeFontFamily}"
                                         Foreground="{DynamicResource ExpanderChevronForeground}"
                                         Height="12"
                                         HorizontalAlignment="Center"

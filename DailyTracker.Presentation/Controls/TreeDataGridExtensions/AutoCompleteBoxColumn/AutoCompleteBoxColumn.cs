@@ -1,4 +1,5 @@
 using Avalonia.Controls.Models.TreeDataGrid;
+using DailyTracker.Base.Application.Utilities.SuggestionsHelpers;
 
 namespace DailyTracker.Controls;
 
@@ -6,7 +7,7 @@ public class AutoCompleteColumn<TModel>(
     object? header,
     Expression<Func<TModel, string>> getter,
     string? boundPropertyName = null,
-    Func<string, string, IAsyncEnumerable<object>>? suggestionSource = null,
+    IEntitySuggestionsHelper? suggestionSource = null,
     Action<TModel, string>? setter = null,
     GridLength? width = null,
     TextColumnOptions<TModel>? options = null)
@@ -20,5 +21,5 @@ public class AutoCompleteColumn<TModel>(
     }
 
     public string? BoundPropertyName { get; } = boundPropertyName;
-    public Func<string, string, IAsyncEnumerable<object>>? SuggestionSource { get; } = suggestionSource;
+    public IEntitySuggestionsHelper? SuggestionSource { get; } = suggestionSource;
 }

@@ -22,46 +22,44 @@
 
                                 <Border Grid.Column="0" Padding="5,0">
 
-                                    <TextBlock FontSize="18" Margin="6,6,0,0">
-                                        <Run Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=CountLabel, Mode=OneWay}" />
-                                        <InlineUIContainer>
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
 
-                                            <myControls:OperationBusyContentSwitcher
-                                                BaseOperation="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshTotalCountOperation, Mode=OneWay}"
+                                        <TextBlock FontSize="18" Margin="6,6,0,0">
+                                            <Run Text="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=CountLabel, Mode=OneWay}" />
+                                        </TextBlock>
+
+                                        <myControls:OperationBusyContentSwitcher
+                                            BaseOperation="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=ViewModel.RefreshTotalCountOperation, Mode=OneWay}"
+                                            HorizontalAlignment="Center"
+                                            LoadingMode="OnlyLoadingTemplate"
+                                            MinWidth="100"
+                                            VerticalAlignment="Center">
+                                            <myControls:OperationBusyContentSwitcher.LoadingControl>
+                                                <myControls:Shimmer
+                                                    Count="1"
+                                                    IsLoading="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=ViewModel.RefreshTotalCountOperation.InProgress, Mode=OneWay}"
+                                                    ItemTemplate="{StaticResource GenericLabelShimmer}"
+                                                    Padding="5,0" />
+                                            </myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                                            <TextBlock
+                                                FontSize="18"
+                                                Foreground="Gray"
                                                 HorizontalAlignment="Center"
-                                                LoadingMode="OnlyLoadingTemplate"
-                                                Margin="4,0"
-                                                MinWidth="100"
-                                                VerticalAlignment="Center">
+                                                Text="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=ViewModel.Title, Mode=OneWay}" />
+                                        </myControls:OperationBusyContentSwitcher>
 
-                                                <myControls:OperationBusyContentSwitcher.LoadingControl>
-                                                    <myControls:Shimmer
-                                                        IsLoading="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.RefreshTotalCountOperation.InProgress, Mode=OneWay}"
-                                                        ItemTemplate="{StaticResource GenericLabelShimmer}"
-                                                        Padding="5,0" />
-                                                </myControls:OperationBusyContentSwitcher.LoadingControl>
-
-                                                <TextBlock
-                                                    FontSize="18"
-                                                    Foreground="Gray"
-                                                    HorizontalAlignment="Center"
-                                                    MinWidth="100"
-                                                    Text="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=ViewModel.Title, Mode=OneWay}" />
-
-                                            </myControls:OperationBusyContentSwitcher>
-
-                                        </InlineUIContainer>
-                                    </TextBlock>
+                                    </StackPanel>
                                 </Border>
 
                                 <ContentControl
-                                    Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=HeaderContent, Mode=OneWay}"
-                                    ContentTemplate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=HeaderContentTemplate, Mode=OneWay}"
+                                    Content="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=HeaderContent, Mode=OneWay}"
+                                    ContentTemplate="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=HeaderContentTemplate, Mode=OneWay}"
                                     Grid.Column="1" />
 
                                 <ContentControl
-                                    Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=HeaderFoot, Mode=OneWay}"
-                                    ContentTemplate="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=HeaderFootTemplate, Mode=OneWay}"
+                                    Content="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=HeaderFoot, Mode=OneWay}"
+                                    ContentTemplate="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=HeaderFootTemplate, Mode=OneWay}"
                                     Grid.Column="2" />
                             </Grid>
                         </Border>

@@ -6,6 +6,7 @@ using DailyTracker.Application.Common.Services.Activation;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
+using DailyTracker.Core.Services.LogService;
 using DailyTracker.IocModules;
 using DryIoc;
 using DryIoc.Microsoft.DependencyInjection;
@@ -82,9 +83,9 @@ public partial class App : Avalonia.Application, IStartupControl
             {
                 loggerConfiguration
                     .Enrich.FromLogContext()
-                    .WriteTo.Async(configuration => configuration.Debug(
+                    .WriteTo.Debug(
                         restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
-                        outputTemplate: serilogIOutputTemplate));
+                        outputTemplate: serilogIOutputTemplate);
 
                 if (Design.IsDesignMode || OperatingSystem.IsBrowser())
                 {
@@ -95,12 +96,12 @@ public partial class App : Avalonia.Application, IStartupControl
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                     "LoggingDb.db");
 
-                loggerConfiguration.WriteTo.Async(_ => _.UseDbLogService(
+                loggerConfiguration.WriteTo.UseDbLogService(
                     WeakReferenceMessenger.Default,
                     restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
                     logDbPath: loggingPath,
                     outputTemplate: serilogIOutputTemplate,
-                    maxDatabaseSizeinBytes: 15 * 1024 * 1024));
+                    maxDatabaseSizeinBytes: 15 * 1024 * 1024);
             })
             .ConfigureAppConfiguration((_, configurationBuilder) =>
                 configurationBuilder.AddJsonFile("appsettings.json", optional: true))
@@ -116,7 +117,12 @@ public partial class App : Avalonia.Application, IStartupControl
     {
         PrepareAppHost(serilogIOutputTemplate);
 
-        var content = new DecoyWindow();
+        var content =
+            new DecoyWindow();
+        //     new TextBlock()
+        // {
+        //     Text = "Test Text"
+        // };
 
         switch (ApplicationLifetime)
         {

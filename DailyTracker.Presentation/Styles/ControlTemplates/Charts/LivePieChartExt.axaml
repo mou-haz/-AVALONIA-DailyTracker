@@ -1,57 +1,99 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+    xmlns:chartPropertySelectors="clr-namespace:DailyTracker.Base.Application.ViewModels.ChartViewModelBase.ChartPropertySelectors;assembly=BuildBase.Application"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
+    xmlns:enums="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia">
+    xmlns:reflection="clr-namespace:System.Reflection;assembly=System.Runtime"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <ControlTheme x:Key="{x:Type myControls:LivePieChartExt}" TargetType="myControls:LivePieChartExt">
+    <DataTemplate x:DataType="reflection:PropertyInfo" x:Key="PropertyInfoTemplate">
+        <TextBlock Text="{Binding Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
+    </DataTemplate>
+
+    <DataTemplate x:DataType="chartPropertySelectors:IChartPropertySelector" x:Key="PropertySelectorTemplate">
+        <StackPanel Orientation="Vertical">
+            <ComboBox
+                ItemTemplate="{StaticResource PropertyInfoTemplate}"
+                ItemsSource="{Binding Properties, Mode=OneWay}"
+                Margin="10,0"
+                SelectedItem="{Binding SelectedProperty, Mode=TwoWay}" />
+
+            <HeaderedContentControl Header="{dailyTracker:Localize Key=DateRangeGrouping}">
+                <ComboBox
+                    IsVisible="{Binding CanSelectPercision, Mode=OneWay}"
+                    ItemsSource="{dailyTracker:EnumValues Type=enums:DateTimePercision}"
+                    Margin="10,0"
+                    SelectedItem="{Binding Percision, Mode=TwoWay}" />
+            </HeaderedContentControl>
+
+            <controls:NumberBox
+                Header="{dailyTracker:Localize Key=Rounding}"
+                IsVisible="{Binding CanSelectRounding, Mode=OneWay}"
+                LargeChange="3"
+                Margin="10,0"
+                Minimum="0"
+                PlaceholderText="0"
+                SimpleNumberFormat="#"
+                SmallChange="1"
+                Value="{Binding Rounding, Mode=TwoWay}" />
+
+        </StackPanel>
+    </DataTemplate>
+
+    <ControlTheme TargetType="myControls:LivePieChartExt" x:Key="{x:Type myControls:LivePieChartExt}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:LivePieChartExt">
-                    <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True">
+                    <DockPanel
+                        HorizontalAlignment="Stretch"
+                        LastChildFill="True"
+                        VerticalAlignment="Stretch">
                         <ScrollViewer
-                            HorizontalContentAlignment="Center" 
-                            HorizontalAlignment="Center" 
+                            DockPanel.Dock="{Binding LegendPositionAdjusted, RelativeSource={RelativeSource TemplatedParent}}"
+                            HorizontalAlignment="Center"
+                            HorizontalContentAlignment="Center"
+                            HorizontalScrollBarVisibility="Auto"
                             VerticalAlignment="Center"
                             VerticalContentAlignment="Center"
-                            HorizontalScrollBarVisibility="Auto"
-                            VerticalScrollBarVisibility="Auto"
-                            DockPanel.Dock="{Binding LegendPositionAdjusted, RelativeSource={RelativeSource TemplatedParent}}">
-                            <ItemsControl 
-                                Name="legendsPanel"
-                                ItemsSource="{Binding ElementName=PART_PieChart,Path=Series}"
-                                ItemTemplate="{Binding LegendTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DefaultSeriesLegendTemplate}}"/>
+                            VerticalScrollBarVisibility="Auto">
+                            <ItemsControl
+                                ItemTemplate="{Binding LegendTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DefaultSeriesLegendTemplate}}"
+                                ItemsSource="{Binding ElementName=PART_PieChart, Path=Series}"
+                                Name="legendsPanel" />
                         </ScrollViewer>
-                        
-                        <avalonia:PieChart 
-                            x:Name="PART_PieChart"
-                            Name="PART_PieChart"
-                            LegendPosition="Hidden"
-                            Series="{TemplateBinding Series}"
-                            TooltipPosition="{TemplateBinding TooltipPosition}"
-                            TooltipTextPaint="{TemplateBinding TooltipTextPaint}"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            IsVisible="{TemplateBinding IsVisible}"
+
+                        <avalonia:PieChart
                             FontFamily="{TemplateBinding FontFamily}"
                             FontSize="{TemplateBinding FontSize}"
-                            Title="{TemplateBinding Title}">
+                            HorizontalAlignment="Stretch"
+                            IsVisible="{TemplateBinding IsVisible}"
+                            LegendPosition="Hidden"
+                            Name="PART_PieChart"
+                            Series="{TemplateBinding Series}"
+                            Title="{TemplateBinding Title}"
+                            TooltipPosition="{TemplateBinding TooltipPosition}"
+                            TooltipTextPaint="{TemplateBinding TooltipTextPaint}"
+                            VerticalAlignment="Stretch"
+                            x:Name="PART_PieChart">
                             <avalonia:PieChart.Legend>
-                                <myControls:CustomLegend/>
+                                <myControls:CustomLegend />
                             </avalonia:PieChart.Legend>
                         </avalonia:PieChart>
-                        
+
                     </DockPanel>
-                    
+
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        
+
         <Style Selector="^[LegendPositionAdjusted=Top] /template/ ItemsControl#legendsPanel">
             <Setter Property="ItemsPanel">
                 <Setter.Value>
                     <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal"/>
+                        <StackPanel Orientation="Horizontal" />
                     </ItemsPanelTemplate>
                 </Setter.Value>
             </Setter>
@@ -61,7 +103,7 @@
             <Setter Property="ItemsPanel">
                 <Setter.Value>
                     <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal"/>
+                        <StackPanel Orientation="Horizontal" />
                     </ItemsPanelTemplate>
                 </Setter.Value>
             </Setter>
@@ -71,7 +113,7 @@
             <Setter Property="ItemsPanel">
                 <Setter.Value>
                     <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical"/>
+                        <StackPanel Orientation="Vertical" />
                     </ItemsPanelTemplate>
                 </Setter.Value>
             </Setter>
@@ -81,11 +123,11 @@
             <Setter Property="ItemsPanel">
                 <Setter.Value>
                     <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical"/>
+                        <StackPanel Orientation="Vertical" />
                     </ItemsPanelTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-        
+
     </ControlTheme>
 </ResourceDictionary>

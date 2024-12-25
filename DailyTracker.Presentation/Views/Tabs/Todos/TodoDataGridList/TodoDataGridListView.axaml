@@ -8,11 +8,82 @@
     xmlns:listViewModels="clr-namespace:DailyTracker.Application.Todos.ViewModels.ListViewModels;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:views="using:DailyTracker.Views"
+    xmlns:simpleShimmer="clr-namespace:SimpleShimmer;assembly=SimpleShimmer"
+    xmlns:todoModels="clr-namespace:DailyTracker.Application.Todos.Models.TodoModels;assembly=DailyTracker.Application"
+    xmlns:view="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <controls:ListViewModelContainer CountLabel="{local:Localize Key=TodosCount}" ViewModel="{Binding ., Mode=OneWay}">
-        <controls:ListViewModelContainer.HeaderFoot>
+    <controls:DataGridListControl CountLabel="{local:Localize Key=TodosCount}" ViewModel="{Binding Mode=OneWay}">
+        <!--<controls:DataGridListControl.Styles>
+            <Style Selector="TreeDataGridRow">
+                <Setter Property="Background" x:DataType="todoModels:TodoModel">
+                    <Setter.Value>
+                        <MultiBinding Converter="{x:Static view:TodoDataGridListView.TodoModelToBackgroundBrushConverter}">
+                            <Binding Mode="OneWay" Path="Done" />
+                            <Binding Mode="OneWay" Path="NotRequired" />
+                            <Binding Mode="OneWay" Path="Required" />
+                            <Binding Mode="OneWay" Path="$self.RowIndex" />
+                        </MultiBinding>
+                    </Setter.Value>
+                </Setter>
+
+                <Setter Property="Foreground" x:DataType="todoModels:TodoModel">
+                    <Setter.Value>
+                        <MultiBinding Converter="{x:Static view:TodoDataGridListView.TodoModelToForegroundBrushConverter}">
+                            <Binding Mode="OneWay" Path="Done" />
+                            <Binding Mode="OneWay" Path="NotRequired" />
+                            <Binding Mode="OneWay" Path="Required" />
+                        </MultiBinding>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </controls:DataGridListControl.Styles>
+
+        <controls:DataGridListControl.Summaries>
+
+            <StackPanel
+                DockPanel.Dock="Left"
+                Margin="10,0,7.5,0"
+                Orientation="Vertical">
+                <TextBlock
+                    HorizontalAlignment="Left"
+                    Text="{local:Localize Key=AverageDuration}"
+                    Theme="{StaticResource BaseTextBlockStyle}" />
+                <TextBlock
+                    Theme="{StaticResource CaptionTextBlockStyle}"
+                    simpleShimmer:ShimmerExtensions.Color="DimGray"
+                    simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                    <TextBlock.Text>
+                        <MultiBinding Converter="{x:Static view:TodoDataGridListView.DurationConverter}">
+                            <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                            <Binding Mode="OneWay" Path="AverageDuration" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+            </StackPanel>
+
+            <StackPanel
+                DockPanel.Dock="Left"
+                Margin="7.5,0"
+                Orientation="Vertical">
+                <TextBlock
+                    HorizontalAlignment="Left"
+                    Text="{local:Localize Key=TotalDuration}"
+                    Theme="{StaticResource BaseTextBlockStyle}" />
+                <TextBlock
+                    Theme="{StaticResource CaptionTextBlockStyle}"
+                    simpleShimmer:ShimmerExtensions.Color="DimGray"
+                    simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                    <TextBlock.Text>
+                        <MultiBinding Converter="{x:Static view:TodoDataGridListView.DurationConverter}">
+                            <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                            <Binding Mode="OneWay" Path="TotalDuration" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+            </StackPanel>
+        </controls:DataGridListControl.Summaries>
+        <controls:DataGridListControl.HeaderFoot>
 
             <Button
                 Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
@@ -29,9 +100,7 @@
                 </StackPanel>
             </Button>
 
-        </controls:ListViewModelContainer.HeaderFoot>
-
-        <views:TodoDataGridList DataContext="{Binding ., Mode=OneWay}" Grid.Row="1" />
-    </controls:ListViewModelContainer>
+        </controls:DataGridListControl.HeaderFoot>-->
+    </controls:DataGridListControl>
 
 </UserControl>

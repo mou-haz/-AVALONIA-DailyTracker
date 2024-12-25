@@ -28,8 +28,8 @@
 
                         <AutoCompleteBox.Styles>
                             <Style Selector="TextBox">
-                                <Setter Property="TextAlignment" Value="{TemplateBinding TextAlignment}" />
-                                <Setter Property="TextWrapping" Value="{TemplateBinding TextWrapping}" />
+                                <!--<Setter Property="TextAlignment" Value="{TemplateBinding TextAlignment}" />-->
+                                <!--<Setter Property="TextWrapping" Value="{TemplateBinding TextWrapping}" />-->
                             </Style>
                         </AutoCompleteBox.Styles>
 

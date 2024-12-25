@@ -2,6 +2,7 @@ using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoi
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
 using DailyTracker.Base.Application.Utilities.Enums;
 using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
+using DailyTracker.Base.Application.ViewModels.ChartViewModelBase.ChartPropertySelectors;
 using DailyTracker.Base.Domain.Attributes;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel;
@@ -24,15 +25,15 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
         args =>
         {
             var argArray = args.AsArray();
-            if (argArray.Length < 2 || argArray[0] is not PropertyInfo axisProperty || argArray[2] is not ChartFlyoutPage page)
+            if (argArray.Length < 2 || argArray[0] is not IChartPropertySelector axisProperty || argArray[1] is not ChartFlyoutPage page)
             {
                 return [DefaultLiveChart.GetStringAxis(string.Empty)];
             }
 
-            var axisName = axisProperty.GetPropertyDisplayName();
+            var axisName = axisProperty.SelectedProperty.GetPropertyDisplayName();
             var padding = new Padding(5, 0);
 
-            var axisPropertyType = axisProperty.PropertyType;
+            var axisPropertyType = axisProperty.SelectedProperty.PropertyType;
             Axis axisResult;
             
             if (axisPropertyType.IsTypeOrNullableType<DateTime>())
@@ -93,13 +94,20 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
 
     public Func<object, IChartSeries<SkiaSharpDrawingContext>[]?> CartesianSeriesGetter => CartesianSeriesGetterImpl;
 
-    private LineSeries<ChartDataPoint, SVGPathGeometry>[]? CartesianSeriesGetterImpl(object item)
+    private IChartSeries<SkiaSharpDrawingContext>[]? CartesianSeriesGetterImpl(object item)
     {
         if (item is not ChartLineSeries chartItem)
         {
             return null;
         }
 
+        if (chartItem.ChartType is ChartType.Column)
+        {
+            return DefaultLiveChart.GetDefaultColumnSeries(
+                chartItem,
+                GetMappingFuncForSeries(_xAxisType, GetOrUpdateCategoryIndex));
+        }
+        
         double smoothness = chartItem.ChartType switch
         {
             ChartType.Line => 0,
@@ -111,6 +119,9 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
             GetMappingFuncForSeries(_xAxisType, GetOrUpdateCategoryIndex),
             smoothness);
     }
+
+    public static FuncValueConverter<GeneralChartType?, bool> CanSelectXAxisProperty = new(selectedChartType =>
+        selectedChartType is GeneralChartType.Cartesian);
 
     private static Func<ChartDataPoint, int, Coordinate> GetMappingFuncForSeries(ChartXAxisType axisType,
         Func<ChartDataPoint, int>? labelIndexFinder) => (point, _) =>

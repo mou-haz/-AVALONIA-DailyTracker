@@ -266,13 +266,10 @@ public partial class LiveChartWrapper : TemplatedControl
                 break;
         }
 
-        var commonItemsSource = Source.GetEnumerator();
-        while (commonItemsSource.MoveNext())
+        foreach (var item in Source)
         {
-            await AddSeriesForItem(commonItemsSource.Current).ConfigureAwait(false);
+            await AddSeriesForItem(item).ConfigureAwait(false);
         }
-
-        ;
     }
 
     private Task AddSeriesForItem(object item)

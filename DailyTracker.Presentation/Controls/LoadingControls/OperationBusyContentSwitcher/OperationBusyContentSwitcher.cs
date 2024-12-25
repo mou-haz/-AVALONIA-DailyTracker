@@ -7,14 +7,14 @@ public sealed class OperationBusyContentSwitcher : TemplatedControl
 {
     #region BaseOperation
 
-    public IBaseOperation BaseOperation
+    public IBaseOperation? BaseOperation
     {
         get => GetValue(BaseOperationProperty);
         set => SetValue(BaseOperationProperty, value);
     }
 
-    public static readonly StyledProperty<IBaseOperation> BaseOperationProperty =
-        AvaloniaProperty.Register<OperationBusyContentSwitcher, IBaseOperation>(nameof(BaseOperation));
+    public static readonly StyledProperty<IBaseOperation?> BaseOperationProperty =
+        AvaloniaProperty.Register<OperationBusyContentSwitcher, IBaseOperation?>(nameof(BaseOperation));
 
     #endregion
 
@@ -63,12 +63,13 @@ public sealed class OperationBusyContentSwitcher : TemplatedControl
         args =>
         {
             var parameters = args.AsArray();
-            if (parameters.Length < 3 || parameters[1] is not bool isLoaded ||
+            if (parameters.Length < 3 ||
                 parameters[2] is not BusyContentSwitcherLoadingMode loadingMode)
             {
                 return true;
             }
 
+            var isLoaded = (parameters[1] as bool?) != true;
             var isThereContent = parameters[0] is not null;
             var isOverlayLoadMode = loadingMode is BusyContentSwitcherLoadingMode.LoadingTemplateCoveringContent;
 

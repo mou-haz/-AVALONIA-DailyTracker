@@ -12,23 +12,31 @@ public sealed partial class DateTimePicker
             Interval = TimeSpan.FromMilliseconds(TEXTBOX_UpdateInterval_InMilliseconds)
         };
 
-        textboxUpdateTimer.Tick += (sender, args) =>
-        {
-            if (!textChanged)
-            {
-                return;
-            }
-
-            if (shouldSkip)
-            {
-                shouldSkip = false;
-                return;
-            }
-
-            TryExtractDatetimeFromTextbox(out var _, out var _);
-            textChanged = false;
-        };
-
+        textboxUpdateTimer.Tick += WeakUpdateTimerTickListener.OnEvent;
         textboxUpdateTimer.Start();
     }
+    
+    private WeakEventListener<DateTimePicker, object?, object>? _weakUpdateTimerTickListener;
+
+    private WeakEventListener<DateTimePicker, object?, object> WeakUpdateTimerTickListener =>
+        _weakUpdateTimerTickListener ??=
+            new(this)
+            {
+                OnEventAction = (instance, _, _) =>
+                {
+                    if (!instance.textChanged)
+                    {
+                        return;
+                    }
+
+                    if (instance.shouldSkip)
+                    {
+                        instance.shouldSkip = false;
+                        return;
+                    }
+
+                    instance.TryExtractDatetimeFromTextbox(out var _, out var _);
+                    instance.textChanged = false;
+                },
+            };
 }

@@ -4,7 +4,7 @@ using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel.A
 using DailyTracker.Application.Todos.Models.CheckpointModels;
 using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
-using DailyTracker.Domain.Entities.TodoEntity;
+using DailyTracker.Domain.Entities.TodoEntities;
 
 namespace DailyTracker.Views;
 

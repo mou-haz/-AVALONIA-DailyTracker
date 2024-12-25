@@ -60,12 +60,10 @@ public sealed partial class NotificationControl : TemplatedControl
         NotificationManager.CloseNotification();
     }
 
-    private async void StartAnimation(TimeSpan duration)
+    private void StartAnimation()
     {
         //reset
         RectangleExtensions.SetNormalizedProgress(animationRectangle, 0);
-
-        //update will be done by listening to progressChanged Event
     }
 
     private void UpdateContent(ActionNotification notification)

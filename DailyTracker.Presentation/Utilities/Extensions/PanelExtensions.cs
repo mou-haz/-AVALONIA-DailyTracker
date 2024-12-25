@@ -10,6 +10,7 @@ public class PanelExtensions
     {
         ItemsCountProperty.Changed.AddClassHandler<Panel>(HandlePanelRepeatedItems);
         ItemTemplateProperty.Changed.AddClassHandler<Panel>(HandlePanelRepeatedItems);
+        CustomPanelChildrenProperty.Changed.AddClassHandler<Panel>(CustomPanelChildrenChanged);
     }
 
     #region ItemsCount
@@ -67,4 +68,32 @@ public class PanelExtensions
             }
         }
     }
+
+    #region CustomPanelChildren
+
+    public static readonly StyledProperty<IEnumerable<Control>> CustomPanelChildrenProperty =
+        AvaloniaProperty.RegisterAttached<PanelExtensions, Panel, IEnumerable<Control>>(
+            "CustomPanelChildren",
+            defaultBindingMode: BindingMode.OneWay);
+
+    public static IEnumerable<Control> GetCustomPanelChildren(Panel panel) =>
+        panel.GetValue(CustomPanelChildrenProperty);
+
+    public static void SetCustomPanelChildren(Panel panel, IEnumerable<Control> value) =>
+        panel.SetValue(CustomPanelChildrenProperty, value);
+
+    private static void CustomPanelChildrenChanged(Panel panel, AvaloniaPropertyChangedEventArgs arg)
+    {
+        if (arg.NewValue is not IEnumerable<Control> newCollection)
+        {
+            return;
+        }
+        
+        foreach (var child in newCollection)
+        {
+            panel.Children.Add(child);
+        }
+    }
+
+    #endregion
 }

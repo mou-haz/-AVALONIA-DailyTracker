@@ -1,20 +1,20 @@
 ﻿using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Common.Helpers.StreamResolver;
+using DailyTracker.Application.Common.Helpers.SuggestionsHelpers;
 using DailyTracker.Base.Application.Utilities.DomainEntityFilter;
-using DailyTracker.Base.Application.Utilities.DomainEntityFilter.TypeFilters;
-using DailyTracker.Domain.Entities.TodoEntity;
+using DailyTracker.Domain.Entities.TodoEntities;
 using MinimalMediator.Abstractions.Messages.Streams;
 
 namespace DailyTracker.Styles.StylePreviewHelpers;
 
 internal static class StylePreviewHelpers
 {
-    public static DomainEntityFilterBase ExampleDomainEntityFilter = new DomainEntityFilter<TodoEntity>(FakeStreamResolver.Instance);
+    public static DomainEntityFilterBase ExampleDomainEntityFilter = new DomainEntityFilter<TodoEntity>(new EntitySuggestionsHelper<TodoEntity>(null));
     
-    public static DomainEntityFilterBase ExampleStringEntityFilter = new DomainEntityFilter<TodoEntity>(FakeStreamResolver.Instance)
+    public static DomainEntityFilterBase ExampleStringEntityFilter = new DomainEntityFilter<TodoEntity>(null)
     {
         ToFilterProperty = typeof(TodoEntity).GetProperty(nameof(TodoEntity.Category)),
-        SelectedMethod = new StringPropertyFilter().PropertyFilterFunctions[0]
+        //SelectedMethod = new StringPropertyFilter().PropertyFilterFunctions[0]
     };
 
     private sealed class FakeStreamResolver : IStreamResolver
