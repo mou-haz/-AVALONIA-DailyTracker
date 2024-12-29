@@ -9,6 +9,7 @@
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mainShellViewModel="clr-namespace:DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.Application"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid>
@@ -41,9 +42,17 @@
 
             <fluControls:NavigationView.AutoCompleteBox>
                 <AutoCompleteBox
+                    ItemsSource="{Binding SuggestedNavigationItems}"
+                    SelectionChanged="OnNavigationItemSelected"
+                    Text="{Binding SearchText, Mode=TwoWay}"
                     VerticalAlignment="Center"
-                    Watermark="Search"
+                    Watermark="{dailyTracker:Localize Key=Search}"
                     x:Name="tabsSearchBox">
+                    <AutoCompleteBox.ItemTemplate>
+                        <DataTemplate x:DataType="navigation:NavigationItem">
+                            <TextBlock Text="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}" />
+                        </DataTemplate>
+                    </AutoCompleteBox.ItemTemplate>
                     <AutoCompleteBox.InnerRightContent>
                         <ContentPresenter Classes="FontIcon" Content="&#xE71E;" />
                     </AutoCompleteBox.InnerRightContent>

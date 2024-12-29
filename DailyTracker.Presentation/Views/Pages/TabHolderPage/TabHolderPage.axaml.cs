@@ -13,7 +13,7 @@ public abstract partial class TabHolderPage : UserControl, IPageWithViewModel<Ta
     }
 
     public TabHolderBaseViewModel PageViewModelImpl => DataContext as TabHolderBaseViewModel;
-    
+
     public Task SetViewModelImpl(TabHolderBaseViewModel viewModel)
     {
         if (!Dispatcher.UIThread.CheckAccess())

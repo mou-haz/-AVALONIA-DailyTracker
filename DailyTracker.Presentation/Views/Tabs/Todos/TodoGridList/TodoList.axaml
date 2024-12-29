@@ -200,7 +200,7 @@
                         <myControls:ComparableRange
                             DockPanel.Dock="Top"
                             HorizontalAlignment="Stretch"
-                            Margin="25,0"
+                            Margin="10,0"
                             Orientation="Horizontal"
                             Source="{Binding Timeline, Mode=OneWay}"
                             ToolTip.Tip="{Binding Duration, Mode=OneWay, Converter={StaticResource DatetimeConverter}}"

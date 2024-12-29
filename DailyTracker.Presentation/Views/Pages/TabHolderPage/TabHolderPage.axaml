@@ -10,6 +10,7 @@
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:tabHolderViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;assembly=DailyTracker.Application"
+    xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>
@@ -109,12 +110,16 @@
         AddTabButtonCommand="{Binding AddTabCommand}"
         Margin="0,0,0,0"
         Padding="0"
-        SelectedItem="{Binding SelectedTab, Mode=TwoWay}"
         TabItemTemplate="{StaticResource TabTemplate}"
         TabItems="{Binding TabsList, Mode=OneWay}"
         TabWidthMode="SizeToContent"
         VerticalAlignment="Stretch"
         x:Name="tabView">
+
+        <fluControls:TabView.SelectedItem>
+            <Binding Mode="TwoWay" Path="SelectedTab" />
+        </fluControls:TabView.SelectedItem>
+
         <Interaction.Behaviors>
             <EventTriggerBehavior EventName="TabCloseRequested">
                 <InvokeCommandAction Command="{Binding CloseTabCommand}" InputConverter="{StaticResource TabCloseRequestedArgsConverter}" />

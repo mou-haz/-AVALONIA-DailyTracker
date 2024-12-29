@@ -11,6 +11,8 @@
         <Border Padding="20">
             <StackPanel Spacing="20">
 
+                <myControls:DetailsCommandsBar Classes.IsEditModel="True" Classes.IsItemSelected="True" />
+
                 <myControls:DateTimePicker
                     AllowNullInput="True"
                     Classes="ReadOnly"

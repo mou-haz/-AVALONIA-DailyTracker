@@ -22,9 +22,12 @@
 
                                 <Border Grid.Column="0" Padding="5,0">
 
-                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <StackPanel
+                                        Margin="6,6,0,5"
+                                        Orientation="Horizontal"
+                                        Spacing="4">
 
-                                        <TextBlock FontSize="18" Margin="6,6,0,0">
+                                        <TextBlock FontSize="18">
                                             <Run Text="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=CountLabel, Mode=OneWay}" />
                                         </TextBlock>
 

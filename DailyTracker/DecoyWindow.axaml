@@ -9,12 +9,17 @@
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-
+        <controls:DateTimePicker
+            AllowNullInput="True"
+            DockPanel.Dock="Top"
+            EmptyPlaceholder="SimpleTest"
+            HorizontalAlignment="Stretch" />
+        <!--
         <testing:LoadingControlTest
             DockPanel.Dock="Top"
             HorizontalAlignment="Stretch"
             HorizontalContentAlignment="Stretch"
-            MinHeight="500" />
+            MinHeight="500" />-->
         <!--<controls:DateTimePicker
             AllowNullInput="True"
             DockPanel.Dock="Top"

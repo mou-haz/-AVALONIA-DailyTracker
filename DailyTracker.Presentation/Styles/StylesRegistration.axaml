@@ -8,6 +8,7 @@
 
     <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/FontIconStyle/FontIcon.axaml" />
     <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/TextBlock/TextBlock.Styles.axaml" />
+    <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/AutoCompleteBox/AutoCompleteBox.Styles.axaml" />
 
     <Styles.Resources>
 

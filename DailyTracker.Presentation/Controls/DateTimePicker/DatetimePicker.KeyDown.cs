@@ -1,6 +1,4 @@
 ﻿using DailyTracker.Application.Common.Services.TimeConverterService;
-using DailyTracker.Base.Application.Utilities.EventListener;
-using DailyTracker.Base.Domain.Common.Extensions;
 
 namespace DailyTracker.Controls;
 
@@ -16,16 +14,19 @@ public sealed partial class DateTimePicker
 
     private static void HandleWheelScrolled(DateTimePicker instance, object? sender, PointerWheelEventArgs args)
     {
+        return;
         var props = args.GetCurrentPoint(instance.textbox!);
 
         var underPointerIndex = instance.GetIndexFromPoint(props.Position);
 
         if (underPointerIndex is not null)
         {
-            var toSelectBefore = FindFirstDifferentBeforeIndex(instance.AdjustedDisplayFormat, underPointerIndex.Value,
-                index => !char.IsLetter(instance.AdjustedDisplayFormat[index]));
+            var adjustedFormat = instance.GetAdjustedFormat;
+           
+            var toSelectBefore = FindFirstDifferentBeforeIndex(adjustedFormat, underPointerIndex.Value,
+                index => !char.IsLetter(adjustedFormat[index]));
             var toSelectAfter = FindFirstDifferentAfterIndex(instance.AdjustedDisplayFormat, underPointerIndex.Value,
-                index => !char.IsLetter(instance.AdjustedDisplayFormat[index]));
+                index => !char.IsLetter(adjustedFormat[index]));
 
             // Handle selection based on the indexes found
             var toSelect = DetermineSelectionIndex(underPointerIndex.Value, toSelectBefore, toSelectAfter);
@@ -34,7 +35,7 @@ public sealed partial class DateTimePicker
                 return;
             }
 
-            SelectForIndex(instance.textbox!, instance.AdjustedDisplayFormat, underPointerIndex.Value);
+            instance.SelectForIndex(instance.AdjustedDisplayFormat, underPointerIndex.Value);
         }
 
         var delta = args.Delta.Y;
@@ -135,7 +136,7 @@ public sealed partial class DateTimePicker
         {
             SelectedValue = DateTime.Now;
             //adjustedDisplayFormat will be readjusted after updating value
-            var adjustedDisplayFormat = AdjustedDisplayFormat;
+            var adjustedDisplayFormat = GetAdjustedFormat;
             (instance.SelectionStart, int length) =
                 GetNewSelectRange(-1, adjustedDisplayFormat);
 
@@ -144,7 +145,7 @@ public sealed partial class DateTimePicker
         else
         {
             var currentSelectedIndex = instance.SelectionStart;
-            var adjustedDisplayFormat = AdjustedDisplayFormat;
+            var adjustedDisplayFormat = GetAdjustedFormat;
             (instance.SelectionStart, int length) =
                 GetNewSelectRange(currentSelectedIndex, adjustedDisplayFormat);
            
@@ -166,13 +167,13 @@ public sealed partial class DateTimePicker
         {
             SelectedValue = DateTime.Now;
             //adjustedDisplayFormat will be readjusted after updating value
-            var adjustedDisplayFormatReverse = string.Concat(AdjustedDisplayFormat.Reverse());
+            var adjustedDisplayFormatReverse = string.Concat(GetAdjustedFormat.Reverse());
             (newIndex, newLength) = GetNewSelectRange(-1, adjustedDisplayFormatReverse);
         }
         else
         {
             var currentSelectedIndexReverse = instance.Text.Length - instance.SelectionStart - 1;
-            var adjustedDisplayFormatReverse = string.Concat(AdjustedDisplayFormat.Reverse());
+            var adjustedDisplayFormatReverse = string.Concat(GetAdjustedFormat.Reverse());
             (newIndex, newLength) = GetNewSelectRange(currentSelectedIndexReverse,
                 adjustedDisplayFormatReverse);
         }
@@ -193,17 +194,7 @@ public sealed partial class DateTimePicker
 
         var datetimeCharInFormat = adjustedDisplayFormat[selectedIndex];
 
-        DateTimePart? selectedPart = datetimeCharInFormat switch
-        {
-            'y' => DateTimePart.Year,
-            'M' or alternativeMonthChar => DateTimePart.Month,
-            'd' or alternativeDayChar => DateTimePart.Day,
-            'h' or 'H' => DateTimePart.Hour,
-            'm' => DateTimePart.Minute,
-            's' => DateTimePart.Second,
-            't' or alternativeAmPmChar => DateTimePart.AmPm,
-            _ => null
-        };
+        var selectedPart = GetDatetimePartFromAbbrev(datetimeCharInFormat);
 
         if (selectedPart is null)
         {
@@ -225,13 +216,25 @@ public sealed partial class DateTimePicker
         };
 
         SelectedValue = newValue;
-        var afterFormat = AdjustedDisplayFormat;
+        var afterFormat = GetAdjustedFormat;
 
         var newSimilarNearbyIndex = FindClosestIndex(afterFormat, datetimeCharInFormat, selectedIndex);
         var newStart = FindBeggining(afterFormat, newSimilarNearbyIndex);
         instance.SelectionStart = newStart;
         instance.SelectionEnd = FindSequenceEnd(afterFormat, newStart) + 1;
     }
+
+    private static DateTimePart? GetDatetimePartFromAbbrev(char datetimeCharInFormat) => datetimeCharInFormat switch
+    {
+        'y' => DateTimePart.Year,
+        'M' or alternativeMonthChar => DateTimePart.Month,
+        'd' or alternativeDayChar => DateTimePart.Day,
+        'h' or 'H' => DateTimePart.Hour,
+        'm' => DateTimePart.Minute,
+        's' => DateTimePart.Second,
+        't' or alternativeAmPmChar => DateTimePart.AmPm,
+        _ => null
+    };
 
     private static int FindClosestIndex(string source, char toLookFor, int reference)
     {

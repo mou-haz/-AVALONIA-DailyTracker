@@ -6,9 +6,7 @@
 
     <Design.PreviewWith>
         <TextBlock Text="Testing Auxillary Panel ???" />
-
         <TextBlock Text="Not Working ???" />
-
     </Design.PreviewWith>
 
     <ControlTheme TargetType="myControls:AuxillaryPanel" x:Key="{x:Type myControls:AuxillaryPanel}">

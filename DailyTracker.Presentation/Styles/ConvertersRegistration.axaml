@@ -9,8 +9,10 @@
 
     <Styles.Resources>
         <ResourceDictionary>
+            <local:LoginStateToIsFailedConverter x:Key="LoginStateToIsFailedConverter" />
             <local:NullableToNonnullableReplaceConverter x:Key="NullableToNonnullableReplaceConverter" />
             <local:NonnullToGridLengthConverter x:Key="NonnullToGridLengthConverter" />
+            <local:BoolToGridLengthConverter x:Key="BoolToGridLengthConverter" />
             <local:FinanceTypeToBrushConverter x:Key="FinanceTypeToBrushConverter" />
             <local:FinanceTypeToStringConverter x:Key="FinanceTypeToStringConverter" />
             <local:MemberInfoToDisplayNameConverter x:Key="MemberInfoToDisplayNameConverter" />

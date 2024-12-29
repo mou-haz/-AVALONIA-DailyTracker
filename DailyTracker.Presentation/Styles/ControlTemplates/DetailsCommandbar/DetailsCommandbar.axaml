@@ -1,0 +1,145 @@
+﻿<ResourceDictionary
+    d:DesignHeight="150"
+    d:DesignWidth="100"
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Spacing="20">
+
+                <TextBox>Left</TextBox>
+
+                <TextBox
+                    FontSize="13"
+                    Height="27"
+                    MinHeight="2"
+                    TextAlignment="Center">
+                    Center
+                </TextBox>
+
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme TargetType="myControls:DetailsCommandsBar" x:Key="{x:Type myControls:DetailsCommandsBar}">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:DetailsCommandsBar">
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <StackPanel.Resources>
+                            <system:Double x:Key="DefaultFontIconButtonWidth">60</system:Double>
+                            <system:Double x:Key="DefaultFontIconButtonFontSize">16</system:Double>
+                            <SolidColorBrush Color="Transparent" x:Key="ButtonBackgroundDisabled" />
+                        </StackPanel.Resources>
+
+                        <myControls:FontIconButton
+                            Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsCommandsBar}, Path=EntityDetailsToolbarHandler.CancelCommand, Mode=OneWay}"
+                            Content="&#xE10A;"
+                            HorizontalAlignment="Left"
+                            IsVisible="False"
+                            VerticalAlignment="Top"
+                            x:Name="buttonCancel" />
+
+                        <myControls:FontIconButton
+                            Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsCommandsBar}, Path=EntityDetailsToolbarHandler.ResetCommand, Mode=OneWay}"
+                            Content="&#xE10D;"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            x:Name="buttonReset" />
+
+                        <controls:CommandBarSeparator IsVisible="False" x:Name="deleteSeparator" />
+
+                        <myControls:FontIconButton
+                            Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsCommandsBar}, Path=EntityDetailsToolbarHandler.DeleteCommand, Mode=OneWay}"
+                            Content="&#xE107;"
+                            Foreground="Red"
+                            HorizontalAlignment="Left"
+                            IsVisible="False"
+                            VerticalAlignment="Top"
+                            x:Name="buttonDelete" />
+
+                        <myControls:FontIconButton
+                            Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsCommandsBar}, Path=EntityDetailsToolbarHandler.EditCommand, Mode=OneWay}"
+                            Content="&#xE104;"
+                            HorizontalAlignment="Left"
+                            IsVisible="False"
+                            VerticalAlignment="Top"
+                            x:Name="buttonEdit" />
+
+                        <controls:CommandBarSeparator IsVisible="False" x:Name="saveSeparator" />
+
+                        <myControls:FontIconButton
+                            Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsCommandsBar}, Path=EntityDetailsToolbarHandler.SaveCommand, Mode=OneWay}"
+                            Content="&#xE105;"
+                            HorizontalAlignment="Left"
+                            IsVisible="False"
+                            VerticalAlignment="Top"
+                            x:Name="buttonSave" />
+
+                        <controls:CommandBarSeparator IsVisible="False" x:Name="addSeparator" />
+
+                        <myControls:FontIconButton
+                            Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsCommandsBar}, Path=EntityDetailsToolbarHandler.AddCommand, Mode=OneWay}"
+                            Content="&#xE109;"
+                            IsVisible="True"
+                            VerticalAlignment="Top"
+                            x:Name="buttonAdd" />
+
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style Selector="^.IsItemSelected:not(.IsEditMode)">
+            <Style Selector="^ /template/ myControls|FontIconButton#buttonEdit">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ myControls|FontIconButton#buttonDelete">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ myControls|FontIconButton#buttonCancel">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ controls|CommandBarSeparator#deleteSeparator">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ myControls|FontIconButton#buttonAdd">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^ /template/ controls|CommandBarSeparator#addSeparator">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+
+        <Style Selector="^.IsItemSelected.IsEditMode">
+            <Style Selector="^ /template/ myControls|FontIconButton#buttonSave">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ myControls|FontIconButton#buttonCancel">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ controls|CommandBarSeparator#saveSeparator">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ myControls|FontIconButton#buttonAdd">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^ /template/ controls|CommandBarSeparator#addSeparator">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

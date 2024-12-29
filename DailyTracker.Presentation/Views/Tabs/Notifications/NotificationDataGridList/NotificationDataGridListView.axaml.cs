@@ -71,7 +71,7 @@ public sealed partial class NotificationDataGridListView : UserControl, IPageWit
             var color = completionState switch
             {
                 _ when Equals(completionState, CompletionState.CompletedDone) => Colors.DarkGreen,
-                _ when Equals(completionState, CompletionState.NotCompletedDone) => Colors.Wheat,
+                _ when Equals(completionState, CompletionState.NotCompletedDone) => Colors.Black,
                 _ => Colors.DarkRed,
             };
 

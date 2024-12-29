@@ -1,7 +1,7 @@
 ﻿<Grid
     Loaded="OnLoading"
     MaxHeight="600"
-    MaxWidth="600"
+    MaxWidth="635"
     RowDefinitions="Auto,*"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.NotificationsFlyoutContent"

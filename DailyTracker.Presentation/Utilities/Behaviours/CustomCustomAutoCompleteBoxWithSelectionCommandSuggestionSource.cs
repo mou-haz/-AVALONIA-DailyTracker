@@ -1,0 +1,116 @@
+using DailyTracker.Base.Application.Extensions;
+using DailyTracker.Base.Application.Utilities.SuggestionsHelpers;
+using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
+
+namespace DailyTracker.Styles;
+
+public sealed class CustomAutoCompleteBoxWithSelectionCommandSuggestionSource : Behavior<CustomAutoCompleteBox>
+{
+    #region BoundPropertyName
+
+    public string BoundPropertyName
+    {
+        get => GetValue(BoundPropertyNameProperty);
+        set => SetValue(BoundPropertyNameProperty, value);
+    }
+
+    public static readonly StyledProperty<string> BoundPropertyNameProperty =
+        AvaloniaProperty.Register<CustomAutoCompleteBoxWithSelectionCommandSuggestionSource, string>(
+            nameof(BoundPropertyName), defaultValue: null);
+
+    #endregion
+
+    #region SelectPropertyCommand
+
+    public ICommand? SelectPropertyCommand
+    {
+        get => GetValue(SelectPropertyCommandProperty);
+        set => SetValue(SelectPropertyCommandProperty, value);
+    }
+
+    public static readonly StyledProperty<ICommand?> SelectPropertyCommandProperty =
+        AvaloniaProperty.Register<CustomAutoCompleteBoxWithSelectionCommandSuggestionSource, ICommand?>(
+            nameof(SelectPropertyCommand));
+
+    #endregion
+
+    #region SuggestionSource
+
+    public IEntitySuggestionsHelper? SuggestionSource
+    {
+        get => GetValue(SuggestionSourceProperty);
+        set => SetValue(SuggestionSourceProperty, value);
+    }
+
+    public static readonly StyledProperty<IEntitySuggestionsHelper?> SuggestionSourceProperty =
+        AvaloniaProperty
+            .Register<CustomAutoCompleteBoxWithSelectionCommandSuggestionSource, IEntitySuggestionsHelper?>(
+                nameof(SuggestionSource));
+
+    #endregion
+
+    protected override void OnAttached()
+    {
+        base.OnAttached();
+
+        AssociatedObject.FilterMode = AutoCompleteFilterMode.Contains;
+        AssociatedObject.AsyncPopulator = Populator;
+        AssociatedObject.MinimumPopulateDelay = TimeSpan.FromSeconds(.15);
+
+        AssociatedObject.SuggestionChoosen += OnSuggestionChosen;
+    }
+
+    private async Task<IEnumerable<object>> Populator(string? text, CancellationToken ct) =>
+        SuggestionSource is not null
+            ? await SuggestionSource.GetSuggestionsStream(BoundPropertyName, text)
+                .OrderBy(_ => _)
+                .ToArrayAsync(ct)
+            : null;
+
+    private void OnSuggestionChosen(object? sender, SuggestionChoosenArgs e)
+    {
+        AssociatedObject.Text = e.SelectedItem?.ToString();
+        SelectPropertyCommand?.TryExecute(BoundPropertyName);
+    }
+
+    private async void OnTextChanged(object? sender, TextChangedEventArgs args)
+    {
+        if (AssociatedObject.ItemsSource is not ObservableRangedCollection<object>)
+        {
+            AssociatedObject.ItemsSource = new ObservableRangedCollection<object>();
+        }
+
+        var _newSource = SuggestionSource is not null && !string.IsNullOrWhiteSpace(BoundPropertyName)
+            ? await SuggestionSource.GetSuggestionsStream(BoundPropertyName, AssociatedObject.Text ?? string.Empty)
+                .OrderBy(o => o)
+                .ToArrayAsync()
+                .ConfigureAwait(false)
+            : Enumerable.Empty<object>();
+
+        await SyncSource().ConfigureAwait(false);
+
+        Task SyncSource()
+        {
+            if (!Dispatcher.UIThread.CheckAccess())
+            {
+                return Dispatcher.UIThread.InvokeAsync(SyncSource, DispatcherPriority.Background);
+            }
+
+            if (AssociatedObject.ItemsSource is IEnumerable<object> _enumerableSource &&
+                !_enumerableSource.SyncWithNewSource(_newSource))
+            {
+                AssociatedObject.ItemsSource = _newSource;
+            }
+
+            return Task.CompletedTask;
+        }
+    }
+
+    protected override void OnDetaching()
+    {
+        base.OnDetaching();
+
+        AssociatedObject.TextChanged -= OnTextChanged;
+        AssociatedObject.SuggestionChoosen -= OnSuggestionChosen;
+    }
+}

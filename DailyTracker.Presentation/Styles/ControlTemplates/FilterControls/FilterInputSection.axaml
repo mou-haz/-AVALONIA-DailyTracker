@@ -44,11 +44,11 @@
 
                                 <myControls:FilterInputSectionParameterControlTemplateSelector.TextDataTemplate>
                                     <DataTemplate x:DataType="specificPropertyFilters:StringFilter">
-                                        <AutoCompleteBox Text="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" Watermark="parameter for method">
+                                        <myControls:CustomAutoCompleteBox Text="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" Watermark="parameter for method">
                                             <Interaction.Behaviors>
-                                                <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource BoundPropertyName="{Binding PropertyName, Mode=OneWay}" SuggestionSource="{Binding SuggestionsGetter, Mode=OneWay}" />
+                                                <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource BoundPropertyName="{Binding PropertyName, Mode=OneWay}" SuggestionSource="{Binding SuggestionsGetter, Mode=OneWay}" />
                                             </Interaction.Behaviors>
-                                        </AutoCompleteBox>
+                                        </myControls:CustomAutoCompleteBox>
                                     </DataTemplate>
                                 </myControls:FilterInputSectionParameterControlTemplateSelector.TextDataTemplate>
 

@@ -14,7 +14,73 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <controls:DataGridListControl CountLabel="{local:Localize Key=TodosCount}" ViewModel="{Binding Mode=OneWay}">
-        <!--<controls:DataGridListControl.Styles>
+        <controls:DataGridListControl.HeaderFoot>
+
+            <Button
+                Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
+                Command="{Binding FilterLastMonthOnlyCommand, Mode=OneWay}"
+                CornerRadius="9"
+                Grid.Column="1"
+                HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                    <TextBlock FontFamily="Cairo" Text="{local:Localize Key=LastMonthOnly}" />
+                    <TextBlock
+                        Classes="FontIcon"
+                        Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}"
+                        Text="&#xE787;" />
+                </StackPanel>
+            </Button>
+
+        </controls:DataGridListControl.HeaderFoot>
+
+        <controls:DataGridListControl.Summaries>
+            <controls:CustomUIElementCollection>
+
+                <StackPanel
+                    DockPanel.Dock="Left"
+                    Margin="10,0,7.5,0"
+                    Orientation="Vertical">
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        Text="{local:Localize Key=AverageDuration}"
+                        Theme="{StaticResource BaseTextBlockStyle}" />
+                    <TextBlock
+                        Theme="{StaticResource CaptionTextBlockStyle}"
+                        simpleShimmer:ShimmerExtensions.Color="DimGray"
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static view:TodoDataGridListView.DurationConverter}">
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="AverageDuration" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel
+                    DockPanel.Dock="Left"
+                    Margin="7.5,0"
+                    Orientation="Vertical">
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        Text="{local:Localize Key=TotalDuration}"
+                        Theme="{StaticResource BaseTextBlockStyle}" />
+                    <TextBlock
+                        Theme="{StaticResource CaptionTextBlockStyle}"
+                        simpleShimmer:ShimmerExtensions.Color="DimGray"
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static view:TodoDataGridListView.DurationConverter}">
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="TotalDuration" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+            </controls:CustomUIElementCollection>
+        </controls:DataGridListControl.Summaries>
+
+        <controls:DataGridListControl.Styles>
             <Style Selector="TreeDataGridRow">
                 <Setter Property="Background" x:DataType="todoModels:TodoModel">
                     <Setter.Value>
@@ -38,69 +104,6 @@
                 </Setter>
             </Style>
         </controls:DataGridListControl.Styles>
-
-        <controls:DataGridListControl.Summaries>
-
-            <StackPanel
-                DockPanel.Dock="Left"
-                Margin="10,0,7.5,0"
-                Orientation="Vertical">
-                <TextBlock
-                    HorizontalAlignment="Left"
-                    Text="{local:Localize Key=AverageDuration}"
-                    Theme="{StaticResource BaseTextBlockStyle}" />
-                <TextBlock
-                    Theme="{StaticResource CaptionTextBlockStyle}"
-                    simpleShimmer:ShimmerExtensions.Color="DimGray"
-                    simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
-                    <TextBlock.Text>
-                        <MultiBinding Converter="{x:Static view:TodoDataGridListView.DurationConverter}">
-                            <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
-                            <Binding Mode="OneWay" Path="AverageDuration" />
-                        </MultiBinding>
-                    </TextBlock.Text>
-                </TextBlock>
-            </StackPanel>
-
-            <StackPanel
-                DockPanel.Dock="Left"
-                Margin="7.5,0"
-                Orientation="Vertical">
-                <TextBlock
-                    HorizontalAlignment="Left"
-                    Text="{local:Localize Key=TotalDuration}"
-                    Theme="{StaticResource BaseTextBlockStyle}" />
-                <TextBlock
-                    Theme="{StaticResource CaptionTextBlockStyle}"
-                    simpleShimmer:ShimmerExtensions.Color="DimGray"
-                    simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
-                    <TextBlock.Text>
-                        <MultiBinding Converter="{x:Static view:TodoDataGridListView.DurationConverter}">
-                            <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
-                            <Binding Mode="OneWay" Path="TotalDuration" />
-                        </MultiBinding>
-                    </TextBlock.Text>
-                </TextBlock>
-            </StackPanel>
-        </controls:DataGridListControl.Summaries>
-        <controls:DataGridListControl.HeaderFoot>
-
-            <Button
-                Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
-                Command="{Binding FilterLastMonthOnlyCommand, Mode=OneWay}"
-                CornerRadius="9"
-                Grid.Column="1"
-                HorizontalAlignment="Right">
-                <StackPanel Orientation="Horizontal" Spacing="5">
-                    <TextBlock FontFamily="Cairo" Text="{local:Localize Key=LastMonthOnly}" />
-                    <ContentPresenter
-                        Classes="FontIcon"
-                        Content="&#xE787;"
-                        Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
-                </StackPanel>
-            </Button>
-
-        </controls:DataGridListControl.HeaderFoot>-->
     </controls:DataGridListControl>
 
 </UserControl>

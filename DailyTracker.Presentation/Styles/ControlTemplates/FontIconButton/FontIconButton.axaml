@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
@@ -56,6 +57,10 @@
         </Border>
     </Design.PreviewWith>
 
+    <system:Double x:Key="DefaultFontIconButtonWidth">40</system:Double>
+    <system:Double x:Key="DefaultFontIconButtonHeight">40</system:Double>
+    <system:Double x:Key="DefaultFontIconButtonFontSize">14</system:Double>
+
     <ControlTheme
         BasedOn="{StaticResource {x:Type myControls:FontIconButton}}"
         TargetType="myControls:FontIconButton"
@@ -78,7 +83,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontSize" Value="{DynamicResource DefaultFontIconButtonFontSize}" />
         <Setter Property="Padding" Value="5" />
         <Setter Property="Margin" Value="4,2" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -87,8 +92,8 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="RenderTransform" Value="none" />
 
-        <Setter Property="Width" Value="40" />
-        <Setter Property="Height" Value="40" />
+        <Setter Property="Width" Value="{DynamicResource DefaultFontIconButtonWidth}" />
+        <Setter Property="Height" Value="{DynamicResource DefaultFontIconButtonHeight}" />
 
         <Setter Property="Transitions">
             <Transitions>

@@ -3,6 +3,7 @@
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:i="using:Avalonia.Xaml.Interactivity"
     xmlns:ir="using:Avalonia.Xaml.Interactions.Responsive"
@@ -16,6 +17,38 @@
                 Height="400"
                 Spacing="20"
                 Width="350">
+
+                <myControls:SettingsCard ContentAlignment="Right" Header="{dailyTracker:Localize Key=NotificationRefreshFrequencySettingsCard.Header}">
+                    <fluControls:NumberBox Minimum="1" Value="15" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard
+                    Background="Green"
+                    ContentAlignment="Horizontal"
+                    Header="TestHeader">
+                    <TextBox Text="Test Content" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard
+                    Background="Green"
+                    ContentAlignment="Right"
+                    Header="TestHeader">
+                    <TextBox Text="Test Content" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard
+                    Background="Green"
+                    ContentAlignment="Left"
+                    Header="TestHeader">
+                    <TextBox MinWidth="500" Text="Test Content" />
+                </myControls:SettingsCard>
+
+                <myControls:SettingsCard
+                    Background="Green"
+                    ContentAlignment="Vertical"
+                    Header="TestHeader">
+                    <TextBox Text="Test Content" />
+                </myControls:SettingsCard>
 
                 <TextBox
                     Classes="revealPasswordButton"
@@ -250,6 +283,7 @@
                             <ContentPresenter
                                 Content="{TemplateBinding Content}"
                                 Grid.Column="2"
+                                Grid.Row="0"
                                 HorizontalAlignment="Right"
                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalAlignment="Center"

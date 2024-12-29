@@ -27,6 +27,11 @@ public sealed partial class NotePage : UserControl, IPageWithViewModel<NoteViewM
         {
             OnEventAction = async (instance, sender, args) =>
             {
+                if (instance.PageViewModelImpl is null)
+                {
+                    return;
+                }
+                
                 await instance.PageViewModelImpl.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
             },
 

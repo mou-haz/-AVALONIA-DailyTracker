@@ -39,14 +39,16 @@ public sealed partial class DateTimePicker : TemplatedControl
             shouldSkip = true;
         };
 
-        listener = textbox.GetPropertyChangedObservable(TextBox.SelectionEndProperty).Subscribe(HandleSelectionEndChanged);
-
+        
         textbox.GotFocus += HandleTextboxFocus;
-
         textbox.LostFocus += HandleTextboxLosingFocus;
 
         textbox.KeyUp += KeydownWeakListener.OnEvent;
+       
+        textbox.PointerReleased += HandlePointerPressed;
         textbox.PointerWheelChanged += WeakWheelListener.OnEvent;
+
+        textbox.DoubleTapped += HandleDoubleTap;
     }
 
     private void CheckTextboxText()

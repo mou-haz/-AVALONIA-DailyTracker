@@ -35,7 +35,11 @@ public sealed partial class DateTimePicker
                         return;
                     }
 
-                    instance.TryExtractDatetimeFromTextbox(out var _, out var _);
+                    if (instance.TryExtractDatetimeFromTextbox(out var newValue, out var _))
+                    {
+                        SelectedValue = newValue;
+                    }
+
                     instance.textChanged = false;
                 },
             };

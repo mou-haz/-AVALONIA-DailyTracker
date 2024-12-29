@@ -111,7 +111,7 @@ public sealed partial class FinancesDashboardPage : UserControl, IPageWithViewMo
     [
         new Axis
         {
-            Labeler = index => index > XAxesLabelsList.Count || index < 0 ? string.Empty : XAxesLabelsList[(int)index],
+            Labeler = index => index >= XAxesLabelsList.Count || index < 0 ? string.Empty : XAxesLabelsList[(int)index],
             LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8)
             {
                 SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,

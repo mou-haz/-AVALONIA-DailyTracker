@@ -7,6 +7,7 @@
     x:DataType="login:LoginViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
+    xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:login="clr-namespace:DailyTracker.Application.Login;assembly=DailyTracker.Application"
@@ -34,7 +35,7 @@
                 VerticalAlignment="Center"
                 x:Name="foreground">
 
-                <Grid RowDefinitions="Auto,Auto,Auto">
+                <Grid ColumnDefinitions="*,Auto,*" RowDefinitions="Auto,Auto,Auto">
 
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="GotFocus">
@@ -42,11 +43,47 @@
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
 
-                    <views:DefaultLoginHandlerView
-                        DataContext="{Binding ., Mode=OneWay}"
-                        HorizontalAlignment="Center"
-                        x:Name="passwordView" />
+                    <DockPanel
+                        Grid.Column="1"
+                        KeyDown="OnKeyDown"
+                        LastChildFill="True"
+                        Width="350">
 
+                        <TextBlock
+                            DockPanel.Dock="Bottom"
+                            FontFamily="Cairo"
+                            FontSize="16"
+                            FontWeight="Medium"
+                            Foreground="Red"
+                            HorizontalAlignment="Right"
+                            IsVisible="{Binding LoginState, Mode=OneWay, Converter={x:Static views:LoginView.IsFailedLoginStateConverter}}"
+                            Text="{dailyTracker:Localize Key=LoginLabel.Text}"
+                            TextWrapping="Wrap" />
+
+                        <Button
+                            BorderBrush="Gray"
+                            BorderThickness="1"
+                            Command="{Binding LoginCommand}"
+                            CommandParameter="{Binding #passWord.Text, Converter={StaticResource PasswordToLoginArgs}, Mode=OneWay}"
+                            DockPanel.Dock="Right"
+                            IsTabStop="False"
+                            Margin="5"
+                            VerticalAlignment="Bottom">
+                            <controls1:SymbolIcon Foreground="Gray" Symbol="{dailyTracker:Localize Key=loginButtonSymbol.Symbol}" />
+                        </Button>
+
+                        <TextBox
+                            BorderBrush="Gray"
+                            BorderThickness="1"
+                            Classes="revealPasswordButton"
+                            DockPanel.Dock="Right"
+                            FontSize="18"
+                            HorizontalAlignment="Stretch"
+                            PasswordChar="*"
+                            Watermark="{dailyTracker:Localize Key=PasswordBox.PlaceholderText}"
+                            x:Name="passWord" />
+
+                    </DockPanel>
                 </Grid>
 
             </StackPanel>

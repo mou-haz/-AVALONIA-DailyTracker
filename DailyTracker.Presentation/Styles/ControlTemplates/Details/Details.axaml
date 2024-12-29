@@ -269,7 +269,6 @@
 
                                     <Button
                                         Command="{Binding CheckpointsHelper.DeleteCommand}"
-                                        CommandParameter="{Binding #detailsGrid.RowSelection.SelectedItems, Mode=OneWay, FallbackValue={x:Null}}"
                                         Content="{local:FontIcon Foreground=Red,
                                                                  FontSize=20,
                                                                  Glyph=&#xE74D;}"
@@ -307,24 +306,6 @@
                                         VerticalAlignment="Stretch"
                                         x:Name="clearButton" />
                                 </Grid>
-
-                                <TreeDataGrid
-                                    CanUserSortColumns="true"
-                                    DockPanel.Dock="Top"
-                                    HorizontalAlignment="Stretch"
-                                    Margin="3,0,3,0"
-                                    VerticalAlignment="Stretch"
-                                    x:Name="detailsGrid">
-                                    <TreeDataGrid.Source>
-                                        <!--
-                                            Source="{Binding EditableItem.Checkpoints, Mode=OneWay, Converter={Binding #root.ObservableCheckpointsToTreeListConverter, Mode=OneTime}}"
-                                        -->
-                                        <MultiBinding Converter="{x:Static views:TodoDetails.ObservableCheckpointsToTreeListConverter}">
-                                            <Binding Mode="OneWay" Path="." />
-                                            <Binding Mode="OneWay" Path="EditableItem.Checkpoints" />
-                                        </MultiBinding>
-                                    </TreeDataGrid.Source>
-                                </TreeDataGrid>
 
                             </DockPanel>
                         </Border>
@@ -368,13 +349,7 @@
                                 Placement="LeftEdgeAlignedTop"
                                 PlacementTarget="{Binding #showAuxillaryButton, Mode=OneWay}"
                                 WindowManagerAddShadowHint="True"
-                                x:Name="auxillaryPopup">
-                                <ContentControl
-                                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                                    BorderBrush="Black"
-                                    BorderThickness="1"
-                                    Content="{Binding ., Mode=OneWay, Converter={x:Static views:TodoDetails.DetailsViewModelToAuxillaryPanelConverter}}" />
-                            </Popup>
+                                x:Name="auxillaryPopup" />
 
                             <Button
                                 Command="{Binding NavigateToListCommand, Mode=OneWay}"
@@ -417,21 +392,19 @@
                 <ControlTemplate TargetType="myControls:Details">
 
                     <myControls:Section
-                        IsBusy="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.IsBusy, Mode=OneWay}"
-                        IsEnabled="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.IsEnabled, Mode=OneWay}"
-                        LoadingItem="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.LoadingItem, Mode=OneWay}">
+                        IsBusy="{Binding RelativeSource={RelativeSource AncestorType=myControls:Details}, Path=DetailsViewModel.IsBusy, Mode=OneWay}"
+                        IsEnabled="{Binding RelativeSource={RelativeSource AncestorType=myControls:Details}, Path=DetailsViewModel.IsEnabled, Mode=OneWay}"
+                        LoadingItem="{Binding RelativeSource={RelativeSource AncestorType=myControls:Details}, Path=DetailsViewModel.LoadingItem, Mode=OneWay}">
                         <DockPanel LastChildFill="True">
 
                             <myControls:DetailsToolbar
-                                Classes.IsEditMode="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.IsEditMode, Mode=OneWay}"
-                                Classes.IsItemSelected="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel.IsItemSelected, Mode=OneWay}"
                                 DockPanel.Dock="Top"
-                                EntityDetailsToolbarHandler="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel, Mode=OneWay}"
+                                EntityDetailsToolbarHandler="{Binding RelativeSource={RelativeSource AncestorType=myControls:Details}, Path=DetailsViewModel, Mode=OneWay}"
                                 Margin="0,7.5" />
 
                             <ContentControl
-                                Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsViewModel, Mode=TwoWay}"
-                                ContentTemplate="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DetailsTemplate, Mode=OneWay}"
+                                Content="{Binding RelativeSource={RelativeSource AncestorType=myControls:Details}, Path=DetailsViewModel, Mode=TwoWay}"
+                                ContentTemplate="{Binding RelativeSource={RelativeSource AncestorType=myControls:Details}, Path=DetailsTemplate, Mode=OneWay}"
                                 DockPanel.Dock="Top"
                                 HorizontalContentAlignment="Stretch"
                                 Padding="0,0,0,7"

@@ -27,6 +27,11 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
         {
             OnEventAction = async (instance, sender, args) =>
             {
+                if (instance.PageViewModelImpl is null)
+                {
+                    return;
+                }
+                
                 await instance.PageViewModelImpl.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
             },
 

@@ -13,64 +13,45 @@ public sealed partial class DataGridListControl : ContentControl
         base.OnApplyTemplate(e);
         dataGrid = e.NameScope.Find<TreeDataGrid>("dataGrid");
 
+        if (dataGrid is null)
+        {
+            return;
+        }
+        
         dataGrid.PropertyChanged += (_, args) =>
         {
-            if (args.Property.Name != nameof(TreeDataGrid.RowSelection))
+            if (args.Property.Name != nameof(TreeDataGrid.Source) || dataGrid.RowSelection is null)
             {
                 return;
             }
 
-            dataGrid.RowSelection.PropertyChanged += (sender, args) =>
+            dataGrid.RowSelection.PropertyChanged += (_, eventArgs) =>
             {
-                if (args.PropertyName != nameof(dataGrid.RowSelection.SelectedItem))
+                if (eventArgs.PropertyName != nameof(dataGrid.RowSelection.SelectedItem))
                 {
                     return;
                 }
 
-                ViewModel.SelectedItem = dataGrid.RowSelection!.SelectedItem;
-                SelectedItems = dataGrid.RowSelection!.SelectedItems.AsList();
-                ViewModel.SelectionChangedCommand.TryExecute();
+                SelectedItems = dataGrid?.RowSelection?.SelectedItems?.AsList();
+
+                if (ViewModel is not null)
+                {
+                    ViewModel.SelectedItem = dataGrid?.RowSelection?.SelectedItem;
+                    ViewModel.SelectionChangedCommand.TryExecute();
+                }
             };
         };
     }
     
-/*
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    {
-        if (change.Property == ViewModelProperty && change.NewValue is { })
-        {
-            //dataGrid.RowSelection.SelectionChanged += (_, _) => ViewModel.SelectionChangedCommand.TryExecute();
-            
-/*listGrid.PropertyChanged += (sender, args) =>
-            {
-                if (args.Property.Name != nameof(listGrid.Source))
-                {
-                    return;
-                }
-
-                listGrid.RowSelection.PropertyChanged += (sender, args) =>
-                {
-                    if (args.PropertyName != nameof(listGrid.RowSelection.SelectedItem))
-                    {
-                        return;
-                    }
-
-                    (DataContext as AppLogsViewModel).SelectedItem = listGrid.RowSelection!.SelectedItem;
-                };
-            };
-        }
-        base.OnPropertyChanged(change);
-    }
-*/
-
     #region ViewModel
-    public ListViewModelBase ViewModel
+    public ListViewModelBase? ViewModel
     {
         get => GetValue(ViewModelProperty);
         set => SetValue(ViewModelProperty, value);
     }
 
-    public static readonly StyledProperty<ListViewModelBase> ViewModelProperty = AvaloniaProperty.Register<DataGridListControl,ListViewModelBase>(nameof(ViewModel));
+    public static readonly StyledProperty<ListViewModelBase?> ViewModelProperty =
+        AvaloniaProperty.Register<DataGridListControl, ListViewModelBase?>(nameof(ViewModel));
     #endregion
     
     #region CountLabel

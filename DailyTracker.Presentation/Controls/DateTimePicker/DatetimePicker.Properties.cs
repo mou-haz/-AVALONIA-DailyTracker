@@ -4,6 +4,7 @@ namespace DailyTracker.Controls;
 
 public sealed partial class DateTimePicker
 {
+    private const string DefaultDisplayFormat = "yyyy - MMM - dd, ddd, hh:mm tt";
 
     #region AllowNullInput
 
@@ -52,10 +53,14 @@ public sealed partial class DateTimePicker
         set => SetValue(DisplayFormatProperty, value);
     }
 
-    private void OnDisplayFormatChanged() => UpdateAdjustedDisplayFormat(SelectedValue);
+    private void OnDisplayFormatChanged(string newValue)
+    {
+        UpdateAdjustedDisplayFormat(SelectedValue);
+        UpdateEditFormat(newValue);
+    }
 
     public static readonly StyledProperty<string> DisplayFormatProperty =
-        AvaloniaProperty.Register<DateTimePicker, string>(nameof(DisplayFormat), "yyyy - MMM - dd, ddd, hh:mm tt");
+        AvaloniaProperty.Register<DateTimePicker, string>(nameof(DisplayFormat), DefaultDisplayFormat);
 
     #endregion
 
@@ -107,7 +112,7 @@ public sealed partial class DateTimePicker
         base.OnPropertyChanged(change);
         if (change.Property == DisplayFormatProperty)
         {
-            OnDisplayFormatChanged();
+            OnDisplayFormatChanged(change.NewValue as string);
         }
         else if (change.Property == SelectedValueProperty)
         {

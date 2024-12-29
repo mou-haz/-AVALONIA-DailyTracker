@@ -20,7 +20,7 @@
                     Padding="{TemplateBinding Padding}"
                     VerticalAlignment="Stretch"
                     x:Name="CellBorder">
-                    <AutoCompleteBox
+                    <myControls:CustomAutoCompleteBox
                         HorizontalAlignment="Stretch"
                         Text="{TemplateBinding Value,
                                                Mode=TwoWay}"
@@ -34,9 +34,9 @@
                         </AutoCompleteBox.Styles>
 
                         <Interaction.Behaviors>
-                            <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource BoundPropertyName="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BoundPropertyName, Mode=OneWay}" SuggestionSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SuggestionSource, Mode=OneWay}" />
+                            <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource BoundPropertyName="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BoundPropertyName, Mode=OneWay}" SuggestionSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SuggestionSource, Mode=OneWay}" />
                         </Interaction.Behaviors>
-                    </AutoCompleteBox>
+                    </myControls:CustomAutoCompleteBox>
                 </Border>
             </ControlTemplate>
         </Setter>

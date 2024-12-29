@@ -4,58 +4,46 @@ public sealed partial class DateTimePicker
 {
     private int tempSelectionStart;
     private int tempSelectionEnd;
-    private bool handlingSelectionChange;
 
-    private void HandleSelectionEndChanged(AvaloniaPropertyChangedEventArgs eventArgs)
+    private void HandleSelectionChanging(int newSelectionStart, int newSelectionLength)
     {
-        try
+        if (newSelectionStart >= tempSelectionStart && newSelectionStart < tempSelectionEnd)
         {
-            if (handlingSelectionChange || textbox?.Text?.Length is not > 0 || eventArgs.NewValue is not int newEnd)
-            {
+            return;
+        }
+
+        var adjustedFormat = AdjustedDisplayFormat;
+        var selectedDistinct = adjustedFormat.Substring(newSelectionStart, newSelectionLength)
+            .Where(char.IsLetter)
+            .Distinct()
+            .Count();
+
+        switch (selectedDistinct)
+        {
+            case 1:
                 return;
-            }
+            case 0:
+                if (newSelectionStart == textbox.Text.Length)
+                {
+                    SelectForIndex(adjustedFormat, textbox.Text.Length - 1);
+                }
+                else
+                {
+                    var toSelectBefore = FindFirstDifferentBeforeIndex(adjustedFormat, newSelectionStart,
+                    index => !char.IsLetter(adjustedFormat[index]));
+                    var toSelectAfter = FindFirstDifferentAfterIndex(adjustedFormat, newSelectionStart,
+                        index => !char.IsLetter(adjustedFormat[index]));
 
-            if (newEnd >= textbox.Text.Length)
-            {
-                newEnd = textbox.Text.Length - 1;
-            }
+                    // Handle selection based on the indexes found
+                    var toSelect = DetermineSelectionIndex(newSelectionStart, toSelectBefore, toSelectAfter);
+                    if (toSelect < 0)
+                    {
+                        return;
+                    }
 
-            handlingSelectionChange = true;
-            var start = GetSelectionStart();
-            var newLength = GetSelectionLength(newEnd, start);
-
-            HandleSelectionChanging(start, newLength);
-
-            handlingSelectionChange = false;
-            tempSelectionStart = textbox.SelectionStart;
-            tempSelectionEnd = textbox.SelectionEnd;
-
-        }
-        catch (Exception ex)
-        {
-            Debug.WriteLine($"[DateTimePicker] SelectionChanginEventHandlerEx: {ex.GetExceptionDescription()}");
-        }
-
-        int GetSelectionStart()
-        {
-            var i = textbox.SelectionStart;
-            if (i >= textbox.Text.Length)
-            {
-                i = textbox.Text.Length - 1;
-            }
-
-            return i;
-        }
-
-        static int GetSelectionLength(int end, int start)
-        {
-            var length = end - start;
-            if (length < 0)
-            {
-                length = 0;
-            }
-
-            return length;
+                    SelectForIndex(adjustedFormat, toSelect);
+                }
+                break;
         }
     }
 
@@ -76,35 +64,46 @@ public sealed partial class DateTimePicker
             : toSelectAfter;
     }
 
-    private void HandleSelectionChanging(int newSelectionStart, int newSelectionLength)
-    {
-        if (newSelectionStart >= tempSelectionStart && newSelectionStart < tempSelectionEnd)
-        {
-            return;
-        }
-
-        var adjustedFormat = AdjustedDisplayFormat;
-        var selectedDistinct = adjustedFormat.Substring(newSelectionStart, newSelectionLength)
-            .Where(char.IsLetter)
-            .Distinct()
-            .Count();
-
-        switch (selectedDistinct)
-        {
-            case 1:
-                return;
-            case 0:
-                SelectForIndex(textbox, adjustedFormat, newSelectionStart);
-                break;
-        }
-    }
-
-    static void SelectForIndex(TextBox _textbox, string _adjustedFormat, int toSelect)
+    void SelectForIndex(string _adjustedFormat, int toSelect)
     {
         toSelect = FindBeggining(_adjustedFormat, toSelect);
         var end = FindSequenceEnd(_adjustedFormat, toSelect) + 1;
 
-        _textbox.SetCurrentValue(TextBox.SelectionStartProperty, toSelect);
-        _textbox.SetCurrentValue(TextBox.SelectionEndProperty, end);
+        textbox.SetCurrentValue(TextBox.SelectionStartProperty, toSelect);
+        textbox.SetCurrentValue(TextBox.SelectionEndProperty, end);
+    }
+
+    private void HandlePointerPressed(object? sender, PointerReleasedEventArgs e)
+    {
+        if (textbox.Text.Length is 0)
+        {
+            return;
+        }
+
+        var start = textbox.SelectionStart;
+        var end = textbox.SelectionEnd;
+        var length = end - start;
+
+        if (CheckIfInsideOldSelection(e.GetCurrentPoint(textbox)))
+        {
+            return;
+        }
+
+        HandleSelectionChanging(start, length);
+    }
+
+    private bool CheckIfInsideOldSelection(PointerPoint point)
+    {
+        return false;
+        //var maxIndex = textbox.Text.Length - 1;
+
+        //var startIndex = Math.Min(textbox.SelectionStart, maxIndex);
+        //var start = textbox.GetRectFromCharacterIndex(startIndex, true);
+
+        //var endIndex = Math.Min(startIndex + textbox.SelectionLength, maxIndex);
+        //var end = textbox.GetRectFromCharacterIndex(endIndex, true);
+
+        //return point.Position.X >= start.X && point.Position.X <= end.X && point.Position.Y >= start.Y &&
+        //       point.Position.Y <= end.Y;
     }
 }

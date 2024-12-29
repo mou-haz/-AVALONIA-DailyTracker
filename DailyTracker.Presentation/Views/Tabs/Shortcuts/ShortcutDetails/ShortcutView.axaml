@@ -1,14 +1,142 @@
-﻿<UserControl
+﻿<views:DetailsPageWithAuxillarySupport
+    DetailsTemplate="{StaticResource DetailsTemplate}"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.ShortcutView"
     x:DataType="viewModels:ShortcutDetailsViewModel"
+    x:TypeArguments="shortcutModels:ShortcutModel,shortcutEntities:ShortcutEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:DailyTracker.Views"
+    xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shortcutEntities="clr-namespace:DailyTracker.Domain.Entities.ShortcutEntities;assembly=DailyTracker.Domain"
+    xmlns:shortcutModels="clr-namespace:DailyTracker.Application.Shortcut.Models.ShortcutModels;assembly=DailyTracker.Application"
+    xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:viewModels="clr-namespace:DailyTracker.Application.Shortcut.ViewModels.DetailsViewModel;assembly=DailyTracker.Application"
+    xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <local:ShortcutDetails DataContext="{Binding ., Mode=OneWay}" x:Name="detailsSection" />
-</UserControl>
+    <views:DetailsPageWithAuxillarySupport.Resources>
+
+        <DataTemplate x:DataType="viewModels:ShortcutDetailsViewModel" x:Key="DetailsTemplate">
+
+            <Grid
+                ColumnDefinitions="*,10,45"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                x:Name="detailsTemplateContentGrid">
+
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    CornerRadius="9"
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    HorizontalAlignment="Stretch"
+                    Padding="30,5,30,10"
+                    VerticalAlignment="Stretch">
+                    <DockPanel LastChildFill="True">
+
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=ParentShortcut}">
+                            <ComboBox
+                                DisplayMemberBinding="{Binding Name}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                ItemsSource="{Binding SuggestedShortcuts, Mode=OneWay}"
+                                Margin="0,2,0,2"
+                                PlaceholderText="{local:Localize Key=ParentShortcut}"
+                                SelectedValue="{Binding EditableItem.ParentId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                SelectedValueBinding="{Binding Id}" />
+                        </HeaderedContentControl>
+
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=ShortcutName}">
+                            <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=ShortcutName}">
+                                <Interaction.Behaviors>
+                                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Name"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </controls:CustomAutoCompleteBox>
+                        </HeaderedContentControl>
+
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=ShortcutProcess}">
+                            <ComboBox
+                                DisplayMemberBinding="{Binding Name}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                ItemsSource="{Binding SuggestedProcesses, Mode=OneWay}"
+                                Margin="0,2,0,2"
+                                PlaceholderText="{local:Localize Key=ShortcutProcess}"
+                                SelectedValue="{Binding EditableItem.ProcessId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                SelectedValueBinding="{Binding Id}" />
+                        </HeaderedContentControl>
+
+                        <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=ShortcutInfo}">
+                            <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Info, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=ShortcutInfo}">
+                                <Interaction.Behaviors>
+                                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                        BoundPropertyName="Info"
+                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                </Interaction.Behaviors>
+                            </controls:CustomAutoCompleteBox>
+                        </HeaderedContentControl>
+
+                    </DockPanel>
+
+                </Border>
+
+                <StackPanel
+                    Grid.Column="2"
+                    Grid.Row="0"
+                    Orientation="Vertical"
+                    Spacing="7">
+
+                    <controls:FontIconButton
+                        Classes="DefaultButton"
+                        Click="OnShowAuxillary"
+                        Content="&#xE10C;"
+                        FontSize="22"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        ToolTip.Tip="{local:Localize Key=EditItem}"
+                        VerticalAlignment="Top"
+                        Width="47"
+                        x:Name="showAuxillaryButton">
+                        <!--<Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Click">
+                                <ChangePropertyAction
+                                    PropertyName="IsOpen"
+                                    TargetObject="auxillaryPopup"
+                                    Value="{Binding !#auxillaryPopup.IsOpen, Mode=OneWay}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>-->
+                    </controls:FontIconButton>
+
+                    <Button
+                        Command="{Binding NavigateToListCommand, Mode=OneWay}"
+                        Content="{local:FontIcon Glyph=&#xEA37;}"
+                        HorizontalAlignment="Left"
+                        HorizontalContentAlignment="Center"
+                        VerticalAlignment="Top"
+                        Width="47" />
+
+                    <!--<Popup
+                        IsLightDismissEnabled="True"
+                        Placement="LeftEdgeAlignedTop"
+                        PlacementTarget="{Binding #showAuxillaryButton, Mode=OneWay}"
+                        WindowManagerAddShadowHint="True"
+                        x:Name="auxillaryPopup">
+                        <ContentControl
+                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            Content="{Binding ., Mode=OneWay, Converter={x:Static views:ShortcutDetails.DetailsViewModelToAuxillaryPanelConverter}}"
+                            Padding="10" />
+                    </Popup>-->
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </views:DetailsPageWithAuxillarySupport.Resources>
+
+</views:DetailsPageWithAuxillarySupport>

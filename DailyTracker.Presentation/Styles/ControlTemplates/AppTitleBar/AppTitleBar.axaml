@@ -230,14 +230,14 @@
                                 IsOpen="False"
                                 Margin="{StaticResource PopupContentPadding}"
                                 MaxHeight="500"
-                                MaxWidth="600"
+                                MaxWidth="635"
                                 Opacity="1"
                                 Placement="TopEdgeAlignedRight"
                                 PlacementTarget="{Binding #notificationFlyoutPopupButton}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
                                 Topmost="False"
-                                Width="600"
+                                Width="635"
                                 WindowManagerAddShadowHint="True"
                                 x:Name="notificationsFlyoutPopup">
 

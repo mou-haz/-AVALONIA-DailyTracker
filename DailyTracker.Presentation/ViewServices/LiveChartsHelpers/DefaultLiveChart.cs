@@ -252,11 +252,11 @@ public static class DefaultLiveChart
 
                 Fill = pieFillPaint,
 
-                DataLabelsPaint = DefaultLiveChart.LabelPaint,
+                //DataLabelsPaint = DefaultLiveChart.LabelPaint,
 
                 ToolTipLabelFormatter = tipFormatter,
                 
-                DataLabelsFormatter = _ => point.Name?.ToString() ?? string.Empty,
+                //DataLabelsFormatter = _ => point.Name?.ToString() ?? string.Empty,
             }
         ];
 

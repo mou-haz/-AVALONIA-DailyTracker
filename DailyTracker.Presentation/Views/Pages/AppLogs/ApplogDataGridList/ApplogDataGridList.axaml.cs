@@ -14,7 +14,7 @@ public sealed partial class ApplogDataGridList : UserControl
         state =>
         {
             var paramArray = state.AsArray();
-            if (paramArray.Length < 4 ||
+            if (paramArray.Length < 2 ||
                 paramArray[0] is not LogType logType ||
                 paramArray[1] is not int index)
             {

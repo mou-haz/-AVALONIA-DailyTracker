@@ -28,6 +28,11 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
         {
             OnEventAction = async (instance, sender, args) =>
             {
+                if (instance.PageViewModelImpl is null)
+                {
+                    return;
+                }
+                
                 await instance.PageViewModelImpl.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
             },
 
@@ -37,7 +42,7 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
         Loaded += weakLoadedListener.OnEvent;
     }
 
-    public TodoViewModel PageViewModelImpl => DataContext as TodoViewModel;
+    public TodoViewModel? PageViewModelImpl => DataContext as TodoViewModel;
 
     public Task SetViewModelImpl(TodoViewModel viewModel)
     {

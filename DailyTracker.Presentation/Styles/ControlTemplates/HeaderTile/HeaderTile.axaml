@@ -41,7 +41,7 @@
                                             <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrushPressed" />
                                             <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrushDisabled" />
                                             <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackground" />
-                                            <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}" x:Key="HyperlinkButtonBackgroundPointerOver" />
+                                            <SolidColorBrush Color="#444444" x:Key="HyperlinkButtonBackgroundPointerOver" />
                                             <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackgroundPressed" />
                                             <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackgroundDisabled" />
                                         </ResourceDictionary>

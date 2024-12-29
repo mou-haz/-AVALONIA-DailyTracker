@@ -1,24 +1,13 @@
-﻿using DailyTracker.Application.Process.ViewModel.DetailsViewModel;
+﻿using DailyTracker.Application.Process.ProcessModels;
+using DailyTracker.Application.Process.ViewModel.DetailsViewModel;
+using DailyTracker.Domain.Entities.ProcessEntities;
 
 namespace DailyTracker.Views;
 
-public sealed partial class ProcessView : UserControl, IPageWithViewModel<ProcessDetailsViewModel>
+public sealed partial class ProcessView : DetailsPageWithAuxillarySupport<ProcessModel, ProcessEntity>
 {
     public ProcessView()
     {
         InitializeComponent();
-    }
-
-    public ProcessDetailsViewModel PageViewModelImpl => DataContext as ProcessDetailsViewModel;
-
-    public Task SetViewModelImpl(ProcessDetailsViewModel viewModel)
-    {
-        if (!Dispatcher.UIThread.CheckAccess())
-        {
-            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
-        }
-
-        DataContext = viewModel;
-        return Task.CompletedTask;
     }
 }

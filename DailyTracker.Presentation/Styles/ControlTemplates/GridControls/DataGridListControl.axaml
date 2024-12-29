@@ -19,7 +19,7 @@
                         HeaderFoot="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=HeaderFoot, Mode=OneWay}"
                         ViewModel="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel, Mode=OneWay}">
 
-                        <Grid RowDefinitions="*,Auto">
+                        <Grid RowDefinitions="*,6,Auto">
 
                             <DockPanel LastChildFill="True">
                                 <DockPanel
@@ -205,7 +205,7 @@
                             </DockPanel>
 
                             <DockPanel
-                                Grid.Row="1"
+                                Grid.Row="2"
                                 IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=Summaries, Converter={StaticResource NonEmptyListConverter}, Mode=OneWay}"
                                 LastChildFill="False"
                                 Margin="10,0,10,5"

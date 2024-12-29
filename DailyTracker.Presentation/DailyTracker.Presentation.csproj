@@ -29,7 +29,7 @@
     <PackageReference Include="Avalonia.Xaml.Interactions.Custom" Version="11.2.0.1" />
     <PackageReference Include="Avalonia.Xaml.Interactivity" Version="11.2.0.1" />
   
-	<PackageReference Include="FluentAvaloniaUI" Version="2.1.0-preview6" />
+	<PackageReference Include="FluentAvaloniaUI" Version="2.2.0" />
 
 	<PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" Version="2.0.0-rc3.3" />
 
@@ -51,6 +51,7 @@
 
   <ItemGroup>
     <AdditionalFiles Remove="Views\Tabs\Todos\TodoTimelineScheduler\**" />
+    <AdditionalFiles Include="Styles\ControlTemplates\DetailsCommandbar\DetailsCommandbar.axaml" />
   </ItemGroup>
 
   <ItemGroup>

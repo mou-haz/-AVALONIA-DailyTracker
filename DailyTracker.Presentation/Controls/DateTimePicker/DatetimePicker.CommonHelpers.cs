@@ -42,8 +42,7 @@ public sealed partial class DateTimePicker
         var maxIndex = source.Length - 1;
         if (index < 0 || index > maxIndex)
         {
-            throw new ArgumentOutOfRangeException(nameof(index),
-                "[DatetimePicker] FindFirstDifferentAfterIndex: Index is out of range.");
+            return -1;
         }
 
         while (index < maxIndex && notDesiredPredicate(index))

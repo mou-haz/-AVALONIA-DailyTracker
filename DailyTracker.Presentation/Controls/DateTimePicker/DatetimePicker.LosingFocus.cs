@@ -4,6 +4,11 @@ public sealed partial class DateTimePicker
 {
     private void HandleTextboxLosingFocus(object sender, RoutedEventArgs args)
     {
+        if (isEditFormat)
+        {
+            isEditFormat = false;
+        }
+
         if (textboxUpdateTimer is not null)
         {
             textboxUpdateTimer.Tick -= WeakUpdateTimerTickListener.OnEvent;

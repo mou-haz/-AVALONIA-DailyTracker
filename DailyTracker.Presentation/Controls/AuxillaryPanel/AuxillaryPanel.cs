@@ -23,6 +23,11 @@ public sealed partial class AuxillaryPanel : TemplatedControl
         {
             OnEventAction = async void (instance, _, _) =>
             {
+                if (instance.ViewModel is null)
+                {
+                    return;
+                }
+                
                 await instance.ViewModel.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
             },
             OnDetachAction = (listener) => Loaded -= listener.OnEvent

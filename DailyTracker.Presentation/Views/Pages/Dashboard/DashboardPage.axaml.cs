@@ -22,4 +22,40 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
         DataContext = viewModel;
         return Task.CompletedTask;
     }
+
+    private bool isMini;
+
+    private void OnGridSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        if (!e.WidthChanged)
+        {
+            return;
+        }
+
+        var newMini = e.NewSize.Width < 1_000;
+        if (newMini == isMini)
+        {
+            return;
+        }
+
+        isMini = newMini;
+        if (isMini)
+        {
+            mainGrid.ColumnDefinitions = [];
+            mainGrid.RowDefinitions = RowDefinitions.Parse("7*,10,7*,10,3*");
+
+            Grid.SetRow(financeDashboard, 2);
+            Grid.SetRow(newThisMonthSection, 4);
+            ScrollViewer.SetVerticalScrollBarVisibility(mainGrid, ScrollBarVisibility.Visible);
+        }
+        else
+        {
+            mainGrid.ColumnDefinitions = ColumnDefinitions.Parse("*,10,*");
+            mainGrid.RowDefinitions = RowDefinitions.Parse("7*,10,3*");
+
+            Grid.SetRow(financeDashboard, 0);
+            Grid.SetRow(newThisMonthSection, 2);
+            ScrollViewer.SetVerticalScrollBarVisibility(mainGrid, ScrollBarVisibility.Disabled);
+        }
+    }
 }
