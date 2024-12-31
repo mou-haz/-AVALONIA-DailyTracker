@@ -3,7 +3,9 @@
     <OutputType>WinExe</OutputType>
     <!--If you are willing to use Windows/MacOS native APIs you will need to create 3 projects.
     One for Windows with net7.0-windows TFM, one for MacOS with net7.0-macos and one with net7.0 TFM for Linux.-->
-    <TargetFramework>net8.0</TargetFramework>
+	<RuntimeIdentifiers>win-x86;win-x64</RuntimeIdentifiers>
+	<ApplicationIcon>Assets\avatar.ico</ApplicationIcon>
+	<TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -12,8 +14,9 @@
 
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="11.2.0" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
   </ItemGroup>
-
+  
   <ItemGroup>
     <ProjectReference Include="..\DailyTracker.Presentation\DailyTracker.Presentation.csproj" />
     <ProjectReference Include="..\DailyTracker\DailyTracker.csproj" />

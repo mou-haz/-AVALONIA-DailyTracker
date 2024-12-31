@@ -75,7 +75,7 @@ public sealed partial class DateTimePicker
 
     private void HandlePointerPressed(object? sender, PointerReleasedEventArgs e)
     {
-        if (textbox.Text.Length is 0)
+        if (textbox.Text?.Length is 0 or null)
         {
             return;
         }

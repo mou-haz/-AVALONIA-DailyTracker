@@ -1,4 +1,5 @@
 ﻿using System.Runtime.InteropServices;
+using Avalonia.Media.Fonts;
 using Avalonia.Threading;
 using DailyTracker.Application.Applogs.Models;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
@@ -36,42 +37,7 @@ internal sealed class ServicesModule : IModule
     public void Load(IRegistrator builder)
     {
         AvaloniaSynchronizationContext.InstallIfNeeded();
-
-        //builder.RegisterMany<DialogServiceInitializationTask>();
-        //if (IsWasmRuntime())
-        {
-            // Console.WriteLine("WASM Settings Loaded!");
-            // Debug.WriteLine("WASM Settings Loaded!");
-            //
-            // builder.Register<ILocalSettingsService, TempLocalSettingsService>(Reuse.Singleton,
-            //     ifAlreadyRegistered: IfAlreadyRegistered.Replace);
-
-            /*
-            builder.Register(typeof(SqliteWasmDbContextFactory<>), reuse: Reuse.Transient);
-
-            builder.RegisterDelegate<ILocalSettingsService, IDataStorageFactory,
-                    SqliteWasmDbContextFactory<PersistanceDbContext>, PersistanceDbContext>(
-                     (localSettingService, _dataStorageFactory, wasmHelper) =>
-                    {
-                        var _dataProviderType = localSettingService.DataProviderType;
-                        var _connectionString = localSettingService.SQLConnectionString;
-
-                        var context = wasmHelper.CreateDbContextAsync().Result;
-                        if (_dataProviderType is null || string.IsNullOrWhiteSpace(_connectionString))
-                        {
-                            return null;
-                        }
-
-                        return _dataStorageFactory.GetDataStorage(_dataProviderType.Value, _connectionString) as
-                            PersistanceDbContext;
-                    },
-                    //reuse: Reuse.Scoped
-                    reuse: Reuse.Transient
-                );
         
-            builder.Register<LoggingDbContext>(reuse: Reuse.Transient);*/
-        }
-
         builder.Register<INotificationService, NotificationService>(reuse: Reuse.Singleton);
         builder.Register<IDispatcherService, DispatcherService>(Reuse.Singleton);
         builder.Register<ILocalizationService, LocalizationService>(Reuse.Singleton);
@@ -81,7 +47,6 @@ internal sealed class ServicesModule : IModule
 
         builder.Register<IApplicationLifeTimeService, RestartService>(Reuse.Transient);
 
-        //builder.Register(typeof(IAsyncSourceAdapter<,>), typeof(VirtualizingSource<,>), Reuse.Transient);
         builder.Register<IDataGridAsyncSourceAdapter<ApplogModel, ApplogEntity>, ApplogVirtualizingSource>(Reuse.Transient);
         builder.Register<IDataGridAsyncSourceAdapter<TodoModel, TodoEntity>, TodoVirtualizingSource>(Reuse.Transient);
         builder.Register<IDataGridAsyncSourceAdapter<FinanceModel, FinanceEntity>, FinanceVirtualizingSource>(Reuse.Transient);
@@ -96,8 +61,5 @@ internal sealed class ServicesModule : IModule
         builder.Register(typeof(IAsyncSourceAdapter<,>), typeof(DefaultAsyncIncrementalSource<,>), Reuse.Transient);
     }
 
-    public static bool IsWasmRuntime()
-    {
-        return RuntimeInformation.FrameworkDescription.Contains("WebAssembly");
-    }
+    public static bool IsWasmRuntime() => RuntimeInformation.FrameworkDescription.Contains("WebAssembly");
 }

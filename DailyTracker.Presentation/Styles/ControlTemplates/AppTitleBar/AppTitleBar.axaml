@@ -201,8 +201,8 @@
                                     <EventTriggerBehavior EventName="Click">
                                         <ChangePropertyAction
                                             PropertyName="IsOpen"
-                                            TargetObject="{Binding #notificationsFlyoutPopup, Mode=OneWay}"
-                                            Value="{Binding !#notificationsFlyoutPopup.IsOpen, Mode=OneWay}" />
+                                            TargetObject="{Binding #PART_NotificationsFlyoutPopup, Mode=OneWay}"
+                                            Value="{Binding !#PART_NotificationsFlyoutPopup.IsOpen, Mode=OneWay}" />
                                     </EventTriggerBehavior>
                                 </Interaction.Behaviors>
                             </myControls:FontIconButton>
@@ -239,7 +239,7 @@
                                 Topmost="False"
                                 Width="635"
                                 WindowManagerAddShadowHint="True"
-                                x:Name="notificationsFlyoutPopup">
+                                x:Name="PART_NotificationsFlyoutPopup">
 
                                 <Border
                                     Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"

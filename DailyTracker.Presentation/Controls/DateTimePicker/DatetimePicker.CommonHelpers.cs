@@ -121,7 +121,7 @@ public sealed partial class DateTimePicker
 
     private bool TryExtractDatetimeFromTextbox(out DateTime? result, out string format)
     {
-        var displayFormat = DisplayFormat;
+        var displayFormat = GetFormat;
         format = displayFormat;
         var sourceString = textbox.Text;
 

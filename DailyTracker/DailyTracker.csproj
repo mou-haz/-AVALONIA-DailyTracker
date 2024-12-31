@@ -40,6 +40,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <AvaloniaResource Update="Assets\app_logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AvaloniaResource>
     <None Update="DecoyWindow.axaml">
       <Generator>MSBuild:Compile</Generator>
     </None>

@@ -5,15 +5,21 @@
     xmlns:controls="clr-namespace:DailyTracker.Controls;assembly=DailyTracker.Presentation"
     xmlns:local="using:DailyTracker"
     xmlns:notificationTest="clr-namespace:DailyTracker.Aval.TESTING.NotificationTest;assembly=DailyTracker.Presentation"
+    xmlns:notificationsTest="clr-namespace:DailyTracker.TESTING.NotificationsTest"
     xmlns:testing="using:DailyTracker.Infrastructure.TESTING"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-        <controls:DateTimePicker
+
+        <notificationsTest:NotificationsTest
+            DockPanel.Dock="Top"
+            MinHeight="500"
+            MinWidth="500" />
+        <!--<controls:DateTimePicker
             AllowNullInput="True"
             DockPanel.Dock="Top"
             EmptyPlaceholder="SimpleTest"
-            HorizontalAlignment="Stretch" />
+            HorizontalAlignment="Stretch" />-->
         <!--
         <testing:LoadingControlTest
             DockPanel.Dock="Top"

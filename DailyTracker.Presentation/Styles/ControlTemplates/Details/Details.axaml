@@ -48,34 +48,6 @@
                                     TextAlignment="Start"
                                     Theme="{StaticResource SubtitleTextBlockStyle}" />
 
-                                <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=Duefrom}">
-                                    <AutoCompleteBox
-                                        HorizontalAlignment="Stretch"
-                                        Text="{Binding EditableItem.Duefrom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                        Watermark="{local:Localize Key=Duefrom}">
-                                        <Interaction.Behaviors>
-                                            <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                                BoundPropertyName="Duefrom"
-                                                SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                                SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                        </Interaction.Behaviors>
-                                    </AutoCompleteBox>
-                                </HeaderedContentControl>
-
-                                <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=Dueto}">
-                                    <AutoCompleteBox
-                                        HorizontalAlignment="Stretch"
-                                        Text="{Binding EditableItem.Dueto, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                        Watermark="{local:Localize Key=Dueto}">
-                                        <Interaction.Behaviors>
-                                            <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                                BoundPropertyName="Dueto"
-                                                SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                                SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                        </Interaction.Behaviors>
-                                    </AutoCompleteBox>
-                                </HeaderedContentControl>
-
                             </StackPanel>
                         </Border>
 
@@ -97,56 +69,6 @@
                                     Text="{local:Localize Key=TodoInformation}"
                                     TextAlignment="Start"
                                     Theme="{StaticResource SubtitleTextBlockStyle}" />
-
-                                <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=Category}">
-                                    <AutoCompleteBox
-                                        HorizontalAlignment="Stretch"
-                                        Text="{Binding EditableItem.Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                        Watermark="{local:Localize Key=Category}">
-                                        <Interaction.Behaviors>
-                                            <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                                BoundPropertyName="Category"
-                                                SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                                SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                        </Interaction.Behaviors>
-                                    </AutoCompleteBox>
-                                </HeaderedContentControl>
-
-                                <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=Todo}">
-                                    <AutoCompleteBox
-                                        HorizontalAlignment="Stretch"
-                                        Text="{Binding EditableItem.Todo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                        Watermark="{local:Localize Key=Todo}">
-                                        <Interaction.Behaviors>
-                                            <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                                BoundPropertyName="Todo"
-                                                SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                                SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                        </Interaction.Behaviors>
-                                    </AutoCompleteBox>
-                                </HeaderedContentControl>
-
-                                <HeaderedContentControl
-                                    DockPanel.Dock="Top"
-                                    Header="{local:Localize Key=Notes}"
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Stretch"
-                                    Margin="0,10,0,0"
-                                    VerticalAlignment="Stretch"
-                                    VerticalContentAlignment="Stretch">
-                                    <AutoCompleteBox
-                                        HorizontalAlignment="Stretch"
-                                        Text="{Binding EditableItem.Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                        Theme="{StaticResource WrappingAutoCompleteBoxStyle}"
-                                        Watermark="{local:Localize Key=Notes}">
-                                        <Interaction.Behaviors>
-                                            <styles:AutoSuggestBoxWithSelectionCommandSuggestionSource
-                                                BoundPropertyName="Notes"
-                                                SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                                SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                        </Interaction.Behaviors>
-                                    </AutoCompleteBox>
-                                </HeaderedContentControl>
 
                             </DockPanel>
                         </Border>

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Avalonia.Labs.Notifications;
 using DailyTracker.Application.TitleBar;
 using FluentAvalonia.UI.Windowing;
 
@@ -6,9 +7,38 @@ namespace DailyTracker.Controls;
 
 public partial class AppTitleBar : TemplatedControl
 {
+    private Popup notificationsFlyoutPopup;
+    
     public AppTitleBar()
     {
         WrapWindowAsTitlebar( /*null*/);
+        InitializeNotificationManager();
+    }
+
+    protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+    {
+        base.OnApplyTemplate(e);
+        notificationsFlyoutPopup = e.NameScope.Find<Popup>("PART_NotificationsFlyoutPopup");
+    }
+
+    private void InitializeNotificationManager()
+    {
+        var manager = NativeNotificationManager.Current;
+        if (manager != null)
+        {
+            manager.NotificationCompleted += OnNotificationInvoked;
+        }
+    }
+
+    private void OnNotificationInvoked(object? sender, NativeNotificationCompletedEventArgs e)
+    {
+        switch (e.ActionTag)
+        {
+            case TitlebarViewModel.alertsNotificationsKey:
+                Dispatcher.UIThread.InvokeAsync(() => { notificationsFlyoutPopup.IsOpen = true; },
+                    DispatcherPriority.Send);
+                break;
+        }
     }
 
     #region BarHeight

@@ -6,7 +6,7 @@ public sealed class DecoyNotifService : INotificationService
 {
     public void UpdateRoot(object root)
     {
-        
+
     }
 
     public ValueTask ShowActionAsync(ActionNotification actionNotification)
@@ -18,4 +18,6 @@ public sealed class DecoyNotifService : INotificationService
     {
         return ValueTask.CompletedTask;
     }
+
+    public ValueTask ShowBadgeNotification(BadgeNotification notification) => ValueTask.CompletedTask;
 }

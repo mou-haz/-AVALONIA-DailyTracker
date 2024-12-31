@@ -144,7 +144,7 @@ public sealed partial class DateTimePicker
         }
         else
         {
-            var currentSelectedIndex = instance.SelectionStart;
+            var currentSelectedIndex = instance.SelectionStart - 1;
             var adjustedDisplayFormat = GetAdjustedFormat;
             (instance.SelectionStart, int length) =
                 GetNewSelectRange(currentSelectedIndex, adjustedDisplayFormat);
