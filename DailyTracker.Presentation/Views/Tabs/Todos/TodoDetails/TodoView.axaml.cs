@@ -2,7 +2,6 @@
 using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
 using DailyTracker.Domain.Entities.TodoEntities;
-using DailyTracker.Presentation.Views;
 
 namespace DailyTracker.Views;
 
@@ -58,7 +57,10 @@ public sealed partial class TodoView : DetailsPageWithAuxillarySupport<TodoModel
                     LocalizationManager.Instance["CheckpointsStartdate"],
                     model => model.CheckpointStartdate,
                     (model, newValue) => model.CheckpointStartdate = newValue,
-                    width: GridLength.Star),
+                    width: GridLength.Star)
+                {
+                    SortDirection = ListSortDirection.Descending
+                },
 
                 new DatetimeColumn<CheckpointModel>(
                     LocalizationManager.Instance["CheckpointEnddate"],

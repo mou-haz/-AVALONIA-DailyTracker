@@ -244,7 +244,8 @@
             ColumnDefinitions="3*,5*"
             HorizontalAlignment="Stretch"
             RowDefinitions="Auto,Auto,*,Auto,*"
-            VerticalAlignment="Stretch">
+            VerticalAlignment="Stretch"
+            x:Name="mainGrid">
 
             <myControls:OperationBusyContentSwitcher
                 BaseOperation="{Binding LoadDashboardPieOperation}"

@@ -5,10 +5,11 @@
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
-        <Border Padding="20">
+        <Border Padding="20" Width="550">
             <StackPanel Spacing="20">
 
                 <myControls:DetailsCommandsBar Classes.IsEditModel="True" Classes.IsItemSelected="True" />
@@ -71,63 +72,167 @@
                         HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
                         VerticalAlignment="{TemplateBinding VerticalAlignment}">
 
-                        <TextBox
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="5"
-                            FontSize="{TemplateBinding FontSize}"
-                            Foreground="{TemplateBinding Foreground}"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            Margin="0"
-                            MinHeight="{TemplateBinding MinHeight}"
-                            VerticalAlignment="Stretch"
-                            VerticalContentAlignment="Center"
-                            Watermark="{TemplateBinding EmptyPlaceholder}"
-                            x:Name="PART_TextBox">
+                        <Grid>
+                            <TextBox
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5"
+                                FontSize="{TemplateBinding FontSize}"
+                                Foreground="{TemplateBinding Foreground}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Margin="0"
+                                MinHeight="{TemplateBinding MinHeight}"
+                                VerticalAlignment="Stretch"
+                                VerticalContentAlignment="Center"
+                                Watermark="{TemplateBinding EmptyPlaceholder}"
+                                x:Name="PART_TextBox">
 
-                            <TextBox.Styles>
-                                <Style Selector="TextBox[IsReadOnly=True] /template/ Border#PART_BorderElement">
-                                    <Setter Property="Background" Value="Transparent" />
-                                    <Setter Property="BorderBrush" Value="Transparent" />
-                                </Style>
-                            </TextBox.Styles>
-                            <!--<Setter Property="Classes.ReadOnly" Value="True" />
-                            -->
+                                <TextBox.Styles>
+                                    <Style Selector="TextBox[IsReadOnly=True] /template/ Border#PART_BorderElement">
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Setter Property="BorderBrush" Value="Transparent" />
+                                    </Style>
+                                </TextBox.Styles>
+                                <!--<Setter Property="Classes.ReadOnly" Value="True" />
+                                -->
 
-                            <TextBox.InnerRightContent>
-                                <StackPanel IsHitTestVisible="True" Orientation="Horizontal">
-                                    <Button
-                                        ClipToBounds="True"
-                                        Command="{Binding $parent[TextBox].Clear}"
-                                        Theme="{StaticResource FluentTextBoxButton}"
-                                        x:Name="DeleteButton">
-                                        <Button.IsVisible>
-                                            <MultiBinding Converter="{x:Static myControls:DateTimePicker.ShouldDeleteButtonBeVisibleConverter}">
-                                                <Binding Mode="OneWay" Path="$parent[myControls:DateTimePicker].AllowNullInput" />
-                                                <!--<TemplateBinding Property="AllowNullInput" />-->
-                                                <Binding Mode="OneWay" Path="#PART_TextBox.IsFocused" />
-                                                <Binding Mode="OneWay" Path="#PART_TextBox.Text" />
-                                            </MultiBinding>
-                                        </Button.IsVisible>
-                                        <PathIcon
-                                            Data="{StaticResource TextBoxClearButtonData}"
-                                            Height="10"
-                                            Width="10" />
-                                    </Button>
-                                    <Button
-                                        ClipToBounds="True"
-                                        Command="{Binding $parent[myControls:DateTimePicker].SelectNowCommand}"
-                                        Content="{dailyTracker:PathIcon Data=M15.25 13.5h-4a.75.75 0 0 1-.75-.75v-6a.75.75 0 0 1 1.5 0V12h3.25a.75.75 0 0 1 0 1.5ZM12 2C6.478 2 2 6.478 2 12s4.478 10 10 10 10-4.478 10-10S17.522 2 12 2Z,
-                                                                        Foreground=Green}"
-                                        IsTabStop="False"
-                                        Theme="{StaticResource TransparentButton}"
-                                        Width="30" />
-                                </StackPanel>
-                            </TextBox.InnerRightContent>
-                        </TextBox>
+                                <TextBox.InnerRightContent>
+                                    <StackPanel IsHitTestVisible="True" Orientation="Horizontal">
+                                        <Button
+                                            ClipToBounds="True"
+                                            Command="{Binding $parent[TextBox].Clear}"
+                                            Theme="{StaticResource FluentTextBoxButton}"
+                                            x:Name="DeleteButton">
+                                            <Button.IsVisible>
+                                                <MultiBinding Converter="{x:Static myControls:DateTimePicker.ShouldDeleteButtonBeVisibleConverter}">
+                                                    <Binding Mode="OneWay" Path="$parent[myControls:DateTimePicker].AllowNullInput" />
+                                                    <!--<TemplateBinding Property="AllowNullInput" />-->
+                                                    <Binding Mode="OneWay" Path="#PART_TextBox.IsFocused" />
+                                                    <Binding Mode="OneWay" Path="#PART_TextBox.Text" />
+                                                </MultiBinding>
+                                            </Button.IsVisible>
+                                            <PathIcon
+                                                Data="{StaticResource TextBoxClearButtonData}"
+                                                Height="10"
+                                                Width="10" />
+                                        </Button>
 
+                                        <ToggleButton
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            ClipToBounds="True"
+                                            Height="{TemplateBinding Height}"
+                                            IsChecked="{Binding #pickerPopup.IsOpen, Mode=TwoWay, TargetNullValue=false}"
+                                            IsTabStop="False"
+                                            Padding="3"
+                                            VerticalAlignment="Center">
+                                            <TextBlock
+                                                Classes="FontIcon"
+                                                Margin="0"
+                                                Padding="0"
+                                                Text="&#xE787;" />
+                                        </ToggleButton>
+
+                                        <Button
+                                            ClipToBounds="True"
+                                            Command="{Binding $parent[myControls:DateTimePicker].SelectNowCommand}"
+                                            Content="{dailyTracker:PathIcon Data=M15.25 13.5h-4a.75.75 0 0 1-.75-.75v-6a.75.75 0 0 1 1.5 0V12h3.25a.75.75 0 0 1 0 1.5ZM12 2C6.478 2 2 6.478 2 12s4.478 10 10 10 10-4.478 10-10S17.522 2 12 2Z,
+                                                                            Foreground=Green}"
+                                            IsTabStop="False"
+                                            Theme="{StaticResource TransparentButton}"
+                                            Width="30" />
+                                    </StackPanel>
+                                </TextBox.InnerRightContent>
+                            </TextBox>
+
+                            <Popup
+                                IsLightDismissEnabled="True"
+                                Placement="Bottom"
+                                PlacementTarget="PART_TextBox"
+                                x:Name="pickerPopup">
+                                <Border Background="{DynamicResource TimePickerFlyoutPresenterBackground}" Padding="5">
+                                    <Grid ColumnDefinitions="*,*" RowDefinitions="*,5,Auto">
+
+                                        <Grid.Resources>
+                                            <system:Double x:Key="TimePickerPresenterMaxHeight">356</system:Double>
+                                        </Grid.Resources>
+
+                                        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
+                                            <Calendar
+                                                Opacity="1"
+                                                SelectedDate="{x:Static system:DateTime.Now}"
+                                                VerticalAlignment="Stretch"
+                                                x:Name="calendar">
+                                                <Calendar.Styles>
+                                                    <Style Selector="CalendarItem /template/ Border Grid">
+                                                        <Setter Property="Background" Value="{DynamicResource TimePickerFlyoutPresenterBackground}" />
+                                                    </Style>
+                                                </Calendar.Styles>
+                                            </Calendar>
+
+                                            <myControls:CustomTimePickerPresenter
+                                                MaxHeight="{DynamicResource TimePickerPresenterMaxHeight}"
+                                                VerticalAlignment="Stretch"
+                                                x:Name="timePicker">
+                                                <myControls:CustomTimePickerPresenter.Styles>
+                                                    <Style Selector="Border#Background">
+                                                        <Setter Property="MaxHeight" Value="{DynamicResource TimePickerPresenterMaxHeight}" />
+                                                    </Style>
+                                                    <Style Selector="Grid#AcceptDismissHostGrid">
+                                                        <Setter Property="IsVisible" Value="False" />
+                                                    </Style>
+                                                </myControls:CustomTimePickerPresenter.Styles>
+                                            </myControls:CustomTimePickerPresenter>
+                                        </StackPanel>
+
+                                        <Button
+                                            Content="Cancel"
+                                            Grid.Column="0"
+                                            Grid.Row="2"
+                                            HorizontalAlignment="Stretch"
+                                            Margin="3,0,2,0">
+                                            <Interaction.Behaviors>
+                                                <EventTriggerBehavior EventName="Click">
+                                                    <ChangePropertyAction
+                                                        PropertyName="IsOpen"
+                                                        TargetObject="{Binding #pickerPopup, Mode=OneWay}"
+                                                        Value="False" />
+                                                </EventTriggerBehavior>
+                                            </Interaction.Behaviors>
+                                        </Button>
+
+                                        <Button
+                                            Command="{Binding $parent[myControls:DateTimePicker].ConfirmSelectionCommand}"
+                                            Content="Ok"
+                                            Grid.Column="1"
+                                            Grid.Row="2"
+                                            HorizontalAlignment="Stretch"
+                                            Margin="2,0,3,0">
+                                            <Interaction.Behaviors>
+                                                <ButtonClickEventTriggerBehavior>
+                                                    <InvokeCommandAction Command="{Binding #timePicker.CallConfirmedCommand}" />
+                                                </ButtonClickEventTriggerBehavior>
+                                            </Interaction.Behaviors>
+
+                                            <Button.CommandParameter>
+                                                <MultiBinding Converter="{x:Static myControls:DateTimePicker.GetDatetimeFromPartsConverter}">
+                                                    <Binding
+                                                        ElementName="calendar"
+                                                        Mode="OneWay"
+                                                        Path="SelectedDate" />
+                                                    <Binding
+                                                        ElementName="timePicker"
+                                                        Mode="OneWay"
+                                                        Path="Time" />
+                                                </MultiBinding>
+                                            </Button.CommandParameter>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                            </Popup>
+                        </Grid>
                     </HeaderedContentControl>
                 </ControlTemplate>
             </Setter.Value>

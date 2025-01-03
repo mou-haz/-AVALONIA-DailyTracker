@@ -54,7 +54,7 @@
                             Content="&#xE17C;"
                             DockPanel.Dock="Right"
                             IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsToolbar}, Path=EntityDetailsToolbarHandler.OpenInNewWindowCommand, Converter={StaticResource NonNullConverter}}"
-                            VerticalAlignment="Center" />
+                            VerticalAlignment="Top" />
 
                         <CheckBox
                             Content="{local:Localize Key=EnableAutoFilling}"

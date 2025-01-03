@@ -8,6 +8,18 @@
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <ControlTheme
+        BasedOn="{StaticResource {x:Type myControls:FontIconButton}}"
+        TargetType="myControls:FontIconButton"
+        x:Key="TransparentFontIconButton">
+        <Setter Property="Padding" Value="5" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </ControlTheme>
+
     <Design.PreviewWith>
         <Border Padding="20">
             <StackPanel Spacing="20">
@@ -109,6 +121,7 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
+                        Height="{TemplateBinding Height}"
                         HorizontalAlignment="Stretch"
                         Padding="{TemplateBinding Padding}"
                         VerticalAlignment="Stretch"

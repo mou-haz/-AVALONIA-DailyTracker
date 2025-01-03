@@ -23,6 +23,26 @@ public sealed partial class FinancesDashboardPage : UserControl, IPageWithViewMo
         InitializeComponent();
     }
 
+    public bool IsMini
+    {
+        get => GetValue(IsMiniProperty);
+        set => SetValue(IsMiniProperty, value);
+    }
+
+    public static readonly StyledProperty<bool> IsMiniProperty = AvaloniaProperty.Register<FinancesDashboardPage, bool>(
+        nameof(IsMini));
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        if (change.Property == IsMiniProperty)
+        {
+            var isMini = change.NewValue is true;
+            mainGrid.ColumnDefinitions = ColumnDefinitions.Parse(isMini ? "*,*" : "3*,5*");
+        }
+        
+        base.OnPropertyChanged(change);
+    }
+
     public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement;
 
     public VisualElement<SkiaSharpDrawingContext> titleElement = new LabelVisual()

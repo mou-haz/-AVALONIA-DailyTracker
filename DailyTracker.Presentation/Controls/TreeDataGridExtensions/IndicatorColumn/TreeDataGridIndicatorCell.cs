@@ -63,5 +63,10 @@ public class TreeDataGridIndicatorCell : TreeDataGridCell
         result => result is ModelValidationResult.NotValid);
 
     public static FuncValueConverter<ModelValidationResult, Brush> ResultToBackgroundConverter = new(
-        result => new SolidColorBrush(result is ModelValidationResult.NotValid ? Colors.IndianRed : Colors.Gray));
+        result => new SolidColorBrush(result switch
+        {
+            ModelValidationResult.NotValid => Colors.IndianRed,
+            ModelValidationResult.Valid => Colors.LimeGreen,
+            _ => Colors.Gray
+        }));
 }

@@ -35,10 +35,11 @@
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:DetailsCommandsBar">
 
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel MaxHeight="40" Orientation="Horizontal">
 
                         <StackPanel.Resources>
-                            <system:Double x:Key="DefaultFontIconButtonWidth">60</system:Double>
+                            <system:Double x:Key="DefaultFontIconButtonWidth">68</system:Double>
+                            <system:Double x:Key="DefaultFontIconButtonHeight">38</system:Double>
                             <system:Double x:Key="DefaultFontIconButtonFontSize">16</system:Double>
                             <SolidColorBrush Color="Transparent" x:Key="ButtonBackgroundDisabled" />
                         </StackPanel.Resources>

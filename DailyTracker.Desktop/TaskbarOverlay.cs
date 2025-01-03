@@ -1,6 +1,6 @@
-using System;
+using System.Diagnostics;
+using System.Drawing;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 
 namespace DailyTracker.Desktop;
 using System;
@@ -177,6 +177,23 @@ public class TaskbarOverlay
             return _instance;
         }
     }
+    
+    private IntPtr _ownerHandle = IntPtr.Zero;
+
+    internal IntPtr OwnerHandle
+    {
+        get
+        {
+            if (this._ownerHandle == IntPtr.Zero)
+            {
+                Process currentProcess = Process.GetCurrentProcess();
+                if (currentProcess == null || currentProcess.MainWindowHandle == IntPtr.Zero)
+                    throw new InvalidOperationException();
+                this._ownerHandle = currentProcess.MainWindowHandle;
+            }
+            return this._ownerHandle;
+        }
+    }
 
     /// <summary>
     /// Applies an overlay to a taskbar button of the given window handle to indicate application status or a notification to the user.
@@ -184,10 +201,10 @@ public class TaskbarOverlay
     /// <param name="windowHandle">The handle of the window whose associated taskbar button receives the overlay. This handle must belong to a calling process associated with the button's application and must be a valid HWND or the call is ignored.</param>
     /// <param name="icon">The overlay icon</param>
     /// <param name="accessibilityText">String that provides an alt text version of the information conveyed by the overlay, for accessibility purposes</param>
-    public void SetOverlayIcon(IntPtr windowHandle, nint icon, string accessibilityText) =>
+    public void SetOverlayIcon(nint hIcon, string accessibilityText) =>
         TaskbarList.Instance.SetOverlayIcon(
-            windowHandle,
-            icon,
+            OwnerHandle,
+            hIcon,
             accessibilityText);
 
     internal static class TaskbarList

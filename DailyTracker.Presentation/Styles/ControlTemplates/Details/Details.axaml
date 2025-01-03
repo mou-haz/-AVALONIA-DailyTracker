@@ -322,7 +322,7 @@
                             <myControls:DetailsToolbar
                                 DockPanel.Dock="Top"
                                 EntityDetailsToolbarHandler="{Binding RelativeSource={RelativeSource AncestorType=myControls:Details}, Path=DetailsViewModel, Mode=OneWay}"
-                                Margin="0,7.5" />
+                                Margin="0,7.5,0,5" />
 
                             <ContentControl
                                 Content="{Binding RelativeSource={RelativeSource AncestorType=myControls:Details}, Path=DetailsViewModel, Mode=TwoWay}"

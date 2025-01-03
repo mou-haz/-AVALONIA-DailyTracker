@@ -226,7 +226,10 @@
         HorizontalAlignment="Stretch"
         Padding="10,5"
         VerticalAlignment="Stretch">
-        <Grid ColumnDefinitions="3*,5*" RowDefinitions="Auto,Auto,*,Auto,*">
+        <Grid
+            ColumnDefinitions="3*,5*"
+            RowDefinitions="Auto,Auto,*,Auto,*"
+            x:Name="mainGrid">
 
             <myControls:OperationBusyContentSwitcher
                 BaseOperation="{Binding LoadDashboardSeriesOperation}"

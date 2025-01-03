@@ -48,6 +48,7 @@
                             MaxLength="{TemplateBinding MaxLength}"
                             Padding="{TemplateBinding Padding}"
                             ScrollViewer.BringIntoViewOnFocusChange="False"
+                            TextAlignment="Start"
                             TextWrapping="Wrap"
                             VerticalAlignment="Stretch"
                             Watermark="{TemplateBinding Watermark}"
@@ -55,6 +56,7 @@
                             x:Name="PART_TextBox" />
 
                         <Popup
+                            HorizontalAlignment="Stretch"
                             IsLightDismissEnabled="True"
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
                             PlacementTarget="{TemplateBinding}"
@@ -65,11 +67,13 @@
                                 BorderBrush="{DynamicResource AutoCompleteBoxSuggestionsListBorderBrush}"
                                 BorderThickness="{DynamicResource AutoCompleteListBorderThemeThickness}"
                                 CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                HorizontalAlignment="Stretch"
                                 Padding="{DynamicResource AutoCompleteListMargin}"
                                 x:Name="PART_SuggestionsContainer">
                                 <ListBox
                                     Background="Transparent"
                                     BorderThickness="0"
+                                    HorizontalAlignment="Stretch"
                                     ItemTemplate="{TemplateBinding ItemTemplate}"
                                     Margin="{StaticResource AutoSuggestListPadding}"
                                     MaxHeight="{StaticResource AutoSuggestListMaxHeight}"

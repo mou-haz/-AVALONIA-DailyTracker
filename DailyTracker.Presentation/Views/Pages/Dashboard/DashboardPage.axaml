@@ -56,28 +56,6 @@
 
     </UserControl.Resources>
 
-    <!--
-    <Interaction.Behaviors>
-        <AdaptiveBehavior>
-            <AdaptiveClassSetter
-                ClassName="mini"
-                MaxWidth="500"
-                MinWidth="0" />
-        </AdaptiveBehavior>
-    </Interaction.Behaviors>
-
-    <UserControl.Styles>
-        <Style Selector="views|DashboardPage.mini UserControl#financeDashboard">
-            <Setter Property="Grid.Column" Value="0" />
-            <Setter Property="Grid.Row" Value="3" />
-        </Style>
-
-        <Style Selector="views|DashboardPage.mini Border#newThisMonthSection">
-            <Setter Property="Grid.Row" Value="5" />
-        </Style>
-    </UserControl.Styles>
-    -->
-
     <Grid
         ColumnDefinitions="*,10,*"
         HorizontalAlignment="Stretch"
@@ -85,14 +63,6 @@
         SizeChanged="OnGridSizeChanged"
         VerticalAlignment="Stretch"
         x:Name="mainGrid">
-
-        <!--
-        <Grid.ColumnDefinitions>
-            <MultiBinding Converter="">
-                <Binding ElementName="root" Path="Classes.mini" />
-            </MultiBinding>
-        </Grid.ColumnDefinitions>
-        -->
 
         <views:TodosDashboardPage
             DataContext="{Binding TodosDashboardViewModel, Mode=OneWay}"

@@ -4,9 +4,8 @@ namespace DailyTracker.Views;
 
 public sealed partial class DashboardPage : UserControl, IPageWithViewModel<DashboardViewModel>
 {
-    public DashboardPage( /*DashboardViewModel viewModel*/)
+    public DashboardPage()
     {
-        //DataContext = viewModel;
         InitializeComponent();
     }
 
@@ -39,6 +38,10 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
         }
 
         isMini = newMini;
+
+        todoDashboard.IsMini = isMini;
+        financeDashboard.IsMini = isMini;
+
         if (isMini)
         {
             mainGrid.ColumnDefinitions = [];

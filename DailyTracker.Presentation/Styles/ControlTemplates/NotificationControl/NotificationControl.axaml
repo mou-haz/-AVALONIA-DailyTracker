@@ -183,6 +183,8 @@
                                 VerticalAlignment="Top"
                                 ZIndex="9">
                                 <ToggleButton
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
                                     Content="{tools:FontIcon Glyph=&#xE921;,
                                                              FontSize=16,
                                                              Foreground=Gray}"

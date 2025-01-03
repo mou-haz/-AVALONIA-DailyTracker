@@ -1,4 +1,5 @@
 ﻿using DryIoc.ImTools;
+using DateTime = System.DateTime;
 
 namespace DailyTracker.Controls;
 
@@ -68,6 +69,12 @@ public sealed partial class DateTimePicker : TemplatedControl
         SelectedValue = DateTime.Now;
     }
     
+    [RelayCommand]
+    private void OnConfirmSelection(DateTime newValue)
+    {
+        SelectedValue = newValue;
+    }
+
     public static FuncMultiValueConverter<object, bool> ShouldDeleteButtonBeVisibleConverter =
         new(parametersEnumerable =>
         {
@@ -79,5 +86,18 @@ public sealed partial class DateTimePicker : TemplatedControl
             }
 
             return allowNull && isFocused && !string.IsNullOrWhiteSpace(currentText);
+        });
+    
+    public static FuncMultiValueConverter<object, DateTime> GetDatetimeFromPartsConverter =
+        new(parametersEnumerable =>
+        {
+            var parameters = parametersEnumerable.AsArray();
+            if (parameters.Length < 2 || parameters[0] is not DateTime selectedDate || parameters[1] is not TimeSpan selectedTime)
+            {
+                return DateTime.Now;
+            }
+
+            return new DateTime(selectedDate.Year, selectedDate.Month, selectedDate.Day, selectedTime.Hours,
+                selectedTime.Minutes, selectedTime.Seconds);
         });
 }
