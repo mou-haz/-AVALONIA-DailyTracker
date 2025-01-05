@@ -1,4 +1,5 @@
-﻿using DryIoc.ImTools;
+﻿using Avalonia.Xaml.Interactions.Custom;
+using DryIoc.ImTools;
 using DateTime = System.DateTime;
 
 namespace DailyTracker.Controls;
@@ -39,7 +40,6 @@ public sealed partial class DateTimePicker : TemplatedControl
             textChanged = true;
             shouldSkip = true;
         };
-
         
         textbox.GotFocus += HandleTextboxFocus;
         textbox.LostFocus += HandleTextboxLosingFocus;

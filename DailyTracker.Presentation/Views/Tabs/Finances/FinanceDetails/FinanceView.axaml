@@ -1,5 +1,4 @@
 ﻿<views:DetailsPageWithAuxillarySupport
-    DetailsTemplate="{StaticResource DetailsTemplate}"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.FinanceView"
     x:DataType="detailsViewModel:FinanceDetailsViewModel"
@@ -22,359 +21,364 @@
     xmlns:walletModel="clr-namespace:DailyTracker.Application.Wallet.WalletModels;assembly=DailyTracker.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <views:DetailsPageWithAuxillarySupport.Resources>
+    <UserControl.Styles>
+        <Style Selector="views|FinanceView.IsMini">
+            <Setter Property="DetailsTemplate">
+                <Setter.Value>
 
-        <DataTemplate x:DataType="detailsViewModel:FinanceDetailsViewModel" x:Key="DetailsTemplate">
+                    <DataTemplate x:DataType="detailsViewModel:FinanceDetailsViewModel">
 
-            <Grid
-                ColumnDefinitions="*,10,*,10,45"
-                HorizontalAlignment="Stretch"
-                RowDefinitions="Auto,10,*"
-                VerticalAlignment="Stretch"
-                x:Name="detailsTemplateContentGrid">
-
-                <Border
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9"
-                    Grid.Column="0"
-                    Grid.Row="0"
-                    Grid.RowSpan="3"
-                    HorizontalAlignment="Stretch"
-                    Padding="10,7"
-                    VerticalAlignment="Stretch">
-
-                    <DockPanel
-                        HorizontalAlignment="Stretch"
-                        LastChildFill="True"
-                        VerticalAlignment="Stretch">
-                        <TextBlock
-                            DockPanel.Dock="Top"
-                            Margin="0,5,0,20"
-                            Text="{local:Localize Key=FinanceInformation}"
-                            TextAlignment="Start"
-                            Theme="{StaticResource SubtitleTextBlockStyle}" />
-
-                        <HeaderedContentControl
-                            DockPanel.Dock="Top"
-                            Header="{local:Localize Key=FinanceType}"
-                            Margin="0,0,0,5">
-                            <ComboBox
-                                Background="{Binding EditableItem.Type, Mode=OneWay, Converter={StaticResource FinanceTypeToBrushConverter}}"
-                                DisplayMemberBinding="{Binding Name}"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Center"
-                                ItemsSource="{x:Static fintype:FinanceType.List}"
-                                PlaceholderText="{local:Localize Key=FinanceType}"
-                                SelectedItem="{Binding EditableItem.Type, Mode=TwoWay}"
-                                x:Name="financeTypeBox" />
-                        </HeaderedContentControl>
-
-                        <HeaderedContentControl
-                            DockPanel.Dock="Top"
-                            Header="{local:Localize Key=Wallet}"
-                            Margin="0,0,0,5">
-                            <ComboBox
-                                DisplayMemberBinding="{Binding Name}"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Center"
-                                ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
-                                PlaceholderText="{local:Localize Key=Wallet}"
-                                SelectedValue="{Binding EditableItem.WalletId, Mode=TwoWay, Converter={StaticResource NullableToNonnullableReplaceConverter}}"
-                                SelectedValueBinding="{Binding Id}"
-                                x:Name="walletCombobox" />
-                        </HeaderedContentControl>
-
-                        <TextBlock
-                            DockPanel.Dock="Top"
-                            Foreground="LightGreen"
-                            HorizontalAlignment="Center"
-                            Margin="0,0,0,5">
-                            <Run Text="{local:Localize Key=WalletCredit}" />
-                            <Run Text=" : " />
-                            <Run Text="{Binding #walletCombobox.((walletModel:WalletModel)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
-                        </TextBlock>
-
-                        <HeaderedContentControl
-                            DockPanel.Dock="Top"
-                            Header="{local:Localize Key=RelatedEntity}"
-                            IsVisible="{Binding EditableItem.NotTransferOperation, Mode=OneWay}"
-                            Margin="0,0,0,5">
-                            <myControls:CustomAutoCompleteBox
-                                HorizontalAlignment="Stretch"
-                                Text="{Binding EditableItem.Relatedentity, Mode=TwoWay}"
-                                Watermark="{local:Localize Key=RelatedEntity}"
-                                x:Name="relatedEntityBox">
-                                <Interaction.Behaviors>
-                                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Relatedentity"
-                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                </Interaction.Behaviors>
-                            </myControls:CustomAutoCompleteBox>
-                        </HeaderedContentControl>
-
-                        <HeaderedContentControl
-                            DockPanel.Dock="Top"
-                            Header="{local:Localize Key=TransferWallet}"
-                            IsVisible="{Binding !EditableItem.NotTransferOperation, Mode=OneWay}"
-                            Margin="0,0,0,5">
-                            <ComboBox
-                                DisplayMemberBinding="{Binding Name}"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Center"
-                                ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
-                                PlaceholderText="{local:Localize Key=TransferWallet}"
-                                SelectedValue="{Binding EditableItem.TransferWalletId, Mode=TwoWay}"
-                                SelectedValueBinding="{Binding Id}"
-                                x:Name="transferWalletCombobox" />
-                        </HeaderedContentControl>
-
-                        <TextBlock
-                            DockPanel.Dock="Top"
-                            Foreground="LightGreen"
-                            HorizontalAlignment="Center"
-                            IsVisible="{Binding !EditableItem.NotTransferOperation, Mode=OneWay}"
-                            Margin="0,0,0,5"
-                            x:Name="transferWalletCredit">
-                            <Run Text="{local:Localize Key=WalletCredit}" />
-                            <Run Text=" : " />
-                            <Run Text="{Binding #transferWalletCombobox.((walletModel:WalletModel)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
-                        </TextBlock>
-
-                        <HeaderedContentControl
-                            DockPanel.Dock="Top"
-                            Header="{local:Localize Key=Category}"
-                            Margin="0,0,0,5">
-                            <myControls:CustomAutoCompleteBox Text="{Binding EditableItem.Category, Mode=TwoWay}" Watermark="{local:Localize Key=Category}">
-                                <Interaction.Behaviors>
-                                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Category"
-                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                </Interaction.Behaviors>
-                            </myControls:CustomAutoCompleteBox>
-                        </HeaderedContentControl>
-
-                        <HeaderedContentControl
-                            Header="{local:Localize Key=Notes}"
+                        <Grid
+                            ColumnDefinitions="*,10,45"
                             HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Stretch"
-                            Margin="0,0,0,5"
                             VerticalAlignment="Stretch"
-                            VerticalContentAlignment="Stretch">
-                            <myControls:CustomAutoCompleteBox
-                                HorizontalAlignment="Stretch"
-                                Text="{Binding EditableItem.Notes, Mode=TwoWay}"
-                                Theme="{StaticResource WrappingAutoSuggestBoxStyle}"
-                                VerticalAlignment="Stretch"
-                                Watermark="{local:Localize Key=Notes}">
-                                <Interaction.Behaviors>
-                                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Notes"
-                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                </Interaction.Behaviors>
-                            </myControls:CustomAutoCompleteBox>
-                        </HeaderedContentControl>
+                            x:Name="detailsTemplateContentGrid">
 
-                    </DockPanel>
-                </Border>
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                <DockPanel>
 
-                <Border
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9"
-                    Grid.Column="2"
-                    Grid.Row="0"
-                    HorizontalAlignment="Stretch"
-                    Padding="10,7,10,10"
-                    VerticalAlignment="Stretch">
-                    <StackPanel>
+                                    <Border
+                                        Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                        CornerRadius="9"
+                                        DockPanel.Dock="Top"
+                                        HorizontalAlignment="Stretch"
+                                        MinHeight="500"
+                                        Padding="10,7"
+                                        VerticalAlignment="Stretch">
 
-                        <TextBlock
-                            Margin="0,5,0,15"
-                            Text="{local:Localize Key=ScheduleAmounts}"
-                            TextAlignment="Start"
-                            Theme="{StaticResource SubtitleTextBlockStyle}" />
+                                        <DockPanel
+                                            HorizontalAlignment="Stretch"
+                                            LastChildFill="True"
+                                            VerticalAlignment="Stretch">
+                                            <TextBlock
+                                                DockPanel.Dock="Top"
+                                                Margin="0,5,0,20"
+                                                Text="{local:Localize Key=FinanceInformation}"
+                                                TextAlignment="Start"
+                                                Theme="{StaticResource SubtitleTextBlockStyle}" />
 
-                        <myControls:DateTimePicker
-                            Header="{local:Localize Key=Duedate}"
-                            HorizontalAlignment="Stretch"
-                            SelectedValue="{Binding EditableItem.DueDate, Mode=TwoWay}"
-                            VerticalAlignment="Stretch"
-                            x:Name="duedateDateEdit" />
+                                            <HeaderedContentControl
+                                                DockPanel.Dock="Top"
+                                                Header="{local:Localize Key=FinanceType}"
+                                                Margin="0,0,0,5">
+                                                <ComboBox
+                                                    Background="{Binding EditableItem.Type, Mode=OneWay, Converter={StaticResource FinanceTypeToBrushConverter}}"
+                                                    DisplayMemberBinding="{Binding Name}"
+                                                    HorizontalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Center"
+                                                    ItemsSource="{x:Static fintype:FinanceType.List}"
+                                                    PlaceholderText="{local:Localize Key=FinanceType}"
+                                                    SelectedItem="{Binding EditableItem.Type, Mode=TwoWay}"
+                                                    x:Name="financeTypeBox" />
+                                            </HeaderedContentControl>
 
-                        <myControls:DateTimePicker
-                            AllowNullInput="True"
-                            EmptyPlaceholder="{local:Localize Key=Donedate}"
-                            Header="{local:Localize Key=Donedate}"
-                            HorizontalAlignment="Stretch"
-                            SelectedValue="{Binding EditableItem.DoneDate, Mode=TwoWay}"
-                            VerticalAlignment="Stretch"
-                            x:Name="donedateDateEdit" />
+                                            <HeaderedContentControl
+                                                DockPanel.Dock="Top"
+                                                Header="{local:Localize Key=Wallet}"
+                                                Margin="0,0,0,5">
+                                                <ComboBox
+                                                    DisplayMemberBinding="{Binding Name}"
+                                                    HorizontalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Center"
+                                                    ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
+                                                    PlaceholderText="{local:Localize Key=Wallet}"
+                                                    SelectedValue="{Binding EditableItem.WalletId, Mode=TwoWay, Converter={StaticResource NullableToNonnullableReplaceConverter}}"
+                                                    SelectedValueBinding="{Binding Id}"
+                                                    x:Name="walletCombobox" />
+                                            </HeaderedContentControl>
 
-                        <controls:NumberBox
-                            DockPanel.Dock="Top"
-                            Header="{local:Localize Key=Due}"
-                            HorizontalAlignment="Stretch"
-                            LargeChange="10"
-                            Minimum="0"
-                            PlaceholderText="1.00"
-                            SimpleNumberFormat="#.##"
-                            SmallChange="1"
-                            SpinButtonPlacementMode="Inline"
-                            Value="{Binding EditableItem.Due, Mode=TwoWay}" />
+                                            <TextBlock
+                                                DockPanel.Dock="Top"
+                                                Foreground="LightGreen"
+                                                HorizontalAlignment="Center"
+                                                Margin="0,0,0,5">
+                                                <Run Text="{local:Localize Key=WalletCredit}" />
+                                                <Run Text=" : " />
+                                                <Run Text="{Binding #walletCombobox.((walletModel:WalletModel)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
+                                            </TextBlock>
 
-                        <controls:NumberBox
-                            DockPanel.Dock="Top"
-                            Header="{local:Localize Key=Paid}"
-                            HorizontalAlignment="Stretch"
-                            LargeChange="10"
-                            Minimum="0"
-                            PlaceholderText="1.00"
-                            SimpleNumberFormat="#.##"
-                            SmallChange="1"
-                            SpinButtonPlacementMode="Inline"
-                            Value="{Binding EditableItem.Paid, Mode=TwoWay}" />
-                    </StackPanel>
-                </Border>
+                                            <HeaderedContentControl
+                                                DockPanel.Dock="Top"
+                                                Header="{local:Localize Key=RelatedEntity}"
+                                                IsVisible="{Binding EditableItem.NotTransferOperation, Mode=OneWay}"
+                                                Margin="0,0,0,5">
+                                                <myControls:CustomAutoCompleteBox
+                                                    HorizontalAlignment="Stretch"
+                                                    Text="{Binding EditableItem.Relatedentity, Mode=TwoWay}"
+                                                    Watermark="{local:Localize Key=RelatedEntity}"
+                                                    x:Name="relatedEntityBox">
+                                                    <Interaction.Behaviors>
+                                                        <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                            BoundPropertyName="Relatedentity"
+                                                            SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                            SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                                    </Interaction.Behaviors>
+                                                </myControls:CustomAutoCompleteBox>
+                                            </HeaderedContentControl>
 
-                <Border
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9"
-                    Grid.Column="2"
-                    Grid.Row="2"
-                    HorizontalAlignment="Stretch"
-                    MinHeight="75"
-                    Padding="10,7,10,2"
-                    VerticalAlignment="Stretch">
-                    <DockPanel
-                        HorizontalAlignment="Stretch"
-                        LastChildFill="True"
-                        VerticalAlignment="Stretch">
+                                            <HeaderedContentControl
+                                                DockPanel.Dock="Top"
+                                                Header="{local:Localize Key=TransferWallet}"
+                                                IsVisible="{Binding !EditableItem.NotTransferOperation, Mode=OneWay}"
+                                                Margin="0,0,0,5">
+                                                <ComboBox
+                                                    DisplayMemberBinding="{Binding Name}"
+                                                    HorizontalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Center"
+                                                    ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
+                                                    PlaceholderText="{local:Localize Key=TransferWallet}"
+                                                    SelectedValue="{Binding EditableItem.TransferWalletId, Mode=TwoWay}"
+                                                    SelectedValueBinding="{Binding Id}"
+                                                    x:Name="transferWalletCombobox" />
+                                            </HeaderedContentControl>
 
-                        <TextBlock
-                            DockPanel.Dock="Top"
-                            Margin="0,5,0,15"
-                            TextAlignment="Start"
-                            Theme="{StaticResource SubtitleTextBlockStyle}">
-                            <Run Text="{local:Localize Key=Products}" />
-                            <Run Text=" : " />
-                            <Run Text="{Binding EditableItem.Products.Count, Mode=OneWay}" />
-                        </TextBlock>
+                                            <TextBlock
+                                                DockPanel.Dock="Top"
+                                                Foreground="LightGreen"
+                                                HorizontalAlignment="Center"
+                                                IsVisible="{Binding !EditableItem.NotTransferOperation, Mode=OneWay}"
+                                                Margin="0,0,0,5"
+                                                x:Name="transferWalletCredit">
+                                                <Run Text="{local:Localize Key=WalletCredit}" />
+                                                <Run Text=" : " />
+                                                <Run Text="{Binding #transferWalletCombobox.((walletModel:WalletModel)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
+                                            </TextBlock>
 
-                        <Border
-                            DockPanel.Dock="Top"
-                            Height="43"
-                            Padding="5">
-                            <Grid ColumnDefinitions="40,3,40,3,40,3,*,3,40">
+                                            <HeaderedContentControl
+                                                DockPanel.Dock="Top"
+                                                Header="{local:Localize Key=Category}"
+                                                Margin="0,0,0,5">
+                                                <myControls:CustomAutoCompleteBox Text="{Binding EditableItem.Category, Mode=TwoWay}" Watermark="{local:Localize Key=Category}">
+                                                    <Interaction.Behaviors>
+                                                        <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                            BoundPropertyName="Category"
+                                                            SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                            SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                                    </Interaction.Behaviors>
+                                                </myControls:CustomAutoCompleteBox>
+                                            </HeaderedContentControl>
 
+                                            <HeaderedContentControl
+                                                Header="{local:Localize Key=Notes}"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Stretch"
+                                                Margin="0,0,0,5"
+                                                VerticalAlignment="Stretch"
+                                                VerticalContentAlignment="Stretch">
+                                                <myControls:CustomAutoCompleteBox
+                                                    Classes="Wrapping"
+                                                    HorizontalAlignment="Stretch"
+                                                    Text="{Binding EditableItem.Notes, Mode=TwoWay}"
+                                                    VerticalAlignment="Stretch"
+                                                    Watermark="{local:Localize Key=Notes}">
+                                                    <Interaction.Behaviors>
+                                                        <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                            BoundPropertyName="Notes"
+                                                            SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                            SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                                    </Interaction.Behaviors>
+                                                </myControls:CustomAutoCompleteBox>
+                                            </HeaderedContentControl>
+
+                                        </DockPanel>
+                                    </Border>
+
+                                    <Border
+                                        Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                        CornerRadius="9"
+                                        DockPanel.Dock="Top"
+                                        HorizontalAlignment="Stretch"
+                                        Margin="0,10,0,0"
+                                        Padding="10,7,10,10"
+                                        VerticalAlignment="Stretch">
+                                        <StackPanel>
+
+                                            <TextBlock
+                                                Margin="0,5,0,15"
+                                                Text="{local:Localize Key=ScheduleAmounts}"
+                                                TextAlignment="Start"
+                                                Theme="{StaticResource SubtitleTextBlockStyle}" />
+
+                                            <myControls:DateTimePicker
+                                                Header="{local:Localize Key=Duedate}"
+                                                HorizontalAlignment="Stretch"
+                                                SelectedValue="{Binding EditableItem.DueDate, Mode=TwoWay}"
+                                                VerticalAlignment="Stretch"
+                                                x:Name="duedateDateEdit" />
+
+                                            <myControls:DateTimePicker
+                                                AllowNullInput="True"
+                                                EmptyPlaceholder="{local:Localize Key=Donedate}"
+                                                Header="{local:Localize Key=Donedate}"
+                                                HorizontalAlignment="Stretch"
+                                                SelectedValue="{Binding EditableItem.DoneDate, Mode=TwoWay}"
+                                                VerticalAlignment="Stretch"
+                                                x:Name="donedateDateEdit" />
+
+                                            <controls:NumberBox
+                                                DockPanel.Dock="Top"
+                                                Header="{local:Localize Key=Due}"
+                                                HorizontalAlignment="Stretch"
+                                                LargeChange="10"
+                                                Minimum="0"
+                                                PlaceholderText="1.00"
+                                                SimpleNumberFormat="#.##"
+                                                SmallChange="1"
+                                                SpinButtonPlacementMode="Inline"
+                                                Value="{Binding EditableItem.Due, Mode=TwoWay}" />
+
+                                            <controls:NumberBox
+                                                DockPanel.Dock="Top"
+                                                Header="{local:Localize Key=Paid}"
+                                                HorizontalAlignment="Stretch"
+                                                LargeChange="10"
+                                                Minimum="0"
+                                                PlaceholderText="1.00"
+                                                SimpleNumberFormat="#.##"
+                                                SmallChange="1"
+                                                SpinButtonPlacementMode="Inline"
+                                                Value="{Binding EditableItem.Paid, Mode=TwoWay}" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border
+                                        Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                        CornerRadius="9"
+                                        DockPanel.Dock="Top"
+                                        HorizontalAlignment="Stretch"
+                                        Margin="0,10,0,0"
+                                        MinHeight="300"
+                                        Padding="10,7,10,2"
+                                        VerticalAlignment="Stretch">
+                                        <DockPanel
+                                            HorizontalAlignment="Stretch"
+                                            LastChildFill="True"
+                                            VerticalAlignment="Stretch">
+
+                                            <TextBlock
+                                                DockPanel.Dock="Top"
+                                                Margin="0,5,0,15"
+                                                TextAlignment="Start"
+                                                Theme="{StaticResource SubtitleTextBlockStyle}">
+                                                <Run Text="{local:Localize Key=Products}" />
+                                                <Run Text=" : " />
+                                                <Run Text="{Binding EditableItem.Products.Count, Mode=OneWay}" />
+                                            </TextBlock>
+
+                                            <Border
+                                                DockPanel.Dock="Top"
+                                                Height="43"
+                                                Padding="5">
+                                                <Grid ColumnDefinitions="40,3,40,3,40,3,*,3,40">
+
+                                                    <myControls:FontIconButton
+                                                        Classes="DefaultButton"
+                                                        Command="{Binding ProductsHelper.AddCommand}"
+                                                        Content="&#xECC8;"
+                                                        FontSize="20"
+                                                        Foreground="Green"
+                                                        HorizontalAlignment="Stretch"
+                                                        Padding="2"
+                                                        VerticalAlignment="Stretch" />
+
+                                                    <ToggleButton
+                                                        FontSize="20"
+                                                        Foreground="Red"
+                                                        Grid.Column="2"
+                                                        HorizontalAlignment="Stretch"
+                                                        IsChecked="{Binding #root.CanEdit, Mode=TwoWay}"
+                                                        Padding="2"
+                                                        VerticalAlignment="Stretch"
+                                                        VerticalContentAlignment="Stretch"
+                                                        x:Name="toggleEdit">
+                                                        <ContentPresenter Classes="FontIcon" Content="&#xEB7E;" />
+                                                    </ToggleButton>
+
+                                                    <myControls:FontIconButton
+                                                        Classes="DefaultButton"
+                                                        Command="{Binding ProductsHelper.DeleteCommand}"
+                                                        CommandParameter="{Binding #detailsGrid.RowSelection.SelectedItems, Mode=OneWay, FallbackValue={x:Null}}"
+                                                        Content="&#xE74D;"
+                                                        FontSize="20"
+                                                        Foreground="Red"
+                                                        Grid.Column="4"
+                                                        HorizontalAlignment="Stretch"
+                                                        Padding="2"
+                                                        VerticalAlignment="Stretch"
+                                                        x:Name="deleteButton" />
+
+                                                    <TextBox
+                                                        Grid.Column="6"
+                                                        HorizontalAlignment="Stretch"
+                                                        Watermark="{local:Localize Key=Search}"
+                                                        x:Name="productGridSearch" />
+
+                                                    <myControls:FontIconButton
+                                                        Classes="DefaultButton"
+                                                        Command="{Binding ProductsHelper.ClearCommand}"
+                                                        Content="&#xE894;"
+                                                        FontSize="20"
+                                                        Grid.Column="8"
+                                                        HorizontalAlignment="Stretch"
+                                                        Margin="0"
+                                                        Padding="0"
+                                                        VerticalAlignment="Stretch"
+                                                        x:Name="clearButton">
+                                                        <Interaction.Behaviors>
+                                                            <behaviours:ControlIsEnabledChangedBehaviours />
+                                                        </Interaction.Behaviors>
+                                                    </myControls:FontIconButton>
+                                                </Grid>
+                                            </Border>
+
+                                            <TreeDataGrid
+                                                CanUserSortColumns="true"
+                                                Margin="3,0,3,0"
+                                                MaxHeight="170"
+                                                MinHeight="170"
+                                                VerticalAlignment="Top"
+                                                x:Name="detailsGrid">
+
+                                                <TreeDataGrid.Styles>
+                                                    <Style Selector="TreeDataGridRow">
+                                                        <Setter Property="ToolTip.Tip">
+                                                            <Template>
+                                                                <ToolTip Content="{Binding $self.((productModels:ProductModelWrapper)DataContext).StateTooltip, Mode=OneWay, FallbackValue='FallbackValue'}" />
+                                                            </Template>
+                                                        </Setter>
+
+                                                        <Setter Property="Background" Value="{Binding ProductState, Mode=OneWay, Converter={x:Static views:FinanceView.StateToBrushConverter}}" x:DataType="productModels:ProductModelWrapper" />
+                                                    </Style>
+                                                </TreeDataGrid.Styles>
+
+                                                <TreeDataGrid.Source>
+                                                    <MultiBinding Converter="{x:Static views:FinanceView.ObservableProductsToTreeListConverter}">
+                                                        <Binding Mode="OneWay" Path="." />
+                                                        <Binding Mode="OneWay" Path="EditableItem.Products" />
+                                                    </MultiBinding>
+                                                </TreeDataGrid.Source>
+                                            </TreeDataGrid>
+
+                                        </DockPanel>
+                                    </Border>
+                                </DockPanel>
+                            </ScrollViewer>
+
+                            <StackPanel
+                                Grid.Column="2"
+                                Orientation="Vertical"
+                                Spacing="7">
                                 <myControls:FontIconButton
                                     Classes="DefaultButton"
-                                    Command="{Binding ProductsHelper.AddCommand}"
-                                    Content="&#xECC8;"
-                                    FontSize="20"
-                                    Foreground="Green"
-                                    HorizontalAlignment="Stretch"
-                                    Padding="2"
-                                    VerticalAlignment="Stretch" />
-
-                                <ToggleButton
-                                    FontSize="20"
-                                    Foreground="Red"
-                                    Grid.Column="2"
-                                    HorizontalAlignment="Stretch"
-                                    IsChecked="{Binding #root.CanEdit, Mode=TwoWay}"
-                                    Padding="2"
-                                    VerticalAlignment="Stretch"
-                                    VerticalContentAlignment="Stretch"
-                                    x:Name="toggleEdit">
-                                    <ContentPresenter Classes="FontIcon" Content="&#xEB7E;" />
-                                </ToggleButton>
-
-                                <myControls:FontIconButton
-                                    Classes="DefaultButton"
-                                    Command="{Binding ProductsHelper.DeleteCommand}"
-                                    CommandParameter="{Binding #detailsGrid.RowSelection.SelectedItems, Mode=OneWay, FallbackValue={x:Null}}"
-                                    Content="&#xE74D;"
-                                    FontSize="20"
-                                    Foreground="Red"
-                                    Grid.Column="4"
-                                    HorizontalAlignment="Stretch"
-                                    Padding="2"
-                                    VerticalAlignment="Stretch"
-                                    x:Name="deleteButton" />
-
-                                <TextBox
-                                    Grid.Column="6"
-                                    HorizontalAlignment="Stretch"
-                                    Watermark="{local:Localize Key=Search}"
-                                    x:Name="productGridSearch" />
-
-                                <myControls:FontIconButton
-                                    Classes="DefaultButton"
-                                    Command="{Binding ProductsHelper.ClearCommand}"
-                                    Content="&#xE894;"
-                                    FontSize="20"
-                                    Grid.Column="8"
-                                    HorizontalAlignment="Stretch"
-                                    Margin="0"
-                                    Padding="0"
-                                    VerticalAlignment="Stretch"
-                                    x:Name="clearButton">
-                                    <Interaction.Behaviors>
-                                        <behaviours:ControlIsEnabledChangedBehaviours />
-                                    </Interaction.Behaviors>
-                                </myControls:FontIconButton>
-                            </Grid>
-                        </Border>
-
-                        <TreeDataGrid
-                            CanUserSortColumns="true"
-                            Margin="3,0,3,0"
-                            MaxHeight="170"
-                            MinHeight="170"
-                            VerticalAlignment="Top"
-                            x:Name="detailsGrid">
-
-                            <TreeDataGrid.Styles>
-                                <Style Selector="TreeDataGridRow">
-                                    <Setter Property="ToolTip.Tip">
-                                        <Template>
-                                            <ToolTip Content="{Binding $self.((productModels:ProductModelWrapper)DataContext).StateTooltip, Mode=OneWay, FallbackValue='FallbackValue'}" />
-                                        </Template>
-                                    </Setter>
-
-                                    <Setter Property="Background" Value="{Binding ProductState, Mode=OneWay, Converter={x:Static views:FinanceView.StateToBrushConverter}}" x:DataType="productModels:ProductModelWrapper" />
-                                </Style>
-                            </TreeDataGrid.Styles>
-
-                            <TreeDataGrid.Source>
-                                <MultiBinding Converter="{x:Static views:FinanceView.ObservableProductsToTreeListConverter}">
-                                    <Binding Mode="OneWay" Path="." />
-                                    <Binding Mode="OneWay" Path="EditableItem.Products" />
-                                </MultiBinding>
-                            </TreeDataGrid.Source>
-                        </TreeDataGrid>
-
-                    </DockPanel>
-                </Border>
-
-                <StackPanel
-                    Grid.Column="4"
-                    Grid.Row="0"
-                    Orientation="Vertical"
-                    Spacing="7">
-                    <myControls:FontIconButton
-                        Classes="DefaultButton"
-                        Click="OnShowAuxillary"
-                        Content="&#xE10C;"
-                        FontSize="22"
-                        HorizontalAlignment="Left"
-                        HorizontalContentAlignment="Center"
-                        VerticalAlignment="Top"
-                        Width="47"
-                        x:Name="showAuxillaryButton">
-                        <!--<Interaction.Behaviors>
+                                    Click="OnShowAuxillary"
+                                    Content="&#xE10C;"
+                                    FontSize="22"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Width="47"
+                                    x:Name="showAuxillaryButton">
+                                    <!--<Interaction.Behaviors>
                             <EventTriggerBehavior EventName="Click">
                                 <ChangePropertyAction
                                     PropertyName="IsOpen"
@@ -382,26 +386,26 @@
                                     Value="{Binding !#auxillaryPopup.IsOpen, Mode=OneWay}" />
                             </EventTriggerBehavior>
                         </Interaction.Behaviors>-->
-                    </myControls:FontIconButton>
+                                </myControls:FontIconButton>
 
-                    <Button
-                        Command="{Binding NavigateToListCommand, Mode=OneWay}"
-                        Content="{local:FontIcon Glyph=&#xEA37;}"
-                        HorizontalAlignment="Left"
-                        HorizontalContentAlignment="Center"
-                        VerticalAlignment="Top"
-                        Width="47" />
+                                <Button
+                                    Command="{Binding NavigateToListCommand, Mode=OneWay}"
+                                    Content="{local:FontIcon Glyph=&#xEA37;}"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Width="47" />
 
-                    <Button
-                        Command="{Binding NavigateToChartingCommand, Mode=OneWay}"
-                        Content="{local:FontIcon Glyph=&#xE9D2;}"
-                        HorizontalAlignment="Left"
-                        HorizontalContentAlignment="Center"
-                        ToolTip.Tip="{local:Localize Key=Charting}"
-                        VerticalAlignment="Top"
-                        Width="47" />
+                                <Button
+                                    Command="{Binding NavigateToChartingCommand, Mode=OneWay}"
+                                    Content="{local:FontIcon Glyph=&#xE9D2;}"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    ToolTip.Tip="{local:Localize Key=Charting}"
+                                    VerticalAlignment="Top"
+                                    Width="47" />
 
-                    <!--
+                                <!--
                     <Popup
                         IsLightDismissEnabled="True"
                         Placement="LeftEdgeAlignedTop"
@@ -415,13 +419,420 @@
                             Content="{Binding ., Mode=OneWay, Converter={x:Static views:FinanceView.DetailsViewModelToAuxillaryPanelConverter}}"
                             Padding="10" />
                     </Popup>
-                    -->
+                                -->
 
-                </StackPanel>
+                            </StackPanel>
 
-                <!--  ToolTipService.ToolTip="{local:Localize Key=EditItem}"  -->
-            </Grid>
-        </DataTemplate>
-    </views:DetailsPageWithAuxillarySupport.Resources>
+                        </Grid>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style Selector="views|FinanceView:not(.IsMini)">
+            <Setter Property="DetailsTemplate">
+                <Setter.Value>
+                    <DataTemplate x:DataType="detailsViewModel:FinanceDetailsViewModel">
+
+                        <Grid
+                            ColumnDefinitions="*,10,*,10,45"
+                            HorizontalAlignment="Stretch"
+                            RowDefinitions="Auto,10,*"
+                            VerticalAlignment="Stretch"
+                            x:Name="detailsTemplateContentGrid">
+
+                            <Border
+                                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                CornerRadius="9"
+                                Grid.Column="0"
+                                Grid.Row="0"
+                                Grid.RowSpan="3"
+                                HorizontalAlignment="Stretch"
+                                Padding="10,7"
+                                VerticalAlignment="Stretch">
+
+                                <DockPanel
+                                    HorizontalAlignment="Stretch"
+                                    LastChildFill="True"
+                                    VerticalAlignment="Stretch">
+                                    <TextBlock
+                                        DockPanel.Dock="Top"
+                                        Margin="0,5,0,20"
+                                        Text="{local:Localize Key=FinanceInformation}"
+                                        TextAlignment="Start"
+                                        Theme="{StaticResource SubtitleTextBlockStyle}" />
+
+                                    <HeaderedContentControl
+                                        DockPanel.Dock="Top"
+                                        Header="{local:Localize Key=FinanceType}"
+                                        Margin="0,0,0,5">
+                                        <ComboBox
+                                            Background="{Binding EditableItem.Type, Mode=OneWay, Converter={StaticResource FinanceTypeToBrushConverter}}"
+                                            DisplayMemberBinding="{Binding Name}"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            ItemsSource="{x:Static fintype:FinanceType.List}"
+                                            PlaceholderText="{local:Localize Key=FinanceType}"
+                                            SelectedItem="{Binding EditableItem.Type, Mode=TwoWay}"
+                                            x:Name="financeTypeBox" />
+                                    </HeaderedContentControl>
+
+                                    <HeaderedContentControl
+                                        DockPanel.Dock="Top"
+                                        Header="{local:Localize Key=Wallet}"
+                                        Margin="0,0,0,5">
+                                        <ComboBox
+                                            DisplayMemberBinding="{Binding Name}"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
+                                            PlaceholderText="{local:Localize Key=Wallet}"
+                                            SelectedValue="{Binding EditableItem.WalletId, Mode=TwoWay, Converter={StaticResource NullableToNonnullableReplaceConverter}}"
+                                            SelectedValueBinding="{Binding Id}"
+                                            x:Name="walletCombobox" />
+                                    </HeaderedContentControl>
+
+                                    <TextBlock
+                                        DockPanel.Dock="Top"
+                                        Foreground="LightGreen"
+                                        HorizontalAlignment="Center"
+                                        Margin="0,0,0,5">
+                                        <Run Text="{local:Localize Key=WalletCredit}" />
+                                        <Run Text=" : " />
+                                        <Run Text="{Binding #walletCombobox.((walletModel:WalletModel)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
+                                    </TextBlock>
+
+                                    <HeaderedContentControl
+                                        DockPanel.Dock="Top"
+                                        Header="{local:Localize Key=RelatedEntity}"
+                                        IsVisible="{Binding EditableItem.NotTransferOperation, Mode=OneWay}"
+                                        Margin="0,0,0,5">
+                                        <myControls:CustomAutoCompleteBox
+                                            HorizontalAlignment="Stretch"
+                                            Text="{Binding EditableItem.Relatedentity, Mode=TwoWay}"
+                                            Watermark="{local:Localize Key=RelatedEntity}"
+                                            x:Name="relatedEntityBox">
+                                            <Interaction.Behaviors>
+                                                <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                    BoundPropertyName="Relatedentity"
+                                                    SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                    SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                            </Interaction.Behaviors>
+                                        </myControls:CustomAutoCompleteBox>
+                                    </HeaderedContentControl>
+
+                                    <HeaderedContentControl
+                                        DockPanel.Dock="Top"
+                                        Header="{local:Localize Key=TransferWallet}"
+                                        IsVisible="{Binding !EditableItem.NotTransferOperation, Mode=OneWay}"
+                                        Margin="0,0,0,5">
+                                        <ComboBox
+                                            DisplayMemberBinding="{Binding Name}"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
+                                            PlaceholderText="{local:Localize Key=TransferWallet}"
+                                            SelectedValue="{Binding EditableItem.TransferWalletId, Mode=TwoWay}"
+                                            SelectedValueBinding="{Binding Id}"
+                                            x:Name="transferWalletCombobox" />
+                                    </HeaderedContentControl>
+
+                                    <TextBlock
+                                        DockPanel.Dock="Top"
+                                        Foreground="LightGreen"
+                                        HorizontalAlignment="Center"
+                                        IsVisible="{Binding !EditableItem.NotTransferOperation, Mode=OneWay}"
+                                        Margin="0,0,0,5"
+                                        x:Name="transferWalletCredit">
+                                        <Run Text="{local:Localize Key=WalletCredit}" />
+                                        <Run Text=" : " />
+                                        <Run Text="{Binding #transferWalletCombobox.((walletModel:WalletModel)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
+                                    </TextBlock>
+
+                                    <HeaderedContentControl
+                                        DockPanel.Dock="Top"
+                                        Header="{local:Localize Key=Category}"
+                                        Margin="0,0,0,5">
+                                        <myControls:CustomAutoCompleteBox Text="{Binding EditableItem.Category, Mode=TwoWay}" Watermark="{local:Localize Key=Category}">
+                                            <Interaction.Behaviors>
+                                                <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                    BoundPropertyName="Category"
+                                                    SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                    SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                            </Interaction.Behaviors>
+                                        </myControls:CustomAutoCompleteBox>
+                                    </HeaderedContentControl>
+
+                                    <HeaderedContentControl
+                                        Header="{local:Localize Key=Notes}"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Stretch"
+                                        Margin="0,0,0,5"
+                                        VerticalAlignment="Stretch"
+                                        VerticalContentAlignment="Stretch">
+                                        <myControls:CustomAutoCompleteBox
+                                            Classes="Wrapping"
+                                            HorizontalAlignment="Stretch"
+                                            Text="{Binding EditableItem.Notes, Mode=TwoWay}"
+                                            VerticalAlignment="Stretch"
+                                            Watermark="{local:Localize Key=Notes}">
+                                            <Interaction.Behaviors>
+                                                <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                    BoundPropertyName="Notes"
+                                                    SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                    SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                            </Interaction.Behaviors>
+                                        </myControls:CustomAutoCompleteBox>
+                                    </HeaderedContentControl>
+
+                                </DockPanel>
+                            </Border>
+
+                            <Border
+                                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                CornerRadius="9"
+                                Grid.Column="2"
+                                Grid.Row="0"
+                                HorizontalAlignment="Stretch"
+                                Padding="10,7,10,10"
+                                VerticalAlignment="Stretch">
+                                <StackPanel>
+
+                                    <TextBlock
+                                        Margin="0,5,0,15"
+                                        Text="{local:Localize Key=ScheduleAmounts}"
+                                        TextAlignment="Start"
+                                        Theme="{StaticResource SubtitleTextBlockStyle}" />
+
+                                    <myControls:DateTimePicker
+                                        Header="{local:Localize Key=Duedate}"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedValue="{Binding EditableItem.DueDate, Mode=TwoWay}"
+                                        VerticalAlignment="Stretch"
+                                        x:Name="duedateDateEdit" />
+
+                                    <myControls:DateTimePicker
+                                        AllowNullInput="True"
+                                        EmptyPlaceholder="{local:Localize Key=Donedate}"
+                                        Header="{local:Localize Key=Donedate}"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedValue="{Binding EditableItem.DoneDate, Mode=TwoWay}"
+                                        VerticalAlignment="Stretch"
+                                        x:Name="donedateDateEdit" />
+
+                                    <controls:NumberBox
+                                        DockPanel.Dock="Top"
+                                        Header="{local:Localize Key=Due}"
+                                        HorizontalAlignment="Stretch"
+                                        LargeChange="10"
+                                        Minimum="0"
+                                        PlaceholderText="1.00"
+                                        SimpleNumberFormat="#.##"
+                                        SmallChange="1"
+                                        SpinButtonPlacementMode="Inline"
+                                        Value="{Binding EditableItem.Due, Mode=TwoWay}" />
+
+                                    <controls:NumberBox
+                                        DockPanel.Dock="Top"
+                                        Header="{local:Localize Key=Paid}"
+                                        HorizontalAlignment="Stretch"
+                                        LargeChange="10"
+                                        Minimum="0"
+                                        PlaceholderText="1.00"
+                                        SimpleNumberFormat="#.##"
+                                        SmallChange="1"
+                                        SpinButtonPlacementMode="Inline"
+                                        Value="{Binding EditableItem.Paid, Mode=TwoWay}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border
+                                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                CornerRadius="9"
+                                Grid.Column="2"
+                                Grid.Row="2"
+                                HorizontalAlignment="Stretch"
+                                MinHeight="75"
+                                Padding="10,7,10,2"
+                                VerticalAlignment="Stretch">
+                                <DockPanel
+                                    HorizontalAlignment="Stretch"
+                                    LastChildFill="True"
+                                    VerticalAlignment="Stretch">
+
+                                    <TextBlock
+                                        DockPanel.Dock="Top"
+                                        Margin="0,5,0,15"
+                                        TextAlignment="Start"
+                                        Theme="{StaticResource SubtitleTextBlockStyle}">
+                                        <Run Text="{local:Localize Key=Products}" />
+                                        <Run Text=" : " />
+                                        <Run Text="{Binding EditableItem.Products.Count, Mode=OneWay}" />
+                                    </TextBlock>
+
+                                    <Border
+                                        DockPanel.Dock="Top"
+                                        Height="43"
+                                        Padding="5">
+                                        <Grid ColumnDefinitions="40,3,40,3,40,3,*,3,40">
+
+                                            <myControls:FontIconButton
+                                                Classes="DefaultButton"
+                                                Command="{Binding ProductsHelper.AddCommand}"
+                                                Content="&#xECC8;"
+                                                FontSize="20"
+                                                Foreground="Green"
+                                                HorizontalAlignment="Stretch"
+                                                Padding="2"
+                                                VerticalAlignment="Stretch" />
+
+                                            <ToggleButton
+                                                FontSize="20"
+                                                Foreground="Red"
+                                                Grid.Column="2"
+                                                HorizontalAlignment="Stretch"
+                                                IsChecked="{Binding #root.CanEdit, Mode=TwoWay}"
+                                                Padding="2"
+                                                VerticalAlignment="Stretch"
+                                                VerticalContentAlignment="Stretch"
+                                                x:Name="toggleEdit">
+                                                <ContentPresenter Classes="FontIcon" Content="&#xEB7E;" />
+                                            </ToggleButton>
+
+                                            <myControls:FontIconButton
+                                                Classes="DefaultButton"
+                                                Command="{Binding ProductsHelper.DeleteCommand}"
+                                                CommandParameter="{Binding #detailsGrid.RowSelection.SelectedItems, Mode=OneWay, FallbackValue={x:Null}}"
+                                                Content="&#xE74D;"
+                                                FontSize="20"
+                                                Foreground="Red"
+                                                Grid.Column="4"
+                                                HorizontalAlignment="Stretch"
+                                                Padding="2"
+                                                VerticalAlignment="Stretch"
+                                                x:Name="deleteButton" />
+
+                                            <TextBox
+                                                Grid.Column="6"
+                                                HorizontalAlignment="Stretch"
+                                                Watermark="{local:Localize Key=Search}"
+                                                x:Name="productGridSearch" />
+
+                                            <myControls:FontIconButton
+                                                Classes="DefaultButton"
+                                                Command="{Binding ProductsHelper.ClearCommand}"
+                                                Content="&#xE894;"
+                                                FontSize="20"
+                                                Grid.Column="8"
+                                                HorizontalAlignment="Stretch"
+                                                Margin="0"
+                                                Padding="0"
+                                                VerticalAlignment="Stretch"
+                                                x:Name="clearButton">
+                                                <Interaction.Behaviors>
+                                                    <behaviours:ControlIsEnabledChangedBehaviours />
+                                                </Interaction.Behaviors>
+                                            </myControls:FontIconButton>
+                                        </Grid>
+                                    </Border>
+
+                                    <TreeDataGrid
+                                        CanUserSortColumns="true"
+                                        Margin="3,0,3,0"
+                                        MaxHeight="170"
+                                        MinHeight="170"
+                                        VerticalAlignment="Top"
+                                        x:Name="detailsGrid">
+
+                                        <TreeDataGrid.Styles>
+                                            <Style Selector="TreeDataGridRow">
+                                                <Setter Property="ToolTip.Tip">
+                                                    <Template>
+                                                        <ToolTip Content="{Binding $self.((productModels:ProductModelWrapper)DataContext).StateTooltip, Mode=OneWay, FallbackValue='FallbackValue'}" />
+                                                    </Template>
+                                                </Setter>
+
+                                                <Setter Property="Background" Value="{Binding ProductState, Mode=OneWay, Converter={x:Static views:FinanceView.StateToBrushConverter}}" x:DataType="productModels:ProductModelWrapper" />
+                                            </Style>
+                                        </TreeDataGrid.Styles>
+
+                                        <TreeDataGrid.Source>
+                                            <MultiBinding Converter="{x:Static views:FinanceView.ObservableProductsToTreeListConverter}">
+                                                <Binding Mode="OneWay" Path="." />
+                                                <Binding Mode="OneWay" Path="EditableItem.Products" />
+                                            </MultiBinding>
+                                        </TreeDataGrid.Source>
+                                    </TreeDataGrid>
+
+                                </DockPanel>
+                            </Border>
+
+                            <StackPanel
+                                Grid.Column="4"
+                                Grid.Row="0"
+                                Orientation="Vertical"
+                                Spacing="7">
+                                <myControls:FontIconButton
+                                    Classes="DefaultButton"
+                                    Click="OnShowAuxillary"
+                                    Content="&#xE10C;"
+                                    FontSize="22"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Width="47"
+                                    x:Name="showAuxillaryButton">
+                                    <!--<Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Click">
+                                <ChangePropertyAction
+                                    PropertyName="IsOpen"
+                                    TargetObject="auxillaryPopup"
+                                    Value="{Binding !#auxillaryPopup.IsOpen, Mode=OneWay}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>-->
+                                </myControls:FontIconButton>
+
+                                <Button
+                                    Command="{Binding NavigateToListCommand, Mode=OneWay}"
+                                    Content="{local:FontIcon Glyph=&#xEA37;}"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Width="47" />
+
+                                <Button
+                                    Command="{Binding NavigateToChartingCommand, Mode=OneWay}"
+                                    Content="{local:FontIcon Glyph=&#xE9D2;}"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    ToolTip.Tip="{local:Localize Key=Charting}"
+                                    VerticalAlignment="Top"
+                                    Width="47" />
+
+                                <!--
+                    <Popup
+                        IsLightDismissEnabled="True"
+                        Placement="LeftEdgeAlignedTop"
+                        PlacementTarget="{Binding #showAuxillaryButton, Mode=OneWay}"
+                        WindowManagerAddShadowHint="True"
+                        x:Name="auxillaryPopup">
+                        <ContentControl
+                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            Content="{Binding ., Mode=OneWay, Converter={x:Static views:FinanceView.DetailsViewModelToAuxillaryPanelConverter}}"
+                            Padding="10" />
+                    </Popup>
+                                -->
+
+                            </StackPanel>
+
+                            <!--  ToolTipService.ToolTip="{local:Localize Key=EditItem}"  -->
+                        </Grid>
+                    </DataTemplate>
+
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
 
 </views:DetailsPageWithAuxillarySupport>

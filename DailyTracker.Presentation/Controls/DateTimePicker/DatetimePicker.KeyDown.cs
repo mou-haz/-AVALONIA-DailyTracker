@@ -85,8 +85,15 @@ public sealed partial class DateTimePicker
                     break;
 
                 case Key.Right:
+                    var bfr = instance.SelectionStart;
                     TryMoveNext(instance);
+                    var aftr = instance.SelectionStart;
                     args.Handled = true;
+
+                    if (bfr == aftr)
+                    {
+                        
+                    }
                     break;
 
                 case Key.Left:
@@ -144,11 +151,11 @@ public sealed partial class DateTimePicker
         }
         else
         {
-            var currentSelectedIndex = instance.SelectionStart - 1;
+            var currentSelectedIndex = Math.Max(instance.SelectionStart, instance.SelectionEnd) - 1;
             var adjustedDisplayFormat = GetAdjustedFormat;
             (instance.SelectionStart, int length) =
                 GetNewSelectRange(currentSelectedIndex, adjustedDisplayFormat);
-           
+
             instance.SelectionEnd = instance.SelectionStart + length;
         }
     }

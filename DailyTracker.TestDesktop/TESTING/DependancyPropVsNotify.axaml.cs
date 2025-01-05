@@ -1,5 +1,9 @@
+using System;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.Linq;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Interactivity;
 
 namespace DailyTracker.Infrastructure.TESTING;

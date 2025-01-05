@@ -17,74 +17,40 @@
         TargetType="AutoCompleteBox"
         x:Key="WrappingAutoCompleteBoxStyle">
 
-        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Style Selector="^">
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
 
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate>
-                    <Grid
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Stretch"
-                        x:Name="PART_LayoutRoot">
+        <Style Selector="^ /template/ Grid#PART_LayoutRoot">
+            <Setter Property="VerticalAlignment" Value="{TemplateBinding VerticalAlignment}" />
+            <Setter Property="HorizontalAlignment" Value="{TemplateBinding HorizontalAlignment}" />
+        </Style>
 
-                        <TextBox
-                            AcceptsReturn="True"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CaretIndex="{TemplateBinding CaretIndex,
-                                                         Mode=TwoWay}"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            DataValidationErrors.Errors="{TemplateBinding (DataValidationErrors.Errors)}"
-                            FontFamily="{TemplateBinding FontFamily}"
-                            FontSize="{TemplateBinding FontSize}"
-                            FontStretch="{TemplateBinding FontStretch}"
-                            FontWeight="{TemplateBinding FontWeight}"
-                            Foreground="{TemplateBinding Foreground}"
-                            HorizontalAlignment="Stretch"
-                            InnerLeftContent="{TemplateBinding InnerLeftContent}"
-                            InnerRightContent="{TemplateBinding InnerRightContent}"
-                            Margin="0"
-                            MaxLength="{TemplateBinding MaxLength}"
-                            Padding="{TemplateBinding Padding}"
-                            ScrollViewer.BringIntoViewOnFocusChange="False"
-                            TextAlignment="Start"
-                            TextWrapping="Wrap"
-                            VerticalAlignment="Stretch"
-                            Watermark="{TemplateBinding Watermark}"
-                            Width="{TemplateBinding Width}"
-                            x:Name="PART_TextBox" />
+        <Style Selector="^ /template/ TextBox#PART_TextBox">
+            <Setter Property="TextAlignment" Value="Start" />
+            <Setter Property="AcceptsReturn" Value="True" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="FontFamily" Value="{TemplateBinding FontFamily}" />
+            <Setter Property="FontSize" Value="{TemplateBinding FontSize}" />
+            <Setter Property="FontStretch" Value="{TemplateBinding FontStretch}" />
+            <Setter Property="FontWeight" Value="{TemplateBinding FontWeight}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="ScrollViewer.BringIntoViewOnFocusChange" Value="False" />
+        </Style>
 
-                        <Popup
-                            HorizontalAlignment="Stretch"
-                            IsLightDismissEnabled="True"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            PlacementTarget="{TemplateBinding}"
-                            WindowManagerAddShadowHint="True"
-                            x:Name="PART_Popup">
-                            <Border
-                                Background="{DynamicResource AutoCompleteBoxSuggestionsListBackground}"
-                                BorderBrush="{DynamicResource AutoCompleteBoxSuggestionsListBorderBrush}"
-                                BorderThickness="{DynamicResource AutoCompleteListBorderThemeThickness}"
-                                CornerRadius="{DynamicResource OverlayCornerRadius}"
-                                HorizontalAlignment="Stretch"
-                                Padding="{DynamicResource AutoCompleteListMargin}"
-                                x:Name="PART_SuggestionsContainer">
-                                <ListBox
-                                    Background="Transparent"
-                                    BorderThickness="0"
-                                    HorizontalAlignment="Stretch"
-                                    ItemTemplate="{TemplateBinding ItemTemplate}"
-                                    Margin="{StaticResource AutoSuggestListPadding}"
-                                    MaxHeight="{StaticResource AutoSuggestListMaxHeight}"
-                                    x:Name="PART_SelectingItemsControl" />
-                            </Border>
-                        </Popup>
-                    </Grid>
+        <Style Selector="^ /template/ Popup#PART_Popup">
+            <Setter Property="WindowManagerAddShadowHint" Value="True" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
 
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Style Selector="^ /template/ ListBox#PART_SelectingItemsControl">
+            <Setter Property="MaxHeight" Value="{DynamicResource AutoSuggestListMaxHeight}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+
     </ControlTheme>
 
 </ResourceDictionary>

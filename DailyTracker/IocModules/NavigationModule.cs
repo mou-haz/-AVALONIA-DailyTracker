@@ -61,7 +61,7 @@ using FinancesDashboardViewModel = DailyTracker.Application.Dashboard.FinancesDa
 using LoginSettingsViewModel = DailyTracker.Application.Settings.ViewModels.LoginSettings.LoginSettingsViewModel;
 using SettingsViewModel = DailyTracker.Application.Settings.ViewModels.HomeViewModel.SettingsViewModel;
 
-namespace DailyTracker.Infrastructure.AutofacModules;
+namespace DailyTracker.Infrastructure.IocModules;
 
 internal sealed class NavigationModule : IModule
 {

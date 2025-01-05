@@ -40,6 +40,11 @@ public sealed partial class TodoView : DetailsPageWithAuxillarySupport<TodoModel
             }
 
             var result = new FlatTreeDataGridSource<CheckpointModel>(source);
+            var startdateColumn = new DatetimeColumn<CheckpointModel>(
+                LocalizationManager.Instance["CheckpointsStartdate"],
+                model => model.CheckpointStartdate,
+                (model, newValue) => model.CheckpointStartdate = newValue,
+                width: GridLength.Star);
 
             result.Columns.AddRange(
             [
@@ -53,14 +58,7 @@ public sealed partial class TodoView : DetailsPageWithAuxillarySupport<TodoModel
                     (model, newName) => model.Name = newName,
                     width: GridLength.Star),
 
-                new DatetimeColumn<CheckpointModel>(
-                    LocalizationManager.Instance["CheckpointsStartdate"],
-                    model => model.CheckpointStartdate,
-                    (model, newValue) => model.CheckpointStartdate = newValue,
-                    width: GridLength.Star)
-                {
-                    SortDirection = ListSortDirection.Descending
-                },
+                startdateColumn,
 
                 new DatetimeColumn<CheckpointModel>(
                     LocalizationManager.Instance["CheckpointEnddate"],
@@ -69,6 +67,8 @@ public sealed partial class TodoView : DetailsPageWithAuxillarySupport<TodoModel
                     width: GridLength.Star),
             ]);
 
+            ITreeDataGridSource _tdgs = result;
+            _tdgs.SortBy(startdateColumn, ListSortDirection.Descending);
             return result;
         });
 }

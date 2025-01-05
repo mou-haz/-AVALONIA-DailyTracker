@@ -10,4 +10,41 @@
         <Setter Property="TextAlignment" Value="Center" />
     </Style>
 
+    <Style Selector="AutoCompleteBox.Wrapping">
+
+        <Style Selector="^">
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+
+        <Style Selector="^ /template/ Grid#PART_LayoutRoot">
+            <Setter Property="VerticalAlignment" Value="{TemplateBinding VerticalAlignment}" />
+            <Setter Property="HorizontalAlignment" Value="{TemplateBinding HorizontalAlignment}" />
+        </Style>
+
+        <Style Selector="^ /template/ TextBox#PART_TextBox">
+            <Setter Property="TextAlignment" Value="Start" />
+            <Setter Property="AcceptsReturn" Value="True" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="FontFamily" Value="{TemplateBinding FontFamily}" />
+            <Setter Property="FontSize" Value="{TemplateBinding FontSize}" />
+            <Setter Property="FontStretch" Value="{TemplateBinding FontStretch}" />
+            <Setter Property="FontWeight" Value="{TemplateBinding FontWeight}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="ScrollViewer.BringIntoViewOnFocusChange" Value="False" />
+        </Style>
+
+        <Style Selector="^ /template/ Popup#PART_Popup">
+            <Setter Property="WindowManagerAddShadowHint" Value="True" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+
+        <Style Selector="^ /template/ ListBox#PART_SelectingItemsControl">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+
+    </Style>
+
 </Styles>

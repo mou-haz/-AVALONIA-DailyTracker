@@ -332,9 +332,9 @@
                     VerticalAlignment="Stretch"
                     VerticalContentAlignment="Stretch">
                     <myControls:CustomAutoCompleteBox
+                        Classes="Wrapping"
                         HorizontalAlignment="Stretch"
                         Text="{Binding DetailsViewModel.EditableItem.Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        Theme="{StaticResource WrappingAutoCompleteBoxStyle}"
                         Watermark="{local:Localize Key=Notes}">
                         <Interaction.Behaviors>
                             <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource

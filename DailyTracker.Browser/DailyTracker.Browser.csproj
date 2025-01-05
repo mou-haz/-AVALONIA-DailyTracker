@@ -16,4 +16,8 @@
     <ProjectReference Include="..\DailyTracker.Presentation\DailyTracker.Presentation.csproj" />
     <ProjectReference Include="..\DailyTracker\DailyTracker.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\Fonts\SegoeIcons.ttf" />
+  </ItemGroup>
 </Project>

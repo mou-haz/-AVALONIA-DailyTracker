@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Labs.Notifications;
 using Avalonia.Logging;
@@ -45,19 +47,31 @@ class Program
             .WithInterFont()
             .WithAppNotifications(new AppNotificationOptions()
             {
-                // Channels =
-                // [
-                //     new NotificationChannel(TitlebarViewModel.alertsNotificationsKey, "alerts",
-                //         NotificationPriority.High)
-                // ],
                 AppIcon = Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName) + "\app_icon.png",
                 AppName = "DailyTracker",
-                // Is required for Packaged project, optional for the rest.
                 ComActivatorGuidOverride = Guid.Parse("E65896FF-25B4-46A9-83DF-FAF57B587C5B")
             });
 
         NotificationService.UpdateBadgeNotifier(TaskbarBadgeHelper.HandleBadgeNotification);
-        
+        NotificationService.UpdatePushNotifier(pushNotification =>
+        {
+            var notification = NativeNotificationManager.Current?.CreateNotification(pushNotification.Title);
+
+            notification.Title = pushNotification.Title;
+            notification.Message = pushNotification.Content;
+            if (pushNotification.Buttons is not null)
+            {
+                notification.SetActions(pushNotification.Buttons.Select(
+                        button => new NativeNotificationAction(button.ButtonContent,
+                            button.Argument?.Key ?? string.Empty))
+                    .ToList()
+                    .AsReadOnly());
+            }
+
+            notification.Show();
+            return ValueTask.CompletedTask;
+        });
+
 #if DEBUG
         Logger.Sink = new DebugLogSink(LogEventLevel.Warning);
 #endif

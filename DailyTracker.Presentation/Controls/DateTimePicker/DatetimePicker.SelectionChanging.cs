@@ -12,7 +12,7 @@ public sealed partial class DateTimePicker
             return;
         }
 
-        var adjustedFormat = AdjustedDisplayFormat;
+        var adjustedFormat = GetAdjustedFormat;
         var selectedDistinct = adjustedFormat.Substring(newSelectionStart, newSelectionLength)
             .Where(char.IsLetter)
             .Distinct()
@@ -75,21 +75,30 @@ public sealed partial class DateTimePicker
 
     private void HandlePointerPressed(object? sender, PointerReleasedEventArgs e)
     {
-        if (textbox.Text?.Length is 0 or null)
+        try
         {
-            return;
+            if (textbox.Text?.Length is 0 or null)
+            {
+                return;
+            }
+
+            (var start, var end) = textbox.SelectionStart < textbox.SelectionEnd
+                ? (textbox.SelectionStart, textbox.SelectionEnd)
+                : (textbox.SelectionEnd, textbox.SelectionStart);
+
+            var length = end - start;
+
+            if (CheckIfInsideOldSelection(e.GetCurrentPoint(textbox)))
+            {
+                return;
+            }
+
+            HandleSelectionChanging(start, length);
         }
-
-        var start = textbox.SelectionStart;
-        var end = textbox.SelectionEnd;
-        var length = end - start;
-
-        if (CheckIfInsideOldSelection(e.GetCurrentPoint(textbox)))
+        catch (Exception ex)
         {
-            return;
+            Debug.WriteLine($"[DatetimePicker], \n ex: {ex.GetExceptionDescription()}");
         }
-
-        HandleSelectionChanging(start, length);
     }
 
     private bool CheckIfInsideOldSelection(PointerPoint point)

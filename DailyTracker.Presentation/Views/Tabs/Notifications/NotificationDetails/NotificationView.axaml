@@ -1,5 +1,4 @@
 ﻿<views:DetailsPageWithAuxillarySupport
-    DetailsTemplate="{StaticResource DetailsTemplate}"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.NotificationView"
     x:DataType="detailsViewModel:NotificationDetailsViewModel"
@@ -18,168 +17,172 @@
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <UserControl.Resources>
+    <UserControl.Styles>
+        <Style Selector="views|NotificationView.IsMini">
+            <Setter Property="DetailsTemplate">
+                <Setter.Value>
 
-        <DataTemplate x:DataType="detailsViewModel:NotificationDetailsViewModel" x:Key="DetailsTemplate">
+                    <DataTemplate x:DataType="detailsViewModel:NotificationDetailsViewModel">
 
-            <Grid
-                ColumnDefinitions="*,10,*,10,45"
-                HorizontalAlignment="Stretch"
-                RowDefinitions="Auto,10,*"
-                VerticalAlignment="Stretch"
-                x:Name="detailsTemplateContentGrid">
-
-                <Border
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9"
-                    Grid.Column="0"
-                    Grid.Row="0"
-                    HorizontalAlignment="Stretch"
-                    Padding="10,5,10,10"
-                    VerticalAlignment="Top">
-                    <StackPanel>
-                        <TextBlock
-                            Margin="0,5,0,15"
-                            Text="{local:Localize Key=NotificationInfo}"
-                            TextAlignment="Start"
-                            Theme="{StaticResource SubtitleTextBlockStyle}" />
-
-                        <HeaderedContentControl Header="{local:Localize Key=Title}">
-                            <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=Title}">
-                                <Interaction.Behaviors>
-                                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Title"
-                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                </Interaction.Behaviors>
-                            </controls:CustomAutoCompleteBox>
-                        </HeaderedContentControl>
-
-                        <HeaderedContentControl Header="{local:Localize Key=Category}">
-                            <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=Category}">
-                                <Interaction.Behaviors>
-                                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Category"
-                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                </Interaction.Behaviors>
-                            </controls:CustomAutoCompleteBox>
-                        </HeaderedContentControl>
-
-                        <controls:DateTimePicker
-                            Header="{local:Localize Key=NotificationStartDate}"
+                        <Grid
+                            ColumnDefinitions="*,10,45"
                             HorizontalAlignment="Stretch"
-                            SelectedValue="{Binding EditableItem.NotificationFirstDueDate, Mode=TwoWay}"
-                            x:Name="datetimeDateEdit" />
+                            VerticalAlignment="Stretch"
+                            x:Name="detailsTemplateContentGrid">
 
-                        <HeaderedContentControl Header="{local:Localize Key=Description}">
-                            <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=Description}">
-                                <Interaction.Behaviors>
-                                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
-                                        BoundPropertyName="Description"
-                                        SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
-                                        SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
-                                </Interaction.Behaviors>
-                            </controls:CustomAutoCompleteBox>
-                        </HeaderedContentControl>
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                <DockPanel>
 
-                    </StackPanel>
-                </Border>
+                                    <Border
+                                        Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                        CornerRadius="9"
+                                        DockPanel.Dock="Top"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="10,5,10,10"
+                                        VerticalAlignment="Top">
+                                        <StackPanel>
+                                            <TextBlock
+                                                Margin="0,5,0,15"
+                                                Text="{local:Localize Key=NotificationInfo}"
+                                                TextAlignment="Start"
+                                                Theme="{StaticResource SubtitleTextBlockStyle}" />
 
-                <Border
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9"
-                    Grid.Column="2"
-                    Grid.Row="0"
-                    Grid.RowSpan="3"
-                    HorizontalAlignment="Stretch"
-                    Padding="10,5,10,10"
-                    VerticalAlignment="Top">
-                    <StackPanel Spacing="5">
-                        <TextBlock
-                            Margin="0,5,0,15"
-                            Text="{local:Localize Key=NotificationSettings}"
-                            TextAlignment="Start"
-                            Theme="{StaticResource SubtitleTextBlockStyle}" />
+                                            <HeaderedContentControl Header="{local:Localize Key=Title}">
+                                                <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=Title}">
+                                                    <Interaction.Behaviors>
+                                                        <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                            BoundPropertyName="Title"
+                                                            SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                            SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                                    </Interaction.Behaviors>
+                                                </controls:CustomAutoCompleteBox>
+                                            </HeaderedContentControl>
 
-                        <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}">
-                            <ComboBox
-                                Background="{Binding EditableItem.Frequency, Mode=OneWay, Converter={StaticResource NotifFrequencyConverter}}"
-                                DisplayMemberBinding="{Binding Name}"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Center"
-                                ItemsSource="{x:Static enum:NotificationFrequency.List}"
-                                PlaceholderText="{local:Localize Key=NotificationFrequency}"
-                                SelectedItem="{Binding EditableItem.Frequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                x:Name="notifFrequencyCombobox" />
-                        </HeaderedContentControl>
+                                            <HeaderedContentControl Header="{local:Localize Key=Category}">
+                                                <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=Category}">
+                                                    <Interaction.Behaviors>
+                                                        <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                            BoundPropertyName="Category"
+                                                            SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                            SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                                    </Interaction.Behaviors>
+                                                </controls:CustomAutoCompleteBox>
+                                            </HeaderedContentControl>
 
-                        <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}">
-                            <controls1:NumberBox
-                                Header="{local:Localize Key=NotificationFrequencyDetailed}"
-                                HorizontalAlignment="Stretch"
-                                IsVisible="{Binding EditableItem.ManualFrequency, Mode=OneWay}"
-                                LargeChange="0.1"
-                                Minimum="0"
-                                PlaceholderText="{local:Localize Key=NotificationFrequencyDetailed}"
-                                SimpleNumberFormat="#.###"
-                                SmallChange="0.001"
-                                SpinButtonPlacementMode="Inline"
-                                ValidationMode="InvalidInputOverwritten"
-                                Value="{Binding EditableItem.FrequencyByDays, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                x:Name="freqDIntSpin" />
-                        </HeaderedContentControl>
+                                            <controls:DateTimePicker
+                                                Header="{local:Localize Key=NotificationStartDate}"
+                                                HorizontalAlignment="Stretch"
+                                                SelectedValue="{Binding EditableItem.NotificationFirstDueDate, Mode=TwoWay}"
+                                                x:Name="datetimeDateEdit" />
 
-                        <TextBlock IsVisible="{Binding EditableItem.ManualFrequency, Mode=OneWay}" Text="{Binding ElementName=freqDIntSpin, Path=Value, Converter={StaticResource MultiplyToDateTimeConverter}, ConverterParameter=1440, Mode=OneWay}" />
+                                            <HeaderedContentControl Header="{local:Localize Key=Description}">
+                                                <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=Description}">
+                                                    <Interaction.Behaviors>
+                                                        <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                            BoundPropertyName="Description"
+                                                            SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                            SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                                    </Interaction.Behaviors>
+                                                </controls:CustomAutoCompleteBox>
+                                            </HeaderedContentControl>
 
-                        <HeaderedContentControl Header="{local:Localize Key=NotificationRepeat}">
-                            <ComboBox
-                                Background="{Binding EditableItem.Repeat, Mode=OneWay, Converter={StaticResource NotifRepeatConverter}}"
-                                DisplayMemberBinding="{Binding Name}"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Center"
-                                ItemsSource="{x:Static enum:NotificationRepeat.List}"
-                                PlaceholderText="{local:Localize Key=NotificationRepeat}"
-                                SelectedItem="{Binding EditableItem.Repeat, Mode=TwoWay}" />
-                        </HeaderedContentControl>
+                                        </StackPanel>
+                                    </Border>
 
-                        <controls1:NumberBox
-                            Header="{local:Localize Key=NotificationRepetitionCount}"
-                            HorizontalAlignment="Stretch"
-                            IsVisible="{Binding EditableItem.ShoultRepeatTillCount, Mode=OneWay}"
-                            LargeChange="1"
-                            Minimum="0"
-                            PlaceholderText="{local:Localize Key=NotificationRepetitionCount}"
-                            SimpleNumberFormat="#"
-                            SpinButtonPlacementMode="Inline"
-                            ValidationMode="InvalidInputOverwritten"
-                            Value="{Binding EditableItem.NumberOfRepititions, Mode=TwoWay}" />
+                                    <Border
+                                        Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                        CornerRadius="9"
+                                        DockPanel.Dock="Top"
+                                        HorizontalAlignment="Stretch"
+                                        Margin="0,10,0,0"
+                                        Padding="10,5,10,10"
+                                        VerticalAlignment="Top">
+                                        <StackPanel Spacing="5">
+                                            <TextBlock
+                                                Margin="0,5,0,15"
+                                                Text="{local:Localize Key=NotificationSettings}"
+                                                TextAlignment="Start"
+                                                Theme="{StaticResource SubtitleTextBlockStyle}" />
 
-                        <controls:DateTimePicker
-                            AllowNullInput="True"
-                            Header="{local:Localize Key=NotificationRepetitionUnitl}"
-                            HorizontalAlignment="Stretch"
-                            IsVisible="{Binding EditableItem.ShoultRepeatTillDate, Mode=OneWay}"
-                            SelectedValue="{Binding EditableItem.RepetitionUntil, Mode=TwoWay}" />
-                    </StackPanel>
-                </Border>
+                                            <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}">
+                                                <ComboBox
+                                                    Background="{Binding EditableItem.Frequency, Mode=OneWay, Converter={StaticResource NotifFrequencyConverter}}"
+                                                    DisplayMemberBinding="{Binding Name}"
+                                                    HorizontalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Center"
+                                                    ItemsSource="{x:Static enum:NotificationFrequency.List}"
+                                                    PlaceholderText="{local:Localize Key=NotificationFrequency}"
+                                                    SelectedItem="{Binding EditableItem.Frequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                    x:Name="notifFrequencyCombobox" />
+                                            </HeaderedContentControl>
 
-                <StackPanel
-                    Grid.Column="4"
-                    Grid.Row="0"
-                    Orientation="Vertical"
-                    Spacing="7">
-                    <controls:FontIconButton
-                        Classes="DefaultButton"
-                        Click="OnShowAuxillary"
-                        Content="&#xE10C;"
-                        FontSize="22"
-                        HorizontalAlignment="Left"
-                        HorizontalContentAlignment="Center"
-                        VerticalAlignment="Top"
-                        Width="47"
-                        x:Name="showAuxillaryButton">
-                        <!--<Interaction.Behaviors>
+                                            <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}">
+                                                <controls1:NumberBox
+                                                    Header="{local:Localize Key=NotificationFrequencyDetailed}"
+                                                    HorizontalAlignment="Stretch"
+                                                    IsVisible="{Binding EditableItem.ManualFrequency, Mode=OneWay}"
+                                                    LargeChange="0.1"
+                                                    Minimum="0"
+                                                    PlaceholderText="{local:Localize Key=NotificationFrequencyDetailed}"
+                                                    SimpleNumberFormat="#.###"
+                                                    SmallChange="0.001"
+                                                    SpinButtonPlacementMode="Inline"
+                                                    ValidationMode="InvalidInputOverwritten"
+                                                    Value="{Binding EditableItem.FrequencyByDays, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                    x:Name="freqDIntSpin" />
+                                            </HeaderedContentControl>
+
+                                            <TextBlock IsVisible="{Binding EditableItem.ManualFrequency, Mode=OneWay}" Text="{Binding ElementName=freqDIntSpin, Path=Value, Converter={StaticResource MultiplyToDateTimeConverter}, ConverterParameter=1440, Mode=OneWay}" />
+
+                                            <HeaderedContentControl Header="{local:Localize Key=NotificationRepeat}">
+                                                <ComboBox
+                                                    Background="{Binding EditableItem.Repeat, Mode=OneWay, Converter={StaticResource NotifRepeatConverter}}"
+                                                    DisplayMemberBinding="{Binding Name}"
+                                                    HorizontalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Center"
+                                                    ItemsSource="{x:Static enum:NotificationRepeat.List}"
+                                                    PlaceholderText="{local:Localize Key=NotificationRepeat}"
+                                                    SelectedItem="{Binding EditableItem.Repeat, Mode=TwoWay}" />
+                                            </HeaderedContentControl>
+
+                                            <controls1:NumberBox
+                                                Header="{local:Localize Key=NotificationRepetitionCount}"
+                                                HorizontalAlignment="Stretch"
+                                                IsVisible="{Binding EditableItem.ShoultRepeatTillCount, Mode=OneWay}"
+                                                LargeChange="1"
+                                                Minimum="0"
+                                                PlaceholderText="{local:Localize Key=NotificationRepetitionCount}"
+                                                SimpleNumberFormat="#"
+                                                SpinButtonPlacementMode="Inline"
+                                                ValidationMode="InvalidInputOverwritten"
+                                                Value="{Binding EditableItem.NumberOfRepititions, Mode=TwoWay}" />
+
+                                            <controls:DateTimePicker
+                                                AllowNullInput="True"
+                                                Header="{local:Localize Key=NotificationRepetitionUnitl}"
+                                                HorizontalAlignment="Stretch"
+                                                IsVisible="{Binding EditableItem.ShoultRepeatTillDate, Mode=OneWay}"
+                                                SelectedValue="{Binding EditableItem.RepetitionUntil, Mode=TwoWay}" />
+                                        </StackPanel>
+                                    </Border>
+                                </DockPanel>
+                            </ScrollViewer>
+
+                            <StackPanel
+                                Grid.Column="2"
+                                Orientation="Vertical"
+                                Spacing="7">
+                                <controls:FontIconButton
+                                    Classes="DefaultButton"
+                                    Click="OnShowAuxillary"
+                                    Content="&#xE10C;"
+                                    FontSize="22"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Width="47"
+                                    x:Name="showAuxillaryButton">
+                                    <!--<Interaction.Behaviors>
                             <EventTriggerBehavior EventName="Click">
                                 <ChangePropertyAction
                                     PropertyName="IsOpen"
@@ -187,17 +190,17 @@
                                     Value="{Binding !#auxillaryPopup.IsOpen, Mode=OneWay}" />
                             </EventTriggerBehavior>
                         </Interaction.Behaviors>-->
-                    </controls:FontIconButton>
+                                </controls:FontIconButton>
 
-                    <Button
-                        Command="{Binding NavigateToListCommand, Mode=OneWay}"
-                        Content="{local:FontIcon Glyph=&#xEA37;}"
-                        HorizontalAlignment="Left"
-                        HorizontalContentAlignment="Center"
-                        VerticalAlignment="Top"
-                        Width="47" />
+                                <Button
+                                    Command="{Binding NavigateToListCommand, Mode=OneWay}"
+                                    Content="{local:FontIcon Glyph=&#xEA37;}"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Width="47" />
 
-                    <!--
+                                <!--
                     <Popup
                         IsLightDismissEnabled="True"
                         Placement="LeftEdgeAlignedTop"
@@ -211,14 +214,225 @@
                             Content="{Binding ., Mode=OneWay, Converter={x:Static views:NotificationDetails.DetailsViewModelToAuxillaryPanelConverter}}"
                             Padding="10" />
                     </Popup>
-                    -->
+                                -->
 
-                </StackPanel>
+                            </StackPanel>
 
 
-            </Grid>
+                        </Grid>
 
-        </DataTemplate>
-    </UserControl.Resources>
+                    </DataTemplate>
+
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style Selector="views|NotificationView:not(.IsMini)">
+            <Setter Property="DetailsTemplate">
+                <Setter.Value>
+
+                    <DataTemplate x:DataType="detailsViewModel:NotificationDetailsViewModel">
+
+                        <Grid
+                            ColumnDefinitions="*,10,*,10,45"
+                            HorizontalAlignment="Stretch"
+                            RowDefinitions="Auto,10,*"
+                            VerticalAlignment="Stretch"
+                            x:Name="detailsTemplateContentGrid">
+
+                            <Border
+                                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                CornerRadius="9"
+                                Grid.Column="0"
+                                Grid.Row="0"
+                                HorizontalAlignment="Stretch"
+                                Padding="10,5,10,10"
+                                VerticalAlignment="Top">
+                                <StackPanel>
+                                    <TextBlock
+                                        Margin="0,5,0,15"
+                                        Text="{local:Localize Key=NotificationInfo}"
+                                        TextAlignment="Start"
+                                        Theme="{StaticResource SubtitleTextBlockStyle}" />
+
+                                    <HeaderedContentControl Header="{local:Localize Key=Title}">
+                                        <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=Title}">
+                                            <Interaction.Behaviors>
+                                                <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                    BoundPropertyName="Title"
+                                                    SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                    SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                            </Interaction.Behaviors>
+                                        </controls:CustomAutoCompleteBox>
+                                    </HeaderedContentControl>
+
+                                    <HeaderedContentControl Header="{local:Localize Key=Category}">
+                                        <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=Category}">
+                                            <Interaction.Behaviors>
+                                                <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                    BoundPropertyName="Category"
+                                                    SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                    SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                            </Interaction.Behaviors>
+                                        </controls:CustomAutoCompleteBox>
+                                    </HeaderedContentControl>
+
+                                    <controls:DateTimePicker
+                                        Header="{local:Localize Key=NotificationStartDate}"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedValue="{Binding EditableItem.NotificationFirstDueDate, Mode=TwoWay}"
+                                        x:Name="datetimeDateEdit" />
+
+                                    <HeaderedContentControl Header="{local:Localize Key=Description}">
+                                        <controls:CustomAutoCompleteBox Text="{Binding EditableItem.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=Description}">
+                                            <Interaction.Behaviors>
+                                                <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                    BoundPropertyName="Description"
+                                                    SelectPropertyCommand="{Binding SelectPropertyCommand, Mode=OneWay}"
+                                                    SuggestionSource="{Binding SuggestionSource, Mode=OneWay}" />
+                                            </Interaction.Behaviors>
+                                        </controls:CustomAutoCompleteBox>
+                                    </HeaderedContentControl>
+
+                                </StackPanel>
+                            </Border>
+
+                            <Border
+                                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                CornerRadius="9"
+                                Grid.Column="2"
+                                Grid.Row="0"
+                                Grid.RowSpan="3"
+                                HorizontalAlignment="Stretch"
+                                Padding="10,5,10,10"
+                                VerticalAlignment="Top">
+                                <StackPanel Spacing="5">
+                                    <TextBlock
+                                        Margin="0,5,0,15"
+                                        Text="{local:Localize Key=NotificationSettings}"
+                                        TextAlignment="Start"
+                                        Theme="{StaticResource SubtitleTextBlockStyle}" />
+
+                                    <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}">
+                                        <ComboBox
+                                            Background="{Binding EditableItem.Frequency, Mode=OneWay, Converter={StaticResource NotifFrequencyConverter}}"
+                                            DisplayMemberBinding="{Binding Name}"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            ItemsSource="{x:Static enum:NotificationFrequency.List}"
+                                            PlaceholderText="{local:Localize Key=NotificationFrequency}"
+                                            SelectedItem="{Binding EditableItem.Frequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            x:Name="notifFrequencyCombobox" />
+                                    </HeaderedContentControl>
+
+                                    <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}">
+                                        <controls1:NumberBox
+                                            Header="{local:Localize Key=NotificationFrequencyDetailed}"
+                                            HorizontalAlignment="Stretch"
+                                            IsVisible="{Binding EditableItem.ManualFrequency, Mode=OneWay}"
+                                            LargeChange="0.1"
+                                            Minimum="0"
+                                            PlaceholderText="{local:Localize Key=NotificationFrequencyDetailed}"
+                                            SimpleNumberFormat="#.###"
+                                            SmallChange="0.001"
+                                            SpinButtonPlacementMode="Inline"
+                                            ValidationMode="InvalidInputOverwritten"
+                                            Value="{Binding EditableItem.FrequencyByDays, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            x:Name="freqDIntSpin" />
+                                    </HeaderedContentControl>
+
+                                    <TextBlock IsVisible="{Binding EditableItem.ManualFrequency, Mode=OneWay}" Text="{Binding ElementName=freqDIntSpin, Path=Value, Converter={StaticResource MultiplyToDateTimeConverter}, ConverterParameter=1440, Mode=OneWay}" />
+
+                                    <HeaderedContentControl Header="{local:Localize Key=NotificationRepeat}">
+                                        <ComboBox
+                                            Background="{Binding EditableItem.Repeat, Mode=OneWay, Converter={StaticResource NotifRepeatConverter}}"
+                                            DisplayMemberBinding="{Binding Name}"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            ItemsSource="{x:Static enum:NotificationRepeat.List}"
+                                            PlaceholderText="{local:Localize Key=NotificationRepeat}"
+                                            SelectedItem="{Binding EditableItem.Repeat, Mode=TwoWay}" />
+                                    </HeaderedContentControl>
+
+                                    <controls1:NumberBox
+                                        Header="{local:Localize Key=NotificationRepetitionCount}"
+                                        HorizontalAlignment="Stretch"
+                                        IsVisible="{Binding EditableItem.ShoultRepeatTillCount, Mode=OneWay}"
+                                        LargeChange="1"
+                                        Minimum="0"
+                                        PlaceholderText="{local:Localize Key=NotificationRepetitionCount}"
+                                        SimpleNumberFormat="#"
+                                        SpinButtonPlacementMode="Inline"
+                                        ValidationMode="InvalidInputOverwritten"
+                                        Value="{Binding EditableItem.NumberOfRepititions, Mode=TwoWay}" />
+
+                                    <controls:DateTimePicker
+                                        AllowNullInput="True"
+                                        Header="{local:Localize Key=NotificationRepetitionUnitl}"
+                                        HorizontalAlignment="Stretch"
+                                        IsVisible="{Binding EditableItem.ShoultRepeatTillDate, Mode=OneWay}"
+                                        SelectedValue="{Binding EditableItem.RepetitionUntil, Mode=TwoWay}" />
+                                </StackPanel>
+                            </Border>
+
+                            <StackPanel
+                                Grid.Column="4"
+                                Grid.Row="0"
+                                Orientation="Vertical"
+                                Spacing="7">
+                                <controls:FontIconButton
+                                    Classes="DefaultButton"
+                                    Click="OnShowAuxillary"
+                                    Content="&#xE10C;"
+                                    FontSize="22"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Width="47"
+                                    x:Name="showAuxillaryButton">
+                                    <!--<Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Click">
+                                <ChangePropertyAction
+                                    PropertyName="IsOpen"
+                                    TargetObject="auxillaryPopup"
+                                    Value="{Binding !#auxillaryPopup.IsOpen, Mode=OneWay}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>-->
+                                </controls:FontIconButton>
+
+                                <Button
+                                    Command="{Binding NavigateToListCommand, Mode=OneWay}"
+                                    Content="{local:FontIcon Glyph=&#xEA37;}"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Width="47" />
+
+                                <!--
+                    <Popup
+                        IsLightDismissEnabled="True"
+                        Placement="LeftEdgeAlignedTop"
+                        PlacementTarget="{Binding #showAuxillaryButton, Mode=OneWay}"
+                        WindowManagerAddShadowHint="True"
+                        x:Name="auxillaryPopup">
+                        <ContentControl
+                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            Content="{Binding ., Mode=OneWay, Converter={x:Static views:NotificationDetails.DetailsViewModelToAuxillaryPanelConverter}}"
+                            Padding="10" />
+                    </Popup>
+                                -->
+
+                            </StackPanel>
+
+
+                        </Grid>
+
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
 
 </views:DetailsPageWithAuxillarySupport>

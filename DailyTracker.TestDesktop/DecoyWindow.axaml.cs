@@ -1,6 +1,12 @@
 //using Bogus;
 
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Avalonia.Controls;
+using CommunityToolkit.Mvvm.DependencyInjection;
 using DailyTracker.Application.Todos.ViewModels.ListViewModels;
+using DailyTracker.Base.Application.Services.Activation;
 using OxyPlot;
 using OxyPlot.Avalonia.Converters;
 using OxyPlot.Series;

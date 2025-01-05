@@ -83,48 +83,6 @@ public partial class AppTitleBar : TemplatedControl
 
     public void WrapWindowAsTitlebar( /*AppWindowTitleBar titleBar*/)
     {
-        ViewModel.PropertyChanged += WeakViewModelPropertyChangedListener.OnEvent;
-    }
-
-    private WeakEventListener<AppTitleBar, object?, PropertyChangedEventArgs>? _weakViewModelPropertyChangedListener;
-
-    private WeakEventListener<AppTitleBar, object?, PropertyChangedEventArgs> WeakViewModelPropertyChangedListener =>
-        _weakViewModelPropertyChangedListener ??=
-            new(this)
-            {
-                OnEventAction = (instance, _, args) =>
-                {
-                    if (args.PropertyName == nameof(TitlebarViewModel.RequiredCount))
-                    {
-                        UpdateBadgeIcon(instance.ViewModel!.RequiredCount);
-                    }
-                },
-                OnDetachAction = (weakEventListener) => ViewModel.PropertyChanged -= weakEventListener.OnEvent,
-            };
-
-    private static void UpdateBadgeIcon(int _newRequiredCount)
-    {
-        //badge manager ?
-
-        //if (!RuntimeHelper.IsMSIX)
-        //{
-        //    return;
-        //}
-
-        //if (_newRequiredCount > 0)
-        //{
-        //    var badgeXml = BadgeUpdateManager.GetTemplateContent(BadgeTemplateType.BadgeNumber);
-        //    var badgeElement = badgeXml.SelectSingleNode("badge") as XmlElement;
-
-        //    badgeElement.SetAttribute("value", _newRequiredCount.ToString());
-        //    var badgeNotification = new BadgeNotification(badgeXml);
-
-        //    BadgeUpdateManager.CreateBadgeUpdaterForApplication().Update(badgeNotification);
-        //}
-        //else
-        //{
-        //    BadgeUpdateManager.CreateBadgeUpdaterForApplication().Clear();
-        //}
     }
 
     private void UpdateTitleBar(AppWindowTitleBar WindowTitleBar)

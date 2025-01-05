@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using DailyTracker.Application.Common.Services.TimeConverterService;

@@ -26,19 +26,6 @@ public class TreeDataGridIndicatorCell : TreeDataGridCell
         }
     }
     
-    private int _index;
-    public int Index
-    {
-        get => _index;
-        set => SetAndRaise(IndexProperty, ref _index, value);
-    }
-
-    public static readonly DirectProperty<TreeDataGridIndicatorCell, int> IndexProperty =
-        AvaloniaProperty.RegisterDirect<TreeDataGridIndicatorCell, int>(
-            nameof(Value),
-            o => o.Index,
-            (o, v) => o.Index = v);
-
     public override void Realize(
         TreeDataGridElementFactory factory,
         ITreeDataGridSelectionInteraction? selection,
@@ -49,7 +36,6 @@ public class TreeDataGridIndicatorCell : TreeDataGridCell
         if (model is IndicatorCell cell)
         {
             Value = cell.Value;
-            Index = rowIndex + 1;
         }
         else
         {

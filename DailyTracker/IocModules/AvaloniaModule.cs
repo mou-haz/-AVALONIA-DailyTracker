@@ -1,5 +1,5 @@
 ﻿using DailyTracker.Core.IocModules;
-using DailyTracker.Infrastructure.AutofacModules;
+using DailyTracker.Infrastructure.IocModules;
 
 namespace DailyTracker.IocModules;
 

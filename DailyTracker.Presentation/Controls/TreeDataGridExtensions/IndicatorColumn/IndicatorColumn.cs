@@ -14,8 +14,5 @@ public class IndicatorColumn<TModel>(
         options ?? new())
     where TModel : class
 {
-    public override ICell CreateCell(IRow<TModel> row)
-    {
-        return new IndicatorCell(CreateBindingExpression(row.Model));
-    }
+    public override ICell CreateCell(IRow<TModel> row) => new IndicatorCell(CreateBindingExpression(row.Model));
 }

@@ -12,6 +12,15 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <Interaction.Behaviors>
+        <AdaptiveBehavior>
+            <AdaptiveClassSetter
+                ClassName="IsMini"
+                MaxWidth="1000"
+                MinWidth="0" />
+        </AdaptiveBehavior>
+    </Interaction.Behaviors>
+
     <controls:Details
         DetailsTemplate="{Binding #root.DetailsTemplate}"
         DetailsViewModel="{Binding ., Mode=OneWay}"

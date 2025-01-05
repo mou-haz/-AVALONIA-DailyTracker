@@ -1,5 +1,4 @@
 ﻿using System.Runtime.InteropServices;
-using Avalonia.Media.Fonts;
 using Avalonia.Threading;
 using DailyTracker.Application.Applogs.Models;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
@@ -30,7 +29,7 @@ using DailyTracker.Infrastructure.Services.FilePickerService;
 using DailyTracker.Services.NotificationService;
 using DryIoc;
 
-namespace DailyTracker.Infrastructure.AutofacModules;
+namespace DailyTracker.Infrastructure.IocModules;
 
 internal sealed class ServicesModule : IModule
 {

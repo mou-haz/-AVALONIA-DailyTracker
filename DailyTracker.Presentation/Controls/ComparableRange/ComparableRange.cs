@@ -104,7 +104,7 @@ public class ComparableRange : TemplatedControl
         }
     }
     
-    public static StyledProperty<IEnumerable<TimelineRange>> SourceProperty =
+    public static readonly StyledProperty<IEnumerable<TimelineRange>> SourceProperty =
         AvaloniaProperty.Register<Controls.ComparableRange, IEnumerable<TimelineRange>>(
             nameof(Source));
    
@@ -152,11 +152,11 @@ public class ComparableRange : TemplatedControl
     #region TooltipTemplate
     public DataTemplate TooltipTemplate
     {
-        get => (DataTemplate)GetValue(TooltipTemplateProperty);
+        get => GetValue(TooltipTemplateProperty);
         set => SetValue(TooltipTemplateProperty, value);
     }
 
-    public static StyledProperty<DataTemplate> TooltipTemplateProperty =
+    public static readonly StyledProperty<DataTemplate> TooltipTemplateProperty =
         AvaloniaProperty.Register<Controls.ComparableRange, DataTemplate>(
             nameof(TooltipTemplate));
     #endregion

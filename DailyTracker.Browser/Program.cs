@@ -1,9 +1,13 @@
-﻿using System.Runtime.Versioning;
+﻿using System;
+using System.Diagnostics;
+using System.IO;
+using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Browser;
+using Avalonia.Labs.Notifications;
 using DailyTracker;
-using DailyTracker.Infrastructure.AutofacModules;
+using DailyTracker.Infrastructure;
 
 [assembly: SupportedOSPlatform("browser")]
 
@@ -20,5 +24,11 @@ internal sealed partial class Program
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder
             .Configure<App>()
-            .WithInterFont();
+            .WithInterFont()
+            .ConfigureFonts(fontManager => { fontManager.AddFontCollection(new SegoeFontCollection()); })
+            /*.WithAppNotifications(new AppNotificationOptions()
+            {
+                AppIcon = Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName) + "\app_icon.png",
+                AppName = "DailyTracker"
+            })*/;
 }

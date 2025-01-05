@@ -28,9 +28,9 @@ public partial class App : Avalonia.Application, IStartupControl
         AvaloniaXamlLoader.Load(this);
 
         LiveCharts.Configure(config =>
-                config
-                    .AddDarkTheme()
-                    .HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))
+            config
+                .AddDarkTheme()
+                .HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))
         );
     }
 
@@ -42,8 +42,6 @@ public partial class App : Avalonia.Application, IStartupControl
         // Line below is needed to remove Avalonia data validation.
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);
-
-#if true
 
         PrepareAppHost(serilogIOutputTemplate);
 
@@ -61,12 +59,6 @@ public partial class App : Avalonia.Application, IStartupControl
         {
             Debug.WriteLine($"[APP] :: {e.GetExceptionDescription()}");
         }
-
-#else
-
-        LaunchDecoy();
-
-#endif
 
         base.OnFrameworkInitializationCompleted();
     }
@@ -113,49 +105,12 @@ public partial class App : Avalonia.Application, IStartupControl
         Ioc.Default.ConfigureServices(_host.Services);
     }
 
-    private void LaunchDecoy()
+    public static TopLevel? GetTopLevel() => Current?.ApplicationLifetime switch
     {
-        PrepareAppHost(serilogIOutputTemplate);
-
-        var content =
-            new DecoyWindow();
-        //     new TextBlock()
-        // {
-        //     Text = "Test Text"
-        // };
-
-        switch (ApplicationLifetime)
-        {
-            case IClassicDesktopStyleApplicationLifetime desktop:
-            {
-                var mainWindow = new Window
-                {
-                    WindowState = WindowState.Maximized,
-                    Content = content,
-                };
-
-                desktop.MainWindow = mainWindow;
-#if DEBUG
-                mainWindow.AttachDevTools();
-#endif
-                break;
-            }
-
-            case ISingleViewApplicationLifetime singleViewPlatform:
-                singleViewPlatform.MainView = content;
-                break;
-        }
-    }
-
-    public static TopLevel? GetTopLevel()
-    {
-        return Current?.ApplicationLifetime switch
-        {
-            IClassicDesktopStyleApplicationLifetime desktop => desktop.MainWindow!,
-            ISingleViewApplicationLifetime singleViewPlatform => TopLevel.GetTopLevel(singleViewPlatform.MainView),
-            _ => null
-        };
-    }
+        IClassicDesktopStyleApplicationLifetime desktop => desktop.MainWindow!,
+        ISingleViewApplicationLifetime singleViewPlatform => TopLevel.GetTopLevel(singleViewPlatform.MainView),
+        _ => null
+    };
 
     ValueTask IStartupControl.PrepareForDisplay()
     {
@@ -181,14 +136,7 @@ public partial class App : Avalonia.Application, IStartupControl
             : ValueTask.FromResult<object>(_result);
     }
 
-    ValueTask IStartupControl.Activate()
-    {
-        //TODO: check titlebar implementaion
-        //_ = GetMainView()?.GetTitleBar;
-        //_titleBar.WrapWindowAsTitlebar(null);
-
-        return ValueTask.CompletedTask;
-    }
+    ValueTask IStartupControl.Activate() => ValueTask.CompletedTask;
 
     private MainView? GetMainView() => ApplicationLifetime switch
     {
