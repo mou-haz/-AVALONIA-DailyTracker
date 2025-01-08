@@ -1,0 +1,90 @@
+﻿<UserControl
+    MaxWidth="1000"
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.MinimalWelcome"
+    x:DataType="welcome:MinimalSettingsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:DailyTracker"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:views="using:DailyTracker.Views"
+    xmlns:welcome="clr-namespace:DailyTracker.Application.Welcome;assembly=DailyTracker.Application"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <DockPanel LastChildFill="True" Margin="0,48,0,0">
+
+        <Button
+            Background="ForestGreen"
+            Command="{Binding InitializeAppCommand, Mode=OneWay}"
+            Content="{local:Localize Key=WelcomeInitiateButton.Content}"
+            DockPanel.Dock="Bottom"
+            FontFamily="Cairo"
+            FontSize="18"
+            HorizontalAlignment="Stretch"
+            Margin="0,5,0,0" />
+
+        <HyperlinkButton
+            Command="{Binding AdvancedInitailizeSettingsCommand, Mode=OneWay}"
+            Content="{local:Localize Key=AdvancedSettings}"
+            DockPanel.Dock="Bottom"
+            HorizontalAlignment="Center"
+            Margin="0,10,0,0"
+            VerticalAlignment="Center" />
+
+        <ScrollViewer
+            DockPanel.Dock="Top"
+            HorizontalScrollBarVisibility="Hidden"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+                <controls:SettingsExpander
+                    Description="{local:Localize Key=PasswordSettingsSection.Description}"
+                    Header="{local:Localize Key=PasswordSettingsSection.Header}"
+                    IsExpanded="True"
+                    ItemContainerStyleSelector="{x:Null}">
+                    <controls:SettingsExpander.Items>
+
+                        <StackPanel HorizontalAlignment="Stretch" Orientation="Vertical">
+
+                            <TextBox
+                                BorderBrush="Gray"
+                                BorderThickness="1"
+                                Classes="revealPasswordButton"
+                                FontSize="16"
+                                Margin="20,10,10,5"
+                                PasswordChar="*"
+                                RevealPassword="False"
+                                Text="{Binding NewPassword, Mode=TwoWay}"
+                                UseFloatingWatermark="True"
+                                Watermark="{local:Localize Key=NewPasswordBox.PlaceholderText}"
+                                x:Name="newPassword" />
+
+                            <TextBox
+                                BorderBrush="Gray"
+                                BorderThickness="1"
+                                Classes="revealPasswordButton"
+                                FontSize="16"
+                                Margin="20,5,10,10"
+                                PasswordChar="*"
+                                RevealPassword="False"
+                                Text="{Binding NewPasswordRepeat, Mode=TwoWay}"
+                                UseFloatingWatermark="True"
+                                Watermark="{local:Localize Key=RepeatNewPasswordBox.PlaceholderText}" />
+
+                            <TextBlock
+                                Foreground="Red"
+                                IsVisible="{Binding UnMatch, Mode=OneWay}"
+                                Margin="20,5,10,5"
+                                Text="{local:Localize Key=UnmatchedPasswordLabel.Text}" />
+
+                        </StackPanel>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+
+                <views:GeneralSettingsPage DataContext="{Binding GeneralSettings, Mode=OneWay}" />
+            </StackPanel>
+        </ScrollViewer>
+
+    </DockPanel>
+
+</UserControl>

@@ -31,6 +31,7 @@ using DailyTracker.Application.Todos.ViewModels.ChartViewModel;
 using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
 using DailyTracker.Application.Todos.ViewModels.HomeViewModel;
 using DailyTracker.Application.Todos.ViewModels.ListViewModels;
+using DailyTracker.Application.Todos.ViewModels.SchedulerViewModel;
 using DailyTracker.Application.Todos.ViewModels.TrackingViewModel;
 using DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;
 using DailyTracker.Application.Wallet.ViewModels.DetailsViewModel;
@@ -129,7 +130,7 @@ internal sealed class NavigationModule : IModule
         //PageService.Configure<TodoGridListViewModel2, TodoGridListView>();
         PageService.Configure<GenericDataGridViewModel<TodoModel, TodoEntity>, TodoDataGridListView>();
         PageService.Configure<GenericListViewModel<TodoModel, TodoEntity>, TodoListView>();
-        //PageService.Configure<TodoSchedulerViewModel, TodoTimelineSchedulerPage>();
+        PageService.Configure<TodoSchedulerViewModel, TodoTimelineSchedulerPage>();
         //Configure<GenericListViewModel<TodoModel,TodoEntity>, TodoGridListView>();
         PageService.Configure<GenericDetailsViewModel<TodoModel, TodoEntity>, TodoView>();
         PageService.Configure<TodoChartViewModel, ChartFlyoutPage>();
@@ -189,6 +190,7 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<DatabaseSettingsViewModel, DatabaseSettingsPage>();
         PageService.Configure<BackupSettingsViewModel, BackupSettingsPage>();
         PageService.Configure<LoginSettingsViewModel, LoginSettingsPage>();
+        PageService.Configure<MinimalSettingsViewModel, MinimalWelcome>();
 
         PageService.Configure<MainTabsHolderViewModel, MainTabHolderPage>();
         PageService.Configure<AuxTabsHolderViewModel, AuxTabHolderPage>();
