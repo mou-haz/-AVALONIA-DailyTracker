@@ -11,5 +11,6 @@ public sealed class WalletVirtualizingSource(
     ModelItemsSource<WalletModel, WalletEntity> itemsLoader)
     : VirtualizingSource<WalletModel, WalletEntity>(dispatcherService, itemsLoader)
 {
-    protected override IList<WalletModel> GetFlatTreeDataGridSource(SourceWithIndexMonitor<WalletModel, WalletEntity> source) => new WalletFlatTreeGridSource(source);
+    protected override IList<WalletModel> GetFlatTreeDataGridSource(
+        SourceWithIndexMonitor<WalletModel, WalletEntity> source) => new WalletFlatTreeGridSource(source);
 }

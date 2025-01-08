@@ -5,13 +5,17 @@ namespace DailyTracker.Styles;
 public sealed class AutoSuggestBoxIsTextFromSuggestionsBehavior : Behavior<AutoCompleteBox>
 {
     #region SetIsTextFromSuggestionCommand
+
     public IRelayCommand<bool> SetIsTextFromSuggestionCommand
     {
         get => GetValue(SetIsTextFromSuggestionCommandProperty);
         set => SetValue(SetIsTextFromSuggestionCommandProperty, value);
     }
 
-    public static readonly StyledProperty<IRelayCommand<bool>> SetIsTextFromSuggestionCommandProperty = AvaloniaProperty.Register<AutoSuggestBoxIsTextFromSuggestionsBehavior,IRelayCommand<bool>>(nameof(SetIsTextFromSuggestionCommand));
+    public static readonly StyledProperty<IRelayCommand<bool>> SetIsTextFromSuggestionCommandProperty =
+        AvaloniaProperty.Register<AutoSuggestBoxIsTextFromSuggestionsBehavior, IRelayCommand<bool>>(
+            nameof(SetIsTextFromSuggestionCommand));
+
     #endregion
 
     protected override void OnAttached()
@@ -28,6 +32,7 @@ public sealed class AutoSuggestBoxIsTextFromSuggestionsBehavior : Behavior<AutoC
 
     private void OnTextChanged(object sender, TextChangedEventArgs args)
     {
-        SetIsTextFromSuggestionCommand.TryExecute(AssociatedObject?.ItemsSource is IList source && source.Contains(AssociatedObject.Text));
+        SetIsTextFromSuggestionCommand.TryExecute(AssociatedObject?.ItemsSource is IList source &&
+                                                  source.Contains(AssociatedObject.Text));
     }
 }

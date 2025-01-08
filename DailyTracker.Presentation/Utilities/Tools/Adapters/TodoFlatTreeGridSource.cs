@@ -76,7 +76,7 @@ public sealed class TodoFlatTreeGridSource : FlatTreeDataGridSourceWithEnumerati
             RegisterColumn(
                 new DatetimeColumn<TodoModel>(
                     LocalizationManager.Instance["LastModified"],
-                    model => model.LastModified.Value,
+                    model => model.LastModified!.Value,
                     displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<TodoModel>(new(270))),
                 [nameof(TodoEntity.LastModified)]),

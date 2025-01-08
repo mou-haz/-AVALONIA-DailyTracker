@@ -11,5 +11,7 @@ public sealed class TodoVirtualizingSource(
     ModelItemsSource<TodoModel, TodoEntity> itemsLoader)
     : VirtualizingSource<TodoModel, TodoEntity>(dispatcherService, itemsLoader)
 {
-    protected override IList<TodoModel> GetFlatTreeDataGridSource(SourceWithIndexMonitor<TodoModel, TodoEntity> source) => new TodoFlatTreeGridSource(source);
+    protected override IList<TodoModel>
+        GetFlatTreeDataGridSource(SourceWithIndexMonitor<TodoModel, TodoEntity> source) =>
+        new TodoFlatTreeGridSource(source);
 }

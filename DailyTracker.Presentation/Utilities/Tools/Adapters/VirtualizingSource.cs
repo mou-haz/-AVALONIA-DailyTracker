@@ -29,21 +29,13 @@ public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSour
 
         _weakListener = new(this)
         {
-            OnEventAction = (instance, source, args) =>
+            OnEventAction = (instance, _, args) =>
             {
-                var _sourceCasted = source as SourceWithIndexMonitor<TModel, TEntity>;
+                var _sourceCasted = instance._itemsImpl;
 
                 instance.NotifyCollectionChanged(args);
                 instance.NotifyItemsLoaded(_sourceCasted.Count);
-
                 instance.HasMoreItems = _sourceCasted.HasMoreItems;
-
-                /*if (_itemsImpl.HasMoreItems && _itemsImpl.Count > 0)
-                {
-                    //just a discard to trigger the loadMoreItems Worker, since avalonia doesn't call the indexer and just add the collectionChanged args
-                    //will keep triggering until no more items
-                    _ = _itemsImpl[Math.Max(_itemsImpl.Count - 1,0)];
-                }*/
             },
         };
 
@@ -65,25 +57,5 @@ public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSour
     protected override void ClearItems()
     {
         _itemsImpl.Clear();
-    }
-
-    public ValueTask<double?> GetMaxAsync(string propertyName, CancellationToken cancellationToken)
-    {
-        return _itemsLoader.GetMaxAsync(propertyName, cancellationToken);
-    }
-
-    public ValueTask<double?> GetMinAsync(string propertyName, CancellationToken cancellationToken)
-    {
-        return _itemsLoader.GetMinAsync(propertyName, cancellationToken);
-    }
-
-    public ValueTask<double?> GetSumAsync(string propertyName, CancellationToken cancellationToken)
-    {
-        return _itemsLoader.GetSumAsync(propertyName, cancellationToken);
-    }
-
-    public ValueTask<double?> GetAverageAsync(string propertyName, CancellationToken cancellationToken)
-    {
-        return _itemsLoader.GetAverageAsync(propertyName, cancellationToken);
     }
 }

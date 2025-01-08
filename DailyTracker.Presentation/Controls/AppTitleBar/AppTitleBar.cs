@@ -1,24 +1,22 @@
 using System.Numerics;
 using Avalonia.Labs.Notifications;
 using DailyTracker.Application.TitleBar;
-using FluentAvalonia.UI.Windowing;
 
 namespace DailyTracker.Controls;
 
-public partial class AppTitleBar : TemplatedControl
+public class AppTitleBar : TemplatedControl
 {
-    private Popup notificationsFlyoutPopup;
-    
+    private Popup? notificationsFlyoutPopup;
+
     public AppTitleBar()
     {
-        WrapWindowAsTitlebar( /*null*/);
         InitializeNotificationManager();
     }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
-        notificationsFlyoutPopup = e.NameScope.Find<Popup>("PART_NotificationsFlyoutPopup");
+        notificationsFlyoutPopup = e.NameScope.Find<Popup>("PART_NotificationsFlyoutPopup")!;
     }
 
     private void InitializeNotificationManager()
@@ -35,8 +33,12 @@ public partial class AppTitleBar : TemplatedControl
         switch (e.ActionTag)
         {
             case TitlebarViewModel.alertsNotificationsKey:
-                Dispatcher.UIThread.InvokeAsync(() => { notificationsFlyoutPopup.IsOpen = true; },
-                    DispatcherPriority.Send);
+                if (notificationsFlyoutPopup is not null)
+                {
+                    Dispatcher.UIThread.InvokeAsync(() => { notificationsFlyoutPopup.IsOpen = true; },
+                        DispatcherPriority.Send);
+                }
+
                 break;
         }
     }
@@ -77,54 +79,9 @@ public partial class AppTitleBar : TemplatedControl
 
     public static readonly StyledProperty<TitlebarViewModel> ViewModelProperty =
         AvaloniaProperty.Register<AppTitleBar, TitlebarViewModel>(nameof(ViewModel),
-            Ioc.Default.GetService<TitlebarViewModel>());
+            Ioc.Default.GetService<TitlebarViewModel>()!);
 
     #endregion
-
-    public void WrapWindowAsTitlebar( /*AppWindowTitleBar titleBar*/)
-    {
-    }
-
-    private void UpdateTitleBar(AppWindowTitleBar WindowTitleBar)
-    {
-        //TODO: make titlebar transparent
-
-        //WindowTitleBar.BackgroundColor = Colors.Transparent;
-        //WindowTitleBar.ForegroundColor = Colors.Transparent;
-        //WindowTitleBar.ButtonBackgroundColor = Colors.Transparent;
-        //WindowTitleBar.ButtonForegroundColor = Colors.Transparent;
-        //WindowTitleBar.IconShowOptions = IconShowOptions.HideIconAndSystemMenu;
-
-        //TitlebarFillerRect.Loaded += (rect, args) => ResetDragRects(WindowTitleBar);
-        //TitlebarFillerRect.SizeChanged += (rect, args) => ResetDragRects(WindowTitleBar);
-    }
-
-    private void ResetDragRects(AppWindowTitleBar WindowTitleBar)
-    {
-        var scaleAdjustment = 1.1; /*GetScaleAdjustment();*/
-        //title bar will be extended and navigation back button will be at the beggining
-        var NavigationBackButtonWidth = 40;
-
-        //AppTitleBar.Margin =
-        //    FlowDirection == FlowDirection.LeftToRight
-        //    ? new Thickness(WindowTitleBar.LeftInset / scaleAdjustment, 0, WindowTitleBar.RightInset / scaleAdjustment, 0)
-        //    : new Thickness(WindowTitleBar.RightInset / scaleAdjustment, 0, WindowTitleBar.LeftInset / scaleAdjustment, 0);
-
-        //WindowTitleBar.SetDragRectangles(new RectInt32[]
-        //{
-        //    new RectInt32(
-        //        (int)((AppTitleBar.Margin.Left + TitleSection.ActualWidth) * scaleAdjustment) + NavigationBackButtonWidth,
-        //        0,
-        //        (int)(TitlebarFillerRect.ActualWidth * scaleAdjustment) - NavigationBackButtonWidth,
-        //        (int)(BarHeight* scaleAdjustment))
-        //});
-    }
-
-    private void TitlebarFillerRect_OnPointerPressed(object? sender, PointerPressedEventArgs e)
-    {
-        var window = TopLevel.GetTopLevel(this) as Window;
-        window?.BeginMoveDrag(e);
-    }
 
     private static readonly SolidColorBrush Warning = new(Colors.Red);
     private static readonly SolidColorBrush Good = new(Colors.Green);

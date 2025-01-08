@@ -3,7 +3,7 @@ using DailyTracker.Base.Application.Extensions;
 
 namespace DailyTracker.Controls;
 
-public sealed partial class AuxillaryPanel : TemplatedControl
+public sealed class AuxillaryPanel : TemplatedControl
 {
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -15,7 +15,7 @@ public sealed partial class AuxillaryPanel : TemplatedControl
     {
         Loaded -= WeakLoadedListener.OnEvent;
     }
-    
+
     private WeakEventListener<AuxillaryPanel, object?, RoutedEventArgs>? _weakLoadedListener;
 
     private WeakEventListener<AuxillaryPanel, object?, RoutedEventArgs> WeakLoadedListener => _weakLoadedListener ??=
@@ -27,20 +27,22 @@ public sealed partial class AuxillaryPanel : TemplatedControl
                 {
                     return;
                 }
-                
+
                 await instance.ViewModel.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
             },
             OnDetachAction = (listener) => Loaded -= listener.OnEvent
         };
 
     #region ViewModel
-    public BaseAuxillaryViewModel ViewModel
+
+    public BaseAuxillaryViewModel? ViewModel
     {
         get => GetValue(ViewModelProperty);
         set => SetValue(ViewModelProperty, value);
     }
 
-    public static readonly StyledProperty<BaseAuxillaryViewModel> ViewModelProperty = AvaloniaProperty.Register
-        <AuxillaryPanel, BaseAuxillaryViewModel>(nameof(ViewModel));
+    public static readonly StyledProperty<BaseAuxillaryViewModel?> ViewModelProperty = AvaloniaProperty.Register
+        <AuxillaryPanel, BaseAuxillaryViewModel?>(nameof(ViewModel));
+
     #endregion
 }

@@ -72,13 +72,13 @@ public sealed class FinanceFlatTreeGridSource : FlatTreeDataGridSourceWithEnumer
                     LocalizationManager.Instance["DoneDate"],
                     model => model.DoneDate,
                     displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
-                    nullText: LocalizationManager.Instance["NotDoneYet"].ToString(),
+                    nullText: LocalizationManager.Instance["NotDoneYet"].ToString() ?? string.Empty,
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<FinanceModel>(new GridLength(270))),
                 [nameof(FinanceEntity.DoneDate)]),
 
             RegisterColumn(new DatetimeColumn<FinanceModel>(
                     LocalizationManager.Instance["LastModified"],
-                    model => model.LastModified.Value,
+                    model => model.LastModified!.Value,
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<FinanceModel>(new GridLength(270))),
                 [nameof(FinanceEntity.LastModified)]),
 

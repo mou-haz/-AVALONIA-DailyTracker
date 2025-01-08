@@ -72,28 +72,7 @@ public abstract class FlatTreeDataGridSourceWithEnumeration<TModel, TEntity> :
             c.SortDirection = c == column ? direction : null;
 
         _ = _itemsSource.RefreshAsync(default);
-        /*
-         if (column is IColumn<TModel> typedColumn)
-            {
-                if (!Columns.Contains(typedColumn))
-                    return true;
-
-                var comparer = typedColumn.GetComparison(direction);
-
-                if (comparer is not null)
-                {
-                    _comparer = comparer is not null ? new FuncComparer<TModel>(comparer) : null;
-                    _rows?.Sort(_comparer);
-                    Sorted?.Invoke();
-                    foreach (var c in Columns)
-                        c.SortDirection = c == column ? direction : null;
-                }
-                return true;
-            }
-
-            return false;
-         */
-        return true;
+       return true;
     }
 
     public TModel this[int index]

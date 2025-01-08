@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Common.CommonViewModels.ListViewModels;assembly=DailyTracker.Application"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -43,6 +44,7 @@
 
                                     <DropDownButton
                                         CornerRadius="9"
+                                        DataContext="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel, Mode=OneWay}"
                                         DockPanel.Dock="Left"
                                         Foreground="OrangeRed"
                                         IsEnabled="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.SelectedItem, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
@@ -57,10 +59,10 @@
 
                                         <DropDownButton.Flyout>
 
-                                            <MenuFlyout Placement="Bottom">
+                                            <MenuFlyout Placement="Bottom" x:DataType="listViewModels:ListViewModelBase">
                                                 <MenuItem
-                                                    Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.NavigateToItemCommand, Mode=OneWay}"
-                                                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.SelectedItem, Mode=OneWay}"
+                                                    Command="{Binding NavigateToItemCommand, Mode=OneWay}"
+                                                    CommandParameter="{Binding SelectedItem, Mode=OneWay}"
                                                     Header="{dailyTracker:Localize Key=OpenInSameTab}"
                                                     HotKey="Cmd+O">
 
@@ -73,8 +75,8 @@
                                                 </MenuItem>
 
                                                 <MenuItem
-                                                    Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.OpenItemInNewTabCommand, Mode=OneWay}"
-                                                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.SelectedItem, Mode=OneWay}"
+                                                    Command="{Binding OpenItemInNewTabCommand, Mode=OneWay}"
+                                                    CommandParameter="{Binding SelectedItem, Mode=OneWay}"
                                                     Header="{dailyTracker:Localize Key=OpenInNewTab}"
                                                     HotKey="Ctrl+O">
 
@@ -87,8 +89,8 @@
                                                 </MenuItem>
 
                                                 <MenuItem
-                                                    Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.OpenItemInNewWindowCommand, Mode=OneWay}"
-                                                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.SelectedItem, Mode=OneWay}"
+                                                    Command="{Binding OpenItemInNewWindowCommand, Mode=OneWay}"
+                                                    CommandParameter="{Binding SelectedItem, Mode=OneWay}"
                                                     Header="{dailyTracker:Localize Key=OpenInNewWindow}"
                                                     HotKey="Ctrl+O">
                                                     <MenuItem.Icon>

@@ -9,6 +9,7 @@
 
     <Styles.Resources>
         <ResourceDictionary>
+            <local:TestConverter x:Key="TestConverter" />
             <local:LoginStateToIsFailedConverter x:Key="LoginStateToIsFailedConverter" />
             <local:NullableToNonnullableReplaceConverter x:Key="NullableToNonnullableReplaceConverter" />
             <local:NonnullToGridLengthConverter x:Key="NonnullToGridLengthConverter" />

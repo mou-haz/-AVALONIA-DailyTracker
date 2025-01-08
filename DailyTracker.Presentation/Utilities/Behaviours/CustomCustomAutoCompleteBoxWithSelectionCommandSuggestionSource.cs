@@ -16,7 +16,7 @@ public sealed class CustomAutoCompleteBoxWithSelectionCommandSuggestionSource : 
 
     public static readonly StyledProperty<string> BoundPropertyNameProperty =
         AvaloniaProperty.Register<CustomAutoCompleteBoxWithSelectionCommandSuggestionSource, string>(
-            nameof(BoundPropertyName), defaultValue: null);
+            nameof(BoundPropertyName), defaultValue: string.Empty);
 
     #endregion
 
@@ -52,6 +52,11 @@ public sealed class CustomAutoCompleteBoxWithSelectionCommandSuggestionSource : 
     protected override void OnAttached()
     {
         base.OnAttached();
+
+        if (AssociatedObject is null)
+        {
+            return;
+        }
 
         AssociatedObject.FilterMode = AutoCompleteFilterMode.Contains;
         AssociatedObject.AsyncPopulator = Populator;
