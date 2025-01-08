@@ -357,14 +357,14 @@
                                     VerticalAlignment="Top"
                                     Width="47" />
 
-                                <myControls:FontIconButton
+                                <!--<myControls:FontIconButton
                                     Classes="DefaultButton"
                                     Command="{Binding NavigateToSchedulerCommand, Mode=OneWay}"
                                     Content="&#xE163;"
                                     HorizontalAlignment="Left"
                                     HorizontalContentAlignment="Center"
                                     VerticalAlignment="Top"
-                                    Width="47" />
+                                    Width="47" />-->
 
                                 <!--
                     <Popup

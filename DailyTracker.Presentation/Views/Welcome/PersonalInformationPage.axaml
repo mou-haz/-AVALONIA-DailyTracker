@@ -21,6 +21,7 @@
 
                 <TextBlock Text="{local:Localize Key=PersonalInformationSettingsOptions}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
+                <!--
                 <myControls:SettingsCard Header="{local:Localize Key=UsernameSettingsOption.Header}">
                     <TextBox Text="{Binding Settings.UserName, Mode=TwoWay}" />
                 </myControls:SettingsCard>
@@ -46,6 +47,7 @@
                 <myControls:SettingsCard Header="{local:Localize Key=SerialSettingsOption.Header}">
                     <TextBox Text="{Binding Settings.SerialNumber, Mode=TwoWay}" />
                 </myControls:SettingsCard>
+                -->
 
                 <Button
                     Background="ForestGreen"
