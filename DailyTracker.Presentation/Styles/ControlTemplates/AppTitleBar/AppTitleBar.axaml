@@ -146,7 +146,7 @@
                             Margin="2.5,5"
                             x:Name="backgroundTimersRegion">
                             <myControls:FontIconButton
-                                Content="&#xE8C5;"
+                                Content="&#xECC5;"
                                 CornerRadius="99"
                                 Margin="0,0,0,3"
                                 x:Name="backgroundTimersPopupButton">
@@ -165,7 +165,7 @@
                                 FontWeight="Bold"
                                 Foreground="White"
                                 HorizontalAlignment="Right"
-                                Margin="0,0,7,0"
+                                Margin="0,-3,3,0"
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers.Count, Mode=OneWay}"
                                 VerticalAlignment="Top" />
 
@@ -200,10 +200,12 @@
                                         <ListBox.ItemTemplate>
                                             <DataTemplate x:DataType="backgroundTimers:IBackgroundTimer">
                                                 <DockPanel HorizontalAlignment="Stretch">
-                                                    <TextBlock
-                                                        DockPanel.Dock="Left"
-                                                        Text="{Binding Name}"
-                                                        VerticalAlignment="Center" />
+                                                    <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center">
+                                                        <Run Text="{Binding Name}" />
+                                                        <LineBreak />
+                                                        <Run Text="{dailyTracker:Localize Key=InvokedAt}" />
+                                                        <Run Text="{Binding InvokedTime, Mode=OneWay, StringFormat=g}" />
+                                                    </TextBlock>
                                                     <myControls:FontIconButton
                                                         Background="Red"
                                                         Command="{Binding CancelTimerCommand}"
