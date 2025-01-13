@@ -106,13 +106,6 @@
 
                         <ComboBox
                             DockPanel.Dock="Left"
-                            ItemsSource="{dailyTracker:EnumValues Type=domainEntityFilter:ComparisonMode}"
-                            Margin="5,0"
-                            SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedComparisonMode, Mode=TwoWay}"
-                            VerticalAlignment="Center" />
-
-                        <ComboBox
-                            DockPanel.Dock="Left"
                             IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.CanSpecifyConcatationMethod, Mode=OneWay}"
                             ItemsSource="{dailyTracker:EnumValues Type=filterCriteriaItems:FilterItemsConcatationMethod}"
                             Margin="5,0"
@@ -142,6 +135,14 @@
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
+
+                        <ComboBox
+                            DockPanel.Dock="Left"
+                            IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.NeedsParameter, Mode=OneWay}"
+                            ItemsSource="{dailyTracker:EnumValues Type=domainEntityFilter:ComparisonMode}"
+                            Margin="5,0"
+                            SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedComparisonMode, Mode=TwoWay}"
+                            VerticalAlignment="Center" />
 
                         <!--  Datacontext needed for tempalted controls  -->
                         <ContentControl

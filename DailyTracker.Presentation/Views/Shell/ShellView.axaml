@@ -1,13 +1,14 @@
 ﻿<UserControl
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.ShellView"
-    x:DataType="mainShellViewModel:MainShellViewModel"
+    x:DataType="shellViewModel:ShellViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mainShellViewModel="clr-namespace:DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.Application"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shellViewModel="clr-namespace:DailyTracker.Base.Application.ViewModels.Base.ShellViewModel;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid Background="{DynamicResource ApplicationPageBackgroundThemeBrush}">
@@ -20,7 +21,7 @@
 
             <Grid Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToBackColorConverter}}" Grid.Row="1">
                 <TextBlock
-                    Foreground="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToColorConverter}}"
+                    Foreground="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToForeColorConverter}}"
                     HorizontalAlignment="Right"
                     Margin="5,2.5"
                     Text="{Binding Message, Mode=OneWay}"
@@ -30,7 +31,7 @@
 
         <Grid IsVisible="{Binding IsLocked, Mode=OneWay}" RowDefinitions="3*,1*">
             <StackPanel VerticalAlignment="Center">
-                <Image Source="avares://Assets/SplashScreen.scale-200.png" Width="640" />
+                <!--<Image Source="avares://Assets/SplashScreen.scale-200.png" Width="640" />-->
                 <TextBlock
                     FontSize="18"
                     HorizontalAlignment="Center"

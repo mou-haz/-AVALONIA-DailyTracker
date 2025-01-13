@@ -1,11 +1,11 @@
 <!--  Licensed to the .NET Foundation under one or more agreements. The .NET Foundation licenses this file to you under the MIT license. See the LICENSE file in the project root for more information.  -->
 <ResourceDictionary
+    mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <x:String x:Key="SettingsExpanderChevronToolTip">Show all settings</x:String>
     <Thickness x:Key="SettingsExpanderHeaderPadding">16,10,4,10</Thickness>
@@ -17,9 +17,9 @@
     <x:Double x:Key="SettingsExpanderChevronButtonHeight">32</x:Double>
 
     <ControlTheme
-        x:Key="DefaultSettingsExpanderItemStyle"
         BasedOn="{StaticResource {x:Type myControls:SettingsCard}}"
-        TargetType="myControls:SettingsCard">
+        TargetType="myControls:SettingsCard"
+        x:Key="DefaultSettingsExpanderItemStyle">
         <Setter Property="BorderThickness" Value="{DynamicResource SettingsExpanderItemBorderThickness}" />
         <Setter Property="MinHeight" Value="52" />
         <Setter Property="Padding" Value="{DynamicResource SettingsExpanderItemPadding}" />
@@ -27,20 +27,20 @@
     </ControlTheme>
 
     <ControlTheme
-        x:Key="ClickableSettingsExpanderItemStyle"
         BasedOn="{StaticResource DefaultSettingsExpanderItemStyle}"
-        TargetType="myControls:SettingsCard">
+        TargetType="myControls:SettingsCard"
+        x:Key="ClickableSettingsExpanderItemStyle">
         <Setter Property="Padding" Value="{DynamicResource ClickableSettingsExpanderItemPadding}" />
     </ControlTheme>
 
 
     <myControls:SettingsExpanderItemThemeSelector
-        x:Key="SettingsExpanderItemStyleSelector"
         ClickableTheme="{StaticResource ClickableSettingsExpanderItemStyle}"
-        DefaultTheme="{StaticResource DefaultSettingsExpanderItemStyle}" />
+        DefaultTheme="{StaticResource DefaultSettingsExpanderItemStyle}"
+        x:Key="SettingsExpanderItemStyleSelector" />
 
     <!--  Implicitly applied default style  -->
-    <ControlTheme x:Key="{x:Type myControls:SettingsExpander}" TargetType="myControls:SettingsExpander">
+    <ControlTheme TargetType="myControls:SettingsExpander" x:Key="{x:Type myControls:SettingsExpander}">
         <Setter Property="Background" Value="{DynamicResource SettingsCardBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource SettingsCardForeground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrush}" />
@@ -61,19 +61,17 @@
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:SettingsExpander">
                     <Expander
-                        MinWidth="{TemplateBinding MinWidth}"
-                        MinHeight="{TemplateBinding MinHeight}"
-                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
-                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                         AutomationProperties.HelpText="{TemplateBinding AutomationProperties.HelpText}"
                         AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
+                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                         IsExpanded="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                         IsTabStop="False"
+                        MinHeight="{TemplateBinding MinHeight}"
+                        MinWidth="{TemplateBinding MinWidth}"
                         Theme="{StaticResource SettingsExpanderExpanderStyle}">
                         <Expander.Header>
                             <myControls:SettingsCard
-                                Padding="{StaticResource SettingsExpanderHeaderPadding}"
-                                VerticalAlignment="Center"
                                 Background="Transparent"
                                 BorderThickness="0"
                                 Content="{TemplateBinding Content}"
@@ -82,20 +80,22 @@
                                 Header="{TemplateBinding Header}"
                                 HeaderIcon="{TemplateBinding HeaderIcon}"
                                 IsClickEnabled="False"
-                                IsHitTestVisible="False" />
+                                IsHitTestVisible="True"
+                                Padding="{StaticResource SettingsExpanderHeaderPadding}"
+                                VerticalAlignment="Center" />
                         </Expander.Header>
                         <Expander.Content>
                             <Grid RowDefinitions="Auto,*,Auto">
                                 <ContentPresenter Content="{TemplateBinding ItemsHeader}" />
                                 <ItemsRepeater
-                                    x:Name="PART_ItemsRepeater"
                                     Grid.Row="1"
-                                    ItemTemplate="{Binding ItemTemplate, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    ItemTemplate="{Binding ItemTemplate, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                    x:Name="PART_ItemsRepeater">
                                     <ItemsRepeater.Layout>
                                         <StackLayout Orientation="Vertical" />
                                     </ItemsRepeater.Layout>
                                 </ItemsRepeater>
-                                <ContentPresenter Grid.Row="2" Content="{TemplateBinding ItemsFooter}" />
+                                <ContentPresenter Content="{TemplateBinding ItemsFooter}" Grid.Row="2" />
                             </Grid>
                         </Expander.Content>
                     </Expander>
@@ -113,7 +113,7 @@
         </Style>
     </ControlTheme>
 
-    <ControlTheme x:Key="SettingsExpanderExpanderStyle" TargetType="Expander">
+    <ControlTheme TargetType="Expander" x:Key="SettingsExpanderExpanderStyle">
         <Setter Property="IsTabStop" Value="False" />
         <Setter Property="Background" Value="{DynamicResource ExpanderContentBackground}" />
         <Setter Property="MinWidth" Value="{DynamicResource FlyoutThemeMinWidth}" />
@@ -128,16 +128,11 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Expander">
                     <Grid
-                        Name="RootGrid"
+                        MaxWidth="{TemplateBinding MaxWidth}"
                         MinWidth="{TemplateBinding MinWidth}"
-                        MaxWidth="{TemplateBinding MaxWidth}" RowDefinitions="Auto,*">
+                        Name="RootGrid"
+                        RowDefinitions="Auto,*">
                         <ToggleButton
-                            x:Name="ExpanderHeader"
-                            MinHeight="{TemplateBinding MinHeight}"
-                            Padding="{StaticResource ExpanderHeaderPadding}"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="{StaticResource ExpanderHeaderHorizontalContentAlignment}"
-                            VerticalContentAlignment="{StaticResource ExpanderHeaderVerticalContentAlignment}"
                             AutomationProperties.AutomationId="ExpanderToggleButton"
                             AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
                             Background="{DynamicResource SettingsCardBackground}"
@@ -147,35 +142,41 @@
                             ContentTemplate="{TemplateBinding HeaderTemplate}"
                             CornerRadius="{TemplateBinding CornerRadius}"
                             Foreground="{TemplateBinding Foreground}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="{StaticResource ExpanderHeaderHorizontalContentAlignment}"
                             IsChecked="{Binding Path=IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                             IsEnabled="{TemplateBinding IsEnabled}"
                             IsTabStop="True"
-                            Theme="{StaticResource SettingsExpanderHeaderDownStyle}" />
+                            MinHeight="{TemplateBinding MinHeight}"
+                            Padding="{StaticResource ExpanderHeaderPadding}"
+                            Theme="{StaticResource SettingsExpanderHeaderDownStyle}"
+                            VerticalContentAlignment="{StaticResource ExpanderHeaderVerticalContentAlignment}"
+                            x:Name="ExpanderHeader" />
                         <!--
                             The clip is a composition clip applied in code for microsoft ui controls, here it will be applied
                             on template application for settingsExpander ?
                         -->
                         <Border
-                            x:Name="ExpanderContentClip"
+                            ClipToBounds="True"
                             Grid.Row="1"
-                            ClipToBounds="True">
+                            x:Name="ExpanderContentClip">
                             <Border
-                                x:Name="ExpanderContent"
-                                MinHeight="{DynamicResource SettingsExpanderContentMinHeight}"
-                                Padding="{TemplateBinding Padding}"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{StaticResource ExpanderContentDownBorderThickness}"
                                 CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BottomCornerRadiusFilterConverter}}"
-                                IsVisible="False">
+                                HorizontalAlignment="Stretch"
+                                IsVisible="False"
+                                MinHeight="{DynamicResource SettingsExpanderContentMinHeight}"
+                                Padding="{TemplateBinding Padding}"
+                                VerticalAlignment="Stretch"
+                                x:Name="ExpanderContent">
                                 <ContentPresenter
-                                    Margin="0,-2,0,0"
-                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                     Content="{TemplateBinding Content}"
-                                    ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    Margin="0,-2,0,0"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
                             </Border>
                         </Border>
                     </Grid>
@@ -276,68 +277,68 @@
 
     </ControlTheme>
 
-    <ControlTheme x:Key="SettingsExpanderHeaderDownStyle" TargetType="ToggleButton">
+    <ControlTheme TargetType="ToggleButton" x:Key="SettingsExpanderHeaderDownStyle">
         <Setter Property="Padding" Value="0" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
                     <Border
-                        x:Name="ToggleButtonBorder"
-                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
                         Background="{DynamicResource SettingsCardBackground}"
                         BorderBrush="{DynamicResource ExpanderHeaderBorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding CornerRadius}">
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        x:Name="ToggleButtonBorder">
                         <Grid
-                            x:Name="ToggleButtonGrid"
-                            Width="{TemplateBinding Width}"
-                            MinWidth="{TemplateBinding MinWidth}"
+                            MaxWidth="{TemplateBinding MaxWidth}"
                             MinHeight="{TemplateBinding MinHeight}"
-                            MaxWidth="{TemplateBinding MaxWidth}">
+                            MinWidth="{TemplateBinding MinWidth}"
+                            Width="{TemplateBinding Width}"
+                            x:Name="ToggleButtonGrid">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
                             <ContentPresenter
-                                x:Name="ContentPresenter"
-                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                 AutomationProperties.AccessibilityView="Raw"
                                 Content="{TemplateBinding Content}"
                                 ContentTemplate="{TemplateBinding ContentTemplate}"
                                 Foreground="{TemplateBinding Foreground}"
-                                Transitions="{TemplateBinding Transitions}" />
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                Transitions="{TemplateBinding Transitions}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                x:Name="ContentPresenter" />
 
                             <ContentControl
-                                x:Name="ExpandCollapseChevronBorder"
-                                Grid.Column="1"
-                                Width="{StaticResource SettingsExpanderChevronButtonWidth}"
-                                Height="{StaticResource SettingsExpanderChevronButtonHeight}"
-                                Margin="0,0,8,0"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                HorizontalContentAlignment="Center"
-                                VerticalContentAlignment="Center"
                                 AutomationProperties.Name="{StaticResource SettingsExpanderChevronToolTip}"
                                 Background="{DynamicResource ExpanderChevronBackground}"
                                 BorderBrush="{DynamicResource ExpanderChevronBorderBrush}"
                                 BorderThickness="{DynamicResource ExpanderChevronBorderThickness}"
                                 CornerRadius="{DynamicResource ControlCornerRadius}"
+                                Grid.Column="1"
+                                Height="{StaticResource SettingsExpanderChevronButtonHeight}"
+                                HorizontalAlignment="Center"
+                                HorizontalContentAlignment="Center"
                                 IsTabStop="False"
-                                ToolTip.Tip="{StaticResource SettingsExpanderChevronToolTip}">
+                                Margin="0,0,8,0"
+                                ToolTip.Tip="{StaticResource SettingsExpanderChevronToolTip}"
+                                VerticalAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Width="{StaticResource SettingsExpanderChevronButtonWidth}"
+                                x:Name="ExpandCollapseChevronBorder">
 
                                 <PathIcon
-                                    Name="ExpandCollapseChevron"
-                                    Width="16"
-                                    Height="16"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
                                     AutomationProperties.AccessibilityView="Raw"
                                     Data="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"
                                     FontSize="16"
-                                    Foreground="{DynamicResource ExpanderChevronForeground}">
+                                    Foreground="{DynamicResource ExpanderChevronForeground}"
+                                    Height="16"
+                                    HorizontalAlignment="Center"
+                                    Name="ExpandCollapseChevron"
+                                    VerticalAlignment="Center"
+                                    Width="16">
                                     <PathIcon.RenderTransform>
                                         <RotateTransform />
                                     </PathIcon.RenderTransform>
@@ -434,7 +435,7 @@
 
         <Style Selector="^:checked /template/ PathIcon#ExpandCollapseChevron">
             <Style.Animations>
-                <Animation FillMode="Forward" Duration="0:0:0.333">
+                <Animation Duration="0:0:0.333" FillMode="Forward">
                     <KeyFrame Cue="0%">
                         <Setter Property="RotateTransform.Angle" Value="0" />
                     </KeyFrame>
@@ -447,7 +448,7 @@
 
         <Style Selector="^:not(:checked) /template/ PathIcon#ExpandCollapseChevron">
             <Style.Animations>
-                <Animation FillMode="Forward" Duration="0:0:0.167">
+                <Animation Duration="0:0:0.167" FillMode="Forward">
                     <KeyFrame Cue="0%">
                         <Setter Property="RotateTransform.Angle" Value="180" />
                     </KeyFrame>

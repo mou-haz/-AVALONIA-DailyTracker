@@ -1,6 +1,7 @@
 <ResourceDictionary
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
+    xmlns:backgroundTimers="clr-namespace:DailyTracker.Application.TitleBar.BackgroundTimers;assembly=BuildBase.Application"
     xmlns:behaviours="clr-namespace:DailyTracker.Presentation.Utilities.Behaviours"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
@@ -39,7 +40,7 @@
 
                     <Grid
                         Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Background, Mode=OneWay}"
-                        ColumnDefinitions="0,Auto,Auto,*,Auto,Auto,Auto,0"
+                        ColumnDefinitions="0,Auto,Auto,*,Auto,Auto,Auto,Auto,0"
                         Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BarHeight, Mode=OneWay}"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Top">
@@ -143,6 +144,88 @@
                             Grid.Column="4"
                             IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
                             Margin="2.5,5"
+                            x:Name="backgroundTimersRegion">
+                            <myControls:FontIconButton
+                                Content="&#xE8C5;"
+                                CornerRadius="99"
+                                Margin="0,0,0,3"
+                                x:Name="backgroundTimersPopupButton">
+                                <Interaction.Behaviors>
+                                    <EventTriggerBehavior EventName="Click">
+                                        <ChangePropertyAction
+                                            PropertyName="IsOpen"
+                                            TargetObject="{Binding #backgroundTimersPopup, Mode=OneWay}"
+                                            Value="{Binding !#backgroundTimersPopup.IsOpen, Mode=OneWay}" />
+                                    </EventTriggerBehavior>
+                                </Interaction.Behaviors>
+                            </myControls:FontIconButton>
+
+                            <TextBlock
+                                FontSize="14"
+                                FontWeight="Bold"
+                                Foreground="White"
+                                HorizontalAlignment="Right"
+                                Margin="0,0,7,0"
+                                Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers.Count, Mode=OneWay}"
+                                VerticalAlignment="Top" />
+
+                            <Popup
+                                IsLightDismissEnabled="True"
+                                IsOpen="False"
+                                Margin="{StaticResource PopupContentPadding}"
+                                MaxHeight="500"
+                                MaxWidth="400"
+                                Placement="TopEdgeAlignedRight"
+                                PlacementTarget="{Binding #backgroundTimersPopupButton}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                Width="400"
+                                x:Name="backgroundTimersPopup">
+
+                                <Border
+                                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                    BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
+                                    BorderThickness="{DynamicResource PopupBorderThemeThickness}"
+                                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                    HorizontalAlignment="Stretch"
+                                    Padding="{StaticResource PopupContentPadding}"
+                                    VerticalAlignment="Stretch">
+                                    <ListBox ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers, Mode=OneWay}">
+                                        <ListBox.ItemContainerTheme>
+                                            <ControlTheme BasedOn="{StaticResource {x:Type ListBoxItem}}" TargetType="ListBoxItem">
+                                                <Setter Property="Padding" Value="3,0,0,0" />
+                                                <Setter Property="MinHeight" Value="0" />
+                                            </ControlTheme>
+                                        </ListBox.ItemContainerTheme>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="backgroundTimers:IBackgroundTimer">
+                                                <DockPanel HorizontalAlignment="Stretch">
+                                                    <TextBlock
+                                                        DockPanel.Dock="Left"
+                                                        Text="{Binding Name}"
+                                                        VerticalAlignment="Center" />
+                                                    <myControls:FontIconButton
+                                                        Background="Red"
+                                                        Command="{Binding CancelTimerCommand}"
+                                                        Content="&#xE711;"
+                                                        CornerRadius="99"
+                                                        DockPanel.Dock="Right"
+                                                        Height="25"
+                                                        HorizontalAlignment="Right"
+                                                        MinHeight="25"
+                                                        Width="25" />
+                                                </DockPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Border>
+                            </Popup>
+                        </Grid>
+
+                        <Grid
+                            Grid.Column="5"
+                            IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
+                            Margin="2.5,5"
                             x:Name="shortcutsButtonRegion">
                             <myControls:FontIconButton
                                 Classes="CommandButton"
@@ -186,7 +269,7 @@
                         </Grid>
 
                         <Grid
-                            Grid.Column="5"
+                            Grid.Column="6"
                             IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
                             Margin="2.5,5"
                             x:Name="notificationButtonRegion">
@@ -256,7 +339,7 @@
 
                         <Ellipse
                             Fill="Gray"
-                            Grid.Column="6"
+                            Grid.Column="7"
                             Height="45"
                             HorizontalAlignment="Right"
                             IsHitTestVisible="True"

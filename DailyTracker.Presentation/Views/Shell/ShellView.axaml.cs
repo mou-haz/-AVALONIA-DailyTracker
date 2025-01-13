@@ -30,7 +30,7 @@ public sealed partial class ShellView : UserControl, IPageWithViewModel<ShellVie
         return Task.CompletedTask;
     }
 
-    public ShellViewModel PageViewModelImpl => DataContext as ShellViewModel;
+    public ShellViewModel? PageViewModelImpl => DataContext as ShellViewModel;
     
     private void InitializeDialog()
     {

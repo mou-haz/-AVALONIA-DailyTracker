@@ -262,9 +262,15 @@
                                                 IsVisible="{Binding EditableItem.Notepoints.Count, Mode=OneWay, Converter={x:Static views:NoteView.CountToBoolVisibleConverter}}"
                                                 LegendPositionAdjusted="Bottom"
                                                 Margin="0,10,15,0"
-                                                SeriesGetter="{Binding #root.SeriesGetter}"
-                                                Source="{Binding EditableItem, Mode=OneWay}"
+                                                Source="{Binding EditableItem, Mode=OneWay, Converter={StaticResource ObjectToEnumerableObjectConverter}}"
                                                 VerticalAlignment="Stretch">
+
+                                                <myControls:LiveChartWrapper.SeriesGetter>
+                                                    <MultiBinding Converter="{x:Static views:NoteView.SeriesGetterConverter}">
+                                                        <Binding Mode="OneWay" Path="EditableItem.Title" />
+                                                        <Binding Mode="OneWay" Path="SortedNotepoints" />
+                                                    </MultiBinding>
+                                                </myControls:LiveChartWrapper.SeriesGetter>
 
                                                 <avalonia:CartesianChart
                                                     LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
@@ -273,7 +279,11 @@
                                                     TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
                                                     XAxes="{Binding #root.XAxis}"
                                                     YAxes="{Binding #root.YAxis}"
-                                                    ZoomMode="X" />
+                                                    ZoomMode="X">
+                                                    <!--<avalonia:CartesianChart.Series>
+                                                        <views:NotepointSeries Name="{Binding EditableItem.Title, Mode=OneWay}" Values="{Binding SortedNotepoints, Mode=OneWay}" />
+                                                    </avalonia:CartesianChart.Series>-->
+                                                </avalonia:CartesianChart>
                                             </myControls:LiveChartWrapper>
 
                                         </Grid>

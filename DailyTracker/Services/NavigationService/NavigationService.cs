@@ -1,5 +1,6 @@
 ﻿using Avalonia.Threading;
 using DailyTracker.Base.Application.Utilities.Navigation.NavigableInterfaces;
+using DailyTracker.Base.Application.ViewModels.Base.ShellViewModel;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Presentation.Extensions;
 using FluentAvalonia.UI.Controls;
@@ -231,7 +232,12 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
 
     public async Task<int> CreateNewViewAsync<T>(Type viewModelType, T? parameter = default)
     {
-        /*var newView = new Window();
+        if (App.GetTopLevel() is not Window topLevel)
+        {
+            return 0;
+        }
+
+        var newView = new Window();
         var shellView = new ShellView();
 
         var shellViewModel = Ioc.Default.GetRequiredService<ShellViewModel>();
@@ -240,12 +246,13 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
         var shellArgs = new ShellArgs(viewModelType, parameter);
         await shellViewModel.OnNavigatedTo(shellArgs).ConfigureAwait(false);
 
-        await newView.DispatcherQueue.EnqueueAsync(() =>
+        await Dispatcher.UIThread.InvokeAsync(async () =>
         {
             newView.Content = shellView;
             newView.Activate();
-        }).ConfigureAwait(false);
-*/
+            newView.Show(topLevel);
+        });
+
         return 0;
     }
 

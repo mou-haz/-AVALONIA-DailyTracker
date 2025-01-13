@@ -5,6 +5,7 @@ using DailyTracker.Presentation.Utilities.Extensions;
 using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Drawing.Geometries;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.VisualElements;
 using SkiaSharp;
@@ -46,7 +47,7 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
             result.Columns.AddRange(
             [
                 new TemplateColumn<NotepointModel>(
-                    LocalizationManager.Instance["Notepoint"],
+                    LocalizationManager.Instance["Description"],
                     "DescriptionColumn",
                     width: GridLength.Star,
                     options: TreeDataGridHelpers.GetDefaultStringOptions<NotepointModel>(model => model.Description)),
@@ -67,7 +68,37 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
             return result;
         });
 
-    public Func<object, IChartSeries<SkiaSharpDrawingContext>[]> SeriesGetter => NoteColumnSeriesGetter;
+    public static FuncMultiValueConverter<object, Func<object, IChartSeries<SkiaSharpDrawingContext>[]>>
+        SeriesGetterConverter = new(
+            args =>
+            {
+                var argArray = args.AsArray();
+                if (argArray.Length is not 2 || argArray[1] is not IEnumerable<NotepointModel> points)
+                {
+                    return _ => null;
+                }
+
+                var title = argArray[0]?.ToString();
+
+                return _ =>
+                {
+                    var result = DefaultLiveChart.GetDefaultLineSeries<NotepointModel>(
+                        title,
+                        points.AsArray(),
+                        (point, _) => new Coordinate(point.Datetime.Ticks, point.Value),
+                        point => point.Model?.Value.ToString() ?? string.Empty,
+                        point =>
+                            $"[{title}] " + point.Model.Description + ": { " +
+                            DefaultLiveChart.LRM + point.Model.Value + DefaultLiveChart.LRM +
+                            " }");
+
+                    result[0].Stroke = new SolidColorPaint(SKColors.Black, 2.5f);
+                    result[0].XToolTipLabelFormatter =
+                        point => (point.Model?.Datetime.ToString("g") + ": " + point.Model?.Description);
+
+                    return result;
+                };
+            });
 
     public static ColumnSeries<NotepointModel>[] NoteColumnSeriesGetter(object obj)
     {

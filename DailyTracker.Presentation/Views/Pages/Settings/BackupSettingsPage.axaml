@@ -28,10 +28,13 @@
                         <controls1:FontIcon Glyph="&#xE777;" />
                     </controls:SettingsExpander.HeaderIcon>
 
-                    <ToggleSwitch
-                        IsChecked="{Binding RegularBackup, Mode=TwoWay}"
-                        OffContent="{local:Localize Key=RegularBackupToogleSwitch.OffContent}"
-                        OnContent="{local:Localize Key=RegularBackupToogleSwitch.OnContent}" />
+                    <controls:SettingsExpander.Content>
+                        <ToggleSwitch
+                            HorizontalAlignment="Right"
+                            IsChecked="{Binding RegularBackup, Mode=TwoWay}"
+                            OffContent="{local:Localize Key=RegularBackupToogleSwitch.OffContent}"
+                            OnContent="{local:Localize Key=RegularBackupToogleSwitch.OnContent}" />
+                    </controls:SettingsExpander.Content>
 
                     <controls:SettingsExpander.ItemsFooter>
                         <DockPanel Margin="10">

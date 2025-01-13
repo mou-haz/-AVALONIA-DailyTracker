@@ -16,6 +16,8 @@ namespace DailyTracker;
 public static class DefaultLiveChart
 {
     internal const string LRM = "\u200E";
+    internal const string LREmbedding = "\u202A";
+    internal const string RLEmbedding = "\u202B";
     internal const double daysInMonth = 30.4375;
 
     private static SolidColorPaint? _labelPaint;
@@ -180,9 +182,18 @@ public static class DefaultLiveChart
         return GetDefaultLineSeries(chartSeries,
             (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value));
     }
+
+    public static LineSeries<ChartDataPoint, SVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries,
+        Func<ChartDataPoint, int, Coordinate>? mapping, double smoothness = 8) =>
+        GetDefaultLineSeries(
+            chartSeries.DisplayName,
+            chartSeries.Points,
+            mapping,
+            point => point.Model?.ValueString ?? string.Empty,
+            point =>
+                $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.ValueString + LRM);
     
-    public static LineSeries<ChartDataPoint, SVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries, Func<ChartDataPoint,int,Coordinate>? mapping, double smoothness = 8)
-    {
+    /*{
         var strokeColor = Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
         var strokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 2.5f);
         var geometryStrokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 4f);
@@ -223,8 +234,55 @@ public static class DefaultLiveChart
                     $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.ValueString + LRM,
             }
         ];
+    }*/
+
+    public static LineSeries<T, SVGPathGeometry>[] GetDefaultLineSeries<T>(
+        string displayName,
+        ICollection pointsSource,
+        Func<T, int, Coordinate>? mapping,
+        Func<ChartPoint<T, SVGPathGeometry, LabelGeometry>, string> customYLabelsFormatter,
+        Func<ChartPoint<T, SVGPathGeometry, LabelGeometry>, string> customDataLabelsFormatter,
+        double smoothness = 8)
+    {
+        var strokeColor = Base.Domain.Common.Extensions.Extensions.StringToColor(displayName);
+        var strokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 2.5f);
+        var geometryStrokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 4f);
+
+        var fillColor = new SKColor(strokeColor.R, strokeColor.G, strokeColor.B, 0);
+        var fillPaint = new SolidColorPaint(fillColor, 1f);
+        var fillGeometryPaint = new SolidColorPaint(fillColor, 3f);
+
+        return
+        [
+            new LineSeries<T, SVGPathGeometry>
+            {
+                LineSmoothness = smoothness,
+
+                GeometrySize = 12,
+
+                GeometrySvg = "M 50,10 A 40,40 0 1,1 49.9,10 Z",
+
+                Stroke = strokePaint,
+
+                Values = pointsSource,
+
+                Name = displayName,
+
+                Mapping = mapping,
+
+                Fill = fillPaint,
+
+                GeometryFill = fillGeometryPaint,
+
+                GeometryStroke = geometryStrokePaint,
+
+                YToolTipLabelFormatter = customYLabelsFormatter,
+
+                DataLabelsFormatter = customDataLabelsFormatter,
+            }
+        ];
     }
-    
+
     public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]> DefaultPieSeriesGetter =>
         DefaultPieSeriesGetterImpl;
 

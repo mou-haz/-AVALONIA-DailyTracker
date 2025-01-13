@@ -30,11 +30,6 @@ public partial class SettingsExpander
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="Content"/> property.
     /// </summary>
-    public static readonly StyledProperty<object> ContentProperty = AvaloniaProperty.Register<SettingsExpander, object>(nameof(Content));
-
-    /// <summary>
-    /// The backing <see cref="DependencyProperty"/> for the <see cref="Content"/> property.
-    /// </summary>
     public static readonly StyledProperty<StyledElement> ItemsHeaderProperty = AvaloniaProperty.Register<SettingsExpander, StyledElement>(nameof(ItemsHeader));
 
     /// <summary>
@@ -78,14 +73,6 @@ public partial class SettingsExpander
         set => SetValue(HeaderIconProperty, value);
     }
 
-    /// <summary>
-    /// Gets or sets the Content.
-    /// </summary>
-    public object Content
-    {
-        get => GetValue(ContentProperty);
-        set => SetValue(ContentProperty, value);
-    }
     /// <summary>
     /// Gets or sets the ItemsFooter.
     /// </summary>

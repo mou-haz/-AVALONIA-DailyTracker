@@ -58,7 +58,7 @@
                             <MenuFlyout Placement="Bottom">
                                 <MenuItem
                                     Command="{Binding AddModelInNewTabCommand, Mode=OneWay}"
-                                    Header="{local:Localize Key=OpenInSameTab}"
+                                    Header="{local:Localize Key=OpenInNewTab}"
                                     HotKey="Cmd+O">
                                     <MenuItem.Icon>
                                         <TextBlock Classes="FontIcon" Text="&#xE72A;" />

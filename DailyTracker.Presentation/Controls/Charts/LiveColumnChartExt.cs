@@ -294,6 +294,13 @@ public partial class LiveChartWrapper : TemplatedControl
         }
 
         var series = SeriesGetter(item);
+
+        if (series is null)
+        {
+            Debug.WriteLine($"[Empty chart]");
+            return Task.CompletedTask;
+        }
+        
         foreach (var _series in series)
         {
             _series.Tag = item;

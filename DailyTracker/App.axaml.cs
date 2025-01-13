@@ -31,6 +31,7 @@ public partial class App : Avalonia.Application, IStartupControl
             config
                 .AddDarkTheme()
                 .HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))
+                .UseRightToLeftSettings()
         );
     }
 
