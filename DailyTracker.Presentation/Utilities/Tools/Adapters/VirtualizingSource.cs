@@ -1,13 +1,9 @@
 ﻿using System.Collections.Specialized;
-using System.ComponentModel.DataAnnotations;
-using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
 using DailyTracker.Base.Application.DerivedModels.ViewWrapper;
-using DailyTracker.Base.Application.Extensions;
 using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
-using DailyTracker.Base.Domain.Attributes;
 using DailyTracker.Base.Domain.Entities.BaseEntity;
 
 namespace DailyTracker;

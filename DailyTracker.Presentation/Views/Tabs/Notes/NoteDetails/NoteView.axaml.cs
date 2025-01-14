@@ -5,7 +5,6 @@ using DailyTracker.Presentation.Utilities.Extensions;
 using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.SkiaSharpView;
-using LiveChartsCore.SkiaSharpView.Drawing.Geometries;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.VisualElements;
 using SkiaSharp;

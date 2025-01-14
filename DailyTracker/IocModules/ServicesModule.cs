@@ -15,7 +15,6 @@ using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Application.Wallet.WalletModels;
 using DailyTracker.Base.Application.Services.NotificationService;
 using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
-using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
 using DailyTracker.Domain.Entities.ApplogEntities;
 using DailyTracker.Domain.Entities.FinanceEntities;

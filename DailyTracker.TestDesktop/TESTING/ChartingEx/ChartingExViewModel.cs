@@ -1,23 +1,4 @@
-﻿using System.Linq.Expressions;
-using System.Threading;
-using CommunityToolkit.Mvvm.ComponentModel;
-using DailyTracker.Application.Common.CommonViewModels.GenericChartFlyoutViewModel.EntityChartUseCases.GetForSeries;
-using DailyTracker.Application.Common.CommonViewModels.GenericDashboardViewModel;
-using DailyTracker.Base.Application.Services.CommonServices;
-using DailyTracker.Base.Application.Utilities.Charting.ChartingQueries;
-using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
-using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
-using DailyTracker.Base.Application.Utilities.Enums;
-using DailyTracker.Base.Application.Utilities.Navigation.NavigableInterfaces;
-using DailyTracker.Base.Application.ViewModels.Base.ViewModelBase;
-using DailyTracker.Base.Domain.Attributes.Aggregator;
-using DailyTracker.Base.Domain.Common.AsyncEnumerableHelpers;
-using DailyTracker.Base.Domain.Common.Extensions;
-using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
-using DailyTracker.Base.Domain.Entities.BaseEntity;
-using DailyTracker.Base.Domain.Enums;
-
-namespace DailyTracker.Infrastructure.TESTING;
+﻿namespace DailyTracker.Infrastructure.TESTING;
 
 /*
 public sealed partial class ChartingExViewModel(ICommonServices commonServices) : ViewModelBase(commonServices), INavigatedTo

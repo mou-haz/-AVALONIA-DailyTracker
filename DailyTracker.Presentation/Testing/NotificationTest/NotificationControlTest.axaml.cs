@@ -1,4 +1,3 @@
-using CommunityToolkit.Mvvm.ComponentModel;
 using DailyTracker.Base.Application.Services.NotificationService;
 
 namespace DailyTracker.Aval.TESTING.NotificationTest;

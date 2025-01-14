@@ -1,5 +1,4 @@
 using Avalonia.Collections;
-using Avalonia.Metadata;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace DailyTracker.Controls;

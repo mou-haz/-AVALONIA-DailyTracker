@@ -1,5 +1,4 @@
-﻿using System.Drawing;
-using Color = System.Drawing.Color;
+﻿using Color = System.Drawing.Color;
 
 namespace DailyTracker;
 

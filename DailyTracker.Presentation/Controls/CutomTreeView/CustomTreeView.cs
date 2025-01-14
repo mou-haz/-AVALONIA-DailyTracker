@@ -1,5 +1,4 @@
-﻿using Avalonia.Controls.Presenters;
-using DailyTracker.Base.Application.Extensions;
+﻿using DailyTracker.Base.Application.Extensions;
 
 namespace DailyTracker.Controls;
 

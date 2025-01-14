@@ -1,7 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;
-using DailyTracker.Base.Application.Utilities.Operation;
-using DailyTracker.Base.Application.Utilities.StringDecoy;
+﻿using DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;
 
 namespace DailyTracker.Views;
 

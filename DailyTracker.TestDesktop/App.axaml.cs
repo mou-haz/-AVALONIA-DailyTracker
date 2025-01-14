@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Linq;
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -10,8 +8,6 @@ using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Messaging;
-using DailyTracker.Application.Common.Helpers;
-using DailyTracker.Application.Common.Services.Activation;
 using DailyTracker.Base.Application.Services.Activation;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Core.IocModules;

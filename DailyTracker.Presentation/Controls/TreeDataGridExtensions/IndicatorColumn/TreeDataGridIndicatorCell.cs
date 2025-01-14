@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Controls.Selection;
 using DailyTracker.Base.Application.BaseModels;

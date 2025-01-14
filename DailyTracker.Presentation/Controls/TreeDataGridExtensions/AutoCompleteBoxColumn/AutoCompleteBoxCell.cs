@@ -1,5 +1,4 @@
 using System.Reactive.Subjects;
-using Avalonia.Controls.Models;
 using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Data;
 using DailyTracker.Base.Application.Utilities.SuggestionsHelpers;

@@ -1,5 +1,4 @@
-﻿using DailyTracker.Application.Applogs;
-using DailyTracker.Presentation.Utilities.Extensions;
+﻿using DailyTracker.Presentation.Utilities.Extensions;
 
 namespace DailyTracker.Views;
 

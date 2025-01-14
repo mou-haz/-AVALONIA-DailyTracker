@@ -1,5 +1,4 @@
-﻿using Ardalis.SmartEnum;
-using Avalonia.Controls.Templates;
+﻿using Avalonia.Controls.Templates;
 using Avalonia.Markup.Xaml.Templates;
 using DailyTracker.Base.Application.Utilities.DomainEntityFilter.SpecificPropertyFilters;
 

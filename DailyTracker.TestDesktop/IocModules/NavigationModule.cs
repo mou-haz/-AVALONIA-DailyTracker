@@ -45,7 +45,6 @@ using DailyTracker.Base.Application.Services.NavigationService;
 using DailyTracker.Base.Application.Utilities.Navigation.NavigableInterfaces;
 using DailyTracker.Base.Application.ViewModels.Base.ShellViewModel;
 using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
-using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
 using DailyTracker.Domain.Entities.ApplogEntities;
 using DailyTracker.Domain.Entities.FinanceEntities;

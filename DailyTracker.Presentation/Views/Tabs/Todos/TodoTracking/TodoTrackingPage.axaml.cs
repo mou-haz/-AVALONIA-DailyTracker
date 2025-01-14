@@ -1,5 +1,4 @@
-﻿using DailyTracker.Application.Todos.ViewModels.SchedulerViewModel;
-using DailyTracker.Application.Todos.ViewModels.TrackingViewModel;
+﻿using DailyTracker.Application.Todos.ViewModels.TrackingViewModel;
 
 namespace DailyTracker.Views;
 

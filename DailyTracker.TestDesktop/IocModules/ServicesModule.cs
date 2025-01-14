@@ -18,7 +18,6 @@ using DailyTracker.Base.Application.Services.DialogService;
 using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Base.Application.Services.NotificationService;
 using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
-using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
 using DailyTracker.Domain.Entities.ApplogEntities;
 using DailyTracker.Domain.Entities.FinanceEntities;

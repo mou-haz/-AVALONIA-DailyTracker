@@ -1,5 +1,4 @@
-﻿using DailyTracker.Application.Process.ViewModel;
-using DailyTracker.Application.Process.ViewModel.HomeViewModel;
+﻿using DailyTracker.Application.Process.ViewModel.HomeViewModel;
 
 namespace DailyTracker.Views;
 

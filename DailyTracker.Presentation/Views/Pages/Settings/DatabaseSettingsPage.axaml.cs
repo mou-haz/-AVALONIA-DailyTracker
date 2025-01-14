@@ -1,6 +1,5 @@
 
 using DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;
-using DailyTracker.Application.Settings.ViewModels.HomeViewModel;
 
 namespace DailyTracker.Views;
 

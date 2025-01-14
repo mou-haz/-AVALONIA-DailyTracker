@@ -108,11 +108,11 @@
 
                     <controls:SettingsExpander.Items>
 
-                        <controls:SettingsCard Header="{local:Localize Key=RestoreCommandSettingsCard.Header}">
+                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=RestoreCommandSettingsCard.Header}">
                             <Button Command="{Binding RestoreCommand, Mode=OneWay}" Content="{local:Localize Key=RestoreCommandButton.Content}" />
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard Header="{local:Localize Key=SyncCommandSettingsCard.Header}">
+                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=SyncCommandSettingsCard.Header}">
                             <Button Command="{Binding SyncCommand, Mode=OneWay}" Content="{local:Localize Key=SyncCommandButton.Content}" />
                         </controls:SettingsCard>
 

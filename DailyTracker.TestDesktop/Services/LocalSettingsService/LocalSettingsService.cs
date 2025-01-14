@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using DailyTracker.Application.Common.Helpers;
-using DailyTracker.Application.Common.Services.SettingService;
 using DailyTracker.Base.Application.Services.SettingService;
 
 namespace DailyTracker.Services;

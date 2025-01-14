@@ -1,6 +1,4 @@
-﻿using System.Collections.Specialized;
-using Avalonia.Layout;
-using Avalonia.Markup.Xaml.Templates;
+﻿using Avalonia.Markup.Xaml.Templates;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels;
 
 namespace DailyTracker.Controls;

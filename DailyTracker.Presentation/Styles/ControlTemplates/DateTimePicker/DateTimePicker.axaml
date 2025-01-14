@@ -1,15 +1,15 @@
 ﻿<ResourceDictionary
+    mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
-        <Border Width="550" Padding="20">
+        <Border Padding="20" Width="550">
             <StackPanel Spacing="20">
 
                 <myControls:DetailsCommandsBar Classes.IsEditModel="True" Classes.IsItemSelected="True" />
@@ -27,17 +27,17 @@
                     EmptyPlaceholder="Test Placeholder"
                     Header="SomeHeader" />
 
-                <myControls:DateTimePicker Padding="2,0" AllowNullInput="False" />
+                <myControls:DateTimePicker AllowNullInput="False" Padding="2,0" />
 
-                <myControls:DateTimePicker Padding="2,0" IsEnabled="False" />
+                <myControls:DateTimePicker IsEnabled="False" Padding="2,0" />
 
-                <myControls:DateTimePicker Padding="2,0" IsEnabled="True" />
+                <myControls:DateTimePicker IsEnabled="True" Padding="2,0" />
 
                 <TextBox>Left</TextBox>
                 <TextBox
+                    FontSize="13"
                     Height="27"
                     MinHeight="2"
-                    FontSize="13"
                     TextAlignment="Center">
                     Center
                 </TextBox>
@@ -56,7 +56,7 @@
         </Border>
     </Design.PreviewWith>
 
-    <ControlTheme x:Key="{x:Type myControls:DateTimePicker}" TargetType="myControls:DateTimePicker">
+    <ControlTheme TargetType="myControls:DateTimePicker" x:Key="{x:Type myControls:DateTimePicker}">
         <Setter Property="Background" Value="{DynamicResource TextControlBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrush}" />
         <Setter Property="BorderThickness" Value="{DynamicResource TextControlBorderThemeThickness}" />
@@ -68,26 +68,27 @@
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:DateTimePicker">
                     <HeaderedContentControl
+                        Header="{TemplateBinding Header}"
                         HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
                         VerticalAlignment="{TemplateBinding VerticalAlignment}"
-                        Header="{TemplateBinding Header}">
+                        x:Name="Header">
 
                         <Grid>
                             <TextBox
-                                x:Name="PART_TextBox"
-                                MinHeight="{TemplateBinding MinHeight}"
-                                Margin="0"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
-                                HorizontalContentAlignment="Center"
-                                VerticalContentAlignment="Center"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="5"
                                 FontSize="{TemplateBinding FontSize}"
                                 Foreground="{TemplateBinding Foreground}"
-                                Watermark="{TemplateBinding EmptyPlaceholder}">
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Margin="0"
+                                MinHeight="{TemplateBinding MinHeight}"
+                                VerticalAlignment="Stretch"
+                                VerticalContentAlignment="Center"
+                                Watermark="{TemplateBinding EmptyPlaceholder}"
+                                x:Name="PART_TextBox">
 
                                 <TextBox.Styles>
                                     <Style Selector="TextBox[IsReadOnly=True] /template/ Border#PART_BorderElement">
@@ -95,16 +96,14 @@
                                         <Setter Property="BorderBrush" Value="Transparent" />
                                     </Style>
                                 </TextBox.Styles>
-                                <!--<Setter Property="Classes.ReadOnly" Value="True" />
-                                -->
 
                                 <TextBox.InnerRightContent>
                                     <StackPanel IsHitTestVisible="True" Orientation="Horizontal">
                                         <Button
-                                            x:Name="DeleteButton"
                                             ClipToBounds="True"
                                             Command="{Binding $parent[TextBox].Clear}"
-                                            Theme="{StaticResource FluentTextBoxButton}">
+                                            Theme="{StaticResource FluentTextBoxButton}"
+                                            x:Name="DeleteButton">
                                             <Button.IsVisible>
                                                 <MultiBinding Converter="{x:Static myControls:DateTimePicker.ShouldDeleteButtonBeVisibleConverter}">
                                                     <Binding Mode="OneWay" Path="$parent[myControls:DateTimePicker].AllowNullInput" />
@@ -114,45 +113,45 @@
                                                 </MultiBinding>
                                             </Button.IsVisible>
                                             <PathIcon
-                                                Width="10"
+                                                Data="{StaticResource TextBoxClearButtonData}"
                                                 Height="10"
-                                                Data="{StaticResource TextBoxClearButtonData}" />
+                                                Width="10" />
                                         </Button>
 
                                         <ToggleButton
-                                            Height="{TemplateBinding Height}"
-                                            Padding="3"
-                                            VerticalAlignment="Center"
                                             Background="Transparent"
                                             BorderThickness="0"
                                             ClipToBounds="True"
+                                            Height="{TemplateBinding Height}"
                                             IsChecked="{Binding #pickerPopup.IsOpen, Mode=TwoWay, TargetNullValue=false}"
-                                            IsTabStop="False">
+                                            IsTabStop="False"
+                                            Padding="3"
+                                            VerticalAlignment="Center">
                                             <TextBlock
+                                                Classes="FontIcon"
                                                 Margin="0"
                                                 Padding="0"
-                                                Classes="FontIcon"
                                                 Text="&#xE787;" />
                                         </ToggleButton>
 
                                         <Button
-                                            Width="30"
                                             ClipToBounds="True"
                                             Command="{Binding $parent[myControls:DateTimePicker].SelectNowCommand}"
                                             Content="{dailyTracker:PathIcon Data=M15.25 13.5h-4a.75.75 0 0 1-.75-.75v-6a.75.75 0 0 1 1.5 0V12h3.25a.75.75 0 0 1 0 1.5ZM12 2C6.478 2 2 6.478 2 12s4.478 10 10 10 10-4.478 10-10S17.522 2 12 2Z,
                                                                             Foreground=Green}"
                                             IsTabStop="False"
-                                            Theme="{StaticResource TransparentButton}" />
+                                            Theme="{StaticResource TransparentButton}"
+                                            Width="30" />
                                     </StackPanel>
                                 </TextBox.InnerRightContent>
                             </TextBox>
 
                             <Popup
-                                x:Name="pickerPopup"
                                 IsLightDismissEnabled="True"
                                 Placement="Bottom"
-                                PlacementTarget="PART_TextBox">
-                                <Border Padding="5" Background="{DynamicResource TimePickerFlyoutPresenterBackground}">
+                                PlacementTarget="PART_TextBox"
+                                x:Name="pickerPopup">
+                                <Border Background="{DynamicResource TimePickerFlyoutPresenterBackground}" Padding="5">
                                     <Grid ColumnDefinitions="*,*" RowDefinitions="*,5,Auto">
 
                                         <Grid.Resources>
@@ -161,10 +160,10 @@
 
                                         <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
                                             <Calendar
-                                                x:Name="calendar"
-                                                VerticalAlignment="Stretch"
                                                 Opacity="1"
-                                                SelectedDate="{x:Static system:DateTime.Now}">
+                                                SelectedDate="{x:Static system:DateTime.Now}"
+                                                VerticalAlignment="Stretch"
+                                                x:Name="calendar">
                                                 <Calendar.Styles>
                                                     <Style Selector="CalendarItem /template/ Border Grid">
                                                         <Setter Property="Background" Value="{DynamicResource TimePickerFlyoutPresenterBackground}" />
@@ -173,9 +172,9 @@
                                             </Calendar>
 
                                             <myControls:CustomTimePickerPresenter
-                                                x:Name="timePicker"
                                                 MaxHeight="{DynamicResource TimePickerPresenterMaxHeight}"
-                                                VerticalAlignment="Stretch">
+                                                VerticalAlignment="Stretch"
+                                                x:Name="timePicker">
                                                 <myControls:CustomTimePickerPresenter.Styles>
                                                     <Style Selector="Border#Background">
                                                         <Setter Property="MaxHeight" Value="{DynamicResource TimePickerPresenterMaxHeight}" />
@@ -188,11 +187,11 @@
                                         </StackPanel>
 
                                         <Button
-                                            Grid.Row="2"
+                                            Content="Cancel"
                                             Grid.Column="0"
-                                            Margin="3,0,2,0"
+                                            Grid.Row="2"
                                             HorizontalAlignment="Stretch"
-                                            Content="Cancel">
+                                            Margin="3,0,2,0">
                                             <Interaction.Behaviors>
                                                 <EventTriggerBehavior EventName="Click">
                                                     <ChangePropertyAction
@@ -204,12 +203,12 @@
                                         </Button>
 
                                         <Button
-                                            Grid.Row="2"
-                                            Grid.Column="1"
-                                            Margin="2,0,3,0"
-                                            HorizontalAlignment="Stretch"
                                             Command="{Binding $parent[myControls:DateTimePicker].ConfirmSelectionCommand}"
-                                            Content="Ok">
+                                            Content="Ok"
+                                            Grid.Column="1"
+                                            Grid.Row="2"
+                                            HorizontalAlignment="Stretch"
+                                            Margin="2,0,3,0">
                                             <Interaction.Behaviors>
                                                 <ButtonClickEventTriggerBehavior>
                                                     <InvokeCommandAction Command="{Binding #timePicker.CallConfirmedCommand}" />
@@ -251,6 +250,10 @@
             <Setter Property="IsReadOnly" Value="True" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^.ReadOnly /template/ HeaderedContentControl#Header">
+            <Setter Property="IsHitTestVisible" Value="False" />
         </Style>
 
     </ControlTheme>

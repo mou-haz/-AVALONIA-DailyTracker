@@ -1,6 +1,5 @@
 ﻿using System.Threading.Tasks;
 using Avalonia.Styling;
-using DailyTracker.Application.Common.Services.SettingService;
 using DailyTracker.Application.Common.Services.ThemeSelectorService;
 using DailyTracker.Base.Application.Services.Activation;
 using DailyTracker.Base.Application.Services.DispatcherService;

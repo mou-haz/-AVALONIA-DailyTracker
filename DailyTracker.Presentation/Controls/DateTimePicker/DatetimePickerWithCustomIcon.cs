@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace DailyTracker.Presentation.Controls.DatetimePicker;
+﻿namespace DailyTracker.Presentation.Controls.DatetimePicker;
 //public class DatetimePickerWithCustomIcon
 //{
 

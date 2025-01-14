@@ -1,6 +1,4 @@
-﻿using Avalonia.Xaml.Interactions.Custom;
-using DryIoc.ImTools;
-using DateTime = System.DateTime;
+﻿using DateTime = System.DateTime;
 
 namespace DailyTracker.Controls;
 

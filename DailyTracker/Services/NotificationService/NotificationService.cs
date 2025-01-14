@@ -1,7 +1,4 @@
 using Avalonia;
-using Avalonia.Labs.Notifications;
-using CommunityToolkit.Mvvm.Input;
-using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Base.Application.Services.NotificationService;
 using DailyTracker.Controls;
 

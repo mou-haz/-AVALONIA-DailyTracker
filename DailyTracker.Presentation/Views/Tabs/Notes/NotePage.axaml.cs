@@ -1,18 +1,7 @@
 ﻿using DailyTracker.Application.Notes.ViewModels.HomeViewModel;
 using DailyTracker.Base.Application.Extensions;
-using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
-using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
-using DailyTracker.Presentation.Utilities.Extensions;
-using LiveChartsCore;
-using LiveChartsCore.Drawing;
-using LiveChartsCore.Kernel;
-using LiveChartsCore.Kernel.Sketches;
-using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView;
-using LiveChartsCore.SkiaSharpView.Painting;
-using LiveChartsCore.SkiaSharpView.VisualElements;
 using LiveChartsCore.VisualElements;
-using SkiaSharp;
 
 namespace DailyTracker.Views;
 

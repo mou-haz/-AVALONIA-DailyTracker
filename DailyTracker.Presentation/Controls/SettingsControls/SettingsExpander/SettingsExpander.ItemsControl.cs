@@ -1,4 +1,3 @@
-using ItemsRepeater = Avalonia.Controls.ItemsRepeater;
 using ItemsRepeaterElementPreparedEventArgs = Avalonia.Controls.ItemsRepeaterElementPreparedEventArgs;
 
 namespace DailyTracker.Controls;

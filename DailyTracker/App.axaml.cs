@@ -1,6 +1,4 @@
-﻿using System.Runtime.InteropServices;
-using Avalonia;
-using CommunityToolkit.Mvvm.Messaging;
+﻿using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Common.Services.Activation;
 using DailyTracker.Base.Domain.Common.Extensions;

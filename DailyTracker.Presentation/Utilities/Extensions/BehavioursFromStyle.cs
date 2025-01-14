@@ -1,7 +1,5 @@
 ﻿// COPYRIGHT FROM https://stackoverflow.com/a/29808226 ON 12/2/2022
 
-using Avalonia.Controls.Templates;
-using Avalonia.Markup.Xaml.Templates;
 using Avalonia.Styling;
 
 namespace DailyTracker.Styles;

@@ -1,5 +1,4 @@
 ﻿using Avalonia.Styling;
-using DailyTracker.Application.Common.Services.SettingService;
 using DailyTracker.Application.Common.Services.ThemeSelectorService;
 using DailyTracker.Base.Application.Services.SettingService;
 
