@@ -23,7 +23,7 @@ public sealed partial class ShellView : UserControl, IPageWithViewModel<ShellVie
         }
 
         viewModel.InitializeNavigationService(rootFrame);
-        //InitializeDialog();
+        InitializeDialog();
 
         DataContext = viewModel;
 
@@ -31,7 +31,7 @@ public sealed partial class ShellView : UserControl, IPageWithViewModel<ShellVie
     }
 
     public ShellViewModel? PageViewModelImpl => DataContext as ShellViewModel;
-    
+
     private void InitializeDialog()
     {
         var _dialogSerivce = Ioc.Default.GetService<IDialogService>();

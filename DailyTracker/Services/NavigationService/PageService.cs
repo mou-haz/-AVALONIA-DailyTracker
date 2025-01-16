@@ -11,6 +11,7 @@ namespace DailyTracker.Infrastructure.Services;
 public sealed class PageService : IPageService, IDataTemplate
 {
     private sealed record ViewModelResolveDetails(Type PageType, bool ResolveForDerived);
+
     private static readonly ConcurrentDictionary<Type, ViewModelResolveDetails> _viewModelPagesMap = new();
 
     public Control Build(object data)
@@ -22,6 +23,7 @@ public sealed class PageService : IPageService, IDataTemplate
         {
             return new TextBlock() { Text = "[PageService] ViewModel Couldn't be found" };
         }
+
         var _view = Ioc.Default.GetService(_viewType) as Control;
 
         if (_view is null)
@@ -52,7 +54,8 @@ public sealed class PageService : IPageService, IDataTemplate
             return pageType.PageType;
         }
 
-        var altResult = _viewModelPagesMap.FirstOrDefault(_ => viewModelType.IsDerivedFromTypeOrNullableType(_.Key) && _.Value.ResolveForDerived).Value;
+        var altResult = _viewModelPagesMap.FirstOrDefault(_ =>
+            viewModelType.IsDerivedFromTypeOrNullableType(_.Key) && _.Value.ResolveForDerived).Value;
         if (altResult is not null)
         {
             return altResult.PageType;
@@ -69,6 +72,7 @@ public sealed class PageService : IPageService, IDataTemplate
         {
             throw new InvalidOperationException($"Page not registered for ViewModel '{pageType.FullName}'");
         }
+
         return type;
     }
 
@@ -78,6 +82,7 @@ public sealed class PageService : IPageService, IDataTemplate
         {
             throw new ArgumentException($"Page not found: {Key}. Did you forget to call PageService.Configure?");
         }
+
         return pageType.PageType;
     }
 

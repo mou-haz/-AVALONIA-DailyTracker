@@ -14,14 +14,14 @@ public partial class SettingsExpander
     public static readonly StyledProperty<IList<object>> ItemsProperty =
         AvaloniaProperty.Register<SettingsExpander, IList<object>>(nameof(Items));
 
-    public object ItemsSource
+    public object? ItemsSource
     {
         get => GetValue(ItemsSourceProperty);
         set => SetValue(ItemsSourceProperty, value);
     }
 
-    public static readonly StyledProperty<object> ItemsSourceProperty =
-        AvaloniaProperty.Register<SettingsExpander, object>(nameof(ItemsSource));
+    public static readonly StyledProperty<object?> ItemsSourceProperty =
+        AvaloniaProperty.Register<SettingsExpander, object?>(nameof(ItemsSource));
 
     public object ItemTemplate
     {

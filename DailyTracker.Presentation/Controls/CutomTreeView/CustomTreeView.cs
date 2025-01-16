@@ -10,7 +10,7 @@ public sealed class CustomTreeView : TreeView
 
     public ICommand LoadAsyncCommand
     {
-        get => (ICommand)GetValue(LoadAsyncCommandProperty);
+        get => GetValue(LoadAsyncCommandProperty);
         set => SetValue(LoadAsyncCommandProperty, value);
     }
 
@@ -72,39 +72,23 @@ public sealed class CustomTreeView : TreeView
         }
 
         treeItem.GetPropertyChangedObservable(TreeViewItem.IsExpandedProperty).Subscribe(
-            args =>
-            {
-                HandleIsExpandedProperty(args.Sender as TreeViewItem);
-            });
-        
+            args => { HandleIsExpandedProperty(args.Sender as TreeViewItem); });
+
         treeItem.GetPropertyChangedObservable(TreeViewItem.DataContextProperty).Subscribe(
-            args =>
-            {
-                HandleIsExpandedProperty(args.Sender as TreeViewItem);
-            });
-        
+            args => { HandleIsExpandedProperty(args.Sender as TreeViewItem); });
+
         treeItem.DoubleTapped += OnTreeItemTapped;
-        
+
         return container;
     }
 
     private async void HandleIsExpandedProperty(TreeViewItem? sender)
     {
-        if (sender is null || !sender.IsExpanded)
+        if (sender is null || !sender.IsExpanded || PopulationMode != LoadType.OnDemand || sender.DataContext is null)
         {
             return;
         }
 
-        if (PopulationMode != LoadType.OnDemand)
-        {
-            return;
-        }
-
-        if (sender.DataContext is null)
-        {
-            return;
-        }
-        
         if (LoadAsyncCommand is not IAsyncRelayCommand asyncCommand)
         {
             LoadAsyncCommand.TryExecute(sender.DataContext);

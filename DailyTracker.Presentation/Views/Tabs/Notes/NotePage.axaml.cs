@@ -10,7 +10,7 @@ public sealed partial class NotePage : UserControl, IPageWithViewModel<NoteViewM
     public NotePage()
     {
         InitializeComponent();
-        
+
         //TOOD: using behaviors doesn't work, they seem to be unloaded when page unload and only load after event is actually fired
         var weakLoadedListener = new WeakEventListener<NotePage, object, RoutedEventArgs>(this)
         {
@@ -20,7 +20,7 @@ public sealed partial class NotePage : UserControl, IPageWithViewModel<NoteViewM
                 {
                     return;
                 }
-                
+
                 await instance.PageViewModelImpl.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
             },
 
@@ -42,9 +42,10 @@ public sealed partial class NotePage : UserControl, IPageWithViewModel<NoteViewM
         DataContext = viewModel;
         return Task.CompletedTask;
     }
-    
-    private VisualElement<SkiaSharpDrawingContext>? titleElement;
-    public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement ??=
+
+    private VisualElement? titleElement;
+
+    public VisualElement TitleElement => titleElement ??=
         DefaultLiveChart.GetTitleVisual("Notepoints Datetime / Values");
 
     private Axis[]? _yAxes;
@@ -55,6 +56,7 @@ public sealed partial class NotePage : UserControl, IPageWithViewModel<NoteViewM
     ];
 
     private Axis[]? _xAxes;
+
     public Axis[] XAxis => _xAxes ??=
     [
         DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),

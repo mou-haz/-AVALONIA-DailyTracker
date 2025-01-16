@@ -5,15 +5,6 @@
     <Thickness x:Key="PopupBorderThemePadding">0</Thickness>
 
     <Color x:Key="SurfaceStrokeColorDefault">#66757575</Color>
-    <!--
-    <Color x:Key="SurfaceStrokeColorFlyout">#33000000</Color>
-    -->
-
-    <!--
-    <SolidColorBrush Color="{StaticResource SurfaceStrokeColorDefault}" x:Key="SurfaceStrokeColorDefaultBrush" />
-    <SolidColorBrush Color="#33000000" x:Key="SurfaceStrokeColorFlyoutBrush" />
-    <SolidColorBrush Color="#2C2C2C" x:Key="AcrylicInAppFillColorDefaultBrush" />
-    -->
 
     <SolidColorBrush Color="#222222" x:Key="PopupDefaultBorderBrush" />
     <StaticResource ResourceKey="SurfaceStrokeColorFlyoutBrush" x:Key="FlyoutBorderThemeBrush" />

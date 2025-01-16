@@ -31,7 +31,7 @@ public class DateTimeCell : NotifyingBase, ICell, IDisposable
         AllowNullInput = allowNullInput;
         DisplayFormat = displayFormat;
         NullText = nullText;
-        
+
         _subscription = binding.Subscribe(x =>
         {
             if (x.HasValue)

@@ -514,10 +514,10 @@ public sealed class VirtualizingWrapPanel : VirtualizingPanel
 
         return viewport;
     }
-    
+
     private Size previousSize = new(0, 0);
     private int columnsCount;
-    
+
     #region DesiredItemWidth
 
     public static readonly StyledProperty<double> DesiredItemWidthProperty =
@@ -529,6 +529,7 @@ public sealed class VirtualizingWrapPanel : VirtualizingPanel
         get { return GetValue(DesiredItemWidthProperty); }
         set { SetValue(DesiredItemWidthProperty, value); }
     }
+
     #endregion
 
     private void CheckIfItemHeightNeedsRecalculation(Size constraint)
@@ -557,7 +558,7 @@ public sealed class VirtualizingWrapPanel : VirtualizingPanel
                 constraint.Width,
                 desiredWidth);
         }
-        
+
         columnsCount = newColumns;
     }
 
@@ -600,7 +601,7 @@ public sealed class VirtualizingWrapPanel : VirtualizingPanel
 
         return columns;
     }
-    
+
     private void RealizeElements(
         IReadOnlyList<object?> items,
         Size availableSize,
@@ -810,7 +811,7 @@ public sealed class VirtualizingWrapPanel : VirtualizingPanel
 
         return GetItemAsOwnContainer(item, index);
     }
-    
+
     private Control GetItemAsOwnContainer(object? item, int index)
     {
         Debug.Assert(ItemContainerGenerator is not null);
@@ -829,8 +830,9 @@ public sealed class VirtualizingWrapPanel : VirtualizingPanel
         controlItem.SetCurrentValue(Visual.IsVisibleProperty, true);
         return controlItem;
     }
-    
+
     private static readonly object s_itemIsItsOwnContainer = new object();
+
     private static readonly AttachedProperty<object?> RecycleKeyProperty =
         AvaloniaProperty.RegisterAttached<VirtualizingWrapPanel, Control, object?>("RecycleKey");
 
@@ -929,6 +931,7 @@ public sealed class VirtualizingWrapPanel : VirtualizingPanel
         public int lastIndex;
         public bool viewportIsDisjunct;
     }
+
     internal struct UVSize
     {
         internal UVSize(Orientation orientation, double width, double height)
@@ -953,12 +956,21 @@ public sealed class VirtualizingWrapPanel : VirtualizingPanel
         internal double Width
         {
             get { return Orientation == Orientation.Horizontal ? U : V; }
-            set { if (Orientation == Orientation.Horizontal) U = value; else V = value; }
+            set
+            {
+                if (Orientation == Orientation.Horizontal) U = value;
+                else V = value;
+            }
         }
+
         internal double Height
         {
             get { return Orientation == Orientation.Horizontal ? V : U; }
-            set { if (Orientation == Orientation.Horizontal) V = value; else U = value; }
+            set
+            {
+                if (Orientation == Orientation.Horizontal) V = value;
+                else U = value;
+            }
         }
     }
 

@@ -39,13 +39,13 @@ public sealed partial class FinancesDashboardPage : UserControl, IPageWithViewMo
             var isMini = change.NewValue is true;
             mainGrid.ColumnDefinitions = ColumnDefinitions.Parse(isMini ? "*,*" : "3*,5*");
         }
-        
+
         base.OnPropertyChanged(change);
     }
 
-    public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement;
+    public VisualElement TitleElement => titleElement;
 
-    public VisualElement<SkiaSharpDrawingContext> titleElement = new LabelVisual()
+    public VisualElement titleElement = new LabelVisual()
     {
         Text = LocalizationManager.Instance["DurationByCategoryLabel"].ToString(),
         Paint = new SolidColorPaint()
@@ -54,8 +54,8 @@ public sealed partial class FinancesDashboardPage : UserControl, IPageWithViewMo
             Color = SKColors.White,
         }
     };
-    
-    public Func<object, IChartSeries<SkiaSharpDrawingContext>[]> SeriesGetter => FinanceColumnSeriesGetter;
+
+    public Func<object, ISeries[]> SeriesGetter => FinanceColumnSeriesGetter;
 
     public static ColumnSeries<ChartDataPoint>[] FinanceColumnSeriesGetter(object obj)
     {
@@ -63,7 +63,7 @@ public sealed partial class FinancesDashboardPage : UserControl, IPageWithViewMo
         {
             return null;
         }
-        
+
         var fillColor = Extensions.StringToColor(chartSeries.DisplayName);
         var fillPaint = new SolidColorPaint(fillColor.AsSKColor());
 

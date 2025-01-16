@@ -10,6 +10,7 @@ public partial class SettingsExpander : ContentControl
     private const string PART_ItemsRepeater = "PART_ItemsRepeater";
     private const string PART_ExpanderHeader = "ExpanderHeader";
     private ItemsRepeater? _itemsRepeater;
+
     /// <summary>
     /// The SettingsExpander is a collapsable control to host multiple SettingsCards.
     /// </summary>

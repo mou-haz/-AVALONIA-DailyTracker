@@ -1,9 +1,11 @@
 ﻿using System.Collections.Specialized;
 using Avalonia.Controls.Templates;
+using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
 using LiveChartsCore;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.Measure;
+using LiveChartsCore.Painting;
 using LiveChartsCore.SkiaSharpView.Avalonia;
 using LiveChartsCore.VisualElements;
 
@@ -37,16 +39,16 @@ public class LivePieChartExt : TemplatedControl
     }
 
     /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.TooltipBackgroundPaint" />
-    public IPaint<SkiaSharpDrawingContext>? TooltipBackgroundPaint
+    public Paint? TooltipBackgroundPaint
     {
-        get { return (IPaint<SkiaSharpDrawingContext>)GetValue(PieChart.TooltipBackgroundPaintProperty); }
+        get { return (Paint)GetValue(PieChart.TooltipBackgroundPaintProperty); }
         set { SetValue(PieChart.TooltipBackgroundPaintProperty, (object)value); }
     }
 
     /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.TooltipTextPaint" />
-    public IPaint<SkiaSharpDrawingContext>? TooltipTextPaint
+    public Paint? TooltipTextPaint
     {
-        get { return (IPaint<SkiaSharpDrawingContext>)GetValue(PieChart.TooltipTextPaintProperty); }
+        get { return (Paint)GetValue(PieChart.TooltipTextPaintProperty); }
         set => SetValue(PieChart.TooltipTextPaintProperty, (object)value);
     }
 
@@ -57,17 +59,17 @@ public class LivePieChartExt : TemplatedControl
         set => SetValue(PieChart.TooltipTextSizeProperty, value);
     }
 
-    protected IChartTooltip<SkiaSharpDrawingContext>? tooltip;
+    protected IChartTooltip? tooltip;
 
     /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.Tooltip" />
-    public IChartTooltip<SkiaSharpDrawingContext>? Tooltip
+    public IChartTooltip? Tooltip
     {
         get => tooltip;
         set => tooltip = value;
     }
 
-    public static readonly AvaloniaProperty<VisualElement<SkiaSharpDrawingContext>?> TitleProperty =
-        AvaloniaProperty.Register<LivePieChartExt, VisualElement<SkiaSharpDrawingContext>>(nameof(Title),
+    public static readonly AvaloniaProperty<VisualElement?> TitleProperty =
+        AvaloniaProperty.Register<LivePieChartExt, VisualElement>(nameof(Title),
             inherits: true);
 
     /// <summary>The series property</summary>
@@ -78,9 +80,9 @@ public class LivePieChartExt : TemplatedControl
 
 
     /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.Title" />
-    public VisualElement<SkiaSharpDrawingContext>? Title
+    public VisualElement? Title
     {
-        get { return (VisualElement<SkiaSharpDrawingContext>)GetValue(PieChart.TitleProperty); }
+        get { return (VisualElement)GetValue(PieChart.TitleProperty); }
         set => SetValue(PieChart.TitleProperty, (object)value);
     }
 
@@ -133,7 +135,7 @@ public class LivePieChartExt : TemplatedControl
 
         if (_chart != null)
         {
-            _chart.Series = new List<ISeries>();
+            _chart.Series = new ObservableRangedCollection<ISeries>();
         }
 
         await GenerateSeries().ConfigureAwait(false);
@@ -143,14 +145,14 @@ public class LivePieChartExt : TemplatedControl
 
     #region SeriesTemplate
 
-    public Func<object, IPieSeries<SkiaSharpDrawingContext>> SeriesGetter
+    public Func<object, IPieSeries> SeriesGetter
     {
         get => GetValue(SeriesGetterProperty);
         set => SetValue(SeriesGetterProperty, value);
     }
 
-    public static readonly StyledProperty<Func<object, IPieSeries<SkiaSharpDrawingContext>>> SeriesGetterProperty =
-        AvaloniaProperty.Register<LivePieChartExt, Func<object, IPieSeries<SkiaSharpDrawingContext>>>(
+    public static readonly StyledProperty<Func<object, IPieSeries>> SeriesGetterProperty =
+        AvaloniaProperty.Register<LivePieChartExt, Func<object, IPieSeries>>(
             nameof(SeriesGetter));
 
     private async void OnSeriesGetterChanged()
@@ -166,29 +168,20 @@ public class LivePieChartExt : TemplatedControl
 
     public Dock LegendPositionAdjusted { get; set; }
 
-    // public Dock LegendPositionAdjusted => LegendPosition switch
-    // {
-    //     LegendPosition.Hidden => Dock.Top,
-    //     LegendPosition.Top => Dock.Top,
-    //     LegendPosition.Left => Dock.Left,
-    //     LegendPosition.Right => Dock.Right,
-    //     LegendPosition.Bottom => Dock.Bottom,
-    //     _ => throw new ArgumentOutOfRangeException()
-    // };
     /// <summary>The tool tip position property</summary>
     public static readonly AvaloniaProperty<TooltipPosition> TooltipPositionProperty =
         AvaloniaProperty.Register<LivePieChartExt, TooltipPosition>(nameof(TooltipPosition),
             LiveCharts.DefaultSettings.TooltipPosition, true);
 
     /// <summary>The tooltip background paint property</summary>
-    public static readonly AvaloniaProperty<IPaint<SkiaSharpDrawingContext>?> TooltipBackgroundPaintProperty =
-        AvaloniaProperty.Register<LivePieChartExt, IPaint<SkiaSharpDrawingContext>>(nameof(TooltipBackgroundPaint),
-            (IPaint<SkiaSharpDrawingContext>)LiveCharts.DefaultSettings.TooltipBackgroundPaint, true);
+    public static readonly AvaloniaProperty<Paint?> TooltipBackgroundPaintProperty =
+        AvaloniaProperty.Register<LivePieChartExt, Paint>(nameof(TooltipBackgroundPaint),
+            (Paint)LiveCharts.DefaultSettings.TooltipBackgroundPaint, true);
 
     /// <summary>The tooltip text paint property</summary>
-    public static readonly AvaloniaProperty<IPaint<SkiaSharpDrawingContext>?> TooltipTextPaintProperty =
-        AvaloniaProperty.Register<LivePieChartExt, IPaint<SkiaSharpDrawingContext>>(nameof(TooltipTextPaint),
-            (IPaint<SkiaSharpDrawingContext>)LiveCharts.DefaultSettings.TooltipTextPaint, true);
+    public static readonly AvaloniaProperty<Paint?> TooltipTextPaintProperty =
+        AvaloniaProperty.Register<LivePieChartExt, Paint>(nameof(TooltipTextPaint),
+            (Paint)LiveCharts.DefaultSettings.TooltipTextPaint, true);
 
     /// <summary>The tooltip text size property</summary>
     public static readonly AvaloniaProperty<double?> TooltipTextSizeProperty =
@@ -201,14 +194,14 @@ public class LivePieChartExt : TemplatedControl
             LiveCharts.DefaultSettings.LegendPosition, true);
 
     /// <summary>The legend background paint property</summary>
-    public static readonly AvaloniaProperty<IPaint<SkiaSharpDrawingContext>?> LegendBackgroundPaintProperty =
-        AvaloniaProperty.Register<LivePieChartExt, IPaint<SkiaSharpDrawingContext>>(nameof(LegendBackgroundPaint),
-            (IPaint<SkiaSharpDrawingContext>)LiveCharts.DefaultSettings.LegendBackgroundPaint, true);
+    public static readonly AvaloniaProperty<Paint?> LegendBackgroundPaintProperty =
+        AvaloniaProperty.Register<LivePieChartExt, Paint>(nameof(LegendBackgroundPaint),
+            (Paint)LiveCharts.DefaultSettings.LegendBackgroundPaint, true);
 
     /// <summary>The legend text paint property</summary>
-    public static readonly AvaloniaProperty<IPaint<SkiaSharpDrawingContext>?> LegendTextPaintProperty =
-        AvaloniaProperty.Register<LivePieChartExt, IPaint<SkiaSharpDrawingContext>>(nameof(LegendTextPaint),
-            (IPaint<SkiaSharpDrawingContext>)LiveCharts.DefaultSettings.LegendTextPaint, true);
+    public static readonly AvaloniaProperty<Paint?> LegendTextPaintProperty =
+        AvaloniaProperty.Register<LivePieChartExt, Paint>(nameof(LegendTextPaint),
+            (Paint)LiveCharts.DefaultSettings.LegendTextPaint, true);
 
     /// <summary>The legend text size property</summary>
     public static readonly AvaloniaProperty<double?> LegendTextSizeProperty =
@@ -223,16 +216,16 @@ public class LivePieChartExt : TemplatedControl
     }
 
     /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.LegendBackgroundPaint" />
-    public IPaint<SkiaSharpDrawingContext>? LegendBackgroundPaint
+    public Paint? LegendBackgroundPaint
     {
-        get { return (IPaint<SkiaSharpDrawingContext>)GetValue(PieChart.LegendBackgroundPaintProperty); }
+        get { return (Paint)GetValue(PieChart.LegendBackgroundPaintProperty); }
         set { SetValue(PieChart.LegendBackgroundPaintProperty, (object)value); }
     }
 
     /// <inheritdoc cref="P:LiveChartsCore.Kernel.Sketches.IChartView`1.LegendTextPaint" />
-    public IPaint<SkiaSharpDrawingContext>? LegendTextPaint
+    public Paint? LegendTextPaint
     {
-        get { return (IPaint<SkiaSharpDrawingContext>)GetValue(PieChart.LegendTextPaintProperty); }
+        get { return (Paint)GetValue(PieChart.LegendTextPaintProperty); }
         set => SetValue(PieChart.LegendTextPaintProperty, (object)value);
     }
 
@@ -310,10 +303,9 @@ public class LivePieChartExt : TemplatedControl
             return;
         }
 
-        var commonItemsSource = Source.GetEnumerator();
-        while (commonItemsSource.MoveNext())
+        foreach (var item in Source)
         {
-            await AddSeriesForItem(commonItemsSource.Current).ConfigureAwait(false);
+            await AddSeriesForItem(item).ConfigureAwait(false);
         }
     }
 

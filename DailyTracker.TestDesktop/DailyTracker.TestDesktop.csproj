@@ -39,4 +39,15 @@
   <ItemGroup>
     <AvaloniaResource Include="Assets\Fonts\SegoeIcons.ttf" />
   </ItemGroup>
+  
+  <ItemGroup>
+    <AdditionalFiles Include="TESTING\NotificationTest\NotificationControlTest.axaml" />
+    <AdditionalFiles Include="TESTING\Tests\ClickableSettingsCardSample.axaml" />
+    <AdditionalFiles Include="TESTING\Tests\SampleSettingsControl.axaml" />
+    <AdditionalFiles Include="TESTING\Tests\SampleSettingsControlPage.axaml" />
+    <AdditionalFiles Include="TESTING\Tests\SettingsCardSample.axaml" />
+    <AdditionalFiles Include="TESTING\Tests\SettingsExpanderItemsSourceSample.axaml" />
+    <AdditionalFiles Include="TESTING\Tests\SettingsExpanderSample.axaml" />
+    <AdditionalFiles Include="TESTING\Tests\SettingsPageExample.axaml" />
+  </ItemGroup>
 </Project>

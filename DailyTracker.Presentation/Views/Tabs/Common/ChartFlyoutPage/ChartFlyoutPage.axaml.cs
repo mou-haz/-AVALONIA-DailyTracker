@@ -4,6 +4,7 @@ using DailyTracker.Base.Application.Utilities.Enums;
 using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
 using DailyTracker.Base.Application.ViewModels.ChartViewModelBase.ChartPropertySelectors;
 using DailyTracker.Base.Domain.Attributes;
+using LiveChartsCore;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
@@ -14,7 +15,7 @@ namespace DailyTracker.Presentation.Views;
 public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<ChartFlyoutViewModelBase>
 {
     private ChartXAxisType _xAxisType;
-    
+
     public ChartFlyoutPage()
     {
         InitializeComponent();
@@ -24,7 +25,8 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
         args =>
         {
             var argArray = args.AsArray();
-            if (argArray.Length < 2 || argArray[0] is not IChartPropertySelector axisProperty || argArray[1] is not ChartFlyoutPage page)
+            if (argArray.Length < 2 || argArray[0] is not IChartPropertySelector axisProperty ||
+                argArray[1] is not ChartFlyoutPage page)
             {
                 return [DefaultLiveChart.GetStringAxis(string.Empty)];
             }
@@ -34,7 +36,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
 
             var axisPropertyType = axisProperty.SelectedProperty.PropertyType;
             Axis axisResult;
-            
+
             if (axisPropertyType.IsTypeOrNullableType<DateTime>())
             {
                 page._xAxisType = ChartXAxisType.Datetime;
@@ -50,7 +52,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
                 page._xAxisType = ChartXAxisType.Category;
                 axisResult = InitiateStringAxis();
             }
-            
+
             return [axisResult];
 
             Axis InitiateStringAxis()
@@ -60,7 +62,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
                 return axis;
             }
 
-            Axis GetAxisForPercision(object? percisionArg, string axisHeader,Padding? _padding)
+            Axis GetAxisForPercision(object? percisionArg, string axisHeader, Padding? _padding)
             {
                 if (percisionArg is not DateTimePercision percision)
                 {
@@ -88,12 +90,10 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
 
     public static FuncValueConverter<string?, IList<Axis>> YAxisGetter = new(
         axisHeader => [DefaultLiveChart.GetDoubleAxis(axisHeader)]);
-    
-    public Func<object, IChartSeries<SkiaSharpDrawingContext>[]> PieSeriesGetter => DefaultLiveChart.DefaultPieSeriesGetter;
 
-    public Func<object, IChartSeries<SkiaSharpDrawingContext>[]?> CartesianSeriesGetter => CartesianSeriesGetterImpl;
+    public Func<object, ISeries[]?> CartesianSeriesGetter => CartesianSeriesGetterImpl;
 
-    private IChartSeries<SkiaSharpDrawingContext>[]? CartesianSeriesGetterImpl(object item)
+    private ISeries[]? CartesianSeriesGetterImpl(object item)
     {
         if (item is not ChartLineSeries chartItem)
         {
@@ -106,7 +106,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
                 chartItem,
                 GetMappingFuncForSeries(_xAxisType, GetOrUpdateCategoryIndex));
         }
-        
+
         double smoothness = chartItem.ChartType switch
         {
             ChartType.Line => 0,
@@ -156,7 +156,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
     }
 
     public ChartFlyoutViewModelBase PageViewModelImpl => (DataContext as ChartFlyoutViewModelBase)!;
-    
+
     public Task SetViewModelImpl(ChartFlyoutViewModelBase viewModel)
     {
         if (!Dispatcher.UIThread.CheckAccess())

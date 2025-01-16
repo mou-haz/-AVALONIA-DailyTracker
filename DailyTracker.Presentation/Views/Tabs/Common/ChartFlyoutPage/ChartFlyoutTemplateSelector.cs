@@ -61,18 +61,18 @@ internal sealed class ChartFlyoutTemplateSelector : IDataTemplate
 
 internal sealed class LiveChartFlyoutTemplateSelector
 {
-    public Func<object, IPieSeries<SkiaSharpDrawingContext>>? PieTemplate { get; set; }
+    public Func<object, IPieSeries>? PieTemplate { get; set; }
 
-    // public Func<object,IPie<SkiaSharpDrawingContext>>? DoughnutTemplate
+    // public Func<object,IPie>? DoughnutTemplate
     // {
     //     get; set;
     // }
 
-    public Func<object, IBarSeries<SkiaSharpDrawingContext>>? ColumnTemplate { get; set; }
+    public Func<object, IBarSeries>? ColumnTemplate { get; set; }
 
-    public Func<object, ILineSeries<SkiaSharpDrawingContext>>? SpLineTemplate { get; set; }
+    public Func<object, ILineSeries>? SpLineTemplate { get; set; }
 
-    public Func<object, ILineSeries<SkiaSharpDrawingContext>>? LineTemplate { get; set; }
+    public Func<object, ILineSeries>? LineTemplate { get; set; }
 
     public Func<object, ISeries?>? SeriesGetter => item =>
     {

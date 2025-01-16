@@ -13,32 +13,31 @@ public sealed class ModdedTreeViewItem : TreeViewItem
     }
 
     #region HasChildren
+
     public bool HasChildren
     {
         get => GetValue(HasChildrenProperty);
         set => SetValue(HasChildrenProperty, value);
     }
-    
+
     public static readonly StyledProperty<bool> HasChildrenProperty =
         AvaloniaProperty.Register<ModdedTreeViewItem, bool>(
             nameof(HasChildren));
+
     #endregion
 
     private LoadType PopulationMode;
     private ICommand LoadAsyncCommand;
-    
-    private ICommand DoubleTappedCommand
-    {
-        get; set;
-    }
-    
+
+    private ICommand DoubleTappedCommand { get; set; }
+
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         if (this.FindAncestorOfType<CustomTreeView>() is { } treeView)
         {
             DoubleTappedCommand = treeView.NodeTappedCommand;
         }
-        
+
         base.OnApplyTemplate(e);
     }
 
@@ -52,7 +51,7 @@ public sealed class ModdedTreeViewItem : TreeViewItem
         {
             IsExpanded = false;
         }
-        
+
         base.OnKeyDown(args);
     }
 
@@ -84,8 +83,9 @@ public sealed class ModdedTreeViewItem : TreeViewItem
     {
         if (change.Property == ItemsSourceProperty)
         {
-            
+
         }
+
         base.OnPropertyChanged(change);
 
         await MonitorExpandedChanged(change);

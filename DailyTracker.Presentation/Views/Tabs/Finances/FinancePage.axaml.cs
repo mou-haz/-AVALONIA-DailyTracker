@@ -11,7 +11,7 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
     public FinancePage()
     {
         InitializeComponent();
-        
+
         var weakLoadedListener = new WeakEventListener<FinancePage, object, RoutedEventArgs>(this)
         {
             OnEventAction = async (instance, sender, args) =>
@@ -20,7 +20,7 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
                 {
                     return;
                 }
-                
+
                 await instance.PageViewModelImpl.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
             },
 
@@ -42,12 +42,14 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
         DataContext = viewModel;
         return Task.CompletedTask;
     }
-    
-    private VisualElement<SkiaSharpDrawingContext>? titleElement;
-    public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement ??=
+
+    private VisualElement? titleElement;
+
+    public VisualElement TitleElement => titleElement ??=
         DefaultLiveChart.GetTitleVisual(LocalizationManager.Instance["FinancesPerMonth"].ToString());
 
     private Axis[]? _yAxes;
+
     public Axis[] YAxis => _yAxes ??=
     [
         DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Sum"].ToString(), value =>
@@ -55,6 +57,7 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
     ];
 
     private Axis[]? _xAxes;
+
     public Axis[] XAxis => _xAxes ??=
     [
         DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),

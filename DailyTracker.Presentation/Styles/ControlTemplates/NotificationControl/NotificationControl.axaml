@@ -37,11 +37,13 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:NotificationControl">
-                    <Border CornerRadius="9">
+                    <Border CornerRadius="9" x:Name="rootBorder">
+
                         <Grid
                             HorizontalAlignment="Stretch"
                             IsVisible="False"
                             Name="mainGrid"
+                            RenderTransform="translateY(70px)"
                             VerticalAlignment="Stretch">
 
                             <Grid.Resources>
@@ -150,6 +152,15 @@
                                 </DataTemplate>
                             </Grid.Resources>
 
+                            <Grid.Transitions>
+                                <Transitions>
+                                    <TransformOperationsTransition
+                                        Duration="0:0:0.5"
+                                        Easing="LinearEasing"
+                                        Property="RenderTransform" />
+                                </Transitions>
+                            </Grid.Transitions>
+
                             <Rectangle
                                 HorizontalAlignment="Stretch"
                                 RadiusX="7"
@@ -214,12 +225,24 @@
                                 HorizontalAlignment="Stretch"
                                 IsVisible="{Binding ElementName=minimizeButton, Mode=OneWay, Path=IsChecked}"
                                 Margin="4.5"
+                                RenderTransform="none"
                                 VerticalAlignment="Center"
                                 x:Name="notificationControl">
 
-                                <!--<ContentControl.ContentTransitions>
+                                <ContentControl.Transitions>
+                                    <Transitions>
+                                        <TransformOperationsTransition
+                                            Delay="0:0:1"
+                                            Duration="0:0:5"
+                                            Easing="LinearEasing"
+                                            Property="RenderTransform" />
+                                    </Transitions>
+                                </ContentControl.Transitions>
+                                <!--
+                                <ContentControl.ContentTransitions>
                                 <PopupThemeTransition FromHorizontalOffset="50" FromVerticalOffset="50" />
-                            </ContentControl.ContentTransitions>-->
+                            </ContentControl.ContentTransitions>
+                                -->
 
                                 <Interaction.Behaviors>
                                     <EventTriggerBehavior EventName="Loaded">
@@ -237,6 +260,9 @@
             </Setter.Value>
         </Setter>
 
+        <Style Selector="^ /template/ Grid#mainGrid[IsVisible=True]">
+            <Setter Property="RenderTransform" Value="translateY(0px)" />
+        </Style>
     </ControlTheme>
 
 </ResourceDictionary>

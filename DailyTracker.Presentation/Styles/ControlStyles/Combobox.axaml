@@ -4,19 +4,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <ControlTheme TargetType="ComboBox" x:Key="DefaultComboboxTheme">
-
-        <!--
-        <Setter Property="HeaderTemplate">
-            <Setter.Value>
-                <DataTemplate>
-                    <ContentPresenter
-                        x:Name="headerTextBlock"
-                        Content="{TemplateBinding Content}"
-                        Foreground="{StaticResource TextControlHeaderForeground}" />
-                </DataTemplate>
-            </Setter.Value>
-        </Setter>-->
-
         <Setter Property="styles:AttachedBehaviorsEx.AttachedBehaviors">
             <Setter.Value>
                 <BehaviorCollectionTemplate>

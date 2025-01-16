@@ -49,7 +49,7 @@ public sealed partial class NotificationControl : TemplatedControl
     }
 
     public bool IsNotificationRunning => NotificationManager.IsNotificationRunning;
-
+    
     public void ShowNotification(ActionNotification notification)
     {
         NotificationManager.ShowNotification(notification);

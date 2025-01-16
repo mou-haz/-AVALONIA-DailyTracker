@@ -40,7 +40,7 @@ public sealed class GridListSection : TemplatedControl
 
     public double DataFetchSize
     {
-        get => (double)GetValue(DataFetchSizeProperty);
+        get => GetValue(DataFetchSizeProperty);
         set => SetValue(DataFetchSizeProperty, value);
     }
 
@@ -53,7 +53,7 @@ public sealed class GridListSection : TemplatedControl
 
     public double DesiredWidth
     {
-        get => (double)GetValue(DesiredWidthProperty);
+        get => GetValue(DesiredWidthProperty);
         set => SetValue(DesiredWidthProperty, value);
     }
 
@@ -66,7 +66,7 @@ public sealed class GridListSection : TemplatedControl
 
     public double IncrementalLoadingThreshold
     {
-        get => (double)GetValue(IncrementalLoadingThresholdProperty);
+        get => GetValue(IncrementalLoadingThresholdProperty);
         set => SetValue(IncrementalLoadingThresholdProperty, value);
     }
 
@@ -144,11 +144,11 @@ public sealed class GridListSection : TemplatedControl
             {
                 return 0;
             }
-            
+
             var newWidth = CalculateItemWidth(childrenCount, containerWidth, desiredWidth);
             return Math.Floor(newWidth);
         });
-    
+
     private static double CalculateItemWidth(int childrenCount, double containerWidth,
         double desiredWidth)
     {
@@ -165,7 +165,7 @@ public sealed class GridListSection : TemplatedControl
 
         return (containerWidth / columns);
     }
-    
+
     private static int CalculateColumns(double containerWidth, double itemWidth)
     {
         var columns = (int)Math.Round(containerWidth / itemWidth);

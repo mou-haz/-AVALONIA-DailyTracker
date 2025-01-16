@@ -2,11 +2,13 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using Avalonia.Controls;
+
 namespace SettingsControlsExperiment.Samples;
 
-public sealed partial class SettingsCardSample : UserControl
+public sealed partial class SettingsPageExample : UserControl
 {
-    public SettingsCardSample()
+    public SettingsPageExample()
     {
         this.InitializeComponent();
     }

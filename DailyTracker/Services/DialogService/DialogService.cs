@@ -13,13 +13,13 @@ public sealed class DialogService : IDialogService
 
     public void Initialize(object senderFunc)
     {
-        _topLevelFactory = App.GetTopLevel;
+        _topLevelFactory = senderFunc as Func<TopLevel> ?? App.GetTopLevel;
     }
 
     public async ValueTask<Result<bool>> ShowAsync(DialogMessage message)
     {
         var result = await CommonShowAsync(message, _message => _message.Content).ConfigureAwait(false);
-        return result.Item1 == ContentDialogResult.Primary;
+        return result.Item1 is ContentDialogResult.Primary;
     }
 
     public async ValueTask<Result<string>> GetTextDialogAsync(TextInputDialogMessage message)
@@ -33,8 +33,8 @@ public sealed class DialogService : IDialogService
             SelectionStart = _message.DefaultValue.Length
         }).ConfigureAwait(false);
 
-        return result.Item1 == ContentDialogResult.Primary
-            ? Result<string>.Ok(await Dispatcher.UIThread.InvokeAsync(() =>result.Item2.Text))
+        return result.Item1 is ContentDialogResult.Primary
+            ? Result<string>.Ok(await Dispatcher.UIThread.InvokeAsync(() => result.Item2.Text))
             : Result<string>.Error("Error : operation cancelled by user");
     }
 
@@ -49,10 +49,11 @@ public sealed class DialogService : IDialogService
             Maximum = _message.Maximum,
             SmallChange = _message.SmallChange,
             LargeChange = _message.LargeChange,
-            SimpleNumberFormat = _message.DecimalPlaces == 0 ? "#" : "#." + Enumerable.Repeat("#", _message.DecimalPlaces),
+            SimpleNumberFormat =
+                _message.DecimalPlaces == 0 ? "#" : "#." + Enumerable.Repeat("#", _message.DecimalPlaces),
         }).ConfigureAwait(false);
 
-        return result.Item1 == ContentDialogResult.Primary
+        return result.Item1 is ContentDialogResult.Primary
             ? Result<double>.Ok(await Dispatcher.UIThread.InvokeAsync(() => result.Item2.Value))
             : Result<double>.Error("Error : operation cancelled by user");
     }
@@ -70,7 +71,7 @@ public sealed class DialogService : IDialogService
                 DisplayFormat = _message.DisplayFormat
             }).ConfigureAwait(false);
 
-        return result.Item1 == ContentDialogResult.Primary
+        return result.Item1 is ContentDialogResult.Primary
             ? Result<DateTime?>.Ok(await Dispatcher.UIThread.InvokeAsync(() => result.Item2.SelectedValue))
             : Result<DateTime?>.Error("Error : operation cancelled by user");
     }
@@ -89,7 +90,7 @@ public sealed class DialogService : IDialogService
                 DisplayMemberBinding = new Binding(_message.DisplayMemberPath, BindingMode.OneWay)
             }).ConfigureAwait(false);
 
-        return result.Item1 == ContentDialogResult.Primary
+        return result.Item1 is ContentDialogResult.Primary
             ? Result<T>.Ok(await Dispatcher.UIThread.InvokeAsync(() => (T)result.Item2.SelectedItem))
             : Result<T>.Error("Error : operation cancelled by user");
     }
@@ -102,12 +103,10 @@ public sealed class DialogService : IDialogService
         try
         {
             var topRoot = _topLevelFactory();
-            if (topRoot is null)
-            {
-                return Task.FromException<(ContentDialogResult, TContent)>(new Exception("[DialogService] Can't get topLevel"));
-            }
-
-            return Dispatcher.UIThread.InvokeAsync(() => CommonDialogTaskImpl(message, topRoot));
+            return topRoot is null
+                ? Task.FromException<(ContentDialogResult, TContent)>(
+                    new Exception("[DialogService] Can't get topLevel"))
+                : Dispatcher.UIThread.InvokeAsync(() => CommonDialogTaskImpl(message, topRoot));
         }
         catch (Exception ex)
         {

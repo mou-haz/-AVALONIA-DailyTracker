@@ -11,10 +11,6 @@
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/AppTitleBar/AppTitleBar.axaml" />
 
-                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/TabHolderPage/TabHolderPage.axaml" />
-
-                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/HeaderedContentControl/HeaderedContentControl.axaml" />
-
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/DateTimePicker/DateTimePicker.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Details/Details.axaml" />
@@ -42,7 +38,6 @@
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/Separator/Separator.axaml" />
 
-                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/SymbolButton/SymbolButtonStyle.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/FontIconButton/FontIconButton.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/SettingsControls/SettingsCard.axaml" />
@@ -52,8 +47,6 @@
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/StateInfoBadge/StateInfoBadge.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/AuxillaryPanel/AuxillaryPanel.axaml" />
-
-                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/HeaderedContentControl/HeaderedContentControl.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/TreeDataGridExtensions/AutoCompleteColumn.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/TreeDataGridExtensions/NumericColumn.axaml" />

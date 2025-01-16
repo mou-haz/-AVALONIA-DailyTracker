@@ -9,8 +9,8 @@ namespace DailyTracker.Styles.StylePreviewHelpers;
 
 internal static class StylePreviewHelpers
 {
-    public static DomainEntityFilterBase ExampleDomainEntityFilter = new DomainEntityFilter<TodoEntity>(new EntitySuggestionsHelper<TodoEntity>(null));
-    
+    public static DomainEntityFilterBase ExampleDomainEntityFilter = new DecoyFilter();
+
     public static DomainEntityFilterBase ExampleStringEntityFilter = new DomainEntityFilter<TodoEntity>(null)
     {
         ToFilterProperty = typeof(TodoEntity).GetProperty(nameof(TodoEntity.Category)),
@@ -20,11 +20,19 @@ internal static class StylePreviewHelpers
     private sealed class FakeStreamResolver : IStreamResolver
     {
         public static FakeStreamResolver Instance = new FakeStreamResolver();
-        
-        public IAsyncEnumerable<object> HandlerStream(IStreamRequestBase<object> streamRequest, CancellationToken cancellationToken = default)
+
+        public IAsyncEnumerable<object> HandlerStream(IStreamRequestBase<object> streamRequest,
+            CancellationToken cancellationToken = default)
         {
             Debug.WriteLine("FakeStreamResolver called");
             return Enumerable.Empty<object>().ToAsyncEnumerable();
         }
+    }
+
+    public sealed class DecoyFilter() : DomainEntityFilterBase(typeof(TodoEntity))
+    {
+        public override Expression? GetCurrentFilter() => Expression.Constant(true);
+
+        protected override DomainEntityFilterBase GetFilterForType(Type type) => this;
     }
 }

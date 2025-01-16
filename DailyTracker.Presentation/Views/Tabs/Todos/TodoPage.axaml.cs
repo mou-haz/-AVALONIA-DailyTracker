@@ -22,7 +22,7 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
                 {
                     return;
                 }
-                
+
                 await instance.PageViewModelImpl.ViewIsRequestedCommand.TryExecuteAsync().ConfigureAwait(false);
             },
 
@@ -45,9 +45,9 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
         return Task.CompletedTask;
     }
 
-    private VisualElement<SkiaSharpDrawingContext>? titleElement;
+    private VisualElement? titleElement;
 
-    public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement ??=
+    public VisualElement TitleElement => titleElement ??=
         DefaultLiveChart.GetTitleVisual(LocalizationManager.Instance["DurationPerMonthForTodosGroups"].ToString());
 
     private Axis[]? _yAxes;
@@ -69,12 +69,12 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
             newValue.LabelsAlignment = Align.Start;
             newValue.UnitWidth = monthSpan.TotalMinutes;
             newValue.NamePadding = new(5, 0);
-            
+
             _yAxes = [newValue];
             return _yAxes;
         }
     }
-    
+
     private Axis[]? _xAxes;
 
     public Axis[] XAxis
@@ -87,14 +87,13 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
             }
 
             Axis newValue = DefaultLiveChart.GetDatetimeAxis(
-                LocalizationManager.Instance["DatetimeRange"].ToString(), 
+                LocalizationManager.Instance["DatetimeRange"].ToString(),
                 dateTime => dateTime.ToString("MMM - yy"));
 
             newValue.NamePadding = new(0, 5);
-            
+
             _xAxes = [newValue];
             return _xAxes;
         }
     }
-
 }

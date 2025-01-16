@@ -22,7 +22,7 @@
     </Interaction.Behaviors>
 
     <controls:Details
-        DetailsTemplate="{Binding #root.DetailsTemplate}"
+        DetailsTemplate="{Binding #root.DetailsTemplate, Mode=OneWay}"
         DetailsViewModel="{Binding ., Mode=OneWay}"
         Margin="6,0,0,0"
         x:Name="details" />

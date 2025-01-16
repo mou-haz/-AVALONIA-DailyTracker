@@ -15,7 +15,6 @@
     <Grid RowDefinitions="*,*">
 
         <!--  APPLOGS LIST  -->
-
         <views:ApplogDataGridList DataContext="{Binding ., Mode=OneWay}" />
 
         <!--  APPLOGS Details  -->

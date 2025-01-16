@@ -16,17 +16,6 @@ public sealed partial class Details : TemplatedControl
     public static readonly StyledProperty<BaseEntityDetailsViewModel> DetailsViewModelProperty = AvaloniaProperty
         .Register<Details, BaseEntityDetailsViewModel>(nameof(DetailsViewModel));
 
-    // private void OnEntityDetailToolbarHandlerChanged()
-    // {
-    //     DetailsViewModel.PropertyChanged += (sender, args) =>
-    //     {
-    //         if (ToolbarModeDependantOnProperty(args.PropertyName))
-    //         {
-    //             RaisePropertyChanged(ToolbarModeProperty, null, ToolbarMode);
-    //         }
-    //     };
-    // }
-
     #endregion
 
     #region DetailsTemplate

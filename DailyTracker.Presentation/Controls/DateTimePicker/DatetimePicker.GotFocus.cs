@@ -15,7 +15,7 @@ public sealed partial class DateTimePicker
         textboxUpdateTimer.Tick += WeakUpdateTimerTickListener.OnEvent;
         textboxUpdateTimer.Start();
     }
-    
+
     private WeakEventListener<DateTimePicker, object?, object>? _weakUpdateTimerTickListener;
 
     private WeakEventListener<DateTimePicker, object?, object> WeakUpdateTimerTickListener =>

@@ -35,7 +35,7 @@ internal sealed class ServicesModule : IModule
     public void Load(IRegistrator builder)
     {
         AvaloniaSynchronizationContext.InstallIfNeeded();
-        
+
         builder.Register<INotificationService, NotificationService>(reuse: Reuse.Singleton);
         builder.Register<IDispatcherService, DispatcherService>(Reuse.Singleton);
         builder.Register<ILocalizationService, LocalizationService>(Reuse.Singleton);
@@ -45,16 +45,22 @@ internal sealed class ServicesModule : IModule
 
         builder.Register<IApplicationLifeTimeService, RestartService>(Reuse.Transient);
 
-        builder.Register<IDataGridAsyncSourceAdapter<ApplogModel, ApplogEntity>, ApplogVirtualizingSource>(Reuse.Transient);
+        builder.Register<IDataGridAsyncSourceAdapter<ApplogModel, ApplogEntity>, ApplogVirtualizingSource>(
+            Reuse.Transient);
         builder.Register<IDataGridAsyncSourceAdapter<TodoModel, TodoEntity>, TodoVirtualizingSource>(Reuse.Transient);
-        builder.Register<IDataGridAsyncSourceAdapter<FinanceModel, FinanceEntity>, FinanceVirtualizingSource>(Reuse.Transient);
+        builder.Register<IDataGridAsyncSourceAdapter<FinanceModel, FinanceEntity>, FinanceVirtualizingSource>(
+            Reuse.Transient);
         builder.Register<IDataGridAsyncSourceAdapter<NoteModel, NoteEntity>, NoteVirtualizingSource>(Reuse.Transient);
-        builder.Register<IDataGridAsyncSourceAdapter<ProcessModel, ProcessEntity>, ProcessVirtualizingSource>(Reuse.Transient);
+        builder.Register<IDataGridAsyncSourceAdapter<ProcessModel, ProcessEntity>, ProcessVirtualizingSource>(
+            Reuse.Transient);
         builder.Register<IDataGridAsyncSourceAdapter<ShortcutModel, ShortcutEntity>, ShortcutVirtualizingSource>(
             Reuse.Transient);
-        builder.Register<IDataGridAsyncSourceAdapter<WalletModel, WalletEntity>, WalletVirtualizingSource>(Reuse.Transient);
-        builder.Register<IDataGridAsyncSourceAdapter<NotificationModel, NotificationEntity>, NotificationVirtualizingSource>(
+        builder.Register<IDataGridAsyncSourceAdapter<WalletModel, WalletEntity>, WalletVirtualizingSource>(
             Reuse.Transient);
+        builder
+            .Register<IDataGridAsyncSourceAdapter<NotificationModel, NotificationEntity>,
+                NotificationVirtualizingSource>(
+                Reuse.Transient);
 
         builder.Register(typeof(IAsyncSourceAdapter<,>), typeof(DefaultAsyncIncrementalSource<,>), Reuse.Transient);
     }

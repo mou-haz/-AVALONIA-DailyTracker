@@ -24,7 +24,7 @@ public class TreeDataGridIndicatorCell : TreeDataGridCell
                 cell.Value = value;
         }
     }
-    
+
     public override void Realize(
         TreeDataGridElementFactory factory,
         ITreeDataGridSelectionInteraction? selection,

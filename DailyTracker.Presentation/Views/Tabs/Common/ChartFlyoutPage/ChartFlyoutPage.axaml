@@ -6,16 +6,13 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:chartViewModelBase="clr-namespace:DailyTracker.Base.Application.ViewModels.ChartViewModelBase;assembly=BuildBase.Application"
-    xmlns:collections="clr-namespace:Avalonia.Collections;assembly=Avalonia.Base"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:custom="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:enums="clr-namespace:DailyTracker.Base.Application.Utilities.Enums;assembly=BuildBase.Application"
-    xmlns:enums1="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:reflection="using:System.Reflection"
     xmlns:views="clr-namespace:DailyTracker.Presentation.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
@@ -103,18 +100,14 @@
         <custom:SwitchPresenter
             Grid.Row="2"
             Margin="0,10,20,0"
-            Value="{Binding SelectedChartType, Mode=OneWay}">
+            Value="{Binding LoadedChartType, Mode=OneWay}">
 
             <custom:SwitchPresenter.SwitchCases>
 
                 <custom:Case>
 
                     <custom:Case.Values>
-                        <enums:ChartType>Column</enums:ChartType>
-                        <enums:ChartType>Line</enums:ChartType>
-                        <enums:ChartType>SPline</enums:ChartType>
-                        <enums:ChartType>Stacked</enums:ChartType>
-                        <enums:ChartType>Stacked100</enums:ChartType>
+                        <chartViewModelBase:GeneralChartType>Cartesian</chartViewModelBase:GeneralChartType>
                     </custom:Case.Values>
 
                     <custom:Case.Content>
@@ -127,7 +120,7 @@
                                 LegendTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
                                 Title="{Binding SeriesChartXAxis, Mode=OneWay, Converter={x:Static local:DefaultLiveChart.StringToTitleConverter}}"
                                 TooltipBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
-                                TooltipFindingStrategy="CompareAll"
+                                TooltipFindingStrategy="CompareOnlyX"
                                 TooltipPosition="Auto"
                                 TooltipTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
                                 YAxes="{Binding SeriesChartYAxis, Converter={x:Static views:ChartFlyoutPage.YAxisGetter}, Mode=OneWay}"
@@ -147,15 +140,15 @@
                 </custom:Case>
 
                 <custom:Case>
+
                     <custom:Case.Values>
-                        <enums:ChartType>Pie</enums:ChartType>
-                        <enums:ChartType>Dounghut</enums:ChartType>
+                        <chartViewModelBase:GeneralChartType>Pie</chartViewModelBase:GeneralChartType>
                     </custom:Case.Values>
 
                     <custom:Case.Content>
                         <custom:LiveChartWrapper
                             LegendPositionAdjusted="Bottom"
-                            SeriesGetter="{Binding #root.PieSeriesGetter, Mode=OneWay}"
+                            SeriesGetter="{x:Static local:DefaultLiveChart.DefaultPieSeriesGetter}"
                             Source="{Binding ChartSeries[0].Points, Mode=OneWay}">
 
                             <avalonia:PieChart

@@ -9,5 +9,4 @@ public sealed partial class NotificationView : DetailsPageWithAuxillarySupport<N
     {
         InitializeComponent();
     }
-
 }

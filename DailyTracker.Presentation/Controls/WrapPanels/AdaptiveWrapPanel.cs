@@ -16,9 +16,11 @@ public class AdaptiveWrapPanel : WrapPanel
         get { return GetValue(DesiredItemWidthProperty); }
         set { SetValue(DesiredItemWidthProperty, value); }
     }
+
     #endregion
 
     #region StretchContentForSingleRow
+
     public static readonly StyledProperty<bool> StretchContentForSingleRowProperty =
         AvaloniaProperty.Register<AdaptiveWrapPanel, bool>(nameof(StretchContentForSingleRow));
 
@@ -27,6 +29,7 @@ public class AdaptiveWrapPanel : WrapPanel
         get { return GetValue(StretchContentForSingleRowProperty); }
         set { SetValue(StretchContentForSingleRowProperty, value); }
     }
+
     #endregion
 
     /// <summary>
@@ -66,7 +69,7 @@ public class AdaptiveWrapPanel : WrapPanel
             RecalculateLayout(Children, constraint.Width, desiredWidth, StretchContentForSingleRow);
         }
     }
-    
+
     private void RecalculateLayout(Avalonia.Controls.Controls? children, double containerWidth,
         double desiredWidth, bool stretchForSingleRow)
     {

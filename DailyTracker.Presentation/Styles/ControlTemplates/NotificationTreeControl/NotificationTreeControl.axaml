@@ -74,7 +74,6 @@
                         ToolTip.Tip="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Root.TooltipText, Mode=OneWay}">
 
                         <HeaderedContentControl.Header>
-
                             <ToggleButton
                                 Background="Transparent"
                                 BorderThickness="0"

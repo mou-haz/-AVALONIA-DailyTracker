@@ -9,38 +9,40 @@ public partial class SettingsExpander
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="Header"/> property.
     /// </summary>
-    public static readonly StyledProperty<object> HeaderProperty = AvaloniaProperty.Register<SettingsExpander,object>(
-        nameof(Header),
-        null);
+    public static readonly StyledProperty<object> HeaderProperty = AvaloniaProperty.Register<SettingsExpander, object>(
+        nameof(Header));
 
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="Description"/> property.
     /// </summary>
-    public static readonly StyledProperty<object> DescriptionProperty = AvaloniaProperty.Register<SettingsExpander,object>(
-        nameof(Description),
-        null);
+    public static readonly StyledProperty<object> DescriptionProperty =
+        AvaloniaProperty.Register<SettingsExpander, object>(
+            nameof(Description));
 
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="HeaderIcon"/> property.
     /// </summary>
-    public static readonly StyledProperty<object> HeaderIconProperty = AvaloniaProperty.Register<SettingsExpander, object>(
-        nameof(HeaderIcon),
-        null);
+    public static readonly StyledProperty<object> HeaderIconProperty =
+        AvaloniaProperty.Register<SettingsExpander, object>(
+            nameof(HeaderIcon));
 
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="Content"/> property.
     /// </summary>
-    public static readonly StyledProperty<StyledElement> ItemsHeaderProperty = AvaloniaProperty.Register<SettingsExpander, StyledElement>(nameof(ItemsHeader));
+    public static readonly StyledProperty<StyledElement> ItemsHeaderProperty =
+        AvaloniaProperty.Register<SettingsExpander, StyledElement>(nameof(ItemsHeader));
 
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="Content"/> property.
     /// </summary>
-    public static readonly StyledProperty<StyledElement> ItemsFooterProperty = AvaloniaProperty.Register<SettingsExpander, StyledElement>(nameof(ItemsFooter));
+    public static readonly StyledProperty<StyledElement> ItemsFooterProperty =
+        AvaloniaProperty.Register<SettingsExpander, StyledElement>(nameof(ItemsFooter));
 
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="IsExpanded"/> property.
     /// </summary>
-    public static readonly StyledProperty<bool> IsExpandedProperty = AvaloniaProperty.Register<SettingsExpander, bool>(nameof(IsExpanded),false);
+    public static readonly StyledProperty<bool> IsExpandedProperty =
+        AvaloniaProperty.Register<SettingsExpander, bool>(nameof(IsExpanded));
 
     /// <summary>
     /// 

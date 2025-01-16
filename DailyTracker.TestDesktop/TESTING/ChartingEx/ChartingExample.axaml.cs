@@ -40,11 +40,11 @@ public sealed partial class ChartingExample : UserControl
         //await ((ChartingExViewModel)DataContext).OnNavigatedTo(null);
     }
     
-    public Func<object, IPieSeries<SkiaSharpDrawingContext>> SeriesGetter => TodoMainPieSeriesGetter;
-    public Func<object, ICartesianSeries<SkiaSharpDrawingContext>> FinanceSeriesGetter => FinanceColumnSeriesGetter;
-    public Func<object, ICartesianSeries<SkiaSharpDrawingContext>> TodoLineSeriesGetter => GetTodoLineSeries;
-    public Func<object, ICartesianSeries<SkiaSharpDrawingContext>> TodoCategorySeriesGetter => TodoCategorySeriesGetterImpl;
-    public Func<object, IPieSeries<SkiaSharpDrawingContext>> TodoPieSeriesGetter => TodoPieSeriesGetterImpl;
+    public Func<object, IPieSeries> SeriesGetter => TodoMainPieSeriesGetter;
+    public Func<object, ICartesianSeries> FinanceSeriesGetter => FinanceColumnSeriesGetter;
+    public Func<object, ICartesianSeries> TodoLineSeriesGetter => GetTodoLineSeries;
+    public Func<object, ICartesianSeries> TodoCategorySeriesGetter => TodoCategorySeriesGetterImpl;
+    public Func<object, IPieSeries> TodoPieSeriesGetter => TodoPieSeriesGetterImpl;
 
     public SolidColorPaint SeriesColorPaint => _seriesColorPaint; 
     private SolidColorPaint _seriesColorPaint = new SolidColorPaint()
@@ -137,7 +137,7 @@ public sealed partial class ChartingExample : UserControl
         }
     ];
 
-    public static ICartesianSeries<SkiaSharpDrawingContext> TodoCategorySeriesGetterImpl(object obj)
+    public static ICartesianSeries TodoCategorySeriesGetterImpl(object obj)
     {
         if (obj is not ChartLineSeries chartSeries)
         {
@@ -175,7 +175,7 @@ public sealed partial class ChartingExample : UserControl
         };
     }
     
-    public static IPieSeries<SkiaSharpDrawingContext> TodoPieSeriesGetterImpl(object obj)
+    public static IPieSeries TodoPieSeriesGetterImpl(object obj)
     {
         if (obj is not ChartLineSeries chartSeries)
         {
@@ -260,7 +260,7 @@ public sealed partial class ChartingExample : UserControl
         }
     ];
     
-    public static ICartesianSeries<SkiaSharpDrawingContext> GetTodoLineSeries(object obj)
+    public static ICartesianSeries GetTodoLineSeries(object obj)
     {
         if (obj is not ChartLineSeries chartSeries)
         {
@@ -290,7 +290,7 @@ public sealed partial class ChartingExample : UserControl
         };
     }
     
-    public static ICartesianSeries<SkiaSharpDrawingContext> FinanceColumnSeriesGetter(object obj)
+    public static ICartesianSeries FinanceColumnSeriesGetter(object obj)
     {
         if (obj is not ChartLineSeries chartSeries)
         {

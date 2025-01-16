@@ -104,14 +104,11 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<ChartFlyoutViewModelBase, ChartFlyoutPage>(true);
 
         PageService.Configure<LoginViewModel, LoginView>();
-        //Configure<WelcomeViewModel, WelcomeView>();
         PageService.Configure<WelcomeViewModel, WelcomeView>();
         PageService.Configure<PersonalInformationSettingsViewModel, PersonalInformationPage>();
 
         PageService.Configure<ShellViewModel, ShellView>();
         PageService.Configure<MainShellViewModel, MainShellView>();
-
-        //PageService.Configure<TabHolderBaseViewModel, TabHolderPage>(true);
 
         PageService.Configure<FinanceViewModel, FinancePage>();
         PageService.Configure<FinanceDetailsViewModel, FinanceView>();
@@ -140,8 +137,7 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<NoteDataGridListViewModel, NoteDataGridListView>();
         PageService.Configure<GenericDataGridViewModel<NoteModel, NoteEntity>, NoteDataGridListView>();
         PageService.Configure<GenericDetailsViewModel<NoteModel, NoteEntity>, NoteView>();
-
-
+        
         PageService.Configure<ShortcutViewModel, ShortcutPage>();
         PageService.Configure<ShortcutDetailsViewModel, ShortcutView>();
         PageService.Configure<ShortcutDataGridListViewModel, ShortcutDataGridListView>();

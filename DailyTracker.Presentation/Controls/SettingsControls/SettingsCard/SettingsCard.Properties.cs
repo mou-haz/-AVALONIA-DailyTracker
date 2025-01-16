@@ -1,8 +1,5 @@
-// Licensed to the .NET Foundation under one or more agreements.
-// The .NET Foundation licenses this file to you under the MIT license.
-// See the LICENSE file in the project root for more information.
-
 namespace DailyTracker.Controls;
+
 public partial class SettingsCard
 {
     /// <summary>
@@ -33,9 +30,10 @@ public partial class SettingsCard
     /// <summary>
     /// The backing <see cref="AvaloniaProperty"/> for the <see cref="ActionIconToolTip"/> property.
     /// </summary>
-    public static readonly StyledProperty<string> ActionIconToolTipProperty = AvaloniaProperty.Register<SettingsCard, string>(
-        nameof(ActionIconToolTip),
-        "More");
+    public static readonly StyledProperty<string> ActionIconToolTipProperty =
+        AvaloniaProperty.Register<SettingsCard, string>(
+            nameof(ActionIconToolTip),
+            "More");
 
     /// <summary>
     /// The backing <see cref="AvaloniaProperty"/> for the <see cref="IsClickEnabled"/> property.
@@ -46,15 +44,17 @@ public partial class SettingsCard
     /// <summary>
     /// The backing <see cref="AvaloniaProperty"/> for the <see cref="ContentAlignment"/> property.
     /// </summary>
-    public static readonly StyledProperty<ContentAlignment> ContentAlignmentProperty = AvaloniaProperty.Register<SettingsCard, ContentAlignment>(
-        nameof(ContentAlignment),
-        ContentAlignment.Horizontal);
+    public static readonly StyledProperty<ContentAlignment> ContentAlignmentProperty =
+        AvaloniaProperty.Register<SettingsCard, ContentAlignment>(
+            nameof(ContentAlignment),
+            ContentAlignment.Horizontal);
 
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="IsActionIconVisible"/> property.
     /// </summary>
-    public static readonly StyledProperty<bool> IsActionIconVisibleProperty = AvaloniaProperty.Register<SettingsCard, bool>(
-        nameof(IsActionIconVisible));
+    public static readonly StyledProperty<bool> IsActionIconVisibleProperty =
+        AvaloniaProperty.Register<SettingsCard, bool>(
+            nameof(IsActionIconVisible));
 
     /// <summary>
     /// Gets or sets the Header.
@@ -68,9 +68,7 @@ public partial class SettingsCard
     /// <summary>
     /// Gets or sets the description.
     /// </summary>
-#pragma warning disable CS0109 // Member does not hide an inherited member; new keyword is not required
-    public new object Description
-#pragma warning restore CS0109 // Member does not hide an inherited member; new keyword is not required
+    public object Description
     {
         get => GetValue(DescriptionProperty);
         set => SetValue(DescriptionProperty, value);
@@ -134,10 +132,12 @@ public enum ContentAlignment
     /// The Content is aligned to the right. Default state.
     /// </summary>
     Right,
+
     /// <summary>
     /// The Content is left-aligned while the Header, HeaderIcon and Description are collapsed. This is commonly used for Content types such as CheckBoxes, RadioButtons and custom layouts.
     /// </summary>
     Left,
+
     /// <summary>
     /// The Content is vertically aligned.
     /// </summary>

@@ -1,18 +1,18 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:liveChartsCore="clr-namespace:LiveChartsCore;assembly=LiveChartsCore"
     xmlns:local="using:DailyTracker"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:painting="clr-namespace:LiveChartsCore.SkiaSharpView.Painting;assembly=LiveChartsCore.SkiaSharpView"
-    xmlns:skiaSharp="clr-namespace:SkiaSharp;assembly=SkiaSharp">
+    xmlns:skiaSharp="clr-namespace:SkiaSharp;assembly=SkiaSharp"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <DataTemplate x:Key="DefaultSeriesLegendTemplate" x:DataType="liveChartsCore:ISeries">
+    <DataTemplate x:DataType="liveChartsCore:ISeries" x:Key="DefaultSeriesLegendTemplate">
         <myControls:CustomLegendControl SeriesContext="{Binding}" />
     </DataTemplate>
 
-    <ControlTheme x:Key="{x:Type myControls:LiveChartWrapper}" TargetType="myControls:LiveChartWrapper">
+    <ControlTheme TargetType="myControls:LiveChartWrapper" x:Key="{x:Type myControls:LiveChartWrapper}">
         <Setter Property="FontFamily" Value="El Messiri" />
         <Setter Property="FontSize" Value="10" />
 
@@ -24,21 +24,21 @@
                 <ControlTemplate TargetType="myControls:LiveChartWrapper">
                     <DockPanel
                         HorizontalAlignment="Stretch"
-                        VerticalAlignment="Stretch"
-                        LastChildFill="True">
+                        LastChildFill="True"
+                        VerticalAlignment="Stretch">
                         <ScrollViewer
-                            Padding="5"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            HorizontalContentAlignment="Center"
-                            VerticalContentAlignment="Center"
                             DockPanel.Dock="{Binding LegendPositionAdjusted, RelativeSource={RelativeSource TemplatedParent}}"
+                            HorizontalAlignment="Center"
+                            HorizontalContentAlignment="Center"
                             HorizontalScrollBarVisibility="Auto"
+                            Padding="5"
+                            VerticalAlignment="Center"
+                            VerticalContentAlignment="Center"
                             VerticalScrollBarVisibility="Auto">
                             <ItemsControl
-                                Name="legendsPanel"
                                 ItemTemplate="{Binding LegendTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DefaultSeriesLegendTemplate}}"
-                                ItemsSource="{Binding Series, RelativeSource={RelativeSource TemplatedParent}}" />
+                                ItemsSource="{Binding Series, RelativeSource={RelativeSource TemplatedParent}}"
+                                Name="legendsPanel" />
                         </ScrollViewer>
 
                         <ContentControl Content="{TemplateBinding WrappedChart}" />
@@ -54,7 +54,7 @@
             <Setter Property="LegendPosition" Value="Hidden" />
             <Setter Property="TooltipPosition" Value="Auto" />
             <Setter Property="ZoomMode" Value="Both" />
-            <Setter Property="TooltipFindingStrategy" Value="CompareAll" />
+            <Setter Property="FindingStrategy" Value="CompareAll" />
             <Setter Property="TooltipTextPaint" Value="{x:Static local:DefaultLiveChart.LabelPaint}" />
             <Setter Property="TooltipBackgroundPaint" Value="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}" />
         </Style>

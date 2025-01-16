@@ -2,6 +2,7 @@
 using DailyTracker.Application.Notes.Models;
 using DailyTracker.Domain.Entities.NoteEntities;
 using DailyTracker.Presentation.Utilities.Extensions;
+using LiveChartsCore;
 using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.SkiaSharpView;
@@ -11,13 +12,13 @@ using SkiaSharp;
 
 namespace DailyTracker.Views;
 
-public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel,NoteEntity>
+public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel, NoteEntity>
 {
     public NoteView()
     {
         InitializeComponent();
     }
-    
+
     public static FuncValueConverter<int, GridLength> CountToGridLengthConverter = new(
         notepointsCount => notepointsCount > 0 ? new GridLength(1, GridUnitType.Star) : new GridLength(0));
 
@@ -36,7 +37,7 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
     }
 
     #endregion
-    
+
     public static FuncValueConverter<IEnumerable<NotepointModel>, FlatTreeDataGridSource<NotepointModel>>
         ObservableNotepointsToTreeListConverter { get; } =
         new(source =>
@@ -67,7 +68,7 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
             return result;
         });
 
-    public static FuncMultiValueConverter<object, Func<object, IChartSeries<SkiaSharpDrawingContext>[]>>
+    public static FuncMultiValueConverter<object, Func<object, ISeries[]>>
         SeriesGetterConverter = new(
             args =>
             {
@@ -129,8 +130,10 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
         ];
     }
 
-    private VisualElement<SkiaSharpDrawingContext>? titleElement;
-    public VisualElement<SkiaSharpDrawingContext> TitleElement => titleElement ??= DefaultLiveChart.GetTitleVisual("Notepoints Datetime / Values");
+    private VisualElement? titleElement;
+
+    public VisualElement TitleElement =>
+        titleElement ??= DefaultLiveChart.GetTitleVisual("Notepoints Datetime / Values");
 
     private Axis[]? _yAxes;
 
@@ -140,6 +143,7 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
     ];
 
     private Axis[]? _xAxes;
+
     public Axis[] XAxis => _xAxes ??=
     [
         DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),

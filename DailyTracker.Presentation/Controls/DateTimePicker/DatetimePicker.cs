@@ -30,7 +30,7 @@ public sealed partial class DateTimePicker : TemplatedControl
     {
         base.OnApplyTemplate(e);
         textbox = e.NameScope.Find<TextBox>(PART_TextBox);
-        
+
         CheckTextboxText();
 
         textbox.TextChanged += (_, _) =>
@@ -38,12 +38,12 @@ public sealed partial class DateTimePicker : TemplatedControl
             textChanged = true;
             shouldSkip = true;
         };
-        
+
         textbox.GotFocus += HandleTextboxFocus;
         textbox.LostFocus += HandleTextboxLosingFocus;
 
         textbox.KeyUp += KeydownWeakListener.OnEvent;
-       
+
         textbox.PointerReleased += HandlePointerPressed;
         textbox.PointerWheelChanged += WeakWheelListener.OnEvent;
 
@@ -66,7 +66,7 @@ public sealed partial class DateTimePicker : TemplatedControl
     {
         SelectedValue = DateTime.Now;
     }
-    
+
     [RelayCommand]
     private void OnConfirmSelection(DateTime newValue)
     {
@@ -85,12 +85,13 @@ public sealed partial class DateTimePicker : TemplatedControl
 
             return allowNull && isFocused && !string.IsNullOrWhiteSpace(currentText);
         });
-    
+
     public static FuncMultiValueConverter<object, DateTime> GetDatetimeFromPartsConverter =
         new(parametersEnumerable =>
         {
             var parameters = parametersEnumerable.AsArray();
-            if (parameters.Length < 2 || parameters[0] is not DateTime selectedDate || parameters[1] is not TimeSpan selectedTime)
+            if (parameters.Length < 2 || parameters[0] is not DateTime selectedDate ||
+                parameters[1] is not TimeSpan selectedTime)
             {
                 return DateTime.Now;
             }

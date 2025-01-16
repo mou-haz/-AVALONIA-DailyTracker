@@ -12,7 +12,13 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
-        <myControls:FilterControl Filter="{x:Static stylePreviewHelpers:StylePreviewHelpers.ExampleDomainEntityFilter}" />
+        <Border Padding="20" Width="550">
+            <StackPanel Spacing="20">
+
+                <myControls:FilterControl Filter="{x:Static stylePreviewHelpers:StylePreviewHelpers.ExampleDomainEntityFilter}" />
+
+            </StackPanel>
+        </Border>
     </Design.PreviewWith>
 
     <ControlTheme TargetType="myControls:FilterControl" x:Key="{x:Type myControls:FilterControl}">

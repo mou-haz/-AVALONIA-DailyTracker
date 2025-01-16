@@ -18,6 +18,7 @@
     xmlns:noteEntities="clr-namespace:DailyTracker.Domain.Entities.NoteEntities;assembly=DailyTracker.Domain"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
+    xmlns:visualElements="clr-namespace:LiveChartsCore.SkiaSharpView.VisualElements;assembly=LiveChartsCore.SkiaSharpView"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>
@@ -274,12 +275,18 @@
 
                                                 <avalonia:CartesianChart
                                                     LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
-                                                    Title="{Binding #root.TitleElement}"
                                                     TooltipFindingStrategy="Automatic"
                                                     TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
                                                     XAxes="{Binding #root.XAxis}"
                                                     YAxes="{Binding #root.YAxis}"
                                                     ZoomMode="X">
+                                                    <!--
+                                                        Title="{Binding #root.TitleElement}"
+                                                    -->
+                                                    <avalonia:CartesianChart.Title>
+                                                        <visualElements:LabelVisual Text="Notepoints Datetime / Values" />
+                                                    </avalonia:CartesianChart.Title>
+
                                                     <!--<avalonia:CartesianChart.Series>
                                                         <views:NotepointSeries Name="{Binding EditableItem.Title, Mode=OneWay}" Values="{Binding SortedNotepoints, Mode=OneWay}" />
                                                     </avalonia:CartesianChart.Series>-->

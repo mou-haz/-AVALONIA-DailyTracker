@@ -2,6 +2,7 @@
 using LiveChartsCore;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel.Sketches;
+using LiveChartsCore.Painting;
 using LiveChartsCore.SkiaSharpView.Painting;
 using Extensions = DailyTracker.Base.Domain.Common.Extensions.Extensions;
 
@@ -11,32 +12,35 @@ public class CustomLegendControl : TemplatedControl
 {
     public IBrush Stroke { get; private set; } = new SolidColorBrush(Colors.White);
 
-    public static readonly DirectProperty<CustomLegendControl, IBrush> StrokeProperty = AvaloniaProperty.RegisterDirect<CustomLegendControl,IBrush>(nameof(Stroke),
-        owner => owner.Stroke,
-        (owner, value) => owner.Stroke = value);
-    
+    public static readonly DirectProperty<CustomLegendControl, IBrush> StrokeProperty =
+        AvaloniaProperty.RegisterDirect<CustomLegendControl, IBrush>(nameof(Stroke),
+            owner => owner.Stroke,
+            (owner, value) => owner.Stroke = value);
+
     public IBrush Fill { get; private set; } = new SolidColorBrush(Extensions.StringToColor("Default").AsAvaColor());
-    
-    public static readonly DirectProperty<CustomLegendControl, IBrush> FillProperty = AvaloniaProperty.RegisterDirect<CustomLegendControl,IBrush>(nameof(Fill),
-        owner => owner.Fill,
-        (owner, value) => owner.Fill = value);
+
+    public static readonly DirectProperty<CustomLegendControl, IBrush> FillProperty =
+        AvaloniaProperty.RegisterDirect<CustomLegendControl, IBrush>(nameof(Fill),
+            owner => owner.Fill,
+            (owner, value) => owner.Fill = value);
 
     public Geometry DefaultIcon => CircleIcon;
-    
+
     private static readonly Geometry CircleIcon = Geometry.Parse(SVGPoints.Circle);
 
     public ICommand LegendClickedCommand => new RelayCommand(() =>
     {
         SeriesContext.IsVisible = !SeriesContext.IsVisible;
     });
-    
+
     public ISeries SeriesContext
     {
         get => GetValue(SeriesContextProperty);
         set => SetValue(SeriesContextProperty, value);
     }
 
-    public static readonly StyledProperty<ISeries> SeriesContextProperty = AvaloniaProperty.Register<CustomLegendControl,ISeries>(nameof(SeriesContext));
+    public static readonly StyledProperty<ISeries> SeriesContextProperty =
+        AvaloniaProperty.Register<CustomLegendControl, ISeries>(nameof(SeriesContext));
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
@@ -59,15 +63,15 @@ public class CustomLegendControl : TemplatedControl
     {
         switch (SeriesContext)
         {
-            case ILineSeries<SkiaSharpDrawingContext> lineSeries:
+            case ILineSeries lineSeries:
             {
-                if (lineSeries.GeometryStroke is Paint strokePaint)
+                if (lineSeries.GeometryStroke is SolidColorPaint strokePaint)
                 {
                     Stroke = new SolidColorBrush(strokePaint.Color.AsAvaColor());
                     RaisePropertyChanged(StrokeProperty!, null, Stroke);
                 }
 
-                if (lineSeries.GeometryFill is Paint fillPaint)
+                if (lineSeries.GeometryFill is SolidColorPaint fillPaint)
                 {
                     Fill = new SolidColorBrush(fillPaint.Color.AsAvaColor());
                     RaisePropertyChanged(FillProperty!, null, Fill);
@@ -75,15 +79,15 @@ public class CustomLegendControl : TemplatedControl
 
                 break;
             }
-            case IStrokedAndFilled<SkiaSharpDrawingContext> strokedAndFilled:
+            case IStrokedAndFilled strokedAndFilled:
             {
-                if (strokedAndFilled.Stroke is Paint strokePaint)
+                if (strokedAndFilled.Stroke is SolidColorPaint strokePaint)
                 {
                     Stroke = new SolidColorBrush(strokePaint.Color.AsAvaColor());
                     RaisePropertyChanged(StrokeProperty!, null, Stroke);
                 }
 
-                if (strokedAndFilled.Fill is Paint fillPaint)
+                if (strokedAndFilled.Fill is SolidColorPaint fillPaint)
                 {
                     Fill = new SolidColorBrush(fillPaint.Color.AsAvaColor());
                     RaisePropertyChanged(FillProperty!, null, Fill);

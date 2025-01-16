@@ -30,7 +30,7 @@ public sealed partial class NotificationControl
     }
 
     public static readonly StyledProperty<ActionNotification> NotificationItemProperty =
-        AvaloniaProperty.Register<Controls.NotificationControl, ActionNotification>(
+        AvaloniaProperty.Register<NotificationControl, ActionNotification>(
             nameof(NotificationItem));
     #endregion
 

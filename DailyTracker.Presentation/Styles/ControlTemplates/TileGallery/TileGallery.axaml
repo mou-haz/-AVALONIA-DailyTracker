@@ -25,7 +25,6 @@
 
                                 <ItemsRepeater.Resources>
                                     <input:XamlUICommand Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ItemClickCommand, Mode=OneWay}" x:Key="openItemCommand" />
-
                                 </ItemsRepeater.Resources>
 
                                 <ItemsRepeater.ItemTemplate>

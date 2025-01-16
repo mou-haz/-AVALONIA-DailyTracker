@@ -21,20 +21,6 @@
     <Color x:Key="SystemFillColorCriticalBackground">#442726</Color>
     <Color x:Key="SystemFillColorNeutralBackground">#272727</Color>
 
-    <!--
-    <Color x:Key="SystemFillColorSuccess">#FF0000</Color>
-    <Color x:Key="SystemFillColorCaution">#FF0000</Color>
-    <Color x:Key="SystemFillColorCritical">#FF0000</Color>
-    <Color x:Key="SystemFillColorNeutral">#FF0000</Color>
-    <Color x:Key="SystemAccentColorLight2">#FF0000</Color>
-    -->
-    <!--
-    <SolidColorBrush Color="{StaticResource TextFillColorPrimary}" x:Key="TextFillColorPrimaryBrush" />
-    <SolidColorBrush Color="{DynamicResource SystemColorWindowTextColor}" x:Key="TextFillColorInverseBrush" />
-    <SolidColorBrush Color="{DynamicResource SystemColorWindowTextColor}" x:Key="AccentTextFillColorPrimaryBrush" />
-    <SolidColorBrush Color="{DynamicResource SystemColorWindowTextColor}" x:Key="CardStrokeColorDefaultBrush" />
-    -->
-
     <SolidColorBrush Color="{StaticResource SystemAccentColorLight2}" x:Key="SystemFillColorAttentionBrush" />
     <SolidColorBrush Color="{StaticResource SystemFillColorSuccess}" x:Key="SystemFillColorSuccessBrush" />
     <SolidColorBrush Color="{StaticResource SystemFillColorCaution}" x:Key="SystemFillColorCautionBrush" />

@@ -6,16 +6,6 @@ namespace DailyTracker.Views;
 
 public sealed partial class ShortcutsFlyoutContent : Grid
 {
-    // public static readonly StyledProperty<string> SearchTermProperty =
-    //     AvaloniaProperty.Register<ShortcutsFlyoutContent, string>(
-    //         nameof(SearchTerm));
-    //
-    // public string SearchTerm
-    // {
-    //     get => GetValue(SearchTermProperty);
-    //     set => SetValue(SearchTermProperty, value);
-    // }
-
     public ShortcutsFlyoutContent()
     {
         DataContext = Ioc.Default.GetService<ShortcutFlyoutViewModel>();
@@ -57,13 +47,13 @@ public sealed partial class ShortcutsFlyoutContent : Grid
         });
 
     private static bool ShouldShortcutItemBeVisible(string name, IEnumerable<ShortcutModel> shortcuts,
-        string highlightText, bool ignoreCase)
-    {
-        return name.Contains(highlightText,
-                   ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal) ||
-               shortcuts.Any(childShortcut =>
-                   ShouldShortcutItemBeVisible(childShortcut.Name, childShortcut.Shortcuts, highlightText, ignoreCase));
-    }
+        string highlightText, bool ignoreCase) => name.Contains(highlightText,
+                                                      ignoreCase
+                                                          ? StringComparison.OrdinalIgnoreCase
+                                                          : StringComparison.Ordinal) ||
+                                                  shortcuts.Any(childShortcut =>
+                                                      ShouldShortcutItemBeVisible(childShortcut.Name,
+                                                          childShortcut.Shortcuts, highlightText, ignoreCase));
 
     public static FuncMultiValueConverter<object, IList<object>> GetButtonParameter = new(
         parameters =>
@@ -106,40 +96,4 @@ public sealed partial class ShortcutsFlyoutContent : Grid
                 _ => null,
             };
         });
-}
-
-public partial class ShortcutModelTreeDecoy : AvaloniaObject
-{
-    public static readonly StyledProperty<bool> HasHiddenProperty =
-        AvaloniaProperty.Register<ShortcutModelTreeDecoy, bool>(
-            nameof(HasHidden));
-
-    public bool HasHidden
-    {
-        get => GetValue(HasHiddenProperty);
-        set => SetValue(HasHiddenProperty, value);
-    }
-
-    public static readonly StyledProperty<ICollection<ShortcutModel>> ChildrenProperty =
-        AvaloniaProperty.Register<ShortcutModelTreeDecoy, ICollection<ShortcutModel>>(
-            nameof(Children));
-
-    public ICollection<ShortcutModel> Children
-    {
-        get => GetValue(ChildrenProperty);
-        set => SetValue(ChildrenProperty, value);
-    }
-
-    public static readonly DirectProperty<ShortcutModelTreeDecoy, ICollection<ShortcutModel>> ActualChildrenProperty =
-        AvaloniaProperty.RegisterDirect<ShortcutModelTreeDecoy, ICollection<ShortcutModel>>(
-            nameof(ActualChildren),
-            (owner) => owner.ActualChildren);
-
-    private ICollection<ShortcutModel> _actualChildren;
-
-    public ICollection<ShortcutModel> ActualChildren
-    {
-        get => _actualChildren;
-        set => SetAndRaise(ActualChildrenProperty, ref _actualChildren, value);
-    }
 }

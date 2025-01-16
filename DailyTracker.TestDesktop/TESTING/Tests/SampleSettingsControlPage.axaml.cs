@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
 using SettingsControlsExperiment.Samples;
 
 namespace DailyTracker.Controls;

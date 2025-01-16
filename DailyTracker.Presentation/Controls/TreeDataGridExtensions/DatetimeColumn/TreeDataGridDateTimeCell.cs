@@ -52,6 +52,7 @@ public class TreeDataGridDateTimeCell : TreeDataGridCell
     }
 
     private string _displayFormat;
+
     public string DisplayFormat
     {
         get => _displayFormat;
@@ -59,6 +60,7 @@ public class TreeDataGridDateTimeCell : TreeDataGridCell
     }
 
     private string _nullText;
+
     public string NullText
     {
         get => _nullText;

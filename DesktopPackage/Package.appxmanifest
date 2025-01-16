@@ -9,7 +9,7 @@
   <Identity
     Name="DailyTracker.Avalonia"
     Publisher="CN=mouha"
-    Version="1.0.13.0" />
+    Version="1.0.14.0" />
 
   <Properties>
     <DisplayName>DailyTracker</DisplayName>

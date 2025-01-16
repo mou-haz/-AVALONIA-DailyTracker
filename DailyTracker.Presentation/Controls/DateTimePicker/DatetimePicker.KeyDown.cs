@@ -22,7 +22,7 @@ public sealed partial class DateTimePicker
         if (underPointerIndex is not null)
         {
             var adjustedFormat = instance.GetAdjustedFormat;
-           
+
             var toSelectBefore = FindFirstDifferentBeforeIndex(adjustedFormat, underPointerIndex.Value,
                 index => !char.IsLetter(adjustedFormat[index]));
             var toSelectAfter = FindFirstDifferentAfterIndex(instance.AdjustedDisplayFormat, underPointerIndex.Value,
@@ -61,7 +61,7 @@ public sealed partial class DateTimePicker
 
     private WeakEventListener<TextBox, object, KeyEventArgs> KeydownWeakListener => keydownWeakListener ??= new(textbox)
     {
-        OnEventAction = (instance, sender, args) => { HandleKeydown(sender as TextBox, args); }
+        OnEventAction = (_, sender, args) => { HandleKeydown(sender as TextBox, args); }
     };
 
     private void HandleKeydown(TextBox instance, KeyEventArgs args)
@@ -85,15 +85,8 @@ public sealed partial class DateTimePicker
                     break;
 
                 case Key.Right:
-                    var bfr = instance.SelectionStart;
                     TryMoveNext(instance);
-                    var aftr = instance.SelectionStart;
                     args.Handled = true;
-
-                    if (bfr == aftr)
-                    {
-                        
-                    }
                     break;
 
                 case Key.Left:

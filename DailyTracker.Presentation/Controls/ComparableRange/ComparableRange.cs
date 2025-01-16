@@ -18,17 +18,14 @@ public class ComparableRange : TemplatedControl
     // Fields
     private double rectTop = EllipseLineTopDifference * DefaultEllipseSize;
     private Canvas canvas;
-    
+
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
         canvas = (e.NameScope.Find("canvas") as Canvas)!;
         UpdateCanvasMinSize();
 
-        canvas.SizeChanged += (_, _) =>
-        {
-            Refresh();
-        };
+        canvas.SizeChanged += (_, _) => { Refresh(); };
 
         Refresh();
     }
@@ -45,7 +42,8 @@ public class ComparableRange : TemplatedControl
 
         if (change.Property == SourceProperty)
         {
-            OnSourceChanged(change.OldValue as IEnumerable<TimelineRange>, change.NewValue as IEnumerable<TimelineRange>);
+            OnSourceChanged(change.OldValue as IEnumerable<TimelineRange>,
+                change.NewValue as IEnumerable<TimelineRange>);
         }
         else if (change.Property == OrientationProperty)
         {
@@ -58,6 +56,7 @@ public class ComparableRange : TemplatedControl
     }
 
     #region EndMarginPercent
+
     public double EndMarginPercent
     {
         get => GetValue(EndMarginPercentProperty);
@@ -68,9 +67,11 @@ public class ComparableRange : TemplatedControl
         AvaloniaProperty.Register<ComparableRange, double>(
             nameof(EndMarginPercent),
             DefaultEndMarginPercent);
+
     #endregion
 
     #region Orientation
+
     public Orientation Orientation
     {
         get => GetValue(OrientationProperty);
@@ -80,7 +81,7 @@ public class ComparableRange : TemplatedControl
     public static readonly StyledProperty<Orientation> OrientationProperty =
         AvaloniaProperty.Register<ComparableRange, Orientation>(
             nameof(Orientation));
-   
+
     private void OnOrientationChanged(Orientation value)
     {
         colorArrayToBrushConverter = value switch
@@ -89,55 +90,55 @@ public class ComparableRange : TemplatedControl
             Orientation.Vertical => new ColorArrayToVerticalLinearBrushConverter(),
             _ => throw new Exception("[ComparableRange] Non handled Orientation")
         };
-        
+
         Refresh();
     }
+
     #endregion
 
     #region Source
+
     public IEnumerable<TimelineRange> Source
     {
         get => GetValue(SourceProperty);
-        set
-        {
-            SetValue(SourceProperty, value);
-        }
+        set => SetValue(SourceProperty, value);
     }
-    
+
     public static readonly StyledProperty<IEnumerable<TimelineRange>> SourceProperty =
         AvaloniaProperty.Register<Controls.ComparableRange, IEnumerable<TimelineRange>>(
             nameof(Source));
-   
+
     protected virtual void OnSourceChanged(IEnumerable<TimelineRange> oldValue, IEnumerable<TimelineRange> newValue)
     {
         Refresh();
     }
+
     #endregion
 
     #region EllipseSize
+
     public double EllipseSize
     {
         get => GetValue(EllipseSizeProperty);
-        set
-        {
-            SetValue(EllipseSizeProperty, value);
-        }
+        set { SetValue(EllipseSizeProperty, value); }
     }
 
     public static readonly StyledProperty<double> EllipseSizeProperty =
         AvaloniaProperty.Register<Controls.ComparableRange, double>(
             nameof(EllipseSize),
             DefaultEllipseSize);
-  
+
     private void OnEllipseSizeChanged(double value)
     {
         rectTop = EllipseLineTopDifference * value;
         Thickness ??= value * LineThicknessFactor;
         UpdateCanvasMinSize();
     }
+
     #endregion
 
     #region Thickness
+
     public double? Thickness
     {
         get => GetValue(ThicknessProperty);
@@ -147,9 +148,11 @@ public class ComparableRange : TemplatedControl
     public static readonly StyledProperty<double?> ThicknessProperty =
         AvaloniaProperty.Register<Controls.ComparableRange, double?>(
             nameof(Thickness));
+
     #endregion
 
     #region TooltipTemplate
+
     public DataTemplate TooltipTemplate
     {
         get => GetValue(TooltipTemplateProperty);
@@ -159,6 +162,7 @@ public class ComparableRange : TemplatedControl
     public static readonly StyledProperty<DataTemplate> TooltipTemplateProperty =
         AvaloniaProperty.Register<Controls.ComparableRange, DataTemplate>(
             nameof(TooltipTemplate));
+
     #endregion
 
     protected void Refresh()
@@ -210,6 +214,7 @@ public class ComparableRange : TemplatedControl
             {
                 ArrangeRectangle(currentlyHolding, point.Key, previous.Value, current, arrangeLineAction);
             }
+
             previous = current;
 
             HandleCurrentlyHolding(currentlyHolding, point);
@@ -217,12 +222,15 @@ public class ComparableRange : TemplatedControl
         }
     }
 
-    protected (double, Action<double, double, Layoutable>, Action<double, Layoutable>) GetOrientationSpecifics() => Orientation switch
-    {
-        Orientation.Horizontal => (canvas.Bounds.Width * (1 - EndMarginPercent), ArrangeRectangleForHorizontal, ArrangeEllipseHorizontal),
-        Orientation.Vertical => (canvas.Bounds.Height * (1 - EndMarginPercent), ArrangeRectangleForVertical, ArrangeEllipseVertical),
-        _ => throw new Exception("[ComparableRange] Non handled Orientation")
-    };
+    protected (double, Action<double, double, Layoutable>, Action<double, Layoutable>) GetOrientationSpecifics() =>
+        Orientation switch
+        {
+            Orientation.Horizontal => (canvas.Bounds.Width * (1 - EndMarginPercent), ArrangeRectangleForHorizontal,
+                ArrangeEllipseHorizontal),
+            Orientation.Vertical => (canvas.Bounds.Height * (1 - EndMarginPercent), ArrangeRectangleForVertical,
+                ArrangeEllipseVertical),
+            _ => throw new Exception("[ComparableRange] Non handled Orientation")
+        };
 
     private void ClearShapesCache()
     {
@@ -238,11 +246,14 @@ public class ComparableRange : TemplatedControl
         comparableShapesDictionary = [];
     }
 
-    protected Dictionary<Shape, (WeakEventListener<Shape, object, PropertyChangedEventArgs>, IList<SimplePoint>)> shapesCache = [];
-    protected SortedDictionary<int,IList<Shape>> comparableShapesDictionary = [];
+    protected Dictionary<Shape, (WeakEventListener<Shape, object?, PropertyChangedEventArgs>, IList<SimplePoint>)>
+        shapesCache = [];
 
-    
-    protected static void HandleCurrentlyHolding(IList<SimplePoint> currentlyHolding, IGrouping<int, PointRangePair> point)
+    protected SortedDictionary<int, IList<Shape>> comparableShapesDictionary = [];
+
+
+    protected static void HandleCurrentlyHolding(IList<SimplePoint> currentlyHolding,
+        IGrouping<int, PointRangePair> point)
     {
         foreach (var pair in point)
         {
@@ -251,7 +262,7 @@ public class ComparableRange : TemplatedControl
                 case PointType.Start:
                     var toAdd = pair.Range.Points.OrderBy(point => point.PointType);
                     var firstIndex = (int)Math.Ceiling(currentlyHolding.Count / 2d);
-                    var counter = 0; 
+                    var counter = 0;
 
                     foreach (var item in toAdd)
                     {
@@ -273,7 +284,8 @@ public class ComparableRange : TemplatedControl
         }
     }
 
-    protected void ArrangeRectangle(List<SimplePoint> currentlyHolding, int comparable, double previous, double current, Action<double, double, Layoutable> ArrangeAction)
+    protected void ArrangeRectangle(List<SimplePoint> currentlyHolding, int comparable, double previous, double current,
+        Action<double, double, Layoutable> ArrangeAction)
     {
         //line isn't arranged correctly?
         var toAddLine = new Rectangle()
@@ -284,20 +296,17 @@ public class ComparableRange : TemplatedControl
             StrokeJoin = PenLineJoin.Round,
         };
 
-        var weakListener = new WeakEventListener<Shape, object, PropertyChangedEventArgs>(toAddLine)
+        var weakListener = new WeakEventListener<Shape, object?, PropertyChangedEventArgs>(toAddLine)
         {
-            OnEventAction = (instance, sender, args) =>
-            {
-                UpdateFillForShape(instance);
-            }
+            OnEventAction = (instance, sender, args) => { UpdateFillForShape(instance); }
         };
 
         var currentPoints = currentlyHolding.Select(
-            point =>
-            {
-                point.PropertyChanged += weakListener.OnEvent;
-                return point;
-            })
+                point =>
+                {
+                    point.PropertyChanged += weakListener.OnEvent;
+                    return point;
+                })
             .ToList();
 
         if (TooltipTemplate?.Build(currentPoints) is StyledElement tooltipContent)
@@ -316,7 +325,8 @@ public class ComparableRange : TemplatedControl
         canvas.Children.Add(toAddLine);
     }
 
-    protected void ArrangeEllipse(IGrouping<int, PointRangePair> point, double comparableAdjustedForSize, Action<double, Layoutable> ArrangeAction)
+    protected void ArrangeEllipse(IGrouping<int, PointRangePair> point, double comparableAdjustedForSize,
+        Action<double, Layoutable> ArrangeAction)
     {
         var toAddEllipse = new Ellipse()
         {
@@ -324,12 +334,9 @@ public class ComparableRange : TemplatedControl
             Height = EllipseSize,
         };
 
-        var weakListener = new WeakEventListener<Shape, object, PropertyChangedEventArgs>(toAddEllipse)
+        var weakListener = new WeakEventListener<Shape, object?, PropertyChangedEventArgs>(toAddEllipse)
         {
-            OnEventAction = (instance, sender, args) =>
-            {
-                UpdateFillForShape(instance);
-            }
+            OnEventAction = (instance, sender, args) => { UpdateFillForShape(instance); }
         };
 
         var points = point.Select(pair =>
@@ -338,7 +345,8 @@ public class ComparableRange : TemplatedControl
             return pair.Point;
         }).ToList();
 
-        var arrayBrush = (Brush)colorArrayToBrushConverter.Convert(points.Select(_point => _point.Foreground), typeof(Brush), null, CultureInfo.CurrentCulture);
+        var arrayBrush = (Brush)colorArrayToBrushConverter.Convert(points.Select(_point => _point.Foreground),
+            typeof(Brush), null, CultureInfo.CurrentCulture);
         toAddEllipse.Fill = arrayBrush;
 
         if (TooltipTemplate?.Build(points) is StyledElement tooltipContent)
@@ -379,7 +387,8 @@ public class ComparableRange : TemplatedControl
             CultureInfo.CurrentCulture)!;
     }
 
-    private void ArrangeRectangleForHorizontal(double previousComparableAdjustedForSize, double comparableAdjustedForSize, Layoutable toAddLine)
+    private void ArrangeRectangleForHorizontal(double previousComparableAdjustedForSize,
+        double comparableAdjustedForSize, Layoutable toAddLine)
     {
         toAddLine.Width = comparableAdjustedForSize - previousComparableAdjustedForSize;
         toAddLine.Height = EllipseSize * LineThicknessFactor;
@@ -389,7 +398,8 @@ public class ComparableRange : TemplatedControl
         toAddLine.ZIndex = 0;
     }
 
-    private void ArrangeRectangleForVertical(double previousComparableAdjustedForSize, double comparableAdjustedForSize, Layoutable toAddLine)
+    private void ArrangeRectangleForVertical(double previousComparableAdjustedForSize, double comparableAdjustedForSize,
+        Layoutable toAddLine)
     {
         toAddLine.Width = EllipseSize * LineThicknessFactor;
         toAddLine.Height = comparableAdjustedForSize - previousComparableAdjustedForSize;

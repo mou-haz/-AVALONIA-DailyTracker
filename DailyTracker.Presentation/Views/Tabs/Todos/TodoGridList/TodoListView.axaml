@@ -1,37 +1,241 @@
-﻿<UserControl
+﻿<views:GridListPage
+    CountLabel="{local:Localize Key=TodosCount}"
+    ItemCornerRadius="{StaticResource ItemCornerRadius}"
+    ItemTemplate="{StaticResource TodoItemTemplate}"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.TodoListView"
     x:DataType="listViewModels:TodoGridListViewModel"
+    x:TypeArguments="todoModels:TodoModel, todoEntities:TodoEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:listViewModels="clr-namespace:DailyTracker.Application.Todos.ViewModels.ListViewModels;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:todoEntities="clr-namespace:DailyTracker.Domain.Entities.TodoEntities;assembly=DailyTracker.Domain"
+    xmlns:todoModels="clr-namespace:DailyTracker.Application.Todos.Models.TodoModels;assembly=DailyTracker.Application"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <controls:ListViewModelContainer CountLabel="{local:Localize Key=TodosCount}" ViewModel="{Binding ., Mode=OneWay}">
-        <controls:ListViewModelContainer.HeaderFoot>
+    <UserControl.Resources>
+        <input:XamlUICommand
+            Command="{Binding NavigateToItemCommand, Mode=OneWay}"
+            Description="{local:Localize Key=EditInSameTab}"
+            x:Key="editItemCommand" />
 
-            <Button
-                Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
-                Command="{Binding FilterLastMonthOnlyCommand, Mode=OneWay}"
-                CornerRadius="9"
-                Grid.Column="1"
-                HorizontalAlignment="Right">
-                <StackPanel Orientation="Horizontal" Spacing="5">
-                    <TextBlock FontFamily="Cairo" Text="{local:Localize Key=LastMonthOnly}" />
-                    <ContentPresenter
-                        Classes="FontIcon"
-                        Content="&#xE787;"
-                        Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
-                </StackPanel>
-            </Button>
+        <input:XamlUICommand
+            Command="{Binding OpenItemInNewTabCommand, Mode=OneWay}"
+            Description="{local:Localize Key=EditInNewTab}"
+            HotKey="Shift+E"
+            x:Key="editItemInNewTabCommand" />
 
-        </controls:ListViewModelContainer.HeaderFoot>
+        <input:XamlUICommand
+            Command="{Binding OpenItemInNewWindowCommand, Mode=OneWay}"
+            Description="{local:Localize Key=EditInNewWindow}"
+            HotKey="Ctrl+E"
+            x:Key="editItemInNewWindowCommand" />
 
-        <views:TodoList DataContext="{Binding ., Mode=OneWay}" Grid.Row="1" />
-    </controls:ListViewModelContainer>
+        <CornerRadius x:Key="ItemCornerRadius">20</CornerRadius>
 
-</UserControl>
+        <DataTemplate x:DataType="todoModels:TodoModel" x:Key="TodoItemTemplate">
+            <Border
+                BorderBrush="{Binding CompletionState, Mode=OneWay, Converter={StaticResource CompletionStateToBrushConverter}}"
+                BorderThickness="2"
+                CornerRadius="{StaticResource ItemCornerRadius}"
+                HorizontalAlignment="Stretch"
+                MinHeight="385"
+                Padding="5,3,5,10"
+                VerticalAlignment="Stretch">
+                <Grid
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    x:Name="itemGrid">
+
+                    <DropDownButton
+                        HorizontalAlignment="Left"
+                        Margin="5,5,0,0"
+                        ToolTip.Tip="{local:Localize Key=EditItem}"
+                        VerticalAlignment="Top"
+                        ZIndex="1">
+
+                        <DropDownButton.Content>
+                            <ContentPresenter Classes="FontIcon" Content="&#xE104;" />
+                        </DropDownButton.Content>
+
+                        <DropDownButton.Flyout>
+                            <MenuFlyout Placement="Bottom">
+                                <MenuItem
+                                    Command="{StaticResource editItemCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Header="{local:Localize Key=EditInSameTab}">
+                                    <MenuItem.Icon>
+                                        <ContentPresenter Classes="FontIcon" Content="&#xE72A;" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem
+                                    Command="{StaticResource editItemInNewTabCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Header="{local:Localize Key=EditInNewTab}">
+                                    <MenuItem.Icon>
+                                        <ContentPresenter Classes="FontIcon" Content="&#xE7FD;" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem
+                                    Command="{StaticResource editItemInNewWindowCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Header="{local:Localize Key=EditInNewWindow}">
+                                    <MenuItem.Icon>
+                                        <ContentPresenter Classes="FontIcon" Content="&#xE8A7;" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+
+                    </DropDownButton>
+
+                    <DockPanel
+                        HorizontalAlignment="Stretch"
+                        Margin="10,4"
+                        ToolTip.Tip="{Binding Notes, Mode=OneWay}"
+                        ZIndex="0"
+                        x:Name="itemPanel">
+
+                        <TextBlock
+                            DockPanel.Dock="Top"
+                            IsHitTestVisible="True"
+                            Margin="0,0,0,10"
+                            Text="{Binding Category, Mode=OneWay}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource PageTitleStyle}" />
+
+                        <TextBlock
+                            DockPanel.Dock="Top"
+                            Margin="0,0,0,10"
+                            Text="{Binding Todo, Mode=OneWay}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource PageSubTitleStyle}" />
+
+                        <DockPanel DockPanel.Dock="Top">
+                            <TextBlock
+                                DockPanel.Dock="Left"
+                                TextWrapping="Wrap"
+                                Theme="{StaticResource BodyTextStyle}">
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text="{local:Localize Key=Dueto}" />
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text=" : " />
+                                <LineBreak />
+                            </TextBlock>
+                            <TextBlock
+                                DockPanel.Dock="Right"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap"
+                                Theme="{StaticResource BodyTextStyle}">
+                                <Run Text="{Binding Dueto, Mode=OneWay}" />
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text=" --- ID: " />
+                                <Run Text="{Binding Id, Mode=OneWay}" />
+                                <LineBreak />
+                            </TextBlock>
+
+                        </DockPanel>
+
+                        <DockPanel DockPanel.Dock="Top">
+                            <TextBlock
+                                DockPanel.Dock="Left"
+                                TextWrapping="Wrap"
+                                Theme="{StaticResource BodyTextStyle}">
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text="{local:Localize Key=AddedDate}" />
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text=" : " />
+                                <LineBreak />
+                            </TextBlock>
+                            <TextBlock
+                                DockPanel.Dock="Right"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap"
+                                Theme="{StaticResource BodyTextStyle}">
+
+                                <Run Text="{Binding AddedDate, Mode=OneWay}" />
+                                <LineBreak />
+                            </TextBlock>
+
+                        </DockPanel>
+
+                        <DockPanel DockPanel.Dock="Top">
+                            <TextBlock
+                                DockPanel.Dock="Left"
+                                TextWrapping="Wrap"
+                                Theme="{StaticResource BodyTextStyle}">
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text="{local:Localize Key=LastModified}" />
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text=" : " />
+                                <LineBreak />
+                            </TextBlock>
+                            <TextBlock
+                                DockPanel.Dock="Right"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap"
+                                Theme="{StaticResource BodyTextStyle}">
+                                <Run Text="{Binding LastModified, Mode=OneWay}" />
+                                <LineBreak />
+                            </TextBlock>
+
+                        </DockPanel>
+
+                        <controls:ComparableRange
+                            DockPanel.Dock="Top"
+                            HorizontalAlignment="Stretch"
+                            Margin="10,0"
+                            Orientation="Horizontal"
+                            Source="{Binding Timeline, Mode=OneWay}"
+                            ToolTip.Tip="{Binding Duration, Mode=OneWay, Converter={StaticResource DatetimeConverter}}"
+                            VerticalAlignment="Center" />
+
+                    </DockPanel>
+                </Grid>
+
+            </Border>
+        </DataTemplate>
+
+    </UserControl.Resources>
+
+    <views:GridListPage.HeaderFoot>
+
+        <Button
+            Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
+            Command="{Binding FilterLastMonthOnlyCommand, Mode=OneWay}"
+            CornerRadius="9"
+            Grid.Column="1"
+            HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+                <TextBlock FontFamily="Cairo" Text="{local:Localize Key=LastMonthOnly}" />
+                <ContentPresenter
+                    Classes="FontIcon"
+                    Content="&#xE787;"
+                    Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
+            </StackPanel>
+        </Button>
+
+    </views:GridListPage.HeaderFoot>
+
+</views:GridListPage>

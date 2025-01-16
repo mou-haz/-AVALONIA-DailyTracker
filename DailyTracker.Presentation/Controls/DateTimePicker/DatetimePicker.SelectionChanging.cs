@@ -30,7 +30,7 @@ public sealed partial class DateTimePicker
                 else
                 {
                     var toSelectBefore = FindFirstDifferentBeforeIndex(adjustedFormat, newSelectionStart,
-                    index => !char.IsLetter(adjustedFormat[index]));
+                        index => !char.IsLetter(adjustedFormat[index]));
                     var toSelectAfter = FindFirstDifferentAfterIndex(adjustedFormat, newSelectionStart,
                         index => !char.IsLetter(adjustedFormat[index]));
 
@@ -43,6 +43,7 @@ public sealed partial class DateTimePicker
 
                     SelectForIndex(adjustedFormat, toSelect);
                 }
+
                 break;
         }
     }

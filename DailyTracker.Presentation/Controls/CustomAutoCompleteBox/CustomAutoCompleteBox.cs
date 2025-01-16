@@ -2,15 +2,10 @@ using Avalonia.Controls.Utils;
 
 namespace DailyTracker.Controls;
 
-public sealed class SuggestionChoosenArgs(object? selectedItem)
-{
-    public object? SelectedItem { get; } = selectedItem;
-}
-
 public class CustomAutoCompleteBox : AutoCompleteBox
 {
     protected override Type StyleKeyOverride { get; } = typeof(AutoCompleteBox);
-    
+
     public event EventHandler<SuggestionChoosenArgs>? SuggestionChoosen;
 
     protected override ISelectionAdapter? GetSelectionAdapterPart(INameScope nameScope)

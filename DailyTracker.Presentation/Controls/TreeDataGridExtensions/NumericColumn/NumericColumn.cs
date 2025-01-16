@@ -4,7 +4,7 @@ using Avalonia.Experimental.Data;
 
 namespace DailyTracker.Controls;
 
-public class NumericColumn<TModel> : ColumnBase<TModel, double?>/*, ITextSearchableColumn<TModel>*/
+public class NumericColumn<TModel> : ColumnBase<TModel, double?> /*, ITextSearchableColumn<TModel>*/
     where TModel : class
 {
     public NumericColumn(
@@ -33,9 +33,8 @@ public class NumericColumn<TModel> : ColumnBase<TModel, double?>/*, ITextSearcha
     }
 
     public bool AllowNullInput { get; }
-    
-    [StringSyntax("NumericFormat")]
-    public string? DisplayFormat { get; }
+
+    [StringSyntax("NumericFormat")] public string? DisplayFormat { get; }
 
     public override ICell CreateCell(IRow<TModel> row)
     {

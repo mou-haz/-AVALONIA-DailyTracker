@@ -1,24 +1,12 @@
-﻿using DailyTracker.Application.Notifications.ViewModel.ListViewModels;
+﻿using DailyTracker.Application.Notifications.Models.NotificationModel;
+using DailyTracker.Domain.Entities.NotificationEntities;
 
 namespace DailyTracker.Views;
 
-public sealed partial class NotificationListView : UserControl, IPageWithViewModel<NotificationGridListViewModel>
+public sealed partial class NotificationListView : GridListPage<NotificationModel, NotificationEntity>
 {
     public NotificationListView()
     {
         InitializeComponent();
     }
-
-    public Task SetViewModelImpl(NotificationGridListViewModel viewModel)
-    {
-        if (!Dispatcher.UIThread.CheckAccess())
-        {
-            return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
-        }
-
-        DataContext = viewModel;
-        return Task.CompletedTask;
-    }
-
-    public NotificationGridListViewModel PageViewModelImpl => DataContext as NotificationGridListViewModel;
 }

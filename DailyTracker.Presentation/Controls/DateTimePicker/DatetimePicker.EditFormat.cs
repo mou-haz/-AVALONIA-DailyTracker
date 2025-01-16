@@ -2,7 +2,7 @@
 
 public partial class DateTimePicker
 {
-    private bool isEditFormat = false;
+    private bool isEditFormat;
     private string EditFormat { get; set; } = GetEditFormat(DefaultDisplayFormat);
 
     private void UpdateEditFormat(string originalFormat)
@@ -47,5 +47,7 @@ public partial class DateTimePicker
     }
 
     private string GetFormat => isEditFormat ? EditFormat : DisplayFormat;
-    private string GetAdjustedFormat => GetAdjustedDisplayFormat(isEditFormat ? EditFormat : DisplayFormat, SelectedValue);
+
+    private string GetAdjustedFormat =>
+        GetAdjustedDisplayFormat(isEditFormat ? EditFormat : DisplayFormat, SelectedValue);
 }

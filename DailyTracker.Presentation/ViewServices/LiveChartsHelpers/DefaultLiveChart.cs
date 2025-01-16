@@ -1,6 +1,7 @@
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
 using DailyTracker.Presentation.Utilities.Extensions;
+using LiveChartsCore;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
@@ -21,19 +22,20 @@ public static class DefaultLiveChart
     internal const double daysInMonth = 30.4375;
 
     private static SolidColorPaint? _labelPaint;
+
     public static SolidColorPaint LabelPaint => _labelPaint ??= new SolidColorPaint(SKColors.Black)
     {
-        SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold),
-        IsStroke = true,
+        SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Normal),
         StrokeThickness = 3
     };
 
     private static SolidColorPaint? _labelBackgroundPaint;
+
     public static SolidColorPaint LabelBackgroundPaint => _labelBackgroundPaint ??=
         new SolidColorPaint(SKColors.LightGreen)
         {
             SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold),
-          
+
         };
 
     private static SolidColorPaint? _seriesColorPaint;
@@ -53,7 +55,7 @@ public static class DefaultLiveChart
     };
 
     public static FuncValueConverter<string?, LabelVisual> StringToTitleConverter = new(GetTitleVisual);
-    
+
     public static LabelVisual GetTitleVisual(string? title) => new LabelVisual()
     {
         Text = title,
@@ -95,7 +97,7 @@ public static class DefaultLiveChart
         {
             axis.Labeler = labeller;
         }
-        
+
         return axis;
     }
 
@@ -110,7 +112,7 @@ public static class DefaultLiveChart
         Padding? padding = null,
         Padding? namePadding = null) =>
         new DateTimeAxis(
-            interval, 
+            interval,
             labeller ?? (dateTime => dateTime.ToString("yy - MMM - dd , hh tt")))
         {
             LabelsPaint = _axisColorPaint ??= DefaultAxisPaint,
@@ -118,17 +120,17 @@ public static class DefaultLiveChart
             LabelsAlignment = Align.Middle,
             Position = AxisPosition.Start,
             Padding = padding ?? new Padding(0),
-            NamePadding = namePadding ?? new (5),
+            NamePadding = namePadding ?? new(5),
             ShowSeparatorLines = true,
         };
 
-    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]?> DefaultColumnSeriesGetter =>
+    public static Func<object, ISeries[]?> DefaultColumnSeriesGetter =>
         DefaultColumnSeriesGetterImpl;
 
     public static ColumnSeries<ChartDataPoint>[]? DefaultColumnSeriesGetterImpl(object obj)
     {
-        return obj is not ChartLineSeries chartSeries 
-            ? null 
+        return obj is not ChartLineSeries chartSeries
+            ? null
             : GetDefaultColumnSeries(chartSeries);
     }
 
@@ -138,7 +140,8 @@ public static class DefaultLiveChart
             (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value));
     }
 
-    public static ColumnSeries<ChartDataPoint>[] GetDefaultColumnSeries(ChartLineSeries chartSeries, Func<ChartDataPoint,int,Coordinate>? mapping)
+    public static ColumnSeries<ChartDataPoint>[] GetDefaultColumnSeries(ChartLineSeries chartSeries,
+        Func<ChartDataPoint, int, Coordinate>? mapping)
     {
         var fillColor = Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
         var fillPaint = new SolidColorPaint(fillColor.AsSKColor(), 7);
@@ -160,14 +163,14 @@ public static class DefaultLiveChart
                 Fill = fillPaint,
 
                 YToolTipLabelFormatter = point => point.Model?.ValueString ?? string.Empty,
-                
+
                 DataLabelsFormatter = point =>
                     $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.ValueString + LRM,
             }
         ];
     }
 
-    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]?> DefaultLineSeriesGetter =>
+    public static Func<object, ISeries[]?> DefaultLineSeriesGetter =>
         DefaultLineSeriesGetterImpl;
 
     public static LineSeries<ChartDataPoint, SVGPathGeometry>[]? DefaultLineSeriesGetterImpl(object obj)
@@ -192,53 +195,10 @@ public static class DefaultLiveChart
             point => point.Model?.ValueString ?? string.Empty,
             point =>
                 $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.ValueString + LRM);
-    
-    /*{
-        var strokeColor = Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
-        var strokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 2.5f);
-        var geometryStrokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 4f);
-
-        var fillColor = new SKColor(strokeColor.R, strokeColor.G, strokeColor.B, 0);
-        var fillPaint = new SolidColorPaint(fillColor, 1f);
-        var fillGeometryPaint = new SolidColorPaint(fillColor, 3f);
-
-        return
-        [
-            new LineSeries<ChartDataPoint, SVGPathGeometry>
-            {
-                LineSmoothness = smoothness,
-
-                GeometrySize = 12,
-
-                GeometrySvg = "M 50,10 A 40,40 0 1,1 49.9,10 Z",
-
-                Stroke = strokePaint,
-
-                Values = chartSeries.Points,
-
-                Name = chartSeries.DisplayName,
-
-                Mapping = mapping,
-
-                Fill = fillPaint,
-
-                GeometryFill = fillGeometryPaint,
-
-                GeometryStroke = geometryStrokePaint,
-
-                YToolTipLabelFormatter = point => point.Model?.ValueString ?? string.Empty,
-
-                // DataLabelsPaint = LabelPaint,
-                
-                DataLabelsFormatter = point =>
-                    $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.ValueString + LRM,
-            }
-        ];
-    }*/
 
     public static LineSeries<T, SVGPathGeometry>[] GetDefaultLineSeries<T>(
         string displayName,
-        ICollection pointsSource,
+        ICollection<T> pointsSource,
         Func<T, int, Coordinate>? mapping,
         Func<ChartPoint<T, SVGPathGeometry, LabelGeometry>, string> customYLabelsFormatter,
         Func<ChartPoint<T, SVGPathGeometry, LabelGeometry>, string> customDataLabelsFormatter,
@@ -264,7 +224,7 @@ public static class DefaultLiveChart
 
                 Stroke = strokePaint,
 
-                Values = pointsSource,
+                Values = pointsSource.AsArray().AsReadOnly(),
 
                 Name = displayName,
 
@@ -283,7 +243,7 @@ public static class DefaultLiveChart
         ];
     }
 
-    public static Func<object, IChartSeries<SkiaSharpDrawingContext>[]> DefaultPieSeriesGetter =>
+    public static Func<object, ISeries[]> DefaultPieSeriesGetter =>
         DefaultPieSeriesGetterImpl;
 
     public static PieSeries<double>[] DefaultPieSeriesGetterImpl(object obj)
@@ -313,19 +273,22 @@ public static class DefaultLiveChart
                 //DataLabelsPaint = DefaultLiveChart.LabelPaint,
 
                 ToolTipLabelFormatter = tipFormatter,
-                
-                //DataLabelsFormatter = _ => point.Name?.ToString() ?? string.Empty,
+
+                //DataLabelsFormatter = _ => "[LBL is here]",
             }
         ];
 
         static Func<ChartPoint<double, DoughnutGeometry, LabelGeometry>, string>? LabelFormatter(ChartDataPoint point)
         {
-            return chartPoint =>
+            return chartPoint => point.ValueString +
+                                 Environment.NewLine +
+                                 GetAngleAsPiePercent(chartPoint.Visual.SweepAngle);
+            /*return chartPoint =>
                 point.Name + ": { " +
                 DefaultLiveChart.LRM + GetAngleAsPiePercent(chartPoint.Visual.SweepAngle) + DefaultLiveChart.LRM +
                 " }" +
                 Environment.NewLine +
-                point.ValueString;
+                point.ValueString;*/
         }
     }
 

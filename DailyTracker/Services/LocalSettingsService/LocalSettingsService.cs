@@ -2,6 +2,7 @@
 using DailyTracker.Base.Application.Services.SettingService;
 
 namespace DailyTracker.Services;
+
 public sealed class TempLocalSettingsService : ILocalSettingsService
 {
     private readonly IDictionary<string, object> _settings;

@@ -5,11 +5,12 @@ namespace DailyTracker.Infrastructure.Services.FilePickerService;
 
 public sealed class FileFolderPickerService() : IFileFolderPickerService
 {
-    public async ValueTask<PickerResult> PickFileAsync(string buttonText = "Select", bool ThumbanailView = false, IList<string> filterTypes = null)
+    public async ValueTask<PickerResult> PickFileAsync(string buttonText = "Select", bool ThumbanailView = false,
+        IList<string> filterTypes = null)
     {
         var topLevel = App.GetTopLevel();
         var storageProvider = topLevel.StorageProvider;
-        
+
         if (topLevel is null || !storageProvider.CanOpen)
         {
             throw new Exception("[FileFolderPickerService] Unsupported platform");
@@ -29,7 +30,7 @@ public sealed class FileFolderPickerService() : IFileFolderPickerService
 
         var resultList = await storageProvider.OpenFilePickerAsync(filePickerOptions).ConfigureAwait(false);
         var result = resultList[0];
-        
+
         return result == null
             ? throw new OperationCanceledException()
             : new PickerResult(result.Name, result.Name, result.Name.Split(".").Last(), result.Path.LocalPath, result);

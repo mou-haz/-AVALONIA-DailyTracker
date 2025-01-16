@@ -102,11 +102,11 @@ public partial class LiveChartWrapper : TemplatedControl
 
     #region WrappedChart
 
-    public static readonly StyledProperty<IChartView<SkiaSharpDrawingContext>?> WrappedChartProperty =
-        AvaloniaProperty.Register<LiveChartWrapper, IChartView<SkiaSharpDrawingContext>?>(nameof(WrappedChart));
+    public static readonly StyledProperty<IChartView?> WrappedChartProperty =
+        AvaloniaProperty.Register<LiveChartWrapper, IChartView?>(nameof(WrappedChart));
 
     [Content]
-    public IChartView<SkiaSharpDrawingContext>? WrappedChart
+    public IChartView? WrappedChart
     {
         get => GetValue(WrappedChartProperty);
         set => SetValue(WrappedChartProperty, value);
@@ -128,7 +128,6 @@ public partial class LiveChartWrapper : TemplatedControl
     private void MonitorWrappedChart(object? sender, PropertyChangedEventArgs e)
     {
         HandleSeriesChanged(e.PropertyName);
-        //HandleLegendPositionChanged(e.PropertyName);
     }
 
     #endregion
@@ -174,18 +173,16 @@ public partial class LiveChartWrapper : TemplatedControl
             switch (o.Action)
             {
                 case NotifyCollectionChangedAction.Add:
-                    var enumerator = o.NewItems.GetEnumerator();
-                    while (enumerator.MoveNext())
+                    foreach (var item in o.NewItems)
                     {
-                        await AddSeriesForItem(enumerator.Current).ConfigureAwait(false);
+                        await AddSeriesForItem(item).ConfigureAwait(false);
                     }
 
                     break;
                 case NotifyCollectionChangedAction.Remove:
-                    enumerator = o.OldItems.GetEnumerator();
-                    while (enumerator.MoveNext())
+                    foreach (var item in o.OldItems)
                     {
-                        RemoveSeriesForItem(enumerator.Current);
+                        RemoveSeriesForItem(item);
                     }
 
                     break;
@@ -210,14 +207,14 @@ public partial class LiveChartWrapper : TemplatedControl
 
     #region SeriesGetter
 
-    public Func<object, IChartSeries<SkiaSharpDrawingContext>[]> SeriesGetter
+    public Func<object, ISeries[]> SeriesGetter
     {
         get => GetValue(SeriesGetterProperty);
         set => SetValue(SeriesGetterProperty, value);
     }
 
-    public static readonly StyledProperty<Func<object, IChartSeries<SkiaSharpDrawingContext>[]>> SeriesGetterProperty =
-        AvaloniaProperty.Register<LiveChartWrapper, Func<object, IChartSeries<SkiaSharpDrawingContext>[]>>(
+    public static readonly StyledProperty<Func<object, ISeries[]>> SeriesGetterProperty =
+        AvaloniaProperty.Register<LiveChartWrapper, Func<object, ISeries[]>>(
             nameof(SeriesGetter));
 
     private void HandleSeriesTemplateChanged(AvaloniaProperty property)
@@ -288,7 +285,7 @@ public partial class LiveChartWrapper : TemplatedControl
         {
             chartLineSeries.Points.CollectionChanged += async (sender, args) =>
             {
-                var res = RemoveSeriesForItem(chartLineSeries);
+                RemoveSeriesForItem(chartLineSeries);
                 await AddSeriesForItem(chartLineSeries).ConfigureAwait(false);
             };
         }
@@ -300,13 +297,12 @@ public partial class LiveChartWrapper : TemplatedControl
             Debug.WriteLine($"[Empty chart]");
             return Task.CompletedTask;
         }
-        
+
         foreach (var _series in series)
         {
             _series.Tag = item;
         }
 
-        //series.PropertyChanged += HandleSeriesIsVisibleChanged;
         var chartSeries = WrappedChart switch
         {
             CartesianChart cartesianChart => Series = cartesianChart.Series,
@@ -320,9 +316,9 @@ public partial class LiveChartWrapper : TemplatedControl
             return Task.CompletedTask;
         }
 
-        foreach (var _series in series)
+        foreach (var __series in series)
         {
-            seriesList.Add(_series);
+            seriesList.Add(__series);
         }
 
         return Task.CompletedTask;
@@ -344,7 +340,7 @@ public partial class LiveChartWrapper : TemplatedControl
         }
 
         var toRemove = seriesList.FirstOrDefault(s =>
-            (s is IChartSeries<SkiaSharpDrawingContext> cartesianSeries && cartesianSeries.Tag == item) ||
+            (s is ISeries cartesianSeries && cartesianSeries.Tag == item) ||
             s.Equals(SeriesGetter(item)));
 
         return toRemove is not null && seriesList.Remove(toRemove);

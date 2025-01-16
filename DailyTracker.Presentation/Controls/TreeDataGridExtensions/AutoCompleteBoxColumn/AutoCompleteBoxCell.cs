@@ -20,7 +20,7 @@ public class AutoCompleteCell : TextCell<string>
         BoundPropertyName = boundPropertyName;
         SuggestionSource = suggestionSource;
     }
-    
+
     public string? BoundPropertyName { get; }
     public IEntitySuggestionsHelper? SuggestionSource { get; }
 }

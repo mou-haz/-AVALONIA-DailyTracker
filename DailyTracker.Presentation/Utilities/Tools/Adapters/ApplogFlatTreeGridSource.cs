@@ -11,6 +11,13 @@ public sealed class ApplogFlatTreeGridSource : FlatTreeDataGridSourceWithEnumera
 
     public ApplogFlatTreeGridSource(SourceWithIndexMonitor<ApplogModel, ApplogEntity> items) : base(items)
     {
+        var datetimeColumn = RegisterColumn(new DatetimeColumn<ApplogModel>(
+                LocalizationManager.Instance["LogDatetime"],
+                model => model.Datetime,
+                displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
+                options: TreeDataGridHelpers.GetDefaultTextColumnOptions<ApplogModel>(new GridLength(270))),
+            [nameof(ApplogEntity.Datetime)]);
+        
         Columns.AddRange(
         [
             RegisterColumn(new TextColumn<ApplogModel, string>(
@@ -29,12 +36,10 @@ public sealed class ApplogFlatTreeGridSource : FlatTreeDataGridSourceWithEnumera
                     }),
                 [nameof(ApplogEntity.Type)]),
 
-            RegisterColumn(new DatetimeColumn<ApplogModel>(
-                    LocalizationManager.Instance["LogDatetime"],
-                    model => model.Datetime,
-                    displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
-                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<ApplogModel>(new GridLength(270))),
-                [nameof(ApplogEntity.Datetime)])
+            datetimeColumn
         ]);
+
+        ITreeDataGridSource _tdgs = this;
+        _tdgs.SortBy(datetimeColumn, ListSortDirection.Descending);
     }
 }

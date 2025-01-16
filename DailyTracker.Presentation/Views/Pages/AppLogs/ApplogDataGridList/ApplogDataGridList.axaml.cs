@@ -41,13 +41,10 @@ public sealed partial class ApplogDataGridList : UserControl
         });
 
     public static readonly FuncValueConverter<LogType, Brush> ApplogModelToForegroundBrushConverter = new(
-        logType =>
+        logType => new SolidColorBrush(logType switch
         {
-            return new SolidColorBrush(logType switch
-            {
-                LogType.Error => Colors.DarkRed,
-                LogType.Warning => Colors.Yellow,
-                LogType.Information => Colors.White,
-            });
-        });
+            LogType.Error => Colors.DarkRed,
+            LogType.Warning => Colors.Yellow,
+            LogType.Information => Colors.White,
+        }));
 }
