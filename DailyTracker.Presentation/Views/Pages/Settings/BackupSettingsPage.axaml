@@ -62,37 +62,52 @@
                             <controls1:NumberBox Minimum="1" Value="{Binding BackupInterval, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
+                        <controls1:NavigationViewItemSeparator />
+                        <controls1:NavigationViewItemSeparator />
+
                         <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=DbProviderTypeSettingsCard.Header}">
                             <ComboBox ItemsSource="{local:EnumValues Type=enums:DataProviderType}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
                         <controls:SettingsCard
-                            ContentAlignment="Horizontal"
+                            ContentAlignment="Right"
                             Header="{local:Localize Key=CurrentBackupLocationSettings.Header}"
                             IsVisible="{Binding IsLocalProvider, Mode=OneWay}">
-                            <!--  Description="{Binding ConnectionString, Mode=OneWay}"  -->
+                            <controls:SettingsCard.Description>
+                                <TextBlock>
+                                    <Run Text="{local:Localize Key=CurrentBackupLocationSettingsHeader}" />
+                                    <Run Text=": " />
+                                    <LineBreak />
+                                    <Run Text="{Binding LocalDbFilePath, Mode=OneWay}" />
+                                </TextBlock>
+                            </controls:SettingsCard.Description>
 
-                            <controls:SettingsCard.HeaderIcon>
-                                <controls1:FontIcon Glyph="&#xE1F6;" />
-                            </controls:SettingsCard.HeaderIcon>
-                            <StackPanel HorizontalAlignment="Right" Orientation="Vertical">
-                                <Button
-                                    Command="{Binding SelectBackupPathCommand, Mode=OneWay}"
-                                    Content="{local:Localize Key=SelectBackupPathButton.Content}"
-                                    DockPanel.Dock="Left"
-                                    ToolTip.Tip="{local:Localize Key=SelectBackupPathButton.ToolTip}" />
+                            <Button
+                                Command="{Binding SelectBackupPathCommand, Mode=OneWay}"
+                                Content="{local:Localize Key=SelectBackupPathButton.Content}"
+                                ToolTip.Tip="{local:Localize Key=SelectBackupPathButton.ToolTip}" />
 
-                                <CheckBox
-                                    Content="Compress"
-                                    IsChecked="{Binding CompressBackup, Mode=TwoWay}"
-                                    IsVisible="{Binding CanUseCompression, Mode=OneWay}" />
-                                <CheckBox
-                                    Content="Use Password For Compressed Backup"
-                                    IsChecked="{Binding UsePasswordForCompressedBackup, Mode=TwoWay}"
-                                    IsVisible="{Binding CanUseCompressionPassword, Mode=OneWay}" />
+                        </controls:SettingsCard>
 
-                                <TextBox IsVisible="{Binding CompressionPasswordVisible, Mode=OneWay}" Text="{Binding CompressedBackupPassword, Mode=TwoWay}" />
-                            </StackPanel>
+                        <controls:SettingsCard
+                            ContentAlignment="Right"
+                            Header="{local:Localize Key=Compress}"
+                            IsVisible="{Binding CanUseCompression, Mode=OneWay}">
+                            <CheckBox IsChecked="{Binding CompressBackup, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard
+                            ContentAlignment="Right"
+                            Header="{local:Localize Key=UseCompressPassword}"
+                            IsVisible="{Binding CanUseCompressionPassword, Mode=OneWay}">
+                            <CheckBox IsChecked="{Binding UsePasswordForCompressedBackup, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard
+                            ContentAlignment="Right"
+                            Header="{local:Localize Key=CompressionPassword}"
+                            IsVisible="{Binding CompressionPasswordVisible, Mode=OneWay}">
+                            <TextBox Text="{Binding CompressedBackupPassword, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
                         <controls:SettingsCard Header="{local:Localize Key=DbConnectionStringSettingsCard.Header}" IsVisible="{Binding NeedConnectionString, Mode=OneWay}">
@@ -118,6 +133,7 @@
                                 <TextBox
                                     HorizontalAlignment="Stretch"
                                     HorizontalContentAlignment="Stretch"
+                                    Margin="3,0"
                                     Text="{Binding ConnectionString, Mode=TwoWay}"
                                     TextWrapping="Wrap" />
                             </DockPanel>

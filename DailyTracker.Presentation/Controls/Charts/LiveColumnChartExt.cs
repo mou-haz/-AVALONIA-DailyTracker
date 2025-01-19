@@ -18,12 +18,12 @@ public partial class LiveChartWrapper : TemplatedControl
 
         HandleSourceChanged(change);
         HandleSeriesTemplateChanged(change.Property);
-        HandleIsVisibleChanged(change);
+        //HandleIsVisibleChanged(change);
     }
 
     private async void HandleIsVisibleChanged(AvaloniaPropertyChangedEventArgs change)
     {
-        if (change.Property != IsVisibleProperty)
+        /*if (change.Property != IsVisibleProperty)
         {
             return;
         }
@@ -31,7 +31,7 @@ public partial class LiveChartWrapper : TemplatedControl
         if (IsVisible)
         {
             await GenerateSeries().ConfigureAwait(false);
-        }
+        }*/
     }
 
     #region LegendTemplate
@@ -276,7 +276,7 @@ public partial class LiveChartWrapper : TemplatedControl
             return Dispatcher.UIThread.InvokeAsync(() => AddSeriesForItem(item));
         }
 
-        if (!IsVisible || WrappedChart is null)
+        if (/*!IsVisible || */WrappedChart is null)
         {
             return Task.CompletedTask;
         }

@@ -3,6 +3,7 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:backgroundTimers="clr-namespace:DailyTracker.Application.TitleBar.BackgroundTimers;assembly=BuildBase.Application"
     xmlns:behaviours="clr-namespace:DailyTracker.Presentation.Utilities.Behaviours"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
@@ -169,6 +170,23 @@
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers.Count, Mode=OneWay}"
                                 VerticalAlignment="Top" />
 
+                            <TextBlock
+                                FontSize="14"
+                                FontWeight="Bold"
+                                Foreground="White"
+                                HorizontalAlignment="Right"
+                                Margin="0,-3,3,0"
+                                Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.RunningTimers, Mode=OneWay}"
+                                VerticalAlignment="Bottom" />
+
+                            <controls:ProgressRing
+                                HorizontalAlignment="Center"
+                                IsIndeterminate="True"
+                                IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsAnyTimerRunning, Mode=OneWay}"
+                                Margin="0,2,0,0"
+                                VerticalAlignment="Center"
+                                Width="25" />
+
                             <Popup
                                 IsLightDismissEnabled="True"
                                 IsOpen="False"
@@ -200,6 +218,10 @@
                                         <ListBox.ItemTemplate>
                                             <DataTemplate x:DataType="backgroundTimers:IBackgroundTimer">
                                                 <DockPanel HorizontalAlignment="Stretch">
+                                                    <ProgressBar
+                                                        DockPanel.Dock="Bottom"
+                                                        IsIndeterminate="True"
+                                                        IsVisible="{Binding IsRunning, Mode=OneWay}" />
                                                     <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center">
                                                         <Run Text="{Binding Name}" />
                                                         <LineBreak />

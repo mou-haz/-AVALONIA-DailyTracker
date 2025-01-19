@@ -43,7 +43,7 @@
                             HorizontalAlignment="Stretch"
                             IsVisible="False"
                             Name="mainGrid"
-                            RenderTransform="translateY(70px)"
+                            RenderTransform="translate(30px,70px)"
                             VerticalAlignment="Stretch">
 
                             <Grid.Resources>
@@ -261,7 +261,7 @@
         </Setter>
 
         <Style Selector="^ /template/ Grid#mainGrid[IsVisible=True]">
-            <Setter Property="RenderTransform" Value="translateY(0px)" />
+            <Setter Property="RenderTransform" Value="translate(0px)" />
         </Style>
     </ControlTheme>
 
