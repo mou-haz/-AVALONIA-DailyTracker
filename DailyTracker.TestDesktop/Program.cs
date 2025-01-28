@@ -7,7 +7,9 @@ using Avalonia;
 using Avalonia.Labs.Notifications;
 using Avalonia.Logging;
 using CommunityToolkit.Mvvm.DependencyInjection;
+using DailyTracker.Benchmark.ClassesToBeBenched;
 using DailyTracker.Services.NotificationService;
+using DailyTracker.TestDesktop.Benchmarks;
 using Serilog;
 
 namespace DailyTracker.TestDesktop;
@@ -20,6 +22,9 @@ class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        Benchmark.Program.Bench<TypedBindingVsBindingCreation>();
+        Benchmark.Program.Bench<TypedBindingVsBindingUpdates>();
+
         try
         {
             BuildAvaloniaApp()

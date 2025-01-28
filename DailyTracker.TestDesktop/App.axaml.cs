@@ -83,6 +83,8 @@ public partial class App : Avalonia.Application, IStartupControl
         }
 
         base.OnFrameworkInitializationCompleted();
+        
+        TestMethods.Run();
     }
 
     private static IHost? _host;
@@ -127,15 +129,12 @@ public partial class App : Avalonia.Application, IStartupControl
         Ioc.Default.ConfigureServices(_host.Services);
     }
 
-    public static TopLevel? GetTopLevel()
+    public static TopLevel? GetTopLevel() => Current?.ApplicationLifetime switch
     {
-        return Current?.ApplicationLifetime switch
-        {
-            IClassicDesktopStyleApplicationLifetime desktop => desktop.MainWindow!,
-            ISingleViewApplicationLifetime singleViewPlatform => TopLevel.GetTopLevel(singleViewPlatform.MainView),
-            _ => null
-        };
-    }
+        IClassicDesktopStyleApplicationLifetime desktop => desktop.MainWindow!,
+        ISingleViewApplicationLifetime singleViewPlatform => TopLevel.GetTopLevel(singleViewPlatform.MainView),
+        _ => null
+    };
 
     ValueTask IStartupControl.PrepareForDisplay()
     {

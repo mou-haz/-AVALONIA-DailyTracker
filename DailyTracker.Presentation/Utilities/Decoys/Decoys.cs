@@ -13,7 +13,6 @@ using DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;
 using DailyTracker.Application.TitleBar;
 using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
-using DailyTracker.Base.Application.Extensions;
 using DailyTracker.Base.Application.Services.CommonServices;
 using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Base.Application.Services.NotificationService;

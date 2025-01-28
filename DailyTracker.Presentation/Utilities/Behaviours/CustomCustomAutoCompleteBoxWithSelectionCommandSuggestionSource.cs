@@ -1,4 +1,3 @@
-using DailyTracker.Base.Application.Extensions;
 using DailyTracker.Base.Application.Utilities.SuggestionsHelpers;
 using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
 

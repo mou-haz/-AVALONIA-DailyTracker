@@ -13,12 +13,10 @@ public class AutoCompleteColumn<TModel>(
     TextColumnOptions<TModel>? options = null)
     : TextColumn<TModel, string>(header, getter, setter, width, options) where TModel : class
 {
-    public override ICell CreateCell(IRow<TModel> row)
-    {
-        return new AutoCompleteCell(CreateBindingExpression(row.Model), Binding.Write is null, Options,
+    public override ICell CreateCell(IRow<TModel> row) =>
+        new AutoCompleteCell(CreateBindingExpression(row.Model), Binding.Write is null, Options,
             BoundPropertyName,
             SuggestionSource);
-    }
 
     public string? BoundPropertyName { get; } = boundPropertyName;
     public IEntitySuggestionsHelper? SuggestionSource { get; } = suggestionSource;

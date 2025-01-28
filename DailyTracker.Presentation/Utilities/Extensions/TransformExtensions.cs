@@ -51,6 +51,11 @@ public static class TransformExtensions
         
         var transformFormat = GetTransformFormat(Visual);
 
+        if (string.IsNullOrWhiteSpace(transformFormat))
+        {
+            return;
+        }
+        
         Visual.RenderTransform = TransformOperations.Parse(transformFormat.Replace("#", value?.ToString()));
     }
 }

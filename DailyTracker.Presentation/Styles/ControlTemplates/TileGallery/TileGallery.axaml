@@ -9,6 +9,48 @@
     xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <Design.PreviewWith>
+        <Border Padding="20" Width="550">
+            <StackPanel Spacing="20">
+
+                <TextBox Classes="clearButton">Clear</TextBox>
+
+                <myControls:TileGallery Orientation="Vertical">
+                    <myControls:TileGallery.ItemsSource>
+                        <myControls:CustomUIElementCollection>
+                            <TextBlock Foreground="Green" Text="Test text1" />
+                            <TextBlock Text="Test text2" />
+                            <TextBlock Foreground="Red" Text="Test text3" />
+                        </myControls:CustomUIElementCollection>
+                    </myControls:TileGallery.ItemsSource>
+                </myControls:TileGallery>
+
+                <fluControls:NavigationViewItemSeparator />
+
+                <myControls:TileGallery Orientation="Horizontal">
+                    <myControls:TileGallery.ItemsSource>
+                        <myControls:CustomUIElementCollection>
+                            <TextBlock Foreground="Green" Text="Test text1" />
+                            <TextBlock Foreground="Black" Text="Test text2" />
+                            <TextBlock Foreground="Red" Text="Test text3" />
+                        </myControls:CustomUIElementCollection>
+                    </myControls:TileGallery.ItemsSource>
+                </myControls:TileGallery>
+
+                <TextBox Classes="revealPasswordButton" PasswordChar="*">Reveal Password</TextBox>
+                <TextBox
+                    Classes="revealPasswordButton"
+                    PasswordChar="*"
+                    RevealPassword="True">
+                    Password Revealed
+                </TextBox>
+                <TextBox Watermark="Watermark" />
+                <TextBox UseFloatingWatermark="True" Watermark="Floating Watermark" />
+                <TextBox UseFloatingWatermark="True" Watermark="Floating Watermark">Content</TextBox>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
     <ControlTheme TargetType="myControls:TileGallery" x:Key="{x:Type myControls:TileGallery}">
 
         <Setter Property="Foreground" Value="White" />
@@ -21,31 +63,14 @@
 
                         <Grid Margin="8,0" x:Name="ContentGrid">
 
-                            <ItemsRepeater ItemsSource="{Binding ItemsSource, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}" x:Name="itemsView">
+                            <ItemsRepeater
+                                ItemTemplate="{Binding ItemsTemplate, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}"
+                                ItemsSource="{Binding ItemsSource, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}"
+                                x:Name="itemsView">
 
                                 <ItemsRepeater.Resources>
                                     <input:XamlUICommand Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ItemClickCommand, Mode=OneWay}" x:Key="openItemCommand" />
                                 </ItemsRepeater.Resources>
-
-                                <ItemsRepeater.ItemTemplate>
-
-                                    <DataTemplate x:DataType="navigation:NavigationItem">
-                                        <myControls:HeaderTile
-                                            Command="{StaticResource openItemCommand}"
-                                            CommandParameter="{Binding ., Mode=OneWay}"
-                                            Description="{Binding Description, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
-                                            Title="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}">
-                                            <myControls:HeaderTile.Source>
-                                                <fluControls:IconSourceElement
-                                                    Foreground="{DynamicResource SystemControlForegroundAccentBrush}"
-                                                    HorizontalAlignment="Stretch"
-                                                    IconSource="{Binding IconSource, Converter={StaticResource IconSourceGenerator}}"
-                                                    VerticalAlignment="Stretch" />
-                                            </myControls:HeaderTile.Source>
-                                        </myControls:HeaderTile>
-                                    </DataTemplate>
-
-                                </ItemsRepeater.ItemTemplate>
 
                                 <ItemsRepeater.Layout>
                                     <UniformGridLayout

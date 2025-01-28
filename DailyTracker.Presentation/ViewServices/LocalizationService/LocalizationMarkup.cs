@@ -27,3 +27,14 @@ public class LocalizeExtension : MarkupExtension
         return _binding;
     }
 }
+
+public class RedirectExtension : MarkupExtension
+{
+    public RedirectExtension()
+    {
+    }
+
+    [Content] public Binding Binding { get; set; }
+
+    public override object ProvideValue(IServiceProvider serviceProvider) => Binding;
+}

@@ -1,4 +1,6 @@
-﻿using DailyTracker.Application.Settings.ViewModels.HomeViewModel;
+﻿using System.Diagnostics.CodeAnalysis;
+using DailyTracker.Application.Settings.ViewModels.HomeViewModel;
+using DailyTracker.Base.Application.Utilities.Navigation;
 
 namespace DailyTracker.Views;
 
@@ -9,7 +11,7 @@ public sealed partial class SettingsPage : UserControl, IPageWithViewModel<Setti
         InitializeComponent();
     }
 
-    public SettingsViewModel PageViewModelImpl => DataContext as SettingsViewModel;
+    public SettingsViewModel? PageViewModelImpl => DataContext as SettingsViewModel;
 
     public Task SetViewModelImpl(SettingsViewModel viewModel)
     {
@@ -23,4 +25,17 @@ public sealed partial class SettingsPage : UserControl, IPageWithViewModel<Setti
 
         return Task.CompletedTask;
     }
+
+    private void OnNavigationItemSelected(object? sender, SelectionChangedEventArgs e)
+    {
+        if (PageViewModelImpl is not null && tabsSearchBox.SelectedItem is NavigationItem navItem)
+        {
+            PageViewModelImpl.SelectedItem = navItem;
+        }
+    }
+
+    [field: AllowNull, MaybeNull]
+    public static AutoCompleteFilterPredicate<object?> SettingsNavMenuItemFilter => field ??= (searchTerm, item) =>
+        item is NavigationItem navItem &&
+        navItem.Label().Contains(searchTerm, StringComparison.InvariantCultureIgnoreCase);
 }

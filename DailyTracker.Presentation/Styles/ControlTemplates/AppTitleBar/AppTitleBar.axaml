@@ -44,7 +44,17 @@
                         ColumnDefinitions="0,Auto,Auto,*,Auto,Auto,Auto,Auto,0"
                         Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BarHeight, Mode=OneWay}"
                         HorizontalAlignment="Stretch"
-                        VerticalAlignment="Top">
+                        VerticalAlignment="Top"
+                        x:Name="PART_RootGrid">
+
+                        <Interaction.Behaviors>
+                            <AdaptiveBehavior SourceControl="{Binding #PART_RootGrid}" TargetControl="{Binding $parent[myControls:AppTitleBar]}">
+                                <AdaptiveClassSetter
+                                    ClassName="IsMini"
+                                    MaxWidth="1000"
+                                    MinWidth="0" />
+                            </AdaptiveBehavior>
+                        </Interaction.Behaviors>
 
                         <Grid.Styles>
                             <Style Selector="myControls|FontIconButton.NavigationButton">
@@ -123,7 +133,8 @@
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=AppTitleText, Mode=OneWay}"
                                 TextWrapping="NoWrap"
                                 Theme="{StaticResource CaptionTextBlockStyle}"
-                                VerticalAlignment="Center" />
+                                VerticalAlignment="Center"
+                                x:Name="AppTitle" />
 
                             <myControls:FontIconButton
                                 Classes="CommandButton"
@@ -378,6 +389,14 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+
+        <Style Selector="^.IsMini /template/ TextBlock#AppTitle">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^.IsMini /template/ StackPanel#TitlePanel">
+            <Setter Property="dailyTracker:TransformExtensions.TransformFormat" Value="" />
+        </Style>
 
     </ControlTheme>
 </ResourceDictionary>

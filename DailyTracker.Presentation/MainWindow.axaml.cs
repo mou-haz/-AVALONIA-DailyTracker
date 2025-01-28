@@ -43,8 +43,26 @@ public partial class MainWindow : Window
         WindowState = WindowState.Maximized;
     }
 
-    private void OnClose(object? sender, RoutedEventArgs e)
+    private async void OnClose(object? sender, RoutedEventArgs e)
     {
-        Close();
+        try
+        {
+            var response = await Ioc.Default.GetRequiredService<IDialogService>().ShowAsync(new(
+                SharedUI.Strings.Resources.Warning,
+                SharedUI.Strings.Resources.AppWillExit,
+                SharedUI.Strings.Resources.Ok,
+                null,
+                SharedUI.Strings.Resources.Cancel,
+                null));
+
+            if (response)
+            {
+                Close();
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"[MainWindow] Close Dialog:: {ex.GetExceptionDescription()}");
+        }
     }
 }

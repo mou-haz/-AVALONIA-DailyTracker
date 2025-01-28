@@ -131,14 +131,12 @@ public static class TreeDataGridHelpers
         };
     }
 
-    public static TextColumnOptions<TModel> GetDefaultTextColumnOptions<TModel>(GridLength? minWidth = null, GridLength? maxWidth = null)
+    public static TextColumnOptions<TModel> GetDefaultTextColumnOptions<TModel>(GridLength? minWidth = null,
+        GridLength? maxWidth = null) => new()
     {
-        return new()
-        {
-            TextAlignment = TextAlignment.Center,
-            TextWrapping = TextWrapping.Wrap,
-            MinWidth = minWidth ?? GridLength.Auto,
-            MaxWidth = maxWidth
-        };
-    }
+        TextAlignment = TextAlignment.Center,
+        TextWrapping = TextWrapping.Wrap,
+        MinWidth = minWidth ?? GridLength.Auto,
+        MaxWidth = maxWidth
+    };
 }

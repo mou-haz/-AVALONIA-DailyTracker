@@ -32,10 +32,10 @@
                 Grid.Column="1"
                 ItemClickCommand="{Binding NavigationItemClickCommand, Mode=OneWay}"
                 ItemsSource="{Binding NavigationItems, Mode=OneWay}"
+                ItemsTemplate="{StaticResource DefaultNavigationItemTileTemplate}"
                 Orientation="Horizontal" />
 
             <Grid
-                ColumnDefinitions="*,7,*"
                 Grid.Column="0"
                 HorizontalAlignment="Stretch"
                 RowDefinitions="2*,7,3*"
@@ -44,7 +44,6 @@
                 <Border
                     Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                     CornerRadius="9"
-                    Grid.Column="0"
                     Grid.Row="0"
                     HorizontalAlignment="Stretch"
                     Padding="10,5"
@@ -108,8 +107,6 @@
 
                 <controls:OperationBusyContentSwitcher
                     BaseOperation="{Binding RefreshLineChartSeriesOperation}"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="3"
                     Grid.Row="2"
                     HorizontalAlignment="Stretch"
                     Margin="0,10,0,0"

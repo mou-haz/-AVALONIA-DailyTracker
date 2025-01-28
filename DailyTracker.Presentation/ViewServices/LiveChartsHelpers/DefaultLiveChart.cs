@@ -173,20 +173,20 @@ public static class DefaultLiveChart
     public static Func<object, ISeries[]?> DefaultLineSeriesGetter =>
         DefaultLineSeriesGetterImpl;
 
-    public static LineSeries<ChartDataPoint, SVGPathGeometry>[]? DefaultLineSeriesGetterImpl(object obj)
+    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[]? DefaultLineSeriesGetterImpl(object obj)
     {
         return obj is not ChartLineSeries chartSeries
             ? null
             : GetDefaultLineSeries(chartSeries);
     }
 
-    public static LineSeries<ChartDataPoint, SVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries)
+    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries)
     {
         return GetDefaultLineSeries(chartSeries,
             (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value));
     }
 
-    public static LineSeries<ChartDataPoint, SVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries,
+    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries,
         Func<ChartDataPoint, int, Coordinate>? mapping, double smoothness = 8) =>
         GetDefaultLineSeries(
             chartSeries.DisplayName,
@@ -196,15 +196,16 @@ public static class DefaultLiveChart
             point =>
                 $"[{chartSeries.DisplayName}] " + point.Model.Name + ": " + LRM + point.Model.ValueString + LRM);
 
-    public static LineSeries<T, SVGPathGeometry>[] GetDefaultLineSeries<T>(
+    public static LineSeries<T, VariableSVGPathGeometry>[] GetDefaultLineSeries<T>(
         string displayName,
         ICollection<T> pointsSource,
         Func<T, int, Coordinate>? mapping,
-        Func<ChartPoint<T, SVGPathGeometry, LabelGeometry>, string> customYLabelsFormatter,
-        Func<ChartPoint<T, SVGPathGeometry, LabelGeometry>, string> customDataLabelsFormatter,
+        Func<ChartPoint<T, VariableSVGPathGeometry, LabelGeometry>, string> customYLabelsFormatter,
+        Func<ChartPoint<T, VariableSVGPathGeometry, LabelGeometry>, string> customDataLabelsFormatter,
         double smoothness = 8)
     {
         var strokeColor = Base.Domain.Common.Extensions.Extensions.StringToColor(displayName);
+        //var strokeColor = DefaultColors[new Random(displayName.GetHashCode()).Next(0, DefaultColors.Length)];
         var strokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 2.5f);
         var geometryStrokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 4f);
 
@@ -214,7 +215,7 @@ public static class DefaultLiveChart
 
         return
         [
-            new LineSeries<T, SVGPathGeometry>
+            new LineSeries<T, VariableSVGPathGeometry>
             {
                 LineSmoothness = smoothness,
 
@@ -254,6 +255,8 @@ public static class DefaultLiveChart
         }
 
         var pieFillColor = Base.Domain.Common.Extensions.Extensions.StringToColor(point.Name.ToString());
+        //var index = new Random(point.Name.GetHashCode()).Next(0, DefaultColors.Length);
+        //var pieFillColor = DefaultColors[index];
         var pieFillPaint = new SolidColorPaint(pieFillColor.AsSKColor())
         {
             SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold)
@@ -297,4 +300,34 @@ public static class DefaultLiveChart
         var result = angle / 360;
         return result.ToString("P2");
     }
+
+    /*
+    public static List<Brush> DefaultBrushes =
+    [
+        new SolidColorBrush(Color.FromArgb(byte.MaxValue, 0, 189, 174)),
+        new SolidColorBrush(Color.FromArgb(byte.MaxValue, 64, 64, 65)),
+        new SolidColorBrush(Color.FromArgb(byte.MaxValue, 53, 124, 210)),
+        new SolidColorBrush(Color.FromArgb(byte.MaxValue, 229, 101, 144)),
+        new SolidColorBrush(Color.FromArgb(byte.MaxValue, 248, 184, 131)),
+        new SolidColorBrush(Color.FromArgb(byte.MaxValue, 112, 173, 71)),
+        new SolidColorBrush(Color.FromArgb(byte.MaxValue, 221, 138, 189)),
+        new SolidColorBrush(Color.FromArgb(byte.MaxValue, 27, 132, 232)),
+        new SolidColorBrush(Color.FromArgb(byte.MaxValue, 123, 180, 235)),
+        new SolidColorBrush(Color.FromArgb(byte.MaxValue, 234, 122, 87))
+    ];
+    */
+
+    private static Color[] DefaultColors =
+    [
+        Color.FromArgb(byte.MaxValue, 0, 189, 174),
+        Color.FromArgb(byte.MaxValue, 64, 64, 65),
+        Color.FromArgb(byte.MaxValue, 53, 124, 210),
+        Color.FromArgb(byte.MaxValue, 229, 101, 144),
+        Color.FromArgb(byte.MaxValue, 248, 184, 131),
+        Color.FromArgb(byte.MaxValue, 112, 173, 71),
+        Color.FromArgb(byte.MaxValue, 221, 138, 189),
+        Color.FromArgb(byte.MaxValue, 27, 132, 232),
+        Color.FromArgb(byte.MaxValue, 123, 180, 235),
+        Color.FromArgb(byte.MaxValue, 234, 122, 87),
+    ];
 }

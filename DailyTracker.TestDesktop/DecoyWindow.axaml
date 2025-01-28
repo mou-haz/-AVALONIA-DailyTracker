@@ -18,6 +18,11 @@
                 EmptyPlaceholder="SimpleTest"
                 HorizontalAlignment="Stretch" />
 
+            <testing:ProductBinding
+                DockPanel.Dock="Top"
+                HorizontalAlignment="Stretch"
+                MinHeight="500" />
+
             <notificationsTest:NotificationsTest
                 DockPanel.Dock="Top"
                 MinHeight="500"

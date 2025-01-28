@@ -1,6 +1,6 @@
-﻿using DailyTracker.Application.Common.Services.TimeConverterService;
+﻿using Avalonia.Layout;
+using DailyTracker.Application.Common.Services.TimeConverterService;
 using DailyTracker.Application.Todos.ViewModels.HomeViewModel;
-using DailyTracker.Base.Application.Extensions;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.VisualElements;
@@ -61,13 +61,14 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
                 return _yAxes;
             }
 
-            var monthSpan = TimeSpan.FromDays(7);
+            var monthSpan = TimeSpan.FromDays(3.5);
 
             Axis newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Duration"].ToString(),
                 value => TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(value)));
 
             newValue.LabelsAlignment = Align.Start;
-            newValue.UnitWidth = monthSpan.TotalMinutes;
+            newValue.MinStep = monthSpan.TotalMinutes;
+            //newValue.UnitWidth = TimeSpan.TicksPerDay;
             newValue.NamePadding = new(5, 0);
 
             _yAxes = [newValue];
@@ -94,6 +95,75 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
 
             _xAxes = [newValue];
             return _xAxes;
+        }
+    }
+
+    private bool isMini;
+
+    private void OnRootSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        if (!e.WidthChanged)
+        {
+            return;
+        }
+
+        var newMini = e.NewSize.Width < 1_000;
+        if (newMini == isMini)
+        {
+            return;
+        }
+
+        isMini = newMini;
+
+        if (isMini)
+        {
+            navigationTiles.Orientation = Orientation.Vertical;
+            mainGrid.ColumnDefinitions = [];
+            mainGrid.RowDefinitions = RowDefinitions.Parse("Auto,7,*");
+
+            Grid.SetColumn(navigationTiles, 0);
+            Grid.SetRow(contentScroller, 2);
+
+            contentGrid.ColumnDefinitions = [];
+            contentGrid.RowDefinitions = RowDefinitions.Parse("*,5,*,5,*");
+
+            contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
+            
+            var regionMinHeight = 300;
+
+            Grid.SetRow(chartRegion, 0);
+            chartRegion.MinHeight = regionMinHeight;
+
+            Grid.SetRow(auxRegion, 2);
+            Grid.SetColumn(auxRegion, 0);
+            auxRegion.MinHeight = regionMinHeight;
+
+            Grid.SetRow(quickSearchRegion, 4);
+            quickSearchRegion.MinHeight = regionMinHeight;
+        }
+        else
+        {
+            navigationTiles.Orientation = Orientation.Horizontal;
+            mainGrid.ColumnDefinitions = ColumnDefinitions.Parse("*,Auto");
+            mainGrid.RowDefinitions = [];
+
+            Grid.SetColumn(navigationTiles, 1);
+            Grid.SetRow(contentScroller, 0);
+
+            contentGrid.ColumnDefinitions = ColumnDefinitions.Parse("*,7,*");
+            contentGrid.RowDefinitions = RowDefinitions.Parse("2*,7,3*");
+
+            contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
+
+            Grid.SetRow(chartRegion, 2);
+            chartRegion.MinHeight = 0;
+
+            Grid.SetRow(auxRegion, 0);
+            Grid.SetColumn(auxRegion, 2);
+            auxRegion.MinHeight = 0;
+
+            Grid.SetRow(quickSearchRegion, 0);
+            quickSearchRegion.MinHeight = 0;
         }
     }
 }

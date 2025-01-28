@@ -43,7 +43,7 @@ public sealed partial class TodoView : DetailsPageWithAuxillarySupport<TodoModel
             var startdateColumn = new DatetimeColumn<CheckpointModel>(
                 LocalizationManager.Instance["CheckpointsStartdate"],
                 model => model.CheckpointStartdate,
-                (model, newValue) => model.CheckpointStartdate = newValue,
+                nameof(CheckpointModel.CheckpointStartdate),
                 width: GridLength.Star);
 
             result.Columns.AddRange(
@@ -63,7 +63,7 @@ public sealed partial class TodoView : DetailsPageWithAuxillarySupport<TodoModel
                 new DatetimeColumn<CheckpointModel>(
                     LocalizationManager.Instance["CheckpointEnddate"],
                     model => model.CheckpointDonedate,
-                    (model, newValue) => model.CheckpointDonedate = newValue,
+                    nameof(CheckpointModel.CheckpointDonedate),
                     width: GridLength.Star),
             ]);
 

@@ -3,12 +3,15 @@
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.SettingsPage"
     x:DataType="homeViewModel:SettingsViewModel"
+    x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Settings.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.Application"
+    xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <fluControls:NavigationView
@@ -20,6 +23,26 @@
         MenuItemsSource="{Binding NavigationItems, Mode=OneWay}"
         SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
         x:Name="navView">
+        <!--  not working here, but work if a listbox is used ?? SelectedItem="{Binding SelectedItem, Mode=TwoWay}"  -->
+
+        <fluControls:NavigationView.AutoCompleteBox>
+            <AutoCompleteBox
+                ItemFilter="{x:Static views:SettingsPage.SettingsNavMenuItemFilter}"
+                ItemsSource="{Binding NavigationItems}"
+                SelectionChanged="OnNavigationItemSelected"
+                VerticalAlignment="Center"
+                Watermark="{local:Localize Key=Search}"
+                x:Name="tabsSearchBox">
+                <AutoCompleteBox.ItemTemplate>
+                    <DataTemplate x:DataType="navigation:NavigationItem">
+                        <TextBlock Text="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}" />
+                    </DataTemplate>
+                </AutoCompleteBox.ItemTemplate>
+                <AutoCompleteBox.InnerRightContent>
+                    <ContentPresenter Classes="FontIcon" Content="&#xE71E;" />
+                </AutoCompleteBox.InnerRightContent>
+            </AutoCompleteBox>
+        </fluControls:NavigationView.AutoCompleteBox>
 
         <fluControls:NavigationView.PaneHeader>
             <Image
@@ -46,6 +69,5 @@
         </fluControls:NavigationView.PaneFooter>
 
         <fluControls:Frame x:Name="rootFrame" />
-
     </fluControls:NavigationView>
 </UserControl>

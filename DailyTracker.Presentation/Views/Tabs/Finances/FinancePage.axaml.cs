@@ -1,6 +1,7 @@
-﻿using DailyTracker.Application.Finances.ViewModels.HomeViewModel;
-using DailyTracker.Base.Application.Extensions;
+﻿using Avalonia.Layout;
+using DailyTracker.Application.Finances.ViewModels.HomeViewModel;
 using LiveChartsCore;
+using LiveChartsCore.Drawing;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.VisualElements;
 
@@ -50,11 +51,26 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
 
     private Axis[]? _yAxes;
 
-    public Axis[] YAxis => _yAxes ??=
-    [
-        DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Sum"].ToString(), value =>
-            Labelers.FormatCurrency(Math.Round(value, 2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol))
-    ];
+    public Axis[] YAxis
+    {
+        get
+        {
+            if (_yAxes is not null)
+            {
+                return _yAxes;
+            }
+
+            Axis newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Sum"].ToString(), value =>
+                Labelers.FormatCurrency(Math.Round(value, 2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol));
+            
+            newValue.LabelsAlignment = Align.Start;
+            newValue.MinStep = 2_000;
+            newValue.NamePadding = new(5, 0);
+
+            _yAxes = [newValue];
+            return _yAxes;
+        }
+    }
 
     private Axis[]? _xAxes;
 
@@ -63,4 +79,73 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
         DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),
             TimeSpan.FromDays(30.4375), dateTime => dateTime.ToString("MMM - yy"))
     ];
+
+    private bool isMini;
+
+    private void OnRootSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        if (!e.WidthChanged)
+        {
+            return;
+        }
+
+        var newMini = e.NewSize.Width < 1_000;
+        if (newMini == isMini)
+        {
+            return;
+        }
+
+        isMini = newMini;
+
+        if (isMini)
+        {
+            navigationTiles.Orientation = Orientation.Vertical;
+            mainGrid.ColumnDefinitions = [];
+            mainGrid.RowDefinitions = RowDefinitions.Parse("Auto,7,*");
+
+            Grid.SetColumn(navigationTiles, 0);
+            Grid.SetRow(contentScroller, 2);
+
+            contentGrid.ColumnDefinitions = [];
+            contentGrid.RowDefinitions = RowDefinitions.Parse("*,5,*,5,*");
+
+            contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
+            
+            var regionMinHeight = 300;
+
+            Grid.SetRow(chartRegion, 0);
+            chartRegion.MinHeight = regionMinHeight;
+
+            Grid.SetRow(auxRegion, 2);
+            Grid.SetColumn(auxRegion, 0);
+            auxRegion.MinHeight = regionMinHeight;
+
+            Grid.SetRow(quickSearchRegion, 4);
+            quickSearchRegion.MinHeight = regionMinHeight;
+        }
+        else
+        {
+            navigationTiles.Orientation = Orientation.Horizontal;
+            mainGrid.ColumnDefinitions = ColumnDefinitions.Parse("*,Auto");
+            mainGrid.RowDefinitions = [];
+
+            Grid.SetColumn(navigationTiles, 1);
+            Grid.SetRow(contentScroller, 0);
+
+            contentGrid.ColumnDefinitions = ColumnDefinitions.Parse("*,7,*");
+            contentGrid.RowDefinitions = RowDefinitions.Parse("2*,7,3*");
+
+            contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
+
+            Grid.SetRow(chartRegion, 2);
+            chartRegion.MinHeight = 0;
+
+            Grid.SetRow(auxRegion, 0);
+            Grid.SetColumn(auxRegion, 2);
+            auxRegion.MinHeight = 0;
+
+            Grid.SetRow(quickSearchRegion, 0);
+            quickSearchRegion.MinHeight = 0;
+        }
+    }
 }

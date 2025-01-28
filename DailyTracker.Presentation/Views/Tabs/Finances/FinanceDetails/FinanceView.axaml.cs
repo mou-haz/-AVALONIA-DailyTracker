@@ -1,4 +1,5 @@
-﻿using DailyTracker.Application.Finances.Models.FinanceModels;
+﻿using Avalonia.Controls.Models.TreeDataGrid;
+using DailyTracker.Application.Finances.Models.FinanceModels;
 using DailyTracker.Application.Finances.Models.ProductModels;
 using DailyTracker.Application.Finances.ViewModels.DetailsViewModel;
 using DailyTracker.Domain.Entities.FinanceEntities;
@@ -7,6 +8,8 @@ namespace DailyTracker.Views;
 
 public sealed partial class FinanceView : DetailsPageWithAuxillarySupport<FinanceModel, FinanceEntity>
 {
+    public const string productNameColumnTemplateResourceKey = "NameColumnTemplate";
+
     public FinanceView()
     {
         InitializeComponent();
@@ -52,34 +55,32 @@ public sealed partial class FinanceView : DetailsPageWithAuxillarySupport<Financ
                     width: GridLength.Star,
                     displayFormat: "#"),
 
-                new AutoCompleteColumn<ProductModel>(
+                new TemplateColumn<ProductModel>(
                     LocalizationManager.Instance["Name"],
-                    model => model.Name,
-                    nameof(ProductModel.Name),
-                    viewModel.SuggestionSource,
-                    (model , newName) => model.Name = newName,
+                    productNameColumnTemplateResourceKey,
+                    null,
                     width: GridLength.Star),
 
                 new NumericColumn<ProductModel>(
                     LocalizationManager.Instance["ProductDue"],
                     model => model.ProductDue,
-                    (model, newValue) => model.ProductDue = newValue,
+                    nameof(ProductModel.ProductDue),
                     width: GridLength.Star,
-                    displayFormat: "#.##"),
+                    displayFormat: "N2"),
 
                 new NumericColumn<ProductModel>(
                     LocalizationManager.Instance["ProductPaid"],
                     model => model.ProductPaid,
-                    (model, newValue) => model.ProductPaid = newValue,
+                    nameof(ProductModel.ProductPaid),
                     width: GridLength.Star,
-                    displayFormat: "#.##"),
+                    displayFormat: "N2"),
 
                 new NumericColumn<ProductModel>(
                     LocalizationManager.Instance["FinalPrice"],
                     model => model.FinalPrice,
-                    (model, newValue) => model.FinalPrice = newValue,
+                    nameof(ProductModel.FinalPrice),
                     width: GridLength.Star,
-                    displayFormat: "#.##"),
+                    displayFormat: "N2"),
             ]);
 
             return result;
@@ -90,8 +91,8 @@ public sealed partial class FinanceView : DetailsPageWithAuxillarySupport<Financ
         {
             ProductStates.Expensive => new SolidColorBrush(Colors.Red),
             ProductStates.ReasonableHigh => new SolidColorBrush(Colors.HotPink),
-            ProductStates.ReasonableLow => new SolidColorBrush(Colors.Yellow),
-            ProductStates.Cheap => new SolidColorBrush(Colors.Green),
+            ProductStates.ReasonableLow => new SolidColorBrush(Colors.ForestGreen),
+            ProductStates.Cheap => new SolidColorBrush(Colors.DarkGreen),
             ProductStates.New => new SolidColorBrush(Colors.Transparent),
             _ => new SolidColorBrush(Colors.Gray)
         });

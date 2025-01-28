@@ -21,6 +21,21 @@
     xmlns:walletModel="clr-namespace:DailyTracker.Application.Wallet.WalletModels;assembly=DailyTracker.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <views:DetailsPageWithAuxillarySupport.Resources>
+        <DataTemplate x:DataType="productModels:ProductModelWrapper" x:Key="{x:Static views:FinanceView.productNameColumnTemplateResourceKey}">
+            <myControls:CustomAutoCompleteBox
+                HorizontalAlignment="Stretch"
+                Text="{Binding Name, Mode=TwoWay}"
+                VerticalAlignment="Center">
+
+                <Interaction.Behaviors>
+                    <styles:AutoSuggestBoxIsTextFromSuggestionsBehavior SetIsTextFromSuggestionCommand="{Binding SetNameHasHistoryCommand, Mode=OneWay}" />
+                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource BoundPropertyName="Name" SuggestionSource="{Binding ElementName=root, Path=((detailsViewModel:FinanceDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}" />
+                </Interaction.Behaviors>
+            </myControls:CustomAutoCompleteBox>
+        </DataTemplate>
+    </views:DetailsPageWithAuxillarySupport.Resources>
+
     <UserControl.Styles>
         <Style Selector="views|FinanceView.IsMini">
             <Setter Property="DetailsTemplate">
@@ -343,7 +358,7 @@
                                                     <Style Selector="TreeDataGridRow">
                                                         <Setter Property="ToolTip.Tip">
                                                             <Template>
-                                                                <ToolTip Content="{Binding $self.((productModels:ProductModelWrapper)DataContext).StateTooltip, Mode=OneWay, FallbackValue='FallbackValue'}" />
+                                                                <ToolTip Content="{Binding $self.((productModels:ProductModelWrapper)DataContext).StateTooltip, Mode=OneWay, FallbackValue='FallbackValue'}" x:DataType="productModels:ProductModelWrapper" />
                                                             </Template>
                                                         </Setter>
 
@@ -751,7 +766,7 @@
                                                     </Template>
                                                 </Setter>
 
-                                                <Setter Property="Background" Value="{Binding ProductState, Mode=OneWay, Converter={x:Static views:FinanceView.StateToBrushConverter}}" x:DataType="productModels:ProductModelWrapper" />
+                                                <Setter Property="Background" Value="{Binding $self.((productModels:ProductModelWrapper)DataContext).ProductState, Mode=OneWay, Converter={x:Static views:FinanceView.StateToBrushConverter}, FallbackValue=Transparent}" />
                                             </Style>
                                         </TreeDataGrid.Styles>
 

@@ -36,6 +36,7 @@ global using Avalonia.Xaml.Interactivity;
 global using DailyTracker.Controls;
 global using System.Linq.Expressions;
 global using Avalonia.Controls.Primitives;
+global using DailyTracker.Base.Application.Extensions;
 global using DailyTracker.Base.Application.Utilities.EventListener;
 global using DailyTracker.Base.Domain.Common.Extensions;
 global using LiveChartsCore.SkiaSharpView.Drawing;

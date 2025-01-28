@@ -128,7 +128,7 @@
 
                         <ComboBox
                             DockPanel.Dock="Left"
-                            IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.PropertyFilter.PropertyFilterFunctions, Converter={StaticResource NonEmptyListConverter}, FallbackValue=Collapsed}"
+                            IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.PropertyFilter.PropertyFilterFunctions, Converter={StaticResource NonEmptyListConverter}, FallbackValue=False}"
                             ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.PropertyFilter.PropertyFilterFunctions}"
                             Margin="10,0,5,0"
                             SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedMethod, Mode=TwoWay}">
@@ -145,7 +145,13 @@
                             ItemsSource="{dailyTracker:EnumValues Type=domainEntityFilter:ComparisonMode}"
                             Margin="5,0"
                             SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedComparisonMode, Mode=TwoWay}"
-                            VerticalAlignment="Center" />
+                            VerticalAlignment="Center">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource EnumDisplayName}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
 
                         <!--  Datacontext needed for tempalted controls  -->
                         <ContentControl

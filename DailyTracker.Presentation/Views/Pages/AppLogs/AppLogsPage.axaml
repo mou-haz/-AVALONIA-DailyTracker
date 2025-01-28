@@ -12,9 +12,14 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid RowDefinitions="*,*">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="{Binding SelectedItem, Mode=OneWay, Converter={StaticResource NonnullToGridLengthConverter}}" />
+        </Grid.RowDefinitions>
 
         <!--  APPLOGS LIST  -->
+
         <views:ApplogDataGridList DataContext="{Binding ., Mode=OneWay}" />
 
         <!--  APPLOGS Details  -->
@@ -30,7 +35,23 @@
                 Margin="5,0"
                 Text="{dailyTracker:Localize Key=LogDetails}" />
 
-            <views:AppLogsDetails
+			<myControls:FontIconButton
+                Grid.Row="0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Content="&#xE894;"
+                Foreground="Red">
+				<Interaction.Behaviors>
+					<EventTriggerBehavior EventName="Click">
+						<ChangePropertyAction
+                            PropertyName="SelectedItem"
+                            TargetObject="{Binding}"
+                            Value="{x:Null}" />
+					</EventTriggerBehavior>
+				</Interaction.Behaviors>
+			</myControls:FontIconButton>
+
+			<views:AppLogsDetails
                 DataContext="{Binding SelectedItem, Mode=OneWay}"
                 Grid.Row="1"
                 VerticalAlignment="Stretch"

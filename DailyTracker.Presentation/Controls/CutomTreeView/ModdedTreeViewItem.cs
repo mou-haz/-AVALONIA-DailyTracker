@@ -1,5 +1,4 @@
 ﻿using Avalonia.VisualTree;
-using DailyTracker.Base.Application.Extensions;
 
 namespace DailyTracker.Controls;
 

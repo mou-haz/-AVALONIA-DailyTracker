@@ -14,6 +14,7 @@
     <controls:TileGallery
         ItemClickCommand="{Binding NavigationItemClickCommand, Mode=OneWay}"
         ItemsSource="{Binding NavigationItems, Mode=OneWay}"
+        ItemsTemplate="{StaticResource DefaultNavigationItemTileTemplate}"
         Orientation="Vertical" />
 
 </UserControl>

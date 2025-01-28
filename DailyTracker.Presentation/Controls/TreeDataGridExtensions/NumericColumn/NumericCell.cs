@@ -1,20 +1,21 @@
 using System.Reactive.Subjects;
-using Avalonia.Controls.Models;
-using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Data;
 
 namespace DailyTracker.Controls;
 
-public class NumericCell : NotifyingBase, ICell, IDisposable
+public class NumericCell(
+    string propertyPath,
+    string? displayFormat,
+    bool isReadOnly = false,
+    bool allowNullInput = false)
+    : TypedCell<double?>(propertyPath, displayFormat, isReadOnly, allowNullInput), IDisposable
 {
-    private readonly ISubject<BindingValue<double?>>? _binding;
     private readonly IDisposable? _subscription;
-    private double? _value;
 
     public NumericCell(double? value)
+        : this(null, null, true, false)
     {
-        _value = value;
-        IsReadOnly = true;
+        ValueImpl = value;
     }
 
     public NumericCell(
@@ -22,37 +23,14 @@ public class NumericCell : NotifyingBase, ICell, IDisposable
         bool isReadOnly,
         bool allowNullInput,
         string displayFormat)
+        : this(null, displayFormat, isReadOnly, allowNullInput)
     {
-        _binding = binding;
-        IsReadOnly = isReadOnly;
-        AllowNullInput = allowNullInput;
-        DisplayFormat = displayFormat;
-
         _subscription = binding.Subscribe(x =>
         {
             if (x.HasValue)
-                Value = x.Value;
+                ValueImpl = x.Value;
         });
     }
-
-    public bool CanEdit => false;
-    public BeginEditGestures EditGestures => BeginEditGestures.None;
-    public bool SingleTapEdit => false;
-    public bool IsReadOnly { get; }
-    public bool AllowNullInput { get; }
-    public string? DisplayFormat { get; }
-
-    public double? Value
-    {
-        get => _value;
-        set
-        {
-            if (RaiseAndSetIfChanged(ref _value, value) && !IsReadOnly)
-                _binding!.OnNext(value);
-        }
-    }
-
-    object? ICell.Value => Value;
 
     public void Dispose()
     {

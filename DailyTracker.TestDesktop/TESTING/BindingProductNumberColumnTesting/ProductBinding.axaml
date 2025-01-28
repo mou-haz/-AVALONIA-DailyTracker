@@ -1,0 +1,49 @@
+<UserControl
+    DataContext="{x:Static testing:ProductBinding.Model}"
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Infrastructure.TESTING.ProductBinding"
+    x:Name="root"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:DailyTracker.Controls;assembly=DailyTracker.Presentation"
+    xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:DailyTracker;assembly=DailyTracker.Presentation"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shimmer="using:SimpleShimmer"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    xmlns:testing="clr-namespace:DailyTracker.Infrastructure.TESTING"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Orientation="Vertical" Spacing="10">
+            <TextBlock Text="{Binding FinalPrice, Mode=OneWay}" />
+
+            <TextBox
+                Text="{Binding Name, Mode=TwoWay}"
+                UseFloatingWatermark="True"
+                Watermark="Name" />
+            <TextBox
+                Text="{Binding Name, Mode=TwoWay}"
+                UseFloatingWatermark="True"
+                Watermark="Name" />
+
+            <controls1:NumberBox
+                Header="Quantity"
+                SimpleNumberFormat="N0"
+                Value="{Binding Quantity, Mode=TwoWay}" />
+            <controls1:NumberBox
+                Header="Quantity"
+                SimpleNumberFormat="N0"
+                Value="{Binding Quantity, Mode=TwoWay}" />
+
+            <controls1:NumberBox Header="ProductPaid" Value="{Binding ProductPaid, Mode=TwoWay}" />
+            <controls1:NumberBox Header="ProductPaid" Value="{Binding ProductPaid, Mode=TwoWay}" />
+
+            <controls1:NumberBox Header="FinalPrice" Value="{Binding FinalPrice, Mode=TwoWay}" />
+            <controls1:NumberBox Header="FinalPrice" Value="{Binding FinalPrice, Mode=TwoWay}" />
+
+            <Button Command="{Binding #root.UpdateNameCommand, Mode=OneWay}" Content="UpdateName" />
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

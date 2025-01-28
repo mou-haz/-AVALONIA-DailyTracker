@@ -9,11 +9,36 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dashboard="using:DailyTracker.Application.Dashboard"
     xmlns:data="clr-namespace:FluentAvalonia.UI.Data;assembly=FluentAvalonia"
+    xmlns:extensions="clr-namespace:DailyTracker.Presentation.Utilities.Extensions"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:shimmer="using:SimpleShimmer"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+    <UserControl.Styles>
+        <Style Selector="views|DashboardPage.IsMini">
+
+            <Style Selector="^ views|FinancesDashboardPage">
+                <Setter Property="extensions:GridExtensions.AttachedRow" Value="2" />
+                <Setter Property="extensions:GridExtensions.AttachedColumn" Value="0" />
+            </Style>
+
+            <Style Selector="^ Grid#mainGrid">
+                <Setter Property="extensions:GridExtensions.AttachedColumns" Value="*" />
+                <Setter Property="extensions:GridExtensions.AttachedRows" Value="7*,10,7*,10,3*" />
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Visible" />
+            </Style>
+
+            <Style Selector="^ Border#newThisMonthSection">
+                <Setter Property="Grid.Row" Value="4" />
+            </Style>
+
+        </Style>
+
+    </UserControl.Styles>
+    -->
 
     <UserControl.Resources>
 

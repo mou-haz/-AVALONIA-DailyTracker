@@ -3,6 +3,28 @@ using Avalonia.Controls.Selection;
 
 namespace DailyTracker.Controls;
 
+public class TreeDataGridDateTimeCell : TreeDataGridWrapperForCellWithPropertyPath<DateTimeCell, DateTime?>
+{
+    public static readonly DirectProperty<TreeDataGridDateTimeCell, string?> NullTextProperty =
+        AvaloniaProperty.RegisterDirect<TreeDataGridDateTimeCell, string?>(
+            nameof(NullText),
+            o => o.NullText,
+            (o, v) => o.NullText = v);
+
+    public string? NullText
+    {
+        get;
+        set => SetAndRaise(NullTextProperty, ref field, value);
+    }
+
+    protected override void LoadFromCell(DateTimeCell cell)
+    {
+        NullText = cell.NullText;
+        base.LoadFromCell(cell);
+    }
+}
+
+/*
 public class TreeDataGridDateTimeCell : TreeDataGridCell
 {
     public static readonly DirectProperty<TreeDataGridDateTimeCell, bool> IsReadOnlyProperty =
@@ -23,17 +45,11 @@ public class TreeDataGridDateTimeCell : TreeDataGridCell
             o => o.Value,
             (o, v) => o.Value = v);
 
-    public static readonly DirectProperty<TreeDataGridDateTimeCell, string> DisplayFormatProperty =
-        AvaloniaProperty.RegisterDirect<TreeDataGridDateTimeCell, string>(
+    public static readonly DirectProperty<TreeDataGridDateTimeCell, string?> DisplayFormatProperty =
+        AvaloniaProperty.RegisterDirect<TreeDataGridDateTimeCell, string?>(
             nameof(DisplayFormat),
             o => o.DisplayFormat,
             (o, v) => o.DisplayFormat = v);
-
-    public static readonly DirectProperty<TreeDataGridDateTimeCell, string> NullTextProperty =
-        AvaloniaProperty.RegisterDirect<TreeDataGridDateTimeCell, string>(
-            nameof(NullText),
-            o => o.NullText,
-            (o, v) => o.NullText = v);
 
     private bool _isReadOnly;
     private bool _allowNullInput;
@@ -51,28 +67,22 @@ public class TreeDataGridDateTimeCell : TreeDataGridCell
         set => SetAndRaise(AllowNullInputProperty, ref _allowNullInput, value);
     }
 
-    private string _displayFormat;
+    private string? _displayFormat;
 
-    public string DisplayFormat
+    public string? DisplayFormat
     {
         get => _displayFormat;
         set => SetAndRaise(DisplayFormatProperty, ref _displayFormat, value);
     }
 
-    private string _nullText;
-
-    public string NullText
-    {
-        get => _nullText;
-        set => SetAndRaise(NullTextProperty, ref _nullText, value);
-    }
+    private string? _nullText;
 
     public DateTime? Value
     {
         get => _value;
         set
         {
-            if (SetAndRaise(ValueProperty, ref _value, value) && Model is DateTimeCell cell)
+            if (SetAndRaise(ValueProperty, ref _value, value) && Model is DateTimeCell cell && !_modelValueChanging)
                 cell.Value = value;
         }
     }
@@ -98,5 +108,34 @@ public class TreeDataGridDateTimeCell : TreeDataGridCell
         }
 
         base.Realize(factory, selection, model, columnIndex, rowIndex);
+        SubscribeToModelChanges();
     }
-}
+
+    public override void Unrealize()
+    {
+        UnsubscribeFromModelChanges();
+        base.Unrealize();
+    }
+
+    private bool _modelValueChanging;
+
+    protected override void OnModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        base.OnModelPropertyChanged(sender, e);
+
+        if (e.PropertyName is not nameof(ITextCell.Value) || Model is not DateTimeCell modelCell)
+        {
+            return;
+        }
+
+        try
+        {
+            _modelValueChanging = true;
+            Value = modelCell.Value;
+        }
+        finally
+        {
+            _modelValueChanging = false;
+        }
+    }
+}*/

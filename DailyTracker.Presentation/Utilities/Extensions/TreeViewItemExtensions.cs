@@ -1,5 +1,3 @@
-using DailyTracker.Base.Application.Extensions;
-
 namespace DailyTracker;
 
 public static class TreeViewItemExtensions

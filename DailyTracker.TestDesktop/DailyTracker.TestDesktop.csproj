@@ -22,6 +22,7 @@
   </ItemGroup>
   
   <ItemGroup>
+    <ProjectReference Include="..\..\..\MultiPlatform.DailyTracker.Core\DailyTracker.Core\DailyTracker.Benchmark\DailyTracker.Benchmark.csproj" />
     <ProjectReference Include="..\DailyTracker.Presentation\DailyTracker.Presentation.csproj" />
   </ItemGroup>
   
@@ -32,6 +33,10 @@
     </Compile>
     <Compile Update="App.axaml.cs">
       <DependentUpon>App.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="TESTING\BindingProductNumberColumnTesting\ProductBinding.axaml.cs">
+      <DependentUpon>LoadingControlTest.axaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>

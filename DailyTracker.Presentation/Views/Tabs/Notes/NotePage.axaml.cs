@@ -1,5 +1,4 @@
 ﻿using DailyTracker.Application.Notes.ViewModels.HomeViewModel;
-using DailyTracker.Base.Application.Extensions;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.VisualElements;
 

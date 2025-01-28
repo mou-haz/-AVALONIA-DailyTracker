@@ -1,4 +1,5 @@
-﻿using Avalonia.Controls.Models.TreeDataGrid;
+﻿using System.Diagnostics.CodeAnalysis;
+using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Application.Notes.Models;
 using DailyTracker.Domain.Entities.NoteEntities;
 using DailyTracker.Presentation.Utilities.Extensions;
@@ -130,21 +131,18 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
         ];
     }
 
-    private VisualElement? titleElement;
-
+    [field: AllowNull, MaybeNull]
     public VisualElement TitleElement =>
-        titleElement ??= DefaultLiveChart.GetTitleVisual("Notepoints Datetime / Values");
+        field ??= DefaultLiveChart.GetTitleVisual("Notepoints Datetime / Values");
 
-    private Axis[]? _yAxes;
-
-    public Axis[] YAxis => _yAxes ??=
+    [field: AllowNull, MaybeNull]
+    public Axis[] YAxis => field ??=
     [
         DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Value"].ToString())
     ];
 
-    private Axis[]? _xAxes;
-
-    public Axis[] XAxis => _xAxes ??=
+    [field: AllowNull, MaybeNull]
+    public Axis[] XAxis => field ??=
     [
         DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),
             TimeSpan.FromHours(1), dateTime => dateTime.ToString("yy - MMM - dd , hh tt"))
