@@ -1,4 +1,4 @@
-using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
+using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModels;
 using DailyTracker.Base.Application.Services.CommonServices;
 using DailyTracker.Base.Application.Utilities.StringDecoy;
 using DailyTracker.Base.Domain.Common.ObservableRangedCollection;

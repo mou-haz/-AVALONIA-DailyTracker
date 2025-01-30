@@ -8,7 +8,7 @@ using DailyTracker.Application.Common.Services.LocalizationService;
 using DailyTracker.Application.Common.Services.ThemeSelectorService;
 using DailyTracker.Application.Finances.Models.FinanceModels;
 using DailyTracker.Application.Notes.Models;
-using DailyTracker.Application.Notifications.Models.NotificationModel;
+using DailyTracker.Application.Notifications.Models.NotificationModels;
 using DailyTracker.Application.Process.ProcessModels;
 using DailyTracker.Application.Shortcut.Models.ShortcutModels;
 using DailyTracker.Application.Todos.Models.TodoModels;

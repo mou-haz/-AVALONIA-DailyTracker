@@ -20,11 +20,5 @@ internal sealed partial class Program
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder
             .Configure<App>()
-            .WithInterFont()
-            .ConfigureFonts(fontManager => { fontManager.AddFontCollection(new SegoeFontCollection()); })
-            /*.WithAppNotifications(new AppNotificationOptions()
-            {
-                AppIcon = Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName) + "\app_icon.png",
-                AppName = "DailyTracker"
-            })*/;
+            .WithInterFont();
 }

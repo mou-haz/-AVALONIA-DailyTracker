@@ -1,5 +1,5 @@
-using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
-using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel;
+using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModels;
+using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModels;
 using DailyTracker.Base.Application.DerivedModels.ViewWrapper;
 using DailyTracker.Base.Domain.Entities.BaseAuditableEntity;
 

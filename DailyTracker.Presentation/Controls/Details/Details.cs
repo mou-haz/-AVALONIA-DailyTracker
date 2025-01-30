@@ -1,5 +1,5 @@
 ﻿using Avalonia.Markup.Xaml.Templates;
-using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel.Abstractions;
+using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModels.Abstractions;
 
 namespace DailyTracker.Controls;
 

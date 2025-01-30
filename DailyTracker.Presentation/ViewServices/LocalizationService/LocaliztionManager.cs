@@ -15,11 +15,6 @@ public sealed class LocalizationManager : INotifyPropertyChanged
     {
         get
         {
-            if (resourceKey == nameof(Resources.EnableAutoFilling))
-            {
-                
-            }
-
             var result = Resources.ResourceManager.GetString(resourceKey) ?? string.Empty;
             return result;
         }

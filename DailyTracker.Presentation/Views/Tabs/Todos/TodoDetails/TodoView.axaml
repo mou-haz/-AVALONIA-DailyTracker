@@ -28,9 +28,14 @@
                         <Grid
                             ColumnDefinitions="*,10,45"
                             HorizontalAlignment="Stretch"
+                            RowDefinitions="Auto,10,*"
                             VerticalAlignment="Stretch"
                             x:Name="detailsTemplateContentGrid">
-                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                            <ScrollViewer
+                                Grid.Row="0"
+                                Grid.RowSpan="3"
+                                HorizontalScrollBarVisibility="Auto"
+                                VerticalScrollBarVisibility="Auto">
                                 <DockPanel>
 
                                     <Border
@@ -320,6 +325,7 @@
 
                             <myControls:ComparableRange
                                 Grid.Column="2"
+                                Grid.Row="2"
                                 HorizontalAlignment="Center"
                                 Orientation="Vertical"
                                 Source="{Binding EditableItem.Timeline, Mode=OneWay}"
@@ -327,6 +333,7 @@
 
                             <StackPanel
                                 Grid.Column="2"
+                                Grid.Row="0"
                                 Orientation="Vertical"
                                 Spacing="7">
                                 <myControls:FontIconButton

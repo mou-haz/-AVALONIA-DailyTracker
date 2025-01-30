@@ -15,6 +15,7 @@
     xmlns:custom="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dashboardLabelSources="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericDashboardViewModel.DashboardLabelSources;assembly=DailyTracker.Application"
+    xmlns:dashboardLabelSources1="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericDashboardViewModels.DashboardLabelSources;assembly=DailyTracker.Application"
     xmlns:dashboardRecords="clr-namespace:DailyTracker.Base.Application.Utilities.DashboardRecords;assembly=BuildBase.Application"
     xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:interactions="using:Avalonia.Xaml.Interactions.Core"
@@ -162,7 +163,7 @@
                 VerticalAlignment="Top" />
         </DataTemplate>
 
-        <DataTemplate x:DataType="dashboardLabelSources:IDefaultDashboardLabelSource" x:Key="DashboardLabelContainerTemplate">
+        <DataTemplate x:DataType="dashboardLabelSources1:IDefaultDashboardLabelSource" x:Key="DashboardLabelContainerTemplate">
             <ContentControl
                 Content="{Binding DashboardLabel, Mode=OneWay}"
                 ContentTemplate="{StaticResource DashboardLabelTemplate}"

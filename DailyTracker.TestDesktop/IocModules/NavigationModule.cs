@@ -2,6 +2,7 @@
 using DailyTracker.Application.Applogs;
 using DailyTracker.Application.Applogs.Models;
 using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel;
+using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModels;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericDataGridViewModel;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericGridListViewModel;
 using DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;
@@ -13,7 +14,7 @@ using DailyTracker.Application.Notes.Models;
 using DailyTracker.Application.Notes.ViewModels.DetailsViewModel;
 using DailyTracker.Application.Notes.ViewModels.HomeViewModel;
 using DailyTracker.Application.Notes.ViewModels.ListViewModels;
-using DailyTracker.Application.Notifications.Models.NotificationModel;
+using DailyTracker.Application.Notifications.Models.NotificationModels;
 using DailyTracker.Application.Notifications.ViewModel.DetailsViewModel;
 using DailyTracker.Application.Notifications.ViewModel.HomeViewModel;
 using DailyTracker.Application.Notifications.ViewModel.ListViewModels;

@@ -12,7 +12,7 @@
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:notificationEntities="clr-namespace:DailyTracker.Domain.Entities.NotificationEntities;assembly=DailyTracker.Domain"
-    xmlns:notificationModel="clr-namespace:DailyTracker.Application.Notifications.Models.NotificationModel;assembly=DailyTracker.Application"
+    xmlns:notificationModel="clr-namespace:DailyTracker.Application.Notifications.Models.NotificationModels;assembly=DailyTracker.Application"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">

@@ -1,4 +1,4 @@
-using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;
+using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModels;
 
 namespace DailyTracker.Controls;
 

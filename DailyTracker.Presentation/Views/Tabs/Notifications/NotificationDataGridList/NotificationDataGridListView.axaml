@@ -8,7 +8,7 @@
     xmlns:listViewModels="clr-namespace:DailyTracker.Application.Notifications.ViewModel.ListViewModels;assembly=DailyTracker.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:notificationModel="clr-namespace:DailyTracker.Application.Notifications.Models.NotificationModel;assembly=DailyTracker.Application"
+    xmlns:notificationModel="clr-namespace:DailyTracker.Application.Notifications.Models.NotificationModels;assembly=DailyTracker.Application"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 

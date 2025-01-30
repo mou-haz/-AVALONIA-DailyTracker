@@ -1,5 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel.DetailsViewModelConstructorArgs;
+using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModels.DetailsViewModelConstructorArgs;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericGridListViewModel;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelConstructorArgs;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
