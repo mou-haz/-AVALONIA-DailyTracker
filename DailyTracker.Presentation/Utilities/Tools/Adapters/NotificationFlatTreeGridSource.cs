@@ -1,6 +1,8 @@
 using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
 using DailyTracker.Application.Notifications.Models.NotificationModels;
+using DailyTracker.Base.Domain.Enums.NotificationFrequency;
+using DailyTracker.Base.Domain.Enums.NotificationRepeat;
 using DailyTracker.Domain.Entities.NotificationEntities;
 
 namespace DailyTracker;
@@ -36,7 +38,7 @@ public sealed class
                 [nameof(NotificationEntity.NotificationFirstDueDate)]),
 
             RegisterColumn(
-                new TextColumn<NotificationModel, NotificationFrequency>(
+                new TextColumn<NotificationModel, BaseNotificationFrequency>(
                     LocalizationManager.Instance["NotificationFrequency"],
                     model => model.Frequency,
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<NotificationModel>(new GridLength(150))),
@@ -50,7 +52,7 @@ public sealed class
                 [nameof(NotificationEntity.FrequencyByDays)]),
 
             RegisterColumn(
-                new TextColumn<NotificationModel, NotificationRepeat>(
+                new TextColumn<NotificationModel, BaseNotificationRepeat>(
                     LocalizationManager.Instance["NotificationRepeat"],
                     model => model.Repeat,
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<NotificationModel>(new GridLength(150))),
@@ -80,6 +82,13 @@ public sealed class
                     nullText: LocalizationManager.Instance["NotNotifiyingYet"].ToString(),
                     options:TreeDataGridHelpers.GetDefaultTextColumnOptions<NotificationModel>(new GridLength(270))),
                 [nameof(NotificationEntity.NotificationLastDueDate)]),
+
+            RegisterColumn(
+                new TextColumn<NotificationModel, string>(
+                    LocalizationManager.Instance["NextDateBasis"],
+                    model => model.NextDateBasis.GetDisplayName(),
+                    options:TreeDataGridHelpers.GetDefaultTextColumnOptions<NotificationModel>(new GridLength(75))),
+                [nameof(NotificationEntity.NextDateBasis)]),
 
             RegisterColumn(
                 new DatetimeColumn<NotificationModel>(

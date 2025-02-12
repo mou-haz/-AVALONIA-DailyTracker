@@ -1,13 +1,25 @@
 ﻿<Styles
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:controls="using:FluentAvalonia.UI.Controls"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Style Selector="AutoCompleteBox TextBox">
-        <Setter Property="TextAlignment" Value="Center" />
+    <Style Selector="AutoCompleteBox">
+        <Style Selector="^ /template/ TextBox#PART_TextBox">
+            <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+
+    </Style>
+
+    <Style Selector="AutoCompleteBox.CustomAutoCompleteBox">
+
+        <Style Selector="^ /template/ Border#PART_SuggestionsContainer">
+            <Setter Property="BorderThickness" Value="1.25" />
+            <Setter Property="BorderBrush" Value="#ff222222" />
+        </Style>
+
     </Style>
 
     <Style Selector="AutoCompleteBox.Wrapping">
@@ -37,7 +49,6 @@
         </Style>
 
         <Style Selector="^ /template/ Popup#PART_Popup">
-            <Setter Property="WindowManagerAddShadowHint" Value="True" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
         </Style>
 

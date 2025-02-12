@@ -19,7 +19,7 @@
         <x:Double x:Key="TrackingMainButtonFontSize">50</x:Double>
     </UserControl.Resources>
 
-    <Grid>
+    <Grid Margin="0,5">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="3*" />
             <ColumnDefinition Width="{Binding AddingQuickModel, Mode=OneWay, Converter={x:Static views:TodoTrackingPage.AddingQuickToColumnWidth}}" />
@@ -211,7 +211,11 @@
 
                 <DockPanel DockPanel.Dock="Top" LastChildFill="False">
 
-                    <myControls:DetailsCommandsBar DockPanel.Dock="Left" EntityDetailsToolbarHandler="{Binding DetailsViewModel, Mode=OneWay}">
+                    <myControls:DetailsCommandsBar
+                        Classes.IsEditMode="{Binding DetailsViewModel.IsEditMode, Mode=OneWay}"
+                        Classes.IsItemSelected="{Binding DetailsViewModel.IsItemSelected, Mode=OneWay}"
+                        DockPanel.Dock="Left"
+                        EntityDetailsToolbarHandler="{Binding DetailsViewModel, Mode=OneWay}">
                         <myControls:DetailsCommandsBar.Styles>
                             <Style Selector="controls|CommandBarButton">
                                 <Setter Property="Width" Value="55" />

@@ -1,4 +1,6 @@
-﻿namespace DailyTracker;
+﻿using DailyTracker.Base.Domain.Enums.NotificationFrequency;
+
+namespace DailyTracker;
 
 public sealed class NotifFrequencyConverter : IValueConverter
 {
@@ -11,7 +13,7 @@ public sealed class NotifFrequencyConverter : IValueConverter
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
 
-        if (!(value is NotificationFrequency))
+        if (!(value is BaseNotificationFrequency))
         {
             return value;
         }
@@ -20,11 +22,11 @@ public sealed class NotifFrequencyConverter : IValueConverter
         {
             return value switch
             {
-                _ when value.Equals(NotificationFrequency.Yearly) => YearlyColor,
-                _ when value.Equals(NotificationFrequency.Monthly) => MonthlyColor,
-                _ when value.Equals(NotificationFrequency.Weekly) => WeeklyColor,
-                _ when value.Equals(NotificationFrequency.Daily) => DailyColor,
-                _ when value.Equals(NotificationFrequency.Other) => OtherColor,
+                _ when value.Equals(BaseNotificationFrequency.Yearly) => YearlyColor,
+                _ when value.Equals(BaseNotificationFrequency.Monthly) => MonthlyColor,
+                _ when value.Equals(BaseNotificationFrequency.Weekly) => WeeklyColor,
+                _ when value.Equals(BaseNotificationFrequency.Daily) => DailyColor,
+                _ when value.Equals(BaseNotificationFrequency.Other) => OtherColor,
                 _ => OtherColor
             };
         }

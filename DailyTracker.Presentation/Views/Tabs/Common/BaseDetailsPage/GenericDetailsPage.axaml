@@ -6,7 +6,6 @@
     x:DataType="abstractions1:BaseEntityDetailsViewModel"
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
-    xmlns:abstractions="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel.Abstractions;assembly=DailyTracker.Application"
     xmlns:abstractions1="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModels.Abstractions;assembly=DailyTracker.Application"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"

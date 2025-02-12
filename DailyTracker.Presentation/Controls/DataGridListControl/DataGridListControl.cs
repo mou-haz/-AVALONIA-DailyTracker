@@ -18,29 +18,18 @@ public sealed partial class DataGridListControl : ContentControl
             return;
         }
 
-        dataGrid.PropertyChanged += (_, args) =>
+        dataGrid.AddWeakSelectionChangedListener(treeDataGrid =>
         {
-            if (args.Property.Name is not nameof(TreeDataGrid.Source) || dataGrid.RowSelection is null)
+            SelectedItems = treeDataGrid?.RowSelection?.SelectedItems?.AsList();
+
+            if (ViewModel is null)
             {
                 return;
             }
 
-            dataGrid.RowSelection.PropertyChanged += (_, eventArgs) =>
-            {
-                if (eventArgs.PropertyName is not nameof(dataGrid.RowSelection.SelectedItem))
-                {
-                    return;
-                }
-
-                SelectedItems = dataGrid?.RowSelection?.SelectedItems?.AsList();
-
-                if (ViewModel is not null)
-                {
-                    ViewModel.SelectedItem = dataGrid?.RowSelection?.SelectedItem;
-                    ViewModel.SelectionChangedCommand.TryExecute();
-                }
-            };
-        };
+            ViewModel.SelectedItem = treeDataGrid?.RowSelection?.SelectedItem;
+            ViewModel.SelectionChangedCommand.TryExecute();
+        });
     }
 
     #region ViewModel

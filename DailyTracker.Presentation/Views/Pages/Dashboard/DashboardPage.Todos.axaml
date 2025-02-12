@@ -6,254 +6,39 @@
     x:Class="DailyTracker.Views.TodosDashboardPage"
     x:DataType="todosDashboard:TodosDashboardViewModel"
     xmlns="https://github.com/avaloniaui"
-    xmlns:avalonia="using:OxyPlot.Avalonia"
     xmlns:avalonia1="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:behaviours="using:DailyTracker.Behaviours"
-    xmlns:chartLineSeries="clr-namespace:DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;assembly=BuildBase.Application"
-    xmlns:collections="clr-namespace:System.Collections;assembly=System.Runtime"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:custom="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dashboardLabelSources="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericDashboardViewModel.DashboardLabelSources;assembly=DailyTracker.Application"
-    xmlns:dashboardLabelSources1="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericDashboardViewModels.DashboardLabelSources;assembly=DailyTracker.Application"
-    xmlns:dashboardRecords="clr-namespace:DailyTracker.Base.Application.Utilities.DashboardRecords;assembly=BuildBase.Application"
-    xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:interactions="using:Avalonia.Xaml.Interactions.Core"
     xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:shimmer="using:SimpleShimmer"
     xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
     xmlns:todosDashboard="clr-namespace:DailyTracker.Application.Dashboard.TodosDashboard;assembly=DailyTracker.Application"
-    xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-
-    <UserControl.Resources>
-
-        <DataTemplate x:DataType="myControls:BaseShimmerInfo" x:Key="LabelShimmerTemplate">
-
-            <Border
-                Background="DimGray"
-                BorderBrush="DarkGray"
-                BorderThickness="2"
-                CornerRadius="9"
-                Padding="12,5">
-                <StackPanel Spacing="5">
-
-                    <Rectangle
-                        Fill="#7f7f7f7f"
-                        HorizontalAlignment="Stretch"
-                        Margin="10,0"
-                        MinHeight="30"
-                        RadiusX="4"
-                        RadiusY="4"
-                        VerticalAlignment="Top"
-                        shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                        shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                        shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
-
-                    <Border Padding="10,0,10,0">
-
-                        <StackPanel
-                            HorizontalAlignment="Center"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Bottom">
-                            <Rectangle
-                                Fill="#7f7f7f7f"
-                                HorizontalAlignment="Center"
-                                Margin="10,0"
-                                MinHeight="20"
-                                RadiusX="4"
-                                RadiusY="4"
-                                Width="40"
-                                shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                                shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                                shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
-
-                            <Rectangle
-                                Fill="#7f7f7f7f"
-                                HorizontalAlignment="Center"
-                                Margin="10,0"
-                                MinHeight="20"
-                                RadiusX="4"
-                                RadiusY="4"
-                                Width="40"
-                                shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                                shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                                shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
-                        </StackPanel>
-                    </Border>
-
-                    <Border
-                        Background="DimGray"
-                        BorderBrush="DarkGray"
-                        BorderThickness="2"
-                        CornerRadius="9"
-                        Padding="12,5">
-
-                        <StackPanel Spacing="5">
-
-                            <Rectangle
-                                Fill="#7f7f7f7f"
-                                HorizontalAlignment="Stretch"
-                                Margin="10,0"
-                                MinHeight="30"
-                                RadiusX="4"
-                                RadiusY="4"
-                                VerticalAlignment="Top"
-                                shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                                shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                                shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
-
-                            <Border Padding="10,0,10,0">
-                                <StackPanel
-                                    HorizontalAlignment="Center"
-                                    Orientation="Horizontal"
-                                    VerticalAlignment="Bottom">
-                                    <Rectangle
-                                        Fill="#7f7f7f7f"
-                                        Height="20"
-                                        HorizontalAlignment="Center"
-                                        Margin="10,0"
-                                        MinHeight="20"
-                                        RadiusX="4"
-                                        RadiusY="4"
-                                        Width="40"
-                                        shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                                        shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                                        shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
-
-                                    <Rectangle
-                                        Fill="#7f7f7f7f"
-                                        HorizontalAlignment="Center"
-                                        Margin="10,0"
-                                        MinHeight="20"
-                                        RadiusX="4"
-                                        RadiusY="4"
-                                        Width="40"
-                                        shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                                        shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                                        shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
-                                </StackPanel>
-                            </Border>
-
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-            </Border>
-        </DataTemplate>
-
-        <DataTemplate x:DataType="chartLineSeries:ChartLineSeries" x:Key="TodoSfSeriesTemplate">
-            <avalonia:LineSeries
-                DataFieldX="Name"
-                DataFieldY="Value"
-                ItemsSource="{Binding Points}"
-                LineLegendPosition="Start"
-                MarkerType="Diamond"
-                Title="{Binding DisplayName}" />
-        </DataTemplate>
-
-        <DataTemplate DataType="collections:IEnumerable" x:Key="RepDashboardLabelsTemplate">
-            <ItemsRepeater
-                HorizontalAlignment="Center"
-                ItemTemplate="{StaticResource DashboardLabelContainerTemplate}"
-                ItemsSource="{Binding}"
-                Layout="{StaticResource HorizontalStackLayout}"
-                VerticalAlignment="Top" />
-        </DataTemplate>
-
-        <DataTemplate x:DataType="dashboardLabelSources1:IDefaultDashboardLabelSource" x:Key="DashboardLabelContainerTemplate">
-            <ContentControl
-                Content="{Binding DashboardLabel, Mode=OneWay}"
-                ContentTemplate="{StaticResource DashboardLabelTemplate}"
-                IsVisible="{Binding DashboardLabel, Mode=OneWay, Converter={StaticResource NonNullConverter}}" />
-        </DataTemplate>
-
-        <DataTemplate DataType="collections:IEnumerable" x:Key="DashboardLabelNodesTemplate">
-            <ItemsRepeater
-                HorizontalAlignment="Center"
-                ItemTemplate="{StaticResource DashboardLabelTemplate}"
-                ItemsSource="{Binding}"
-                Layout="{StaticResource HorizontalStackLayout}"
-                VerticalAlignment="Top" />
-        </DataTemplate>
-
-        <DataTemplate x:DataType="dashboardRecords:DashboardLabelValue" x:Key="DashboardLabelTemplate">
-            <Border
-                Background="DimGray"
-                BorderBrush="DarkGray"
-                BorderThickness="2"
-                CornerRadius="9"
-                Padding="5,3">
-                <StackPanel>
-                    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
-                        <TextBlock
-                            FontFamily="ToyorAljanah"
-                            FontSize="18"
-                            FontWeight="Medium"
-                            Foreground="#F1F1F1"
-                            HorizontalAlignment="Center"
-                            Margin="10,0"
-                            Text="{Binding Label}"
-                            TextAlignment="Center"
-                            VerticalAlignment="Top" />
-                    </Grid>
-                    <Border Padding="10,0">
-                        <StackPanel
-                            HorizontalAlignment="Center"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Bottom">
-                            <TextBlock
-                                FontFamily="Helvetica"
-                                FontSize="14"
-                                FontWeight="ExtraBold"
-                                Foreground="#202020"
-                                HorizontalAlignment="Center"
-                                IsVisible="{Binding Value, Converter={StaticResource NonNullConverter}}"
-                                Text="{Binding Value}"
-                                TextAlignment="Center" />
-                            <TextBlock
-                                FontFamily="Helvetica"
-                                FontSize="14"
-                                FontWeight="ExtraBold"
-                                Foreground="{Binding SecValueBrush, Converter={StaticResource ColorToBrushConverter}}"
-                                HorizontalAlignment="Center"
-                                IsVisible="{Binding SecValue, Converter={StaticResource NonNullConverter}}"
-                                Margin="10,0,0,0"
-                                Text="{Binding SecValue}"
-                                TextAlignment="Center" />
-                        </StackPanel>
-                    </Border>
-                    <ContentControl
-                        Content="{Binding Nodes}"
-                        ContentTemplate="{StaticResource DashboardLabelNodesTemplate}"
-                        HorizontalAlignment="Center"
-                        Padding="7,0,0,0" />
-                </StackPanel>
-            </Border>
-        </DataTemplate>
-
-    </UserControl.Resources>
 
     <Border
         CornerRadius="9"
         HorizontalAlignment="Stretch"
         Padding="10,5"
         VerticalAlignment="Stretch">
+
         <Grid
-            ColumnDefinitions="3*,5*"
+            ColumnDefinitions="Auto,7,*"
             HorizontalAlignment="Stretch"
-            RowDefinitions="Auto,Auto,*,Auto,*"
+            RowDefinitions="2*,Auto,Auto,*,Auto"
             VerticalAlignment="Stretch"
             x:Name="mainGrid">
 
             <myControls:OperationBusyContentSwitcher
                 BaseOperation="{Binding LoadDashboardPieOperation}"
-                Grid.Column="1"
+                Grid.Column="2"
                 Grid.Row="0"
-                Grid.RowSpan="3"
                 HorizontalAlignment="Stretch"
+                MinHeight="235"
                 VerticalAlignment="Stretch">
 
                 <myControls:OperationBusyContentSwitcher.LoadingControl>
@@ -286,8 +71,10 @@
                         FontFamily="El Messiri"
                         FontSize="10"
                         IsVisible="{Binding HavePiePoints, Mode=OneWay}"
+                        LegendPositionAdjusted="Bottom"
                         SeriesGetter="{x:Static local:DefaultLiveChart.DefaultPieSeriesGetter}"
-                        Source="{Binding PieChartPoints, Mode=OneWay}">
+                        Source="{Binding PieChartPoints, Mode=OneWay}"
+                        x:Name="recentTodosChart">
 
                         <avalonia1:PieChart Title="{local:Localize Key=DurationByCategoryLabel}" />
 
@@ -311,27 +98,28 @@
                         Padding="5,0" />
                 </myControls:OperationBusyContentSwitcher.LoadingControl>
 
-                <ScrollViewer HorizontalScrollBarVisibility="Auto">
-                    <ContentControl
-                        Content="{Binding Labels, Mode=OneWay}"
-                        ContentTemplate="{StaticResource RepDashboardLabelsTemplate}"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Stretch" />
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsRepeater
+                        HorizontalAlignment="Left"
+                        ItemTemplate="{StaticResource DashboardLabelTemplate}"
+                        ItemsSource="{Binding Labels, Mode=OneWay}"
+                        Layout="{StaticResource HorizontalStackLayout}"
+                        VerticalAlignment="Top" />
                 </ScrollViewer>
             </myControls:OperationBusyContentSwitcher>
 
             <controls:NavigationViewItemSeparator
                 Grid.Column="0"
-                Grid.ColumnSpan="2"
-                Grid.Row="2"
+                Grid.ColumnSpan="3"
+                Grid.Row="1"
                 HorizontalAlignment="Stretch"
                 Margin="10,0"
                 VerticalAlignment="Bottom" />
 
             <Grid
                 Grid.Column="0"
-                Grid.ColumnSpan="2"
-                Grid.Row="3"
+                Grid.ColumnSpan="3"
+                Grid.Row="2"
                 HorizontalAlignment="Stretch"
                 Margin="10,7,10,0">
 
@@ -367,11 +155,12 @@
             <myControls:OperationBusyContentSwitcher
                 BaseOperation="{Binding LoadSpecificTasksOperation}"
                 Grid.Column="0"
-                Grid.ColumnSpan="2"
-                Grid.Row="4"
+                Grid.ColumnSpan="3"
+                Grid.Row="3"
                 HorizontalAlignment="Stretch"
                 LoadingMode="OnlyLoadingTemplate"
                 Margin="15,0"
+                MaxHeight="175"
                 VerticalAlignment="Stretch">
 
                 <myControls:OperationBusyContentSwitcher.LoadingControl>
@@ -428,12 +217,11 @@
 
             <controls:NavigationViewItemSeparator
                 Grid.Column="0"
-                Grid.ColumnSpan="2"
+                Grid.ColumnSpan="3"
                 Grid.Row="4"
                 HorizontalAlignment="Stretch"
                 Margin="10,0"
                 VerticalAlignment="Bottom" />
-
         </Grid>
     </Border>
 </UserControl>

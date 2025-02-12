@@ -48,10 +48,11 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
             Classes.Add("IsMini");
             mainGrid.ColumnDefinitions = [];
             mainGrid.RowDefinitions = RowDefinitions.Parse("7*,10,7*,10,3*");
+            
+            scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
 
             Grid.SetRow(financeDashboard, 2);
             Grid.SetRow(newThisMonthSection, 4);
-            ScrollViewer.SetVerticalScrollBarVisibility(mainGrid, ScrollBarVisibility.Visible);
         }
         else
         {
@@ -59,9 +60,10 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
             mainGrid.ColumnDefinitions = ColumnDefinitions.Parse("*,10,*");
             mainGrid.RowDefinitions = RowDefinitions.Parse("7*,10,3*");
 
+            scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
+
             Grid.SetRow(financeDashboard, 0);
             Grid.SetRow(newThisMonthSection, 2);
-            ScrollViewer.SetVerticalScrollBarVisibility(mainGrid, ScrollBarVisibility.Disabled);
         }
     }
 }

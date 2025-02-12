@@ -81,111 +81,117 @@
 
     </UserControl.Resources>
 
-    <Grid
-        ColumnDefinitions="*,10,*"
-        HorizontalAlignment="Stretch"
-        RowDefinitions="7*,10,3*"
-        SizeChanged="OnGridSizeChanged"
-        VerticalAlignment="Stretch"
-        x:Name="mainGrid">
-
-        <views:TodosDashboardPage
-            DataContext="{Binding TodosDashboardViewModel, Mode=OneWay}"
-            Grid.Column="0"
-            Grid.Row="0"
-            Name="todoDashboard" />
-
-        <views:FinancesDashboardPage
-            DataContext="{Binding FinancesDashboardViewModel, Mode=OneWay}"
-            Grid.Column="2"
-            Grid.Row="0"
-            Name="financeDashboard" />
-
-        <Border
-            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-            CornerRadius="9"
-            Grid.Column="0"
-            Grid.ColumnSpan="3"
-            Grid.Row="2"
+    <ScrollViewer
+        HorizontalScrollBarVisibility="Disabled"
+        VerticalScrollBarVisibility="Disabled"
+        x:Name="scroller">
+        <Grid
+            ColumnDefinitions="*,10,*"
             HorizontalAlignment="Stretch"
-            Name="newThisMonthSection"
-            Padding="10,5"
-            VerticalAlignment="Stretch">
-            <Grid RowDefinitions="Auto,*">
+            RowDefinitions="7*,10,3*"
+            SizeChanged="OnGridSizeChanged"
+            VerticalAlignment="Stretch"
+            x:Name="mainGrid">
 
-                <TextBlock
-                    FontFamily="Cairo"
-                    FontSize="24"
-                    Foreground="Red"
-                    Grid.Row="0"
-                    HorizontalAlignment="Left"
-                    Margin="7,0"
-                    Text="{local:Localize Key=NewThisMonth}"
-                    VerticalAlignment="Top" />
+            <views:TodosDashboardPage
+                DataContext="{Binding TodosDashboardViewModel, Mode=OneWay}"
+                Grid.Column="0"
+                Grid.Row="0"
+                x:Name="todoDashboard" />
 
-                <controls:OperationBusyContentSwitcher
-                    BaseOperation="{Binding RefreshNewThisMonthOperation}"
-                    Grid.Row="1"
-                    HorizontalAlignment="Stretch"
-                    Margin="5,0"
-                    VerticalAlignment="Stretch">
+            <views:FinancesDashboardPage
+                DataContext="{Binding FinancesDashboardViewModel, Mode=OneWay}"
+                Grid.Column="2"
+                Grid.Row="0"
+                x:Name="financeDashboard" />
 
-                    <controls:OperationBusyContentSwitcher.LoadingControl>
-                        <controls:Shimmer
-                            Count="2"
-                            IsLoading="{Binding RefreshNewThisMonthOperation.InProgress, Mode=OneWay}"
-                            ItemTemplate="{StaticResource TitleWithContentLabelShimmer}"
-                            Padding="5,0" />
-                    </controls:OperationBusyContentSwitcher.LoadingControl>
+            <Border
+                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                CornerRadius="9"
+                Grid.Column="0"
+                Grid.ColumnSpan="3"
+                Grid.Row="2"
+                HorizontalAlignment="Stretch"
+                MaxHeight="275"
+                Padding="10,5"
+                VerticalAlignment="Stretch"
+                x:Name="newThisMonthSection">
+                <Grid RowDefinitions="Auto,*">
 
-                    <Grid Margin="5,0">
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                            <ItemsRepeater
-                                HorizontalAlignment="Stretch"
-                                IsVisible="{Binding HaveNewThisMonth, Mode=OneWay}"
-                                ItemsSource="{Binding Path=NewThisMonth, Mode=OneWay}"
-                                ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                x:Name="newThisMonthView">
+                    <TextBlock
+                        FontFamily="Cairo"
+                        FontSize="24"
+                        Foreground="Red"
+                        Grid.Row="0"
+                        HorizontalAlignment="Left"
+                        Margin="7,0"
+                        Text="{local:Localize Key=NewThisMonth}"
+                        VerticalAlignment="Top" />
 
-                                <ItemsRepeater.ItemTemplate>
-                                    <DataTemplate>
-                                        <StackPanel IsVisible="{Binding HaveItems, Mode=OneWay}" Margin="0,0,0,7">
-                                            <TextBlock
-                                                AutomationProperties.AccessibilityView="Raw"
-                                                Text="{Binding Key, Mode=OneWay}"
-                                                Theme="{StaticResource TitleTextBlockStyle}" />
-                                            <ListBox ItemsSource="{Binding ., Mode=OneWay}" SelectionMode="Single">
-                                                <ListBox.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock Text="{Binding ., Mode=OneWay}" />
-                                                    </DataTemplate>
-                                                </ListBox.ItemTemplate>
-                                            </ListBox>
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ItemsRepeater.ItemTemplate>
-                            </ItemsRepeater>
-                        </ScrollViewer>
+                    <controls:OperationBusyContentSwitcher
+                        BaseOperation="{Binding RefreshNewThisMonthOperation}"
+                        Grid.Row="1"
+                        HorizontalAlignment="Stretch"
+                        Margin="5,0"
+                        VerticalAlignment="Stretch">
 
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            Margin="0,10,0,0"
-                            Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
-                            TextAlignment="Center"
-                            VerticalAlignment="Center"
-                            x:Name="newThisMonth">
-                            <TextBlock.IsVisible>
-                                <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                    <Binding Mode="OneWay" Path="!HaveNewThisMonth" />
-                                    <Binding Mode="OneWay" Path="!RefreshNewThisMonthOperation.InProgress" />
-                                </MultiBinding>
-                            </TextBlock.IsVisible>
-                        </TextBlock>
-                    </Grid>
-                </controls:OperationBusyContentSwitcher>
+                        <controls:OperationBusyContentSwitcher.LoadingControl>
+                            <controls:Shimmer
+                                Count="2"
+                                IsLoading="{Binding RefreshNewThisMonthOperation.InProgress, Mode=OneWay}"
+                                ItemTemplate="{StaticResource TitleWithContentLabelShimmer}"
+                                Padding="5,0" />
+                        </controls:OperationBusyContentSwitcher.LoadingControl>
 
-            </Grid>
-        </Border>
+                        <Grid Margin="5,0">
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                <ItemsRepeater
+                                    HorizontalAlignment="Stretch"
+                                    IsVisible="{Binding HaveNewThisMonth, Mode=OneWay}"
+                                    ItemsSource="{Binding Path=NewThisMonth, Mode=OneWay}"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                    x:Name="newThisMonthView">
 
-    </Grid>
+                                    <ItemsRepeater.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel IsVisible="{Binding HaveItems, Mode=OneWay}" Margin="0,0,0,7">
+                                                <TextBlock
+                                                    AutomationProperties.AccessibilityView="Raw"
+                                                    Text="{Binding Key, Mode=OneWay}"
+                                                    Theme="{StaticResource TitleTextBlockStyle}" />
+                                                <ListBox ItemsSource="{Binding ., Mode=OneWay}" SelectionMode="Single">
+                                                    <ListBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding ., Mode=OneWay}" />
+                                                        </DataTemplate>
+                                                    </ListBox.ItemTemplate>
+                                                </ListBox>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsRepeater.ItemTemplate>
+                                </ItemsRepeater>
+                            </ScrollViewer>
+
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Margin="0,10,0,0"
+                                Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
+                                TextAlignment="Center"
+                                VerticalAlignment="Center"
+                                x:Name="newThisMonth">
+                                <TextBlock.IsVisible>
+                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                        <Binding Mode="OneWay" Path="!HaveNewThisMonth" />
+                                        <Binding Mode="OneWay" Path="!RefreshNewThisMonthOperation.InProgress" />
+                                    </MultiBinding>
+                                </TextBlock.IsVisible>
+                            </TextBlock>
+                        </Grid>
+                    </controls:OperationBusyContentSwitcher>
+
+                </Grid>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
 </UserControl>

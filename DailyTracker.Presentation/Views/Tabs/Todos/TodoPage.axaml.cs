@@ -127,7 +127,7 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
             contentGrid.ColumnDefinitions = [];
             contentGrid.RowDefinitions = RowDefinitions.Parse("*,5,*,5,*");
 
-            contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
+            //contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
             
             var regionMinHeight = 300;
 

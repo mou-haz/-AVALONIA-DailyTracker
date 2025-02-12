@@ -21,6 +21,11 @@ public class AppTitleBar : TemplatedControl
 
     private void InitializeNotificationManager()
     {
+        if (OperatingSystem.IsBrowser())
+        {
+            return;
+        }
+        
         var manager = NativeNotificationManager.Current;
         if (manager != null)
         {

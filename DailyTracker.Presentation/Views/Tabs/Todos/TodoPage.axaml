@@ -1,9 +1,12 @@
 ﻿<UserControl
+    d:DesignHeight="1000"
+    d:DesignWidth="750"
     x:Class="DailyTracker.Views.TodoPage"
     x:DataType="homeViewModel:TodoViewModel"
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Todos.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:local="using:DailyTracker"

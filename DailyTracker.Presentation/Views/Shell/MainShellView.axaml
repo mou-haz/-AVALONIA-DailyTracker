@@ -19,7 +19,7 @@
             IsBackButtonVisible="False"
             IsBackEnabled="{Binding CanGoBack, Mode=OneWay}"
             IsHitTestVisible="True"
-            IsPaneOpen="{Binding IsPaneOpen, Mode=TwoWay}"
+            IsPaneOpen="{Binding IsPaneOpen, Mode=TwoWay, FallbackValue=false, TargetNullValue=False}"
             IsPaneToggleButtonVisible="False"
             IsSettingsVisible="False"
             IsTabStop="False"
@@ -93,7 +93,7 @@
                         FontSize="10"
                         Foreground="Black"
                         HorizontalAlignment="Left"
-                        IsVisible="{Binding MessageCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
+                        IsVisible="{Binding MessageCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}, FallbackValue=False, TargetNullValue=False}"
                         Margin="5,0"
                         VerticalAlignment="Center" />
                 </Grid>

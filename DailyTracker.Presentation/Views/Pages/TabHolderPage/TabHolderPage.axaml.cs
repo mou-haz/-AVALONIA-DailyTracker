@@ -21,7 +21,6 @@ public abstract partial class TabHolderPage : UserControl, IPageWithViewModel<Ta
         }
 
         DataContext = viewModel;
-
         return Task.CompletedTask;
     }
 

@@ -14,11 +14,11 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
-        <Border Padding="20">
+        <Border Padding="20" Width="500">
             <StackPanel Spacing="20">
                 <TextBlock Text="Some Text" />
 
-                <myControls:AppTitleBar AppTitleText="Title" ViewModel="{x:Static decoys:Decoys.DeocyTitlebarViewModel}" />
+                <myControls:AppTitleBar AppTitleText="Title" />
 
                 <Button Content="Click Me!" />
                 <Button Classes="accent" Content="Click Me!" />
@@ -44,7 +44,7 @@
                         ColumnDefinitions="0,Auto,Auto,*,Auto,Auto,Auto,Auto,0"
                         Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BarHeight, Mode=OneWay}"
                         HorizontalAlignment="Stretch"
-                        VerticalAlignment="Top"
+                        VerticalAlignment="Center"
                         x:Name="PART_RootGrid">
 
                         <Interaction.Behaviors>
@@ -142,7 +142,7 @@
                                 Content="{StaticResource RefreshButtonGlyph}"
                                 FontSize="18"
                                 IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
-                                Margin="0"
+                                Margin="0,0,0,5"
                                 VerticalAlignment="Center" />
                         </StackPanel>
 
@@ -208,52 +208,56 @@
                                 PlacementTarget="{Binding #backgroundTimersPopupButton}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                Width="400"
                                 x:Name="backgroundTimersPopup">
-
-                                <Border
-                                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                                    BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
-                                    BorderThickness="{DynamicResource PopupBorderThemeThickness}"
-                                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                <Viewbox
                                     HorizontalAlignment="Stretch"
-                                    Padding="{StaticResource PopupContentPadding}"
-                                    VerticalAlignment="Stretch">
-                                    <ListBox ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers, Mode=OneWay}">
-                                        <ListBox.ItemContainerTheme>
-                                            <ControlTheme BasedOn="{StaticResource {x:Type ListBoxItem}}" TargetType="ListBoxItem">
-                                                <Setter Property="Padding" Value="3,0,0,0" />
-                                                <Setter Property="MinHeight" Value="0" />
-                                            </ControlTheme>
-                                        </ListBox.ItemContainerTheme>
-                                        <ListBox.ItemTemplate>
-                                            <DataTemplate x:DataType="backgroundTimers:IBackgroundTimer">
-                                                <DockPanel HorizontalAlignment="Stretch">
-                                                    <ProgressBar
-                                                        DockPanel.Dock="Bottom"
-                                                        IsIndeterminate="True"
-                                                        IsVisible="{Binding IsRunning, Mode=OneWay}" />
-                                                    <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center">
-                                                        <Run Text="{Binding Name}" />
-                                                        <LineBreak />
-                                                        <Run Text="{dailyTracker:Localize Key=InvokedAt}" />
-                                                        <Run Text="{Binding InvokedTime, Mode=OneWay, StringFormat=g}" />
-                                                    </TextBlock>
-                                                    <myControls:FontIconButton
-                                                        Background="Red"
-                                                        Command="{Binding CancelTimerCommand}"
-                                                        Content="&#xE711;"
-                                                        CornerRadius="99"
-                                                        DockPanel.Dock="Right"
-                                                        Height="25"
-                                                        HorizontalAlignment="Right"
-                                                        MinHeight="25"
-                                                        Width="25" />
-                                                </DockPanel>
-                                            </DataTemplate>
-                                        </ListBox.ItemTemplate>
-                                    </ListBox>
-                                </Border>
+                                    Margin="0"
+                                    Stretch="Uniform">
+                                    <Border
+                                        Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                        BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
+                                        BorderThickness="{DynamicResource PopupBorderThemeThickness}"
+                                        CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="{StaticResource PopupContentPadding}"
+                                        VerticalAlignment="Stretch"
+                                        Width="400">
+                                        <ListBox ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers, Mode=OneWay}">
+                                            <ListBox.ItemContainerTheme>
+                                                <ControlTheme BasedOn="{StaticResource {x:Type ListBoxItem}}" TargetType="ListBoxItem">
+                                                    <Setter Property="Padding" Value="3,0,0,0" />
+                                                    <Setter Property="MinHeight" Value="0" />
+                                                </ControlTheme>
+                                            </ListBox.ItemContainerTheme>
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate x:DataType="backgroundTimers:IBackgroundTimer">
+                                                    <DockPanel HorizontalAlignment="Stretch">
+                                                        <ProgressBar
+                                                            DockPanel.Dock="Bottom"
+                                                            IsIndeterminate="True"
+                                                            IsVisible="{Binding IsRunning, Mode=OneWay}" />
+                                                        <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center">
+                                                            <Run Text="{Binding Name}" />
+                                                            <LineBreak />
+                                                            <Run Text="{dailyTracker:Localize Key=InvokedAt}" />
+                                                            <Run Text="{Binding InvokedTime, Mode=OneWay, StringFormat=g}" />
+                                                        </TextBlock>
+                                                        <myControls:FontIconButton
+                                                            Background="Red"
+                                                            Command="{Binding CancelTimerCommand}"
+                                                            Content="&#xE711;"
+                                                            CornerRadius="99"
+                                                            DockPanel.Dock="Right"
+                                                            Height="25"
+                                                            HorizontalAlignment="Right"
+                                                            MinHeight="25"
+                                                            Width="25" />
+                                                    </DockPanel>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </Border>
+                                </Viewbox>
                             </Popup>
                         </Grid>
 
@@ -287,19 +291,24 @@
                                 PlacementTarget="{Binding #shortcutFlyoutPopupButton}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                Width="600"
                                 x:Name="shortcutFlyoutPopup">
 
-                                <Border
-                                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                                    BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
-                                    BorderThickness="{DynamicResource PopupBorderThemeThickness}"
-                                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                <Viewbox
                                     HorizontalAlignment="Stretch"
-                                    Padding="{StaticResource PopupContentPadding}"
-                                    VerticalAlignment="Stretch">
-                                    <views:ShortcutsFlyoutContent Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" x:Name="mainContent" />
-                                </Border>
+                                    Margin="0"
+                                    Stretch="Uniform">
+                                    <Border
+                                        Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                        BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
+                                        BorderThickness="{DynamicResource PopupBorderThemeThickness}"
+                                        CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="{StaticResource PopupContentPadding}"
+                                        VerticalAlignment="Stretch"
+                                        Width="600">
+                                        <views:ShortcutsFlyoutContent Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" x:Name="mainContent" />
+                                    </Border>
+                                </Viewbox>
                             </Popup>
                         </Grid>
 
@@ -355,20 +364,25 @@
                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
                                 Topmost="False"
-                                Width="635"
                                 WindowManagerAddShadowHint="True"
                                 x:Name="PART_NotificationsFlyoutPopup">
 
-                                <Border
-                                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                                    BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
-                                    BorderThickness="{DynamicResource PopupBorderThemeThickness}"
-                                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                <Viewbox
                                     HorizontalAlignment="Stretch"
-                                    Padding="{StaticResource PopupContentPadding}"
-                                    VerticalAlignment="Stretch">
-                                    <views:NotificationsFlyoutContent Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
-                                </Border>
+                                    Margin="0"
+                                    Stretch="Uniform">
+                                    <Border
+                                        Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                        BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
+                                        BorderThickness="{DynamicResource PopupBorderThemeThickness}"
+                                        CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="{StaticResource PopupContentPadding}"
+                                        VerticalAlignment="Stretch"
+                                        Width="635">
+                                        <views:NotificationsFlyoutContent Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
+                                    </Border>
+                                </Viewbox>
                             </Popup>
                         </Grid>
 

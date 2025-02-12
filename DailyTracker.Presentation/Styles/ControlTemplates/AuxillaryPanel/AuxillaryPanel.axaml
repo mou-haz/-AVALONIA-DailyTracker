@@ -1,6 +1,5 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:genericAuxillaryViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModel;assembly=DailyTracker.Application"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">

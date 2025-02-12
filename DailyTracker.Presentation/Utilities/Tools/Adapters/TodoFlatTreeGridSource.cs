@@ -10,6 +10,16 @@ public sealed class TodoFlatTreeGridSource : FlatTreeDataGridSourceWithEnumerati
 {
     public TodoFlatTreeGridSource(SourceWithIndexMonitor<TodoModel, TodoEntity> items) : base(items)
     {
+        var doneDateColumn =
+            RegisterColumn(
+                new DatetimeColumn<TodoModel>(
+                    Base.Domain.Localization.Resources.DoneDate,
+                    model => model.DoneDate,
+                    displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
+                    nullText: LocalizationManager.Instance["NotDoneYet"].ToString() ?? string.Empty,
+                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<TodoModel>(new GridLength(270))),
+                [nameof(TodoModel.DoneDate)]);
+        
         Columns.AddRange(
         [
             RegisterColumn(
@@ -56,14 +66,7 @@ public sealed class TodoFlatTreeGridSource : FlatTreeDataGridSourceWithEnumerati
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<TodoModel>(new(270))),
                 [nameof(TodoEntity.DueDate)]),
 
-            RegisterColumn(
-                new DatetimeColumn<TodoModel>(
-                    LocalizationManager.Instance["DoneDate"],
-                    model => model.DoneDate,
-                    displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
-                    nullText: LocalizationManager.Instance["NotDoneYet"].ToString(),
-                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<TodoModel>(new(270))),
-                [nameof(TodoEntity.DoneDate)]),
+            doneDateColumn,
 
             RegisterColumn(
                 new DatetimeColumn<TodoModel>(
@@ -102,5 +105,8 @@ public sealed class TodoFlatTreeGridSource : FlatTreeDataGridSourceWithEnumerati
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<TodoModel>(new(350))),
                 [nameof(TodoEntity.CheckpointsSummary)]),
         ]);
+        
+        ITreeDataGridSource tdgs = this;
+        tdgs.SortBy(doneDateColumn, ListSortDirection.Descending);
     }
 }

@@ -18,8 +18,8 @@ public abstract class TextIconExtension : MarkupExtension
     /// </summary>
     protected static FontFamily SymbolThemeFontFamily
     {
-        //get => symbolThemeFontFamily ??= new FontFamily("Segoe MDL2 Custom Assets");
-        get => symbolThemeFontFamily ??= new FontFamily("Segoe MDL2 Assets");
+        get => symbolThemeFontFamily ??=
+            new FontFamily("avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons");
     }
 
     /// <summary>

@@ -1,6 +1,6 @@
 ﻿namespace DailyTracker.Views;
 
-public partial class MainWindow : Window
+public partial class MainWindow : Avalonia.Controls.Window
 {
     public MainWindow()
     {

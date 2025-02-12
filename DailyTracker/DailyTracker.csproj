@@ -24,35 +24,9 @@
   </ItemGroup>
   
   <ItemGroup>
-    <Compile Update="Settings\Settings.Designer.cs">
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
-    <Compile Update="TESTING\ChartingEx\ChartingExample.axaml.cs">
-      <DependentUpon>DependancyPropVsNotify.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="TESTING\LoadingControlTest\LoadingControlTest.axaml.cs">
-      <DependentUpon>DependancyPropVsNotify.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
     <AvaloniaResource Update="Assets\app_logo.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </AvaloniaResource>
-    <None Update="DecoyWindow.axaml">
-      <Generator>MSBuild:Compile</Generator>
-    </None>
-    <None Update="Settings\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-    <None Update="TESTING\DependancyPropVsNotify.axaml">
-      <Generator>MSBuild:Compile</Generator>
-    </None>
   </ItemGroup>
 
 </Project>

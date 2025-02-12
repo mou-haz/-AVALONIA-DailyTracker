@@ -1,9 +1,17 @@
 using Avalonia.Controls.Utils;
+using Avalonia.VisualTree;
 
 namespace DailyTracker.Controls;
 
-public class CustomAutoCompleteBox : AutoCompleteBox
+public sealed class CustomAutoCompleteBox : AutoCompleteBox
 {
+    internal static readonly string CustomClassName = "CustomAutoCompleteBox";
+
+    public CustomAutoCompleteBox()
+    {
+        Classes.Add(CustomClassName);
+    }
+
     protected override Type StyleKeyOverride { get; } = typeof(AutoCompleteBox);
 
     public event EventHandler<SuggestionChoosenArgs>? SuggestionChoosen;
@@ -28,4 +36,31 @@ public class CustomAutoCompleteBox : AutoCompleteBox
     {
         SuggestionChoosen?.Invoke(this, new(SelectionAdapter?.SelectedItem));
     }
+
+    private static readonly CornerRadius DefaultCornerRadius = new(8);
+    private static readonly CornerRadius TopCornerRadius = new(8, 0);
+    private static readonly CornerRadius BottomCornerRadius = new(0, 8);
+
+    public static readonly FuncMultiValueConverter<Control, CornerRadius>
+        CustomCornerRadiusForSuggestionsContainerConverter = new(
+            args =>
+            {
+                var argArr = args.AsArray();
+                if (argArr.Length < 2)
+                {
+                    return DefaultCornerRadius;
+                }
+
+                var popup = argArr[0];
+                var completeBox = argArr[1];
+
+                var root = completeBox.GetVisualRoot() as Visual;
+
+                var popupTranslatePoint = popup.TranslatePoint(new Point(0, 0), root);
+                var completeBoxTranslatePoint = popup.TranslatePoint(new Point(0, 0), root);
+
+                var isAbove = popupTranslatePoint.Value.Y < completeBoxTranslatePoint.Value.Y;
+
+                return isAbove ? TopCornerRadius : BottomCornerRadius;
+            });
 }

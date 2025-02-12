@@ -9,10 +9,15 @@
     <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/FontIconStyle/FontIcon.axaml" />
     <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/TextBlock/TextBlock.Styles.axaml" />
     <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/AutoCompleteBox/AutoCompleteBox.Styles.axaml" />
+    <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/NavigationView.axaml" />
 
     <Styles.Resources>
 
         <ResourceDictionary>
+
+            <SolidColorBrush Color="#ff222222" x:Key="AutoCompleteBoxSuggestionsListBorderBrush" />
+            <Thickness x:Key="AutoCompleteListBorderThemeThickness">1.25</Thickness>
+
             <ResourceDictionary.MergedDictionaries>
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/General/GeneralDictionary.axaml" />
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/General/Cards.axaml" />

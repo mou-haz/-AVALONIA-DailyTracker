@@ -1,5 +1,8 @@
 ﻿<UserControl
+    HorizontalAlignment="Stretch"
     MaxWidth="1000"
+    d:DesignHeight="1000"
+    d:DesignWidth="500"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.MinimalWelcome"
     x:DataType="welcome:MinimalSettingsViewModel"
@@ -11,6 +14,10 @@
     xmlns:views="using:DailyTracker.Views"
     xmlns:welcome="clr-namespace:DailyTracker.Application.Welcome;assembly=DailyTracker.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <x:Double x:Key="SettingsCardWrapThreshold">0</x:Double>
+    </UserControl.Resources>
 
     <DockPanel LastChildFill="True" Margin="0,48,0,0">
 
@@ -34,7 +41,7 @@
 
         <ScrollViewer
             DockPanel.Dock="Top"
-            HorizontalScrollBarVisibility="Hidden"
+            HorizontalScrollBarVisibility="Disabled"
             VerticalScrollBarVisibility="Auto">
             <StackPanel Orientation="Vertical">
                 <controls:SettingsExpander

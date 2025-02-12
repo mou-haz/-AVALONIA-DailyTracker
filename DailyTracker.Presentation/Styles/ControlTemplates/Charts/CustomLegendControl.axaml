@@ -1,33 +1,44 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:myControls="using:DailyTracker.Controls">
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <ControlTheme x:Key="{x:Type myControls:CustomLegendControl}" TargetType="myControls:CustomLegendControl">
+    <ControlTheme TargetType="myControls:CustomLegendControl" x:Key="{x:Type myControls:CustomLegendControl}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:CustomLegendControl">
-                    <Button BorderThickness="0"
-                            BorderBrush="Transparent"
-                            Command="{Binding LegendClickedCommand, RelativeSource={RelativeSource TemplatedParent}}" Background="Transparent" Padding="0" Foreground="Transparent">
-                        <StackPanel Margin="5,0" Background="{TemplateBinding Background}" Orientation="Horizontal">
-                            
-                            <Border CornerRadius="50" Background="{Binding Stroke, RelativeSource={RelativeSource TemplatedParent}}" BorderThickness="9">
-                                <PathIcon 
-                                    Width="9" Height="9" 
-                                    Foreground="{Binding Fill, RelativeSource={RelativeSource TemplatedParent}}" 
-                                    Data="{Binding DefaultIcon, RelativeSource={RelativeSource TemplatedParent},Mode=OneTime}"/>
+                    <Button
+                        Background="Transparent"
+                        BorderBrush="Transparent"
+                        BorderThickness="0"
+                        Command="{Binding LegendClickedCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                        Foreground="Transparent"
+                        Padding="0">
+                        <StackPanel
+                            Background="{TemplateBinding Background}"
+                            Margin="5,0"
+                            Orientation="Horizontal">
+
+                            <Border
+                                Background="{Binding Stroke, RelativeSource={RelativeSource TemplatedParent}}"
+                                BorderThickness="9"
+                                CornerRadius="50">
+                                <PathIcon
+                                    Data="{Binding DefaultIcon, RelativeSource={RelativeSource TemplatedParent}, Mode=OneTime}"
+                                    Foreground="{Binding Fill, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Height="9"
+                                    Width="9" />
                             </Border>
-                            
-                            <Label 
-                                 Padding="8,0,0,0"
-                                 FontSize="15"
-                                 FontFamily="El Messiri"
-                                 FontWeight="Bold"
-                                 Foreground="Beige"
-                                 VerticalAlignment="Center"
-                                 VerticalContentAlignment="Center"
-                                 Content="{Binding SeriesContext.Name, RelativeSource={RelativeSource TemplatedParent}}"/>
+
+                            <Label
+                                Content="{Binding SeriesContext.Name, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue='', FallbackValue=''}"
+                                FontFamily="El Messiri"
+                                FontSize="15"
+                                FontWeight="Bold"
+                                Foreground="Beige"
+                                Padding="8,0,0,0"
+                                VerticalAlignment="Center"
+                                VerticalContentAlignment="Center" />
                         </StackPanel>
                     </Button>
                 </ControlTemplate>

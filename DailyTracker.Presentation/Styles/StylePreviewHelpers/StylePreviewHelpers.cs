@@ -7,6 +7,17 @@ using MinimalMediator.Abstractions.Messages.Streams;
 
 namespace DailyTracker.Styles.StylePreviewHelpers;
 
+public sealed class StaticFilter : FilterInputSection
+{
+    public StaticFilter()
+    {
+        Filter = StylePreviewHelpers.ExampleDomainEntityFilter;
+    }
+    
+    protected override Type StyleKeyOverride { get; } = typeof(FilterInputSection);
+    
+}
+
 internal static class StylePreviewHelpers
 {
     public static DomainEntityFilterBase ExampleDomainEntityFilter = new DecoyFilter();

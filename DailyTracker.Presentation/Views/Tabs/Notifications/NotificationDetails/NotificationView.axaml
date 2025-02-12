@@ -12,7 +12,9 @@
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:notificationEntities="clr-namespace:DailyTracker.Domain.Entities.NotificationEntities;assembly=DailyTracker.Domain"
+    xmlns:notificationFrequency="clr-namespace:DailyTracker.Base.Domain.Enums.NotificationFrequency;assembly=BuildBase.Domain"
     xmlns:notificationModel="clr-namespace:DailyTracker.Application.Notifications.Models.NotificationModels;assembly=DailyTracker.Application"
+    xmlns:notificationRepeat="clr-namespace:DailyTracker.Base.Domain.Enums.NotificationRepeat;assembly=BuildBase.Domain"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -107,24 +109,28 @@
                                             <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}">
                                                 <ComboBox
                                                     Background="{Binding EditableItem.Frequency, Mode=OneWay, Converter={StaticResource NotifFrequencyConverter}}"
-                                                    DisplayMemberBinding="{Binding Name}"
                                                     HorizontalAlignment="Stretch"
                                                     HorizontalContentAlignment="Center"
-                                                    ItemsSource="{x:Static enum:NotificationFrequency.List}"
+                                                    ItemsSource="{x:Static notificationFrequency:BaseNotificationFrequency.List}"
                                                     PlaceholderText="{local:Localize Key=NotificationFrequency}"
                                                     SelectedItem="{Binding EditableItem.Frequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                    x:Name="notifFrequencyCombobox" />
+                                                    x:Name="notifFrequencyCombobox">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding}" />
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
                                             </HeaderedContentControl>
 
-                                            <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}">
+                                            <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}" IsVisible="{Binding EditableItem.ManualFrequency, Mode=OneWay}">
                                                 <controls1:NumberBox
                                                     Header="{local:Localize Key=NotificationFrequencyDetailed}"
                                                     HorizontalAlignment="Stretch"
-                                                    IsVisible="{Binding EditableItem.ManualFrequency, Mode=OneWay}"
                                                     LargeChange="0.1"
                                                     Minimum="0"
                                                     PlaceholderText="{local:Localize Key=NotificationFrequencyDetailed}"
-                                                    SimpleNumberFormat="#.###"
+                                                    SimpleNumberFormat="N3"
                                                     SmallChange="0.001"
                                                     SpinButtonPlacementMode="Inline"
                                                     ValidationMode="InvalidInputOverwritten"
@@ -137,12 +143,17 @@
                                             <HeaderedContentControl Header="{local:Localize Key=NotificationRepeat}">
                                                 <ComboBox
                                                     Background="{Binding EditableItem.Repeat, Mode=OneWay, Converter={StaticResource NotifRepeatConverter}}"
-                                                    DisplayMemberBinding="{Binding Name}"
                                                     HorizontalAlignment="Stretch"
                                                     HorizontalContentAlignment="Center"
-                                                    ItemsSource="{x:Static enum:NotificationRepeat.List}"
+                                                    ItemsSource="{x:Static notificationRepeat:BaseNotificationRepeat.List}"
                                                     PlaceholderText="{local:Localize Key=NotificationRepeat}"
-                                                    SelectedItem="{Binding EditableItem.Repeat, Mode=TwoWay}" />
+                                                    SelectedItem="{Binding EditableItem.Repeat, Mode=TwoWay}">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding}" />
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
                                             </HeaderedContentControl>
 
                                             <controls1:NumberBox
@@ -163,6 +174,22 @@
                                                 HorizontalAlignment="Stretch"
                                                 IsVisible="{Binding EditableItem.ShoultRepeatTillDate, Mode=OneWay}"
                                                 SelectedValue="{Binding EditableItem.RepetitionUntil, Mode=TwoWay}" />
+
+                                            <HeaderedContentControl Header="{local:Localize Key=NextDateBasis}">
+                                                <ComboBox
+                                                    HorizontalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Center"
+                                                    ItemsSource="{local:EnumValues Type=enum:NextDateBasis}"
+                                                    PlaceholderText="{local:Localize Key=NextDateBasis}"
+                                                    SelectedItem="{Binding EditableItem.NextDateBasis, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                    x:Name="NextDateBasisCombobox">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate x:DataType="enum:NextDateBasis">
+                                                            <TextBlock Text="{Binding Converter={StaticResource EnumDisplayName}}" />
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                            </HeaderedContentControl>
                                         </StackPanel>
                                     </Border>
                                 </DockPanel>
@@ -181,16 +208,7 @@
                                     HorizontalContentAlignment="Center"
                                     VerticalAlignment="Top"
                                     Width="47"
-                                    x:Name="showAuxillaryButton">
-                                    <!--<Interaction.Behaviors>
-                            <EventTriggerBehavior EventName="Click">
-                                <ChangePropertyAction
-                                    PropertyName="IsOpen"
-                                    TargetObject="auxillaryPopup"
-                                    Value="{Binding !#auxillaryPopup.IsOpen, Mode=OneWay}" />
-                            </EventTriggerBehavior>
-                        </Interaction.Behaviors>-->
-                                </controls:FontIconButton>
+                                    x:Name="showAuxillaryButton" />
 
                                 <Button
                                     Command="{Binding NavigateToListCommand, Mode=OneWay}"
@@ -199,25 +217,7 @@
                                     HorizontalContentAlignment="Center"
                                     VerticalAlignment="Top"
                                     Width="47" />
-
-                                <!--
-                    <Popup
-                        IsLightDismissEnabled="True"
-                        Placement="LeftEdgeAlignedTop"
-                        PlacementTarget="{Binding #showAuxillaryButton, Mode=OneWay}"
-                        WindowManagerAddShadowHint="True"
-                        x:Name="auxillaryPopup">
-                        <ContentControl
-                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                            BorderBrush="Black"
-                            BorderThickness="1"
-                            Content="{Binding ., Mode=OneWay, Converter={x:Static views:NotificationDetails.DetailsViewModelToAuxillaryPanelConverter}}"
-                            Padding="10" />
-                    </Popup>
-                                -->
-
                             </StackPanel>
-
 
                         </Grid>
 
@@ -316,24 +316,28 @@
                                     <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}">
                                         <ComboBox
                                             Background="{Binding EditableItem.Frequency, Mode=OneWay, Converter={StaticResource NotifFrequencyConverter}}"
-                                            DisplayMemberBinding="{Binding Name}"
                                             HorizontalAlignment="Stretch"
                                             HorizontalContentAlignment="Center"
-                                            ItemsSource="{x:Static enum:NotificationFrequency.List}"
+                                            ItemsSource="{x:Static notificationFrequency:BaseNotificationFrequency.List}"
                                             PlaceholderText="{local:Localize Key=NotificationFrequency}"
                                             SelectedItem="{Binding EditableItem.Frequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                            x:Name="notifFrequencyCombobox" />
+                                            x:Name="notifFrequencyCombobox">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Mode=OneWay}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
                                     </HeaderedContentControl>
 
-                                    <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}">
+                                    <HeaderedContentControl Header="{local:Localize Key=NotificationFrequency}" IsVisible="{Binding EditableItem.ManualFrequency, Mode=OneWay}">
                                         <controls1:NumberBox
                                             Header="{local:Localize Key=NotificationFrequencyDetailed}"
                                             HorizontalAlignment="Stretch"
-                                            IsVisible="{Binding EditableItem.ManualFrequency, Mode=OneWay}"
                                             LargeChange="0.1"
                                             Minimum="0"
                                             PlaceholderText="{local:Localize Key=NotificationFrequencyDetailed}"
-                                            SimpleNumberFormat="#.###"
+                                            SimpleNumberFormat="N3"
                                             SmallChange="0.001"
                                             SpinButtonPlacementMode="Inline"
                                             ValidationMode="InvalidInputOverwritten"
@@ -349,9 +353,15 @@
                                             DisplayMemberBinding="{Binding Name}"
                                             HorizontalAlignment="Stretch"
                                             HorizontalContentAlignment="Center"
-                                            ItemsSource="{x:Static enum:NotificationRepeat.List}"
+                                            ItemsSource="{x:Static notificationRepeat:BaseNotificationRepeat.List}"
                                             PlaceholderText="{local:Localize Key=NotificationRepeat}"
-                                            SelectedItem="{Binding EditableItem.Repeat, Mode=TwoWay}" />
+                                            SelectedItem="{Binding EditableItem.Repeat, Mode=TwoWay}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
                                     </HeaderedContentControl>
 
                                     <controls1:NumberBox
@@ -372,6 +382,22 @@
                                         HorizontalAlignment="Stretch"
                                         IsVisible="{Binding EditableItem.ShoultRepeatTillDate, Mode=OneWay}"
                                         SelectedValue="{Binding EditableItem.RepetitionUntil, Mode=TwoWay}" />
+
+                                    <HeaderedContentControl Header="{local:Localize Key=NextDateBasis}">
+                                        <ComboBox
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            ItemsSource="{local:EnumValues Type=enum:NextDateBasis}"
+                                            PlaceholderText="{local:Localize Key=NextDateBasis}"
+                                            SelectedItem="{Binding EditableItem.NextDateBasis, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            x:Name="NextDateBasisCombobox">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="enum:NextDateBasis">
+                                                    <TextBlock Text="{Binding Converter={StaticResource EnumDisplayName}}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </HeaderedContentControl>
                                 </StackPanel>
                             </Border>
 
@@ -389,16 +415,7 @@
                                     HorizontalContentAlignment="Center"
                                     VerticalAlignment="Top"
                                     Width="47"
-                                    x:Name="showAuxillaryButton">
-                                    <!--<Interaction.Behaviors>
-                            <EventTriggerBehavior EventName="Click">
-                                <ChangePropertyAction
-                                    PropertyName="IsOpen"
-                                    TargetObject="auxillaryPopup"
-                                    Value="{Binding !#auxillaryPopup.IsOpen, Mode=OneWay}" />
-                            </EventTriggerBehavior>
-                        </Interaction.Behaviors>-->
-                                </controls:FontIconButton>
+                                    x:Name="showAuxillaryButton" />
 
                                 <Button
                                     Command="{Binding NavigateToListCommand, Mode=OneWay}"
@@ -407,26 +424,7 @@
                                     HorizontalContentAlignment="Center"
                                     VerticalAlignment="Top"
                                     Width="47" />
-
-                                <!--
-                    <Popup
-                        IsLightDismissEnabled="True"
-                        Placement="LeftEdgeAlignedTop"
-                        PlacementTarget="{Binding #showAuxillaryButton, Mode=OneWay}"
-                        WindowManagerAddShadowHint="True"
-                        x:Name="auxillaryPopup">
-                        <ContentControl
-                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                            BorderBrush="Black"
-                            BorderThickness="1"
-                            Content="{Binding ., Mode=OneWay, Converter={x:Static views:NotificationDetails.DetailsViewModelToAuxillaryPanelConverter}}"
-                            Padding="10" />
-                    </Popup>
-                                -->
-
                             </StackPanel>
-
-
                         </Grid>
 
                     </DataTemplate>

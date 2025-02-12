@@ -9,10 +9,41 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>
-        <Border Padding="20" Width="550">
+        <Border
+            Padding="20"
+            Width="1000"
+            x:Name="rootBorder">
             <StackPanel Spacing="20">
 
-                <myControls:DetailsCommandsBar Classes.IsEditModel="True" Classes.IsItemSelected="True" />
+                <Viewbox HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
+                        <Calendar
+                            Opacity="1"
+                            SelectedDate="{x:Static system:DateTime.Now}"
+                            VerticalAlignment="Stretch"
+                            x:Name="calendar">
+                            <Calendar.Styles>
+                                <Style Selector="CalendarItem /template/ Border Grid">
+                                    <Setter Property="Background" Value="{DynamicResource TimePickerFlyoutPresenterBackground}" />
+                                </Style>
+                            </Calendar.Styles>
+                        </Calendar>
+
+                        <myControls:CustomTimePickerPresenter
+                            Height="{Binding #calendar.Bounds.Height, Mode=OneWay}"
+                            VerticalAlignment="Stretch"
+                            x:Name="timePicker">
+                            <myControls:CustomTimePickerPresenter.Styles>
+                                <Style Selector="Border#Background">
+                                    <Setter Property="MaxHeight" Value="{DynamicResource TimePickerPresenterMaxHeight}" />
+                                </Style>
+                                <Style Selector="Grid#AcceptDismissHostGrid">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </Style>
+                            </myControls:CustomTimePickerPresenter.Styles>
+                        </myControls:CustomTimePickerPresenter>
+                    </StackPanel>
+                </Viewbox>
 
                 <myControls:DateTimePicker
                     AllowNullInput="True"
@@ -151,89 +182,91 @@
                                 Placement="Bottom"
                                 PlacementTarget="PART_TextBox"
                                 x:Name="pickerPopup">
-                                <Border Background="{DynamicResource TimePickerFlyoutPresenterBackground}" Padding="5">
-                                    <Grid ColumnDefinitions="*,*" RowDefinitions="*,5,Auto">
+                                <Viewbox MaxWidth="528">
+                                    <Border Background="{DynamicResource TimePickerFlyoutPresenterBackground}" Padding="5">
+                                        <Grid ColumnDefinitions="*,*" RowDefinitions="*,5,Auto">
 
-                                        <Grid.Resources>
-                                            <system:Double x:Key="TimePickerPresenterMaxHeight">356</system:Double>
-                                        </Grid.Resources>
+                                            <Grid.Resources>
+                                                <system:Double x:Key="TimePickerPresenterMaxHeight">356</system:Double>
+                                            </Grid.Resources>
 
-                                        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
-                                            <Calendar
-                                                Opacity="1"
-                                                SelectedDate="{x:Static system:DateTime.Now}"
-                                                VerticalAlignment="Stretch"
-                                                x:Name="calendar">
-                                                <Calendar.Styles>
-                                                    <Style Selector="CalendarItem /template/ Border Grid">
-                                                        <Setter Property="Background" Value="{DynamicResource TimePickerFlyoutPresenterBackground}" />
-                                                    </Style>
-                                                </Calendar.Styles>
-                                            </Calendar>
+                                            <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
+                                                <Calendar
+                                                    Opacity="1"
+                                                    SelectedDate="{x:Static system:DateTime.Now}"
+                                                    VerticalAlignment="Stretch"
+                                                    x:Name="calendar">
+                                                    <Calendar.Styles>
+                                                        <Style Selector="CalendarItem /template/ Border Grid">
+                                                            <Setter Property="Background" Value="{DynamicResource TimePickerFlyoutPresenterBackground}" />
+                                                        </Style>
+                                                    </Calendar.Styles>
+                                                </Calendar>
 
-                                            <myControls:CustomTimePickerPresenter
-                                                MaxHeight="{DynamicResource TimePickerPresenterMaxHeight}"
-                                                VerticalAlignment="Stretch"
-                                                x:Name="timePicker">
-                                                <myControls:CustomTimePickerPresenter.Styles>
-                                                    <Style Selector="Border#Background">
-                                                        <Setter Property="MaxHeight" Value="{DynamicResource TimePickerPresenterMaxHeight}" />
-                                                    </Style>
-                                                    <Style Selector="Grid#AcceptDismissHostGrid">
-                                                        <Setter Property="IsVisible" Value="False" />
-                                                    </Style>
-                                                </myControls:CustomTimePickerPresenter.Styles>
-                                            </myControls:CustomTimePickerPresenter>
-                                        </StackPanel>
+                                                <myControls:CustomTimePickerPresenter
+                                                    MaxHeight="{DynamicResource TimePickerPresenterMaxHeight}"
+                                                    VerticalAlignment="Stretch"
+                                                    x:Name="timePicker">
+                                                    <myControls:CustomTimePickerPresenter.Styles>
+                                                        <Style Selector="Border#Background">
+                                                            <Setter Property="MaxHeight" Value="{DynamicResource TimePickerPresenterMaxHeight}" />
+                                                        </Style>
+                                                        <Style Selector="Grid#AcceptDismissHostGrid">
+                                                            <Setter Property="IsVisible" Value="False" />
+                                                        </Style>
+                                                    </myControls:CustomTimePickerPresenter.Styles>
+                                                </myControls:CustomTimePickerPresenter>
+                                            </StackPanel>
 
-                                        <Button
-                                            Content="Cancel"
-                                            Grid.Column="0"
-                                            Grid.Row="2"
-                                            HorizontalAlignment="Stretch"
-                                            Margin="3,0,2,0">
-                                            <Interaction.Behaviors>
-                                                <EventTriggerBehavior EventName="Click">
-                                                    <ChangePropertyAction
-                                                        PropertyName="IsOpen"
-                                                        TargetObject="{Binding #pickerPopup, Mode=OneWay}"
-                                                        Value="False" />
-                                                </EventTriggerBehavior>
-                                            </Interaction.Behaviors>
-                                        </Button>
+                                            <Button
+                                                Content="Cancel"
+                                                Grid.Column="0"
+                                                Grid.Row="2"
+                                                HorizontalAlignment="Stretch"
+                                                Margin="3,0,2,0">
+                                                <Interaction.Behaviors>
+                                                    <EventTriggerBehavior EventName="Click">
+                                                        <ChangePropertyAction
+                                                            PropertyName="IsOpen"
+                                                            TargetObject="{Binding #pickerPopup, Mode=OneWay}"
+                                                            Value="False" />
+                                                    </EventTriggerBehavior>
+                                                </Interaction.Behaviors>
+                                            </Button>
 
-                                        <Button
-                                            Command="{Binding $parent[myControls:DateTimePicker].ConfirmSelectionCommand}"
-                                            Content="Ok"
-                                            Grid.Column="1"
-                                            Grid.Row="2"
-                                            HorizontalAlignment="Stretch"
-                                            Margin="2,0,3,0">
-                                            <Interaction.Behaviors>
-                                                <ButtonClickEventTriggerBehavior>
-                                                    <InvokeCommandAction Command="{Binding #timePicker.CallConfirmedCommand}" />
-                                                    <ChangePropertyAction
-                                                        PropertyName="IsOpen"
-                                                        TargetObject="{Binding #pickerPopup, Mode=OneWay}"
-                                                        Value="False" />
-                                                </ButtonClickEventTriggerBehavior>
-                                            </Interaction.Behaviors>
+                                            <Button
+                                                Command="{Binding $parent[myControls:DateTimePicker].ConfirmSelectionCommand}"
+                                                Content="Ok"
+                                                Grid.Column="1"
+                                                Grid.Row="2"
+                                                HorizontalAlignment="Stretch"
+                                                Margin="2,0,3,0">
+                                                <Interaction.Behaviors>
+                                                    <ButtonClickEventTriggerBehavior>
+                                                        <InvokeCommandAction Command="{Binding #timePicker.CallConfirmedCommand}" />
+                                                        <ChangePropertyAction
+                                                            PropertyName="IsOpen"
+                                                            TargetObject="{Binding #pickerPopup, Mode=OneWay}"
+                                                            Value="False" />
+                                                    </ButtonClickEventTriggerBehavior>
+                                                </Interaction.Behaviors>
 
-                                            <Button.CommandParameter>
-                                                <MultiBinding Converter="{x:Static myControls:DateTimePicker.GetDatetimeFromPartsConverter}">
-                                                    <Binding
-                                                        ElementName="calendar"
-                                                        Mode="OneWay"
-                                                        Path="SelectedDate" />
-                                                    <Binding
-                                                        ElementName="timePicker"
-                                                        Mode="OneWay"
-                                                        Path="Time" />
-                                                </MultiBinding>
-                                            </Button.CommandParameter>
-                                        </Button>
-                                    </Grid>
-                                </Border>
+                                                <Button.CommandParameter>
+                                                    <MultiBinding Converter="{x:Static myControls:DateTimePicker.GetDatetimeFromPartsConverter}">
+                                                        <Binding
+                                                            ElementName="calendar"
+                                                            Mode="OneWay"
+                                                            Path="SelectedDate" />
+                                                        <Binding
+                                                            ElementName="timePicker"
+                                                            Mode="OneWay"
+                                                            Path="Time" />
+                                                    </MultiBinding>
+                                                </Button.CommandParameter>
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                </Viewbox>
                             </Popup>
                         </Grid>
                     </HeaderedContentControl>

@@ -150,6 +150,33 @@
                                 <Run
                                     FontFamily="Times New Roman"
                                     Foreground="DarkGray"
+                                    Text="{local:Localize Key=NextDateBasis}" />
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text=" : " />
+                                <LineBreak />
+                            </TextBlock>
+                            <TextBlock
+                                DockPanel.Dock="Right"
+                                TextAlignment="Right"
+                                TextWrapping="Wrap"
+                                Theme="{StaticResource BodyTextStyle}">
+
+                                <Run Text="{Binding NextDateBasis, Mode=OneWay, Converter={StaticResource EnumDisplayName}}" />
+                                <LineBreak />
+                            </TextBlock>
+
+                        </DockPanel>
+
+                        <DockPanel DockPanel.Dock="Top">
+                            <TextBlock
+                                DockPanel.Dock="Left"
+                                TextWrapping="Wrap"
+                                Theme="{StaticResource BodyTextStyle}">
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
                                     Text="{local:Localize Key=NotificationNextDate}" />
                                 <Run
                                     FontFamily="Times New Roman"

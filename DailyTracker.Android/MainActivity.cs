@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Android.App;
+using Android.Content;
 using Android.Content.PM;
 
 using Avalonia;
@@ -43,10 +44,7 @@ public class MainActivity : AvaloniaMainActivity<App>
                     new NotificationChannel("reply", "Send Notification with Reply Action",
                         Avalonia.Labs.Notifications.NotificationPriority.High)
                     {
-                        Actions = new List<NativeNotificationAction>
-                        {
-                            new NativeNotificationAction("Reply", "reply")
-                        }
+                        Actions = [new NativeNotificationAction("Reply", "reply")]
                     },
                 }
             });
@@ -69,7 +67,7 @@ public class MainActivity : AvaloniaMainActivity<App>
             notification.Show();
             return ValueTask.CompletedTask;
         });
-        
+
         return _builder;
     }
 }

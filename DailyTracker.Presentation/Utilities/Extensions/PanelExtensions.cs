@@ -89,7 +89,7 @@ public class PanelExtensions
             return;
         }
         
-        foreach (var child in newCollection)
+        foreach (var child in newCollection.Where(c => c.Parent is null))
         {
             panel.Children.Add(child);
         }

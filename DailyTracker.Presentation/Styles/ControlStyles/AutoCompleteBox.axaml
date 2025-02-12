@@ -5,6 +5,7 @@
     <Thickness x:Key="AutoSuggestListMargin">0,2,0,2</Thickness>
     <Thickness x:Key="AutoSuggestListPadding">-1,0,-1,0</Thickness>
 
+    <!--
     <ControlTheme TargetType="AutoCompleteBox" x:Key="DefaultTheme">
         <ControlTheme.Setters>
             <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -52,5 +53,6 @@
         </Style>
 
     </ControlTheme>
+    -->
 
 </ResourceDictionary>

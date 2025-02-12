@@ -32,17 +32,6 @@ public sealed partial class FinancesDashboardPage : UserControl, IPageWithViewMo
     public static readonly StyledProperty<bool> IsMiniProperty = AvaloniaProperty.Register<FinancesDashboardPage, bool>(
         nameof(IsMini));
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    {
-        if (change.Property == IsMiniProperty)
-        {
-            var isMini = change.NewValue is true;
-            mainGrid.ColumnDefinitions = ColumnDefinitions.Parse(isMini ? "*,*" : "3*,5*");
-        }
-
-        base.OnPropertyChanged(change);
-    }
-
     public VisualElement TitleElement => titleElement;
 
     public VisualElement titleElement = new LabelVisual()

@@ -11,6 +11,16 @@ public sealed class FinanceFlatTreeGridSource : FlatTreeDataGridSourceWithEnumer
 
     public FinanceFlatTreeGridSource(SourceWithIndexMonitor<FinanceModel, FinanceEntity> items) : base(items)
     {
+        var doneDateColumn =
+            RegisterColumn(
+                new DatetimeColumn<FinanceModel>(
+                    Base.Domain.Localization.Resources.DoneDate,
+                    model => model.DoneDate,
+                    displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
+                    nullText: LocalizationManager.Instance["NotDoneYet"].ToString() ?? string.Empty,
+                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<FinanceModel>(new GridLength(270))),
+                [nameof(FinanceEntity.DoneDate)]);
+
         Columns.AddRange(
         [
             RegisterColumn(
@@ -66,14 +76,7 @@ public sealed class FinanceFlatTreeGridSource : FlatTreeDataGridSourceWithEnumer
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<FinanceModel>(new GridLength(270))),
                 [nameof(FinanceEntity.DueDate)]),
 
-            RegisterColumn(
-                new DatetimeColumn<FinanceModel>(
-                    LocalizationManager.Instance["DoneDate"],
-                    model => model.DoneDate,
-                    displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
-                    nullText: LocalizationManager.Instance["NotDoneYet"].ToString() ?? string.Empty,
-                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<FinanceModel>(new GridLength(270))),
-                [nameof(FinanceEntity.DoneDate)]),
+            doneDateColumn,
 
             RegisterColumn(new DatetimeColumn<FinanceModel>(
                     LocalizationManager.Instance["LastModified"],
@@ -93,5 +96,8 @@ public sealed class FinanceFlatTreeGridSource : FlatTreeDataGridSourceWithEnumer
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<FinanceModel>(new GridLength(350))),
                 [nameof(FinanceEntity.ProductsSummary)]),
         ]);
+
+        ITreeDataGridSource tdgs = this;
+        tdgs.SortBy(doneDateColumn, ListSortDirection.Descending);
     }
 }

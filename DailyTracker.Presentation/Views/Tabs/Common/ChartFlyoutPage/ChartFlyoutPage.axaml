@@ -117,10 +117,10 @@
                             Source="{Binding ChartSeries, Mode=OneWay}">
 
                             <avalonia:CartesianChart
+                                FindingStrategy="CompareAll"
                                 LegendTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
                                 Title="{Binding SeriesChartXAxis, Mode=OneWay, Converter={x:Static local:DefaultLiveChart.StringToTitleConverter}}"
                                 TooltipBackgroundPaint="{x:Static local:DefaultLiveChart.LabelBackgroundPaint}"
-                                TooltipFindingStrategy="CompareOnlyX"
                                 TooltipPosition="Auto"
                                 TooltipTextPaint="{x:Static local:DefaultLiveChart.LabelPaint}"
                                 YAxes="{Binding SeriesChartYAxis, Converter={x:Static views:ChartFlyoutPage.YAxisGetter}, Mode=OneWay}"

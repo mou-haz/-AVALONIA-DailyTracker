@@ -1,4 +1,6 @@
-﻿namespace DailyTracker;
+﻿using DailyTracker.Base.Domain.Enums.NotificationRepeat;
+
+namespace DailyTracker;
 
 public sealed class NotifRepeatConverter : IValueConverter
 {
@@ -9,7 +11,7 @@ public sealed class NotifRepeatConverter : IValueConverter
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
 
-        if (!(value is NotificationRepeat notRepeat))
+        if (value is not BaseNotificationRepeat notRepeat)
         {
             return value;
         }
@@ -18,7 +20,7 @@ public sealed class NotifRepeatConverter : IValueConverter
         {
             return notRepeat switch
             {
-                var e when e.Equals(NotificationRepeat.Continous) => PermColor,
+                var e when e.Equals(BaseNotificationRepeat.Continous) => PermColor,
                 _/*var e when e.Equals(NotificationRepeat.)*/ => LimitColor,
                 //_ => OtherColor
             };

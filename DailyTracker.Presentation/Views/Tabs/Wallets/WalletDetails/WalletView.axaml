@@ -42,17 +42,18 @@
                             </controls1:CustomAutoCompleteBox>
                         </HeaderedContentControl>
 
-                        <controls:NumberBox
-                            Header="{local:Localize Key=WalletCredit}"
-                            HorizontalAlignment="Stretch"
-                            LargeChange="10"
-                            Minimum="0"
-                            PlaceholderText="1.00"
-                            SimpleNumberFormat="#.##"
-                            SmallChange="1"
-                            SpinButtonPlacementMode="Inline"
-                            Value="{Binding EditableItem.Credit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
+                        <HeaderedContentControl Header="{local:Localize Key=WalletCredit}">
+                            <controls:NumberBox
+                                Header="{x:Null}"
+                                HorizontalAlignment="Stretch"
+                                LargeChange="10"
+                                Minimum="0"
+                                PlaceholderText="1.00"
+                                SimpleNumberFormat="N2"
+                                SmallChange="1"
+                                SpinButtonPlacementMode="Inline"
+                                Value="{Binding EditableItem.Credit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </HeaderedContentControl>
                     </StackPanel>
                 </Border>
 

@@ -2,7 +2,7 @@ using DailyTracker.Base.Application.Utilities.DomainEntityFilter;
 
 namespace DailyTracker.Controls;
 
-public sealed class FilterInputSection : TemplatedControl
+public class FilterInputSection : TemplatedControl
 {
     #region Filter
 
