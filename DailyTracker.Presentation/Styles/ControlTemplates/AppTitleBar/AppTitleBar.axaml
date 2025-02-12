@@ -155,12 +155,12 @@
                         <Grid
                             Grid.Column="4"
                             IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
-                            Margin="2.5,5"
+                            Margin="2.5,6"
                             x:Name="backgroundTimersRegion">
                             <myControls:FontIconButton
                                 Content="&#xECC5;"
                                 CornerRadius="99"
-                                Margin="0,0,0,3"
+                                Margin="0,0,0,0"
                                 x:Name="backgroundTimersPopupButton">
                                 <Interaction.Behaviors>
                                     <EventTriggerBehavior EventName="Click">
@@ -194,9 +194,8 @@
                                 HorizontalAlignment="Center"
                                 IsIndeterminate="True"
                                 IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsAnyTimerRunning, Mode=OneWay}"
-                                Margin="0,2,0,0"
-                                VerticalAlignment="Center"
-                                Width="25" />
+                                Margin="0,0,0,0"
+                                VerticalAlignment="Center" />
 
                             <Popup
                                 IsLightDismissEnabled="True"
