@@ -5,7 +5,7 @@ using DailyTracker.Base.Domain.Entities.BaseAuditableEntity;
 
 namespace DailyTracker.Views;
 
-public class DetailsPageWithAuxillarySupport<TModel, TEntity> : GenericDetailsPage,
+public partial class DetailsPageWithAuxillarySupport<TModel, TEntity> : GenericDetailsPage,
     IPageWithViewModel<GenericDetailsViewModel<TModel, TEntity>>
     where TEntity : class, IBaseAuditableEntity, new()
     where TModel : BaseEntityViewWrapper<TEntity>, new()
@@ -23,6 +23,9 @@ public class DetailsPageWithAuxillarySupport<TModel, TEntity> : GenericDetailsPa
         DataContext = viewModel;
         return Task.CompletedTask;
     }
+    
+    [RelayCommand]
+    private void ShowAuxillary(object source) => OnShowAuxillary(source, new());
     
     public async void OnShowAuxillary(object sender, RoutedEventArgs e)
     {

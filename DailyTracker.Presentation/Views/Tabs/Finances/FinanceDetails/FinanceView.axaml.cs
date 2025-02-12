@@ -15,19 +15,6 @@ public sealed partial class FinanceView : DetailsPageWithAuxillarySupport<Financ
         InitializeComponent();
     }
 
-    #region CanEdit
-
-    public static readonly StyledProperty<bool> CanEditProducts =
-        AvaloniaProperty.Register<FinanceView, bool>(nameof(CanEdit));
-
-    public bool CanEdit
-    {
-        get => GetValue(CanEditProducts);
-        set => SetValue(CanEditProducts, value);
-    }
-
-    #endregion
-
     private static FuncMultiValueConverter<object, FlatTreeDataGridSource<ProductModel>>?
         _observableProductsToTreeListConverter;
 

@@ -1,6 +1,4 @@
-﻿using DailyTracker.Application.Todos.Models.CheckpointModels;
-using DailyTracker.Application.Todos.Models.TodoModels;
-using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
+﻿using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Domain.Entities.TodoEntities;
 
 namespace DailyTracker.Views;
@@ -11,7 +9,4 @@ public sealed partial class TodoView : DetailsPageWithAuxillarySupport<TodoModel
     {
         InitializeComponent();
     }
-
-    [RelayCommand]
-    private void ShowAuxillary(object source) => OnShowAuxillary(source, new());
 }

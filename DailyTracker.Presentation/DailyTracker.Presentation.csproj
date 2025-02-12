@@ -47,4 +47,15 @@
     <ProjectReference Include="..\..\SimpleShimmer\SimpleShimmer.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Update="Views\Tabs\Finances\FinanceDetails\FinanceDetailsTemplateControl.axaml.cs">
+      <DependentUpon>TodoDetailsTemplateControl.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Tabs\Notifications\NotificationDetails\NotificationDetailsTemplateControl.axaml.cs">
+      <DependentUpon>FinanceDetailsTemplateControl.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+
 </Project>
