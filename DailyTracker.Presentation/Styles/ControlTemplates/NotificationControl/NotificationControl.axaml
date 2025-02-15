@@ -97,7 +97,7 @@
                                             <myControls:StateInfoBadge Severity="{Binding NotificationSeverity}" />
 
                                             <TextBlock
-                                                FontFamily="El Messiri"
+                                                FontFamily="{StaticResource ElMessiriFont}"
                                                 FontSize="14"
                                                 FontWeight="Bold"
                                                 Grid.Column="1"

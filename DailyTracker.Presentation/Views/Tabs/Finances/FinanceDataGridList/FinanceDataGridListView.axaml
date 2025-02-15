@@ -48,7 +48,7 @@
                     Command="{Binding FilterIncomesOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="Cairo" Text="{local:Localize Key=Income}" />
+                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=Income}" />
                         <ContentPresenter
                             Classes="FontIcon"
                             Content="&#xF0AE;"
@@ -61,7 +61,7 @@
                     Command="{Binding FilterExpensesOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="Cairo" Text="{local:Localize Key=Expense}" />
+                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=Expense}" />
                         <ContentPresenter
                             Classes="FontIcon"
                             Content="&#xF0AD;"
@@ -74,7 +74,7 @@
                     Command="{Binding FilterTransfersOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="Cairo" Text="{local:Localize Key=Transfer}" />
+                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=Transfer}" />
                         <ContentPresenter
                             Classes="FontIcon"
                             Content="&#xE84F;"
@@ -87,7 +87,7 @@
                     Command="{Binding FilterLastMonthOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="Cairo" Text="{local:Localize Key=LastMonthOnly}" />
+                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=LastMonthOnly}" />
                         <ContentPresenter
                             Classes="FontIcon"
                             Content="&#xE787;"

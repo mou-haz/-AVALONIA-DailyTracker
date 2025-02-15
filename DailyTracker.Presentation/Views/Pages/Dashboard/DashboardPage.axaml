@@ -119,7 +119,7 @@
                 <Grid RowDefinitions="Auto,*">
 
                     <TextBlock
-                        FontFamily="Cairo"
+                        FontFamily="{StaticResource CairoFont}"
                         FontSize="24"
                         Foreground="Red"
                         Grid.Row="0"

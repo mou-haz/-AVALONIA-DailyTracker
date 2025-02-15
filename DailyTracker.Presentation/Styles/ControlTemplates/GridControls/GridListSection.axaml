@@ -236,7 +236,7 @@
                                 <ToggleButton.Content>
                                     <StackPanel Orientation="Horizontal" Spacing="10">
                                         <ContentPresenter Classes="FontIcon" Content="&#xE71C;" />
-                                        <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Filter}" />
+                                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Filter}" />
                                     </StackPanel>
                                 </ToggleButton.Content>
                             </ToggleButton>
@@ -250,7 +250,7 @@
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}"
                                 Margin="5,0,0,0">
                                 <StackPanel Orientation="Horizontal" Spacing="5">
-                                    <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Add}" />
+                                    <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Add}" />
                                     <ContentPresenter Classes="FontIcon" Content="&#xF8AA;" />
                                 </StackPanel>
                             </Button>
@@ -276,7 +276,7 @@
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToCharting, Mode=OneWay}"
                                 Margin="5,0">
                                 <StackPanel Orientation="Horizontal" Spacing="5">
-                                    <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Charting}" />
+                                    <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Charting}" />
                                     <ContentPresenter Classes="FontIcon" Content="&#xE9D2;" />
                                 </StackPanel>
                             </Button>

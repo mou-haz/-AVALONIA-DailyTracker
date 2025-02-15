@@ -25,7 +25,7 @@
 
                     <!--  index doesn't update when sort is updated
                     <TextBlock
-                        FontFamily="El Messiri"
+                        FontFamily="{StaticResource ElMessiriFont}"
                         Foreground="Black"
                         HorizontalAlignment="Center"
                         Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=RowIndex, Mode=OneWay, Converter={StaticResource AddConverter}, ConverterParameter=1}"

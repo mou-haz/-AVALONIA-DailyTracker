@@ -39,7 +39,7 @@
                         <ToggleButton.Content>
                             <StackPanel Orientation="Horizontal" Spacing="10">
                                 <TextBlock Classes="FontIcon" Text="&#xE71C;" />
-                                <TextBlock FontFamily="Cairo" Text="{local:Localize Key=Filter}" />
+                                <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=Filter}" />
                             </StackPanel>
                         </ToggleButton.Content>
                     </ToggleButton>

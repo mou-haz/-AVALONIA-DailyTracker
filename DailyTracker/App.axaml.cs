@@ -117,6 +117,9 @@ public partial class App : Avalonia.Application, IStartupControl
         {
             case IClassicDesktopStyleApplicationLifetime desktop:
                 desktop.MainWindow = new MainWindow();
+                #if DEBUG
+                desktop.MainWindow.AttachDevTools();
+                #endif
                 break;
             case ISingleViewApplicationLifetime singleViewPlatform:
                 singleViewPlatform.MainView = new MainView();

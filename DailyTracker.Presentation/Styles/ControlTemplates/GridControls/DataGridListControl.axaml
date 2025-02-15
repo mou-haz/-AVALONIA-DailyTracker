@@ -37,7 +37,7 @@
                                         <ToggleButton.Content>
                                             <StackPanel Orientation="Horizontal" Spacing="10">
                                                 <ContentPresenter Classes="FontIcon" Content="&#xE71C;" />
-                                                <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Filter}" />
+                                                <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Filter}" />
                                             </StackPanel>
                                         </ToggleButton.Content>
                                     </ToggleButton>
@@ -114,7 +114,7 @@
                                         IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}"
                                         Margin="5,0,0,0">
                                         <StackPanel Orientation="Horizontal" Spacing="5">
-                                            <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Add}" />
+                                            <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Add}" />
                                             <TextBlock Classes="FontIcon" Text="&#xF8AA;" />
                                         </StackPanel>
                                     </Button>
@@ -140,7 +140,7 @@
                                         IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.CanNavigateToCharting, Mode=OneWay}"
                                         Margin="5,0">
                                         <StackPanel Orientation="Horizontal" Spacing="5">
-                                            <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Charting}" />
+                                            <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Charting}" />
                                             <TextBlock Classes="FontIcon" Text="&#xE9D2;" />
                                         </StackPanel>
                                     </Button>

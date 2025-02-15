@@ -64,7 +64,7 @@
                     </TextBlock>
 
                     <myControls:LiveChartWrapper
-                        FontFamily="El Messiri"
+                        FontFamily="{StaticResource ElMessiriFont}"
                         IsVisible="{Binding HaveLineChartSeries, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
                         SeriesGetter="{Binding #root.SeriesGetter}"
@@ -124,7 +124,7 @@
                 Margin="10,7,10,0">
 
                 <TextBlock
-                    FontFamily="Cairo"
+                    FontFamily="{StaticResource CairoFont}"
                     FontSize="24"
                     Foreground="Red"
                     Grid.Row="0"

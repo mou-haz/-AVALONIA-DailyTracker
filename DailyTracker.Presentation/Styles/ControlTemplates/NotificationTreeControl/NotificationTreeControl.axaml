@@ -121,7 +121,7 @@
                                         x:Name="ExpandCollapseChevron" />
                                     <TextBlock
                                         DockPanel.Dock="Left"
-                                        FontFamily="El Messiri"
+                                        FontFamily="{StaticResource ElMessiriFont}"
                                         FontSize="16"
                                         Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Root.Text, Mode=OneWay}" />
                                 </DockPanel>
@@ -158,7 +158,7 @@
 
                                     <TreeDataTemplate ItemsSource="{Binding Children, Mode=OneWay}" x:DataType="stringDecoy:TooltipItemDecoy">
                                         <TextBlock
-                                            FontFamily="El Messiri"
+                                            FontFamily="{StaticResource ElMessiriFont}"
                                             FontSize="16"
                                             Foreground="{DynamicResource TextControlForeground}"
                                             Padding="3"

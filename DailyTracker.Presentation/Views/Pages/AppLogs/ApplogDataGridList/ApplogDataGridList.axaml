@@ -61,7 +61,7 @@
                     Command="{Binding FilterErrorsOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Errors}" />
+                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Errors}" />
                         <TextBlock
                             Classes="FontIcon"
                             Foreground="{DynamicResource InfoBarErrorSeverityIconBackground}"
@@ -74,7 +74,7 @@
                     Command="{Binding FilterWarningOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Warnings}" />
+                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Warnings}" />
                         <TextBlock
                             Classes="FontIcon"
                             Foreground="{DynamicResource InfoBarWarningSeverityIconBackground}"
@@ -87,7 +87,7 @@
                     Command="{Binding FilterInformationOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="Cairo" Text="{dailyTracker:Localize Key=Infos}" />
+                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Infos}" />
                         <TextBlock
                             Classes="FontIcon"
                             Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}"

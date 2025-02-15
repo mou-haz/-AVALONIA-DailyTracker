@@ -182,7 +182,7 @@
                                         VerticalAlignment="Center" />
 
                                     <TextBlock
-                                        FontFamily="El Messiri"
+                                        FontFamily="{StaticResource ElMessiriFont}"
                                         FontSize="15"
                                         HorizontalAlignment="Stretch"
                                         Text="{Binding Name, Mode=OneWay}"
@@ -266,7 +266,7 @@
 
                             <TreeDataTemplate ItemsSource="{Binding Shortcuts, Mode=OneWay}" x:DataType="shortcutModels:ShortcutModel">
                                 <TextBlock
-                                    FontFamily="El Messiri"
+                                    FontFamily="{StaticResource ElMessiriFont}"
                                     FontSize="15"
                                     HorizontalAlignment="Stretch"
                                     Text="{Binding Name, Mode=OneWay}"

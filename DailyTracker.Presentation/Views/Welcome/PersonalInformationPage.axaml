@@ -53,7 +53,7 @@
                     Background="ForestGreen"
                     Command="{Binding SavePersonalInformationCommand}"
                     Content="{local:Localize Key=SaveButton.Content}"
-                    FontFamily="Cairo"
+                    FontFamily="{StaticResource CairoFont}"
                     FontSize="14"
                     HorizontalAlignment="Stretch"
                     Margin="8,10,8,0" />

@@ -32,7 +32,7 @@
 
                             <Label
                                 Content="{Binding SeriesContext.Name, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue='', FallbackValue=''}"
-                                FontFamily="El Messiri"
+                                FontFamily="{StaticResource ElMessiriFont}"
                                 FontSize="15"
                                 FontWeight="Bold"
                                 Foreground="Beige"

@@ -12,6 +12,9 @@
     <Application.Resources>
         <FontFamily x:Key="IconsFont">avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons</FontFamily>
         <StaticResource ResourceKey="IconsFont" x:Key="SymbolThemeFontFamily" />
+
+        <FontFamily x:Key="CairoFont">avares://DailyTracker/Assets/Fonts/Cairo#Cairo</FontFamily>
+        <FontFamily x:Key="ElMessiriFont">avares://DailyTracker/Assets/Fonts/ElMessiri#El Messiri</FontFamily>
     </Application.Resources>
 
     <Application.DataTemplates>

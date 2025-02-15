@@ -23,7 +23,7 @@
                 Grid.Column="1"
                 HorizontalAlignment="Right">
                 <StackPanel Orientation="Horizontal" Spacing="5">
-                    <TextBlock FontFamily="Cairo" Text="{local:Localize Key=LastMonthOnly}" />
+                    <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=LastMonthOnly}" />
                     <TextBlock
                         Classes="FontIcon"
                         Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}"

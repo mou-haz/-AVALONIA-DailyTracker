@@ -116,7 +116,7 @@
                                                         Width="25" />
 
                                                     <TextBlock
-                                                        FontFamily="El Messiri"
+                                                        FontFamily="{StaticResource ElMessiriFont}"
                                                         Foreground="Green"
                                                         Margin="10,3,0,0"
                                                         Text="{local:Localize Key=Encrypt}"
@@ -136,7 +136,7 @@
                                                         Width="25" />
 
                                                     <TextBlock
-                                                        FontFamily="El Messiri"
+                                                        FontFamily="{StaticResource ElMessiriFont}"
                                                         Foreground="Red"
                                                         Margin="10,3,0,0"
                                                         Text="{local:Localize Key=Decrypt}"
@@ -257,7 +257,7 @@
                                             </TreeDataGrid>
 
                                             <myControls:LiveChartWrapper
-                                                FontFamily="El Messiri"
+                                                FontFamily="{StaticResource ElMessiriFont}"
                                                 Grid.Column="0"
                                                 Grid.Row="1"
                                                 IsVisible="{Binding EditableItem.Notepoints.Count, Mode=OneWay, Converter={x:Static views:NoteView.CountToBoolVisibleConverter}}"

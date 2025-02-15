@@ -1,20 +1,20 @@
 <UserControl
+    Background="{Binding #mainFrame.Content, Mode=OneWay, Converter={x:Static views:MainView.ContentBrushConverter}}"
+    Focusable="True"
+    Margin="0"
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.MainView"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:views="clr-namespace:DailyTracker.Views"
-    Margin="0"
-    Background="{Binding #mainFrame.Content, Mode=OneWay, Converter={x:Static views:MainView.ContentBrushConverter}}"
-    Focusable="True"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>
-        <SolidColorBrush x:Key="defaultTreeGridBorderBrush" Color="#FF373737" />
+        <SolidColorBrush Color="#FF373737" x:Key="defaultTreeGridBorderBrush" />
     </UserControl.Resources>
 
     <UserControl.Styles>
@@ -46,41 +46,41 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid VerticalAlignment="Stretch" RowDefinitions="Auto,Auto,*">
+    <Grid RowDefinitions="Auto,Auto,*" VerticalAlignment="Stretch">
 
         <myControls:AppTitleBar
-            x:Name="titleBar"
-            VerticalAlignment="Top"
             AppTitleText="{Binding Source={x:Static local:LocalizationManager.Instance}, Path=[AppName], Mode=OneWay}"
-            BarHeight="45" />
+            BarHeight="45"
+            VerticalAlignment="Top"
+            x:Name="titleBar" />
 
         <fluControls:Frame
-            x:Name="mainFrame"
             Grid.Row="2"
             VerticalAlignment="Stretch"
-            VerticalContentAlignment="Stretch">
+            VerticalContentAlignment="Stretch"
+            x:Name="mainFrame">
             <fluControls:Frame.Content>
                 <Grid>
 
                     <Image
-                        x:Name="backImage"
                         HorizontalAlignment="Center"
-                        VerticalAlignment="Bottom"
                         Opacity="0.9"
                         Source="avares://DailyTracker.Presentation/Assets/logo3.png"
-                        Stretch="Uniform" />
+                        Stretch="Uniform"
+                        VerticalAlignment="Bottom"
+                        x:Name="backImage" />
 
                     <myControls:Loading
-                        FontFamily="El Messiri"
+                        FontFamily="{StaticResource ElMessiriFont}"
                         FontSize="20"
                         IsLoading="True">
 
                         <myControls:Loading.Content>
                             <StackPanel Orientation="Vertical">
                                 <TextBlock
-                                    VerticalAlignment="Center"
                                     Foreground="White"
-                                    Text="جاري بدء البرنامج" />
+                                    Text="جاري بدء البرنامج"
+                                    VerticalAlignment="Center" />
                                 <fluControls:ProgressRing Foreground="#FF0078D7" IsIndeterminate="True" />
                             </StackPanel>
                         </myControls:Loading.Content>

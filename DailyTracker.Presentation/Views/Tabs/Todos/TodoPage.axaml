@@ -152,7 +152,7 @@
                         </myControls:OperationBusyContentSwitcher.LoadingControl>
 
                         <myControls:LiveChartWrapper
-                            FontFamily="El Messiri"
+                            FontFamily="{StaticResource ElMessiriFont}"
                             IsVisible="{Binding HaveLineChartSeries, Mode=OneWay}"
                             LegendPositionAdjusted="Bottom"
                             Margin="0,10,15,0"

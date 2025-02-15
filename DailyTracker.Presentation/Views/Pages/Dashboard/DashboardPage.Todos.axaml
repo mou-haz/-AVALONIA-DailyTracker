@@ -68,7 +68,7 @@
                     </TextBlock>
 
                     <custom:LiveChartWrapper
-                        FontFamily="El Messiri"
+                        FontFamily="{StaticResource ElMessiriFont}"
                         FontSize="10"
                         IsVisible="{Binding HavePiePoints, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
@@ -124,7 +124,7 @@
                 Margin="10,7,10,0">
 
                 <TextBlock
-                    FontFamily="Cairo"
+                    FontFamily="{StaticResource CairoFont}"
                     FontSize="24"
                     Foreground="Red"
                     Grid.Row="0"

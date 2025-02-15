@@ -26,7 +26,7 @@
             Command="{Binding InitializeAppCommand, Mode=OneWay}"
             Content="{local:Localize Key=WelcomeInitiateButton.Content}"
             DockPanel.Dock="Bottom"
-            FontFamily="Cairo"
+            FontFamily="{StaticResource CairoFont}"
             FontSize="18"
             HorizontalAlignment="Stretch"
             Margin="0,5,0,0" />
