@@ -4,6 +4,7 @@ using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewMo
 using DailyTracker.Base.Application.DerivedModels.ViewWrapper;
 using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
+using DailyTracker.Base.Domain.Common.EventListener;
 using DailyTracker.Base.Domain.Entities.BaseEntity;
 
 namespace DailyTracker;

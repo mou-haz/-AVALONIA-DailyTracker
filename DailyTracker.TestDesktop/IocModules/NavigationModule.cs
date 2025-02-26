@@ -1,7 +1,6 @@
 ﻿using System;
 using DailyTracker.Application.Applogs;
 using DailyTracker.Application.Applogs.Models;
-using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModel;
 using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModels;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericDataGridViewModel;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericGridListViewModel;

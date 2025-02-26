@@ -17,6 +17,7 @@ public sealed class ShortcutFlatTreeGridSource : FlatTreeDataGridSourceWithEnume
                 new TextColumn<ShortcutModel, string>(
                     LocalizationManager.Instance["ShortcutName"],
                     model => model.Name,
+                    width: GridLength.Star,
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<ShortcutModel>(new GridLength(300))),
                 [nameof(ShortcutEntity.Name)]),
 
@@ -24,6 +25,7 @@ public sealed class ShortcutFlatTreeGridSource : FlatTreeDataGridSourceWithEnume
                 new TextColumn<ShortcutModel, string>(
                     LocalizationManager.Instance["ShortcutInfo"],
                     model => model.Info,
+                    width: GridLength.Star,
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<ShortcutModel>(new GridLength(300))),
                 [nameof(ShortcutEntity.Info)]),
 
@@ -31,6 +33,7 @@ public sealed class ShortcutFlatTreeGridSource : FlatTreeDataGridSourceWithEnume
                 new TemplateColumn<ShortcutModel>(
                     LocalizationManager.Instance["ShortcutProcess"],
                     shortcutProcessColumnTemplateResourceKey,
+                    width: GridLength.Star,
                     options: new TemplateColumnOptions<ShortcutModel>()
                     {
                         MinWidth = new(300)
@@ -41,6 +44,7 @@ public sealed class ShortcutFlatTreeGridSource : FlatTreeDataGridSourceWithEnume
                 new DatetimeColumn<ShortcutModel>(
                     LocalizationManager.Instance["LastModified"],
                     model => model.LastModified!.Value,
+                    width: GridLength.Star,
                     displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<ShortcutModel>(new GridLength(300))),
                 [nameof(ShortcutEntity.LastModified)]),

@@ -1,5 +1,6 @@
 ﻿using Avalonia.Layout;
 using DailyTracker.Application.Finances.ViewModels.HomeViewModel;
+using DailyTracker.Base.Domain.Common.EventListener;
 using LiveChartsCore;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.SkiaSharpView;
@@ -110,7 +111,8 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
             contentGrid.RowDefinitions = RowDefinitions.Parse("*,5,*,5,*");
 
             contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
-            
+            contentScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+
             var regionMinHeight = 300;
 
             Grid.SetRow(chartRegion, 0);
@@ -136,6 +138,7 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
             contentGrid.RowDefinitions = RowDefinitions.Parse("2*,7,3*");
 
             contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
+            contentScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
 
             Grid.SetRow(chartRegion, 2);
             chartRegion.MinHeight = 0;

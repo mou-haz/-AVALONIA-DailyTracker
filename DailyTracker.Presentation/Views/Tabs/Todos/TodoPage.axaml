@@ -43,7 +43,7 @@
                 HorizontalAlignment="Stretch"
                 HorizontalScrollBarVisibility="Disabled"
                 VerticalAlignment="Stretch"
-                VerticalScrollBarVisibility="Auto"
+                VerticalScrollBarVisibility="Disabled"
                 x:Name="contentScroller">
                 <Grid
                     ColumnDefinitions="*,7,*"

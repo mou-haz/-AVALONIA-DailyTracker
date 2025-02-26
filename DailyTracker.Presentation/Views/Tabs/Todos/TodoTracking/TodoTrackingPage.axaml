@@ -30,6 +30,7 @@
                 HorizontalAlignment="Stretch"
                 Padding="5,0"
                 VerticalAlignment="Center">
+
                 <DockPanel LastChildFill="False" Margin="0,0,0,5">
 
                     <ToggleButton
@@ -217,8 +218,8 @@
                         DockPanel.Dock="Left"
                         EntityDetailsToolbarHandler="{Binding DetailsViewModel, Mode=OneWay}">
                         <myControls:DetailsCommandsBar.Styles>
-                            <Style Selector="controls|CommandBarButton">
-                                <Setter Property="Width" Value="55" />
+                            <Style Selector=":is(Button)">
+                                <Setter Property="Width" Value="50" />
                             </Style>
                         </myControls:DetailsCommandsBar.Styles>
                     </myControls:DetailsCommandsBar>

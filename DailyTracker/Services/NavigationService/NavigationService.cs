@@ -264,7 +264,7 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
     {
     }
 
-    public async Task UpdateHistoryAsync(INavigationInstance source)
+    public async Task UpdateHistory(INavigationInstance source)
     {
         if (source is not NavigationService navService || navService.Frame is null)
         {

@@ -1,4 +1,4 @@
-﻿using System.Collections.Specialized;
+﻿/*using System.Collections.Specialized;
 using Avalonia.Controls.Templates;
 using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
 using OxyPlot.Avalonia;
@@ -251,7 +251,7 @@ public class OxyCartesianPlotExt : Plot
                 new (35),
                 new (50),
             }
-        });*/
+        });#1#
         
         Series.Add(new LineSeries
         {
@@ -269,4 +269,4 @@ public class OxyCartesianPlotExt : Plot
     }
 
     private bool RemoveSeriesForItem(object item) => Series.Remove(Series.FirstOrDefault(_ => _.Name == ((ChartLineSeries)item).DisplayName));
-}
+}*/

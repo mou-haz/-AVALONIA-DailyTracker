@@ -22,8 +22,8 @@ class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        Benchmark.Program.Bench<TypedBindingVsBindingCreation>();
-        Benchmark.Program.Bench<TypedBindingVsBindingUpdates>();
+        // Benchmark.Program.Bench<TypedBindingVsBindingCreation>();
+        // Benchmark.Program.Bench<TypedBindingVsBindingUpdates>();
 
         try
         {

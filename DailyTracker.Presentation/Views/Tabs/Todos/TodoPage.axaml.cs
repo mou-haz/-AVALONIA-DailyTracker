@@ -1,6 +1,7 @@
 ﻿using Avalonia.Layout;
 using DailyTracker.Application.Common.Services.TimeConverterService;
 using DailyTracker.Application.Todos.ViewModels.HomeViewModel;
+using DailyTracker.Base.Domain.Common.EventListener;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.VisualElements;
@@ -128,6 +129,7 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
             contentGrid.RowDefinitions = RowDefinitions.Parse("*,5,*,5,*");
 
             //contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
+            contentScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
             
             var regionMinHeight = 300;
 
@@ -154,6 +156,7 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
             contentGrid.RowDefinitions = RowDefinitions.Parse("2*,7,3*");
 
             contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
+            contentScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
 
             Grid.SetRow(chartRegion, 2);
             chartRegion.MinHeight = 0;

@@ -1,4 +1,5 @@
-﻿using DailyTracker.Application.Applogs;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using DailyTracker.Application.Applogs;
 using DailyTracker.Application.Applogs.Models;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericDataGridViewModel;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericGridListViewModel;
@@ -115,7 +116,9 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<FinanceDataGridListViewModel, FinanceDataGridListView>();
         PageService.Configure<GenericDataGridViewModel<FinanceModel, FinanceEntity>, FinanceDataGridListView>();
         PageService.Configure<GenericListViewModel<FinanceModel, FinanceEntity>, FinanceListView>();
-        PageService.Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<FinanceModel, FinanceEntity>, FinanceView>();
+        PageService
+            .Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<FinanceModel
+                , FinanceEntity>, FinanceView>();
 
 
         PageService.Configure<TodoViewModel, TodoPage>();
@@ -127,7 +130,9 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<GenericListViewModel<TodoModel, TodoEntity>, TodoListView>();
         PageService.Configure<TodoSchedulerViewModel, TodoTimelineSchedulerPage>();
         //Configure<GenericListViewModel<TodoModel,TodoEntity>, TodoGridListView>();
-        PageService.Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<TodoModel, TodoEntity>, TodoView>();
+        PageService
+            .Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<TodoModel,
+                TodoEntity>, TodoView>();
         PageService.Configure<TodoChartViewModel, ChartFlyoutPage>();
         PageService.Configure<TrackingViewModel, TodoTrackingPage>();
 
@@ -135,13 +140,17 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<NoteDetailsViewModel, NoteView>();
         PageService.Configure<NoteDataGridListViewModel, NoteDataGridListView>();
         PageService.Configure<GenericDataGridViewModel<NoteModel, NoteEntity>, NoteDataGridListView>();
-        PageService.Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<NoteModel, NoteEntity>, NoteView>();
-        
+        PageService
+            .Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<NoteModel,
+                NoteEntity>, NoteView>();
+
         PageService.Configure<ShortcutViewModel, ShortcutPage>();
         PageService.Configure<ShortcutDetailsViewModel, ShortcutView>();
         PageService.Configure<ShortcutDataGridListViewModel, ShortcutDataGridListView>();
         PageService.Configure<GenericDataGridViewModel<ShortcutModel, ShortcutEntity>, ShortcutDataGridListView>();
-        PageService.Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<ShortcutModel, ShortcutEntity>, ShortcutView>();
+        PageService
+            .Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<
+                ShortcutModel, ShortcutEntity>, ShortcutView>();
 
         PageService.Configure<NotificationViewModel, NotificationPage>();
         PageService.Configure<NotificationDetailsViewModel, NotificationView>();
@@ -150,7 +159,9 @@ internal sealed class NavigationModule : IModule
         PageService
             .Configure<GenericDataGridViewModel<NotificationModel, NotificationEntity>, NotificationDataGridListView>();
         PageService.Configure<GenericListViewModel<NotificationModel, NotificationEntity>, NotificationListView>();
-        PageService.Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<NotificationModel, NotificationEntity>, NotificationView>();
+        PageService
+            .Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<
+                NotificationModel, NotificationEntity>, NotificationView>();
 
         PageService.Configure<WalletViewModel, WalletPage>();
         PageService.Configure<WalletDetailsViewModel, WalletView>();
@@ -158,13 +169,17 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<WalletDataGridListViewModel, WalletDataGridListView>();
         PageService.Configure<GenericDataGridViewModel<WalletModel, WalletEntity>, WalletDataGridListView>();
         PageService.Configure<GenericListViewModel<WalletModel, WalletEntity>, WalletListView>();
-        PageService.Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<WalletModel, WalletEntity>, WalletView>();
+        PageService
+            .Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<WalletModel,
+                WalletEntity>, WalletView>();
 
         PageService.Configure<ProcessViewModel, ProcessPage>();
         PageService.Configure<ProcessDetailsViewModel, ProcessView>();
         PageService.Configure<ProcessDataGridListViewModel, ProcessDataGridListView>();
         PageService.Configure<GenericDataGridViewModel<ProcessModel, ProcessEntity>, ProcessDataGridListView>();
-        PageService.Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<ProcessModel, ProcessEntity>, ProcessView>();
+        PageService
+            .Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<ProcessModel
+                , ProcessEntity>, ProcessView>();
 
         PageService.Configure<DashboardViewModel, DashboardPage>();
 
@@ -177,7 +192,9 @@ internal sealed class NavigationModule : IModule
         //Configure<ApplogListViewModel, ApplogListView>();
         //PageService.Configure<GenericDataGridViewModel<ApplogModel, ApplogEntity>, ApplogDataGridListView>();
         //Configure<GenericListViewModel<ApplogModel, ApplogEntity>, ApplogListView>();
-        PageService.Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<ApplogModel, ApplogEntity>, AppLogsPage>();
+        PageService
+            .Configure<Application.Common.CommonViewModels.GenericDetailsViewModels.GenericDetailsViewModel<ApplogModel,
+                ApplogEntity>, AppLogsPage>();
 
         PageService.Configure<SettingsViewModel, SettingsPage>();
         PageService.Configure<GeneralSettingsViewModel, GeneralSettingsPage>();
@@ -189,6 +206,6 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<MainTabsHolderViewModel, MainTabHolderPage>();
         PageService.Configure<AuxTabsHolderViewModel, AuxTabHolderPage>();
 
-        //PageService.Configure<ObservableObject, EmptyPage>();
+        PageService.Configure<ObservableObject, EmptyPage>();
     }
 }

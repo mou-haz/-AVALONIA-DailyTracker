@@ -10,7 +10,6 @@
   
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
-    <AvaloniaResource Remove="Views\Tabs\Todos\**" />
   </ItemGroup>
   
   <ItemGroup>
@@ -35,9 +34,9 @@
     
 	<PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" Version="2.0.0-rc5.1" />
 
-	<PackageReference Include="OxyPlot.Avalonia" Version="2.1.2-20230911.9" />
-
 	  <!--
+
+	<PackageReference Include="OxyPlot.Avalonia" Version="2.1.2-20230911.9" />
       <PackageReference Include="OxyPlot.Avalonia" Version="2.1.0" />-->
 	<!--<PackageReference Include="OxyPlot.Avalonia" Version="2.1.2-20230911.9" />-->
   </ItemGroup>
@@ -45,17 +44,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\WINUI3.DailyTracker\DailyTracker\DailyTracker.SharedUI\DailyTracker.SharedUI.csproj" />
     <ProjectReference Include="..\..\SimpleShimmer\SimpleShimmer.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Update="Views\Tabs\Finances\FinanceDetails\FinanceDetailsTemplateControl.axaml.cs">
-      <DependentUpon>TodoDetailsTemplateControl.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Views\Tabs\Notifications\NotificationDetails\NotificationDetailsTemplateControl.axaml.cs">
-      <DependentUpon>FinanceDetailsTemplateControl.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
   </ItemGroup>
 
 </Project>

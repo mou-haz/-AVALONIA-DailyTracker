@@ -15,6 +15,7 @@ public sealed class ProcessFlatTreeGridSource : FlatTreeDataGridSourceWithEnumer
                 new TextColumn<ProcessModel, string>(
                     LocalizationManager.Instance["ProcessDisplayName"],
                     model => model.Name,
+                    width: GridLength.Star,
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<ProcessModel>(new GridLength(300))),
                 [nameof(ProcessEntity.Name)]),
 
@@ -22,6 +23,7 @@ public sealed class ProcessFlatTreeGridSource : FlatTreeDataGridSourceWithEnumer
                 new TextColumn<ProcessModel, string>(
                     LocalizationManager.Instance["ProcessName"],
                     model => model.Processname,
+                    width: GridLength.Star,
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<ProcessModel>(new GridLength(300))),
                 [nameof(ProcessEntity.Processname)]),
 
@@ -29,6 +31,7 @@ public sealed class ProcessFlatTreeGridSource : FlatTreeDataGridSourceWithEnumer
                 new TextColumn<ProcessModel, ProcessOutput>(
                     LocalizationManager.Instance["ProcessOutput"],
                     model => model.NoOutput,
+                    width: GridLength.Auto,
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<ProcessModel>(new GridLength(300))),
                 [nameof(ProcessEntity.NoOutput)]),
         ]);

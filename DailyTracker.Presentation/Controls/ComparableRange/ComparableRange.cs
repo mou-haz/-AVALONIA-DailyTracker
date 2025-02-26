@@ -2,6 +2,7 @@
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.Templates;
 using DailyTracker.Application.Todos.Models.TodoTimelines;
+using DailyTracker.Base.Domain.Common.EventListener;
 
 namespace DailyTracker.Controls;
 

@@ -1,4 +1,4 @@
-﻿using System.Collections.Specialized;
+﻿/*using System.Collections.Specialized;
 using Avalonia.Controls.Templates;
 using OxyPlot.Avalonia;
 using OxyPlot.Axes;
@@ -224,4 +224,4 @@ public class SfCartesianChartExt : Plot
 
     private bool RemoveSeriesForItem(object item) =>
         ObservableSeries.Remove(Series.FirstOrDefault(_ => _.DataContext == item));
-}
+}*/

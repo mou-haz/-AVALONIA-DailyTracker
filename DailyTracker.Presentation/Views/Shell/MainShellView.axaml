@@ -42,17 +42,20 @@
 
             <fluControls:NavigationView.AutoCompleteBox>
                 <AutoCompleteBox
+                    FilterMode="ContainsOrdinal"
                     ItemsSource="{Binding SuggestedNavigationItems}"
                     SelectionChanged="OnNavigationItemSelected"
                     Text="{Binding SearchText, Mode=TwoWay}"
                     VerticalAlignment="Center"
                     Watermark="{dailyTracker:Localize Key=Search}"
                     x:Name="tabsSearchBox">
+
                     <AutoCompleteBox.ItemTemplate>
                         <DataTemplate x:DataType="navigation:NavigationItem">
                             <TextBlock Text="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}" />
                         </DataTemplate>
                     </AutoCompleteBox.ItemTemplate>
+
                     <AutoCompleteBox.InnerRightContent>
                         <ContentPresenter Classes="FontIcon" Content="&#xE71E;" />
                     </AutoCompleteBox.InnerRightContent>

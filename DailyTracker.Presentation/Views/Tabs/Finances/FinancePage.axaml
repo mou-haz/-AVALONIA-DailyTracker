@@ -42,6 +42,7 @@
                 Grid.Column="0"
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
+                VerticalScrollBarVisibility="Disabled"
                 x:Name="contentScroller">
                 <Grid
                     ColumnDefinitions="*,7,*"

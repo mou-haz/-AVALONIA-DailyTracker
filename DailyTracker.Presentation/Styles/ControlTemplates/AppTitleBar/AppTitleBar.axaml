@@ -142,7 +142,7 @@
                                 Content="{StaticResource RefreshButtonGlyph}"
                                 FontSize="18"
                                 IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
-                                Margin="0,0,0,5"
+                                Margin="0"
                                 VerticalAlignment="Center" />
                         </StackPanel>
 
@@ -268,7 +268,7 @@
                             <myControls:FontIconButton
                                 Classes="CommandButton"
                                 Content="{StaticResource ShortcutsButtonGlyph}"
-                                Margin="0,0,0,3"
+                                Margin="0,0,0,0"
                                 x:Name="shortcutFlyoutPopupButton">
                                 <Interaction.Behaviors>
                                     <EventTriggerBehavior EventName="Click">
@@ -321,7 +321,7 @@
                                 Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TitlebarNotificationState, Mode=OneWay, Converter={x:Static myControls:AppTitleBar.NotificationStateToBackgroundConverter}}"
                                 Classes="CommandButton"
                                 Content="{StaticResource NotificationsButtonGlyph}"
-                                Margin="0,0,0,3"
+                                Margin="0,0,0,0"
                                 x:Name="notificationFlyoutPopupButton">
                                 <Interaction.Behaviors>
                                     <EventTriggerBehavior EventName="Click">
@@ -347,7 +347,7 @@
                                 FontWeight="Bold"
                                 Foreground="White"
                                 HorizontalAlignment="Right"
-                                Margin="0,0,3,3"
+                                Margin="0,0,3,0"
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.AlertCount, Mode=OneWay}"
                                 VerticalAlignment="Bottom" />
 

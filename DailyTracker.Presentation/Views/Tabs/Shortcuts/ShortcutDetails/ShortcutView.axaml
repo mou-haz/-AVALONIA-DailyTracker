@@ -41,11 +41,28 @@
                                 DisplayMemberBinding="{Binding Name}"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Center"
+                                IsTextSearchEnabled="True"
                                 ItemsSource="{Binding SuggestedShortcuts, Mode=OneWay}"
-                                Margin="0,2,0,2"
+                                Margin="0,2"
                                 PlaceholderText="{local:Localize Key=ParentShortcut}"
                                 SelectedValue="{Binding EditableItem.ParentId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                SelectedValueBinding="{Binding Id}" />
+                                SelectedValueBinding="{Binding Id}">
+
+                                <ComboBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Vertical" />
+                                    </ItemsPanelTemplate>
+                                </ComboBox.ItemsPanel>
+
+                                <ComboBox.ItemContainerTheme>
+                                    <ControlTheme
+                                        BasedOn="{StaticResource {x:Type ComboBoxItem}}"
+                                        TargetType="ComboBoxItem"
+                                        x:DataType="shortcutModels:ShortcutModel">
+                                        <Setter Property="TextSearch.Text" Value="{Binding Name, Mode=OneWay}" />
+                                    </ControlTheme>
+                                </ComboBox.ItemContainerTheme>
+                            </ComboBox>
                         </HeaderedContentControl>
 
                         <HeaderedContentControl DockPanel.Dock="Top" Header="{local:Localize Key=ShortcutName}">

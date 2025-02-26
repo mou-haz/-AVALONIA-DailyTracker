@@ -153,7 +153,7 @@
                                     x:Name="newThisMonthView">
 
                                     <ItemsRepeater.ItemTemplate>
-                                        <DataTemplate>
+                                        <DataTemplate DataType="dashboard:GroupInfoList">
                                             <StackPanel IsVisible="{Binding HaveItems, Mode=OneWay}" Margin="0,0,0,7">
                                                 <TextBlock
                                                     AutomationProperties.AccessibilityView="Raw"

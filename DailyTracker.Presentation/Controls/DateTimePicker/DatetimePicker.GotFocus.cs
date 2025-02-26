@@ -1,4 +1,6 @@
-﻿namespace DailyTracker.Controls;
+﻿using DailyTracker.Base.Domain.Common.EventListener;
+
+namespace DailyTracker.Controls;
 
 public sealed partial class DateTimePicker
 {

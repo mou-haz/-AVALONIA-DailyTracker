@@ -27,22 +27,6 @@
     <ProjectReference Include="..\DailyTracker\DailyTracker.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <AvaloniaResource Include="Assets\Fonts\Cairo\ArbFONTS-Cairo-Black.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\Cairo\ArbFONTS-Cairo-ExtraLight-2.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\Cairo\ArbFONTS-Cairo-Light-2.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\Cairo\ArbFONTS-Cairo-Regular-3.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\Cairo\ArbFONTS-Cairo-SemiBold-3.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\Cairo\Cairo-Bold.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\Cairo\Cairo-ExtraBold.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\Cairo\Cairo-Medium.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\Cairo\Cairo-VariableFont_wght.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\ElMessiri\ArbFONTS-El Messiri Bold.otf" />
-    <AvaloniaResource Include="Assets\Fonts\ElMessiri\ArbFONTS-ElMessiri-Medium.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\ElMessiri\ArbFONTS-ElMessiri-Regular.ttf" />
-    <AvaloniaResource Include="Assets\Fonts\ElMessiri\ArbFONTS-ElMessiri-SemiBold-2.ttf" />
-  </ItemGroup>
-
   <PropertyGroup Condition="'$(Configuration)'=='Debug'">
     <DebugType>portable</DebugType>
     <WarningLevel>7</WarningLevel>
