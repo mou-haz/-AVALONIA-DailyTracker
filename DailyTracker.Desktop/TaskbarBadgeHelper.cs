@@ -41,7 +41,8 @@ public static class TaskbarBadgeHelper
             }, 0, 0, size, size);
 
             // Draw the text centered within the ellipse
-            using (Font font = new Font(new FontFamily("Arial"), size * 0.85f / text.Length, FontStyle.Bold, GraphicsUnit.Pixel))
+            //using (Font font = new Font(new FontFamily("Arial"), size * 0.85f / text.Length, FontStyle.Bold, GraphicsUnit.Pixel))
+            using (var font = new Font(new FontFamily("Segoe UI"), size * 0.75f / text.Length, System.Drawing.FontStyle.Regular, GraphicsUnit.Pixel))
             using (Brush textBrush = new SolidBrush(Color.Black))
             {
                 g.DrawString(text, font, textBrush, rectF, new StringFormat()

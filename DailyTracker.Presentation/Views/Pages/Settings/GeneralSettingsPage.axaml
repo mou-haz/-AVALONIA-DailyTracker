@@ -54,6 +54,10 @@
                     <fluControls:NumberBox Minimum="1" Value="{Binding RecentCount, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
+                <myControls:SettingsCard Header="{local:Localize Key=ShortcutHistoryLifeInDays}">
+                    <fluControls:NumberBox Minimum="1" Value="{Binding ShortcutHistoryLifeInDays, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
             </StackPanel>
 
             <myControls:Loading

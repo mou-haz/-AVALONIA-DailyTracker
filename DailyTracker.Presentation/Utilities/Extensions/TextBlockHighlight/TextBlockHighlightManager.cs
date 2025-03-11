@@ -64,7 +64,7 @@ public class TextBlockHighlightHelper
         }
 
         var beginIndex = 0;
-        InlineCollection result = new();
+        InlineCollection result = [];
         
         foreach (var match in matches.Cast<Match>())
         {

@@ -1,8 +1,7 @@
 ﻿<UserControl
-    mc:Ignorable="d"
     x:Class="DailyTracker.Views.MainShellView"
-    x:DataType="mainShellViewModel:MainShellViewModel"
     xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
@@ -10,7 +9,8 @@
     xmlns:mainShellViewModel="clr-namespace:DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.Application"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.Application"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    x:DataType="mainShellViewModel:MainShellViewModel"
+    mc:Ignorable="d">
 
     <Grid>
 
@@ -25,11 +25,12 @@
             IsTabStop="False"
             MenuItemTemplateSelector="{StaticResource NavigationItemTemplateSelector}"
             MenuItemsSource="{Binding Items, Mode=OneWay}"
+            PaneDisplayMode="LeftMinimal"
             SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
 
             <fluControls:NavigationView.Resources>
                 <!--  ReSharper disable once Xaml.RedundantResource  -->
-                <SolidColorBrush Color="Transparent" x:Key="NavigationViewContentBackground" />
+                <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
             </fluControls:NavigationView.Resources>
 
             <Interaction.Behaviors>
@@ -42,13 +43,13 @@
 
             <fluControls:NavigationView.AutoCompleteBox>
                 <AutoCompleteBox
+                    x:Name="tabsSearchBox"
+                    VerticalAlignment="Center"
                     FilterMode="ContainsOrdinal"
                     ItemsSource="{Binding SuggestedNavigationItems}"
                     SelectionChanged="OnNavigationItemSelected"
                     Text="{Binding SearchText, Mode=TwoWay}"
-                    VerticalAlignment="Center"
-                    Watermark="{dailyTracker:Localize Key=Search}"
-                    x:Name="tabsSearchBox">
+                    Watermark="{dailyTracker:Localize Key=Search}">
 
                     <AutoCompleteBox.ItemTemplate>
                         <DataTemplate x:DataType="navigation:NavigationItem">
@@ -65,7 +66,7 @@
             <Grid RowDefinitions="*,Auto">
 
                 <Grid>
-                    <fluControls:Frame IsEnabled="{Binding IsEnabled, Mode=OneWay}" x:Name="rootFrame" />
+                    <fluControls:Frame x:Name="rootFrame" IsEnabled="{Binding IsEnabled, Mode=OneWay}" />
 
                     <controls:Loading
                         Content="{Binding LoadingItem, Mode=OneWay}"
@@ -74,31 +75,31 @@
                 </Grid>
 
                 <controls:NotificationControl
+                    x:Name="notifControl"
                     Grid.Row="0"
-                    HorizontalAlignment="Right"
                     Margin="5,0,5,7"
+                    HorizontalAlignment="Right"
                     VerticalAlignment="Bottom"
-                    ZIndex="9"
-                    x:Name="notifControl" />
+                    ZIndex="9" />
 
-                <Grid Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToBackColorConverter}}" Grid.Row="1">
+                <Grid Grid.Row="1" Background="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToBackColorConverter}}">
                     <TextBlock
-                        Foreground="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToForeColorConverter}}"
-                        HorizontalAlignment="Right"
                         Margin="5,2.5"
+                        HorizontalAlignment="Right"
+                        Foreground="{Binding MessageType, Mode=OneWay, Converter={StaticResource MessageTypeToForeColorConverter}}"
                         Text="{Binding Message, Mode=OneWay}"
                         TextAlignment="End" />
 
                     <Button
+                        Margin="5,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
                         Background="Firebrick"
                         Command="{Binding MessageCommand, Mode=OneWay}"
                         Content="{dailyTracker:Localize Key=Undo}"
                         FontSize="10"
                         Foreground="Black"
-                        HorizontalAlignment="Left"
-                        IsVisible="{Binding MessageCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}, FallbackValue=False, TargetNullValue=False}"
-                        Margin="5,0"
-                        VerticalAlignment="Center" />
+                        IsVisible="{Binding MessageCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}, FallbackValue=False, TargetNullValue=False}" />
                 </Grid>
             </Grid>
 

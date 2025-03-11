@@ -6,6 +6,7 @@
     xmlns:appointment="clr-namespace:DailyTracker.Base.Application.Utilities.Appointment;assembly=BuildBase.Application"
     xmlns:calendar="clr-namespace:SatialInterfaces.Controls.Calendar;assembly=CalendarControl"
     xmlns:controls="using:DailyTracker.Controls"
+    xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -26,42 +27,115 @@
     </UserControl.Resources>
 
 
-    <controls:Section
-        Header="{Binding Title, Mode=OneWay}"
-        HeaderTemplate="{StaticResource ListHeaderTemplate}"
-        IsBusy="{Binding IsBusy, Mode=OneWay}"
-        LoadingItem="{Binding LoadingItem, Mode=OneWay}"
-        x:Name="listSection">
+    <Grid HorizontalAlignment="Stretch" RowDefinitions="Auto,*">
 
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
+        <Border Padding="3,7,3,5">
+            <Grid ColumnDefinitions="Auto,*">
 
-            <controls:ComparableRange
-                HorizontalAlignment="Stretch"
-                Margin="20,0"
-                Orientation="Horizontal"
-                Source="{Binding Timeline, Mode=OneWay}" />
+                <Border Grid.Column="0" Padding="5,0">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
 
-            <calendar:CalendarControl
-                AutoScrollToSelectedItem="True"
-                FirstDayOfWeek="Saturday"
-                Grid.Row="1"
-                Padding="10"
-                VerticalContentAlignment="Center"
-                x:Name="scheduler">
-                <calendar:CalendarControl.ItemTemplate>
-                    <DataTemplate x:DataType="appointment:Appointment">
-                        <calendar:AppointmentControl
-                            Begin="{Binding Start}"
-                            End="{Binding End}"
-                            Text="{Binding Description}" />
-                    </DataTemplate>
-                </calendar:CalendarControl.ItemTemplate>
-            </calendar:CalendarControl>
-            <!--
+                        <controls:OperationBusyContentSwitcher
+                            BaseOperation="{Binding RefreshOperation, Mode=OneWay}"
+                            HorizontalAlignment="Center"
+                            LoadingMode="OnlyLoadingTemplate"
+                            MinWidth="100"
+                            VerticalAlignment="Center">
+
+                            <controls:OperationBusyContentSwitcher.LoadingControl>
+                                <controls:Shimmer
+                                    IsLoading="{Binding RefreshOperation.InProgress, Mode=OneWay}"
+                                    ItemTemplate="{StaticResource GenericLabelShimmer}"
+                                    Padding="5,0" />
+                            </controls:OperationBusyContentSwitcher.LoadingControl>
+
+                            <TextBlock
+                                FontSize="18"
+                                Foreground="Gray"
+                                HorizontalAlignment="Center"
+                                Text="{Binding Title, Mode=OneWay}" />
+                        </controls:OperationBusyContentSwitcher>
+
+                        <TextBlock
+                            FontSize="18"
+                            HorizontalAlignment="Center"
+                            Margin="6,6,0,0"
+                            VerticalAlignment="Center">
+                            <Run Text="{local:Localize Key=TodosCount}" />
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                <StackPanel
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal"
+                    Spacing="5">
+
+                    <controls:DateTimePicker
+                        Header="{local:Localize Key=QuickDatetime}"
+                        HorizontalAlignment="Stretch"
+                        x:Name="desiredDateTimePicker" />
+
+                    <Button
+                        Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
+                        Command="{Binding GoToDateCommand, Mode=OneWay}"
+                        CommandParameter="{Binding #desiredDateTimePicker.SelectedValue, Mode=OneWay}"
+                        CornerRadius="9">
+                        <controls1:SymbolIcon Foreground="Gray" Symbol="{local:Localize Key=loginButtonSymbol.Symbol}" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <controls:OperationBusyContentSwitcher
+            BaseOperation="{Binding RefreshOperation, Mode=OneWay}"
+            Grid.Row="1"
+            HorizontalAlignment="Stretch"
+            LoadingMode="LoadingTemplateCoveringContent"
+            Padding="0,5"
+            VerticalAlignment="Stretch">
+
+            <controls:OperationBusyContentSwitcher.LoadingControl>
+
+                <controls:Loading
+                    BlurAmount="8"
+                    Content="{Binding RefreshOperation.LoadingItem, Mode=OneWay}"
+                    ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                    CornerRadius="9"
+                    IsLoading="{Binding RefreshOperation.InProgress, Mode=OneWay}"
+                    TintColor="Black"
+                    TintOpacity="0.4" />
+
+            </controls:OperationBusyContentSwitcher.LoadingControl>
+
+            <Grid RowDefinitions="Auto,*">
+
+                <controls:ComparableRange
+                    HorizontalAlignment="Stretch"
+                    Margin="20,0"
+                    MinHeight="25"
+                    Orientation="Horizontal"
+                    Source="{Binding Timeline, Mode=OneWay}"
+                    VerticalAlignment="Stretch" />
+
+                <calendar:CalendarControl
+                    AutoScrollToSelectedItem="True"
+                    CurrentWeek="{Binding Start, Mode=OneWay}"
+                    FirstDayOfWeek="Saturday"
+                    Grid.Row="1"
+                    Padding="10"
+                    VerticalContentAlignment="Center"
+                    WeekendIsVisible="True"
+                    x:Name="scheduler">
+                    <calendar:CalendarControl.ItemTemplate>
+                        <DataTemplate x:DataType="appointment:Appointment">
+                            <calendar:AppointmentControl
+                                Begin="{Binding Start}"
+                                End="{Binding End}"
+                                Text="{Binding Description}" />
+                        </DataTemplate>
+                    </calendar:CalendarControl.ItemTemplate>
+                </calendar:CalendarControl>
+                <!--
     <dxsch:SchedulerControl
         x:Name="scheduler"
         Grid.Row="1"
@@ -117,7 +191,8 @@
         </dxsch:Calendar>
 
     </dxsch:SchedulerControl>-->
-        </Grid>
+            </Grid>
 
-    </controls:Section>
+        </controls:OperationBusyContentSwitcher>
+    </Grid>
 </UserControl>

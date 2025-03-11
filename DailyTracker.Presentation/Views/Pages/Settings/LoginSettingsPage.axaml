@@ -27,7 +27,7 @@
                     ItemContainerStyleSelector="{x:Null}"
                     ItemsSource="{Binding LoginHandlerDecoys}">
                     <myControls:SettingsExpander.ItemTemplate>
-                        <DataTemplate x:DataType="loginSettings:LoginHandlerDecoy">
+                        <DataTemplate x:DataType="loginSettings:ILoginHandlerDecoy">
                             <myControls:SettingsCard ContentAlignment="Right" Header="{Binding FriendlyName}">
                                 <myControls:SettingsCard.HeaderIcon>
                                     <fluControls:FontIcon Glyph="&#xE1F6;" />

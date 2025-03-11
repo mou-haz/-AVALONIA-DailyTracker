@@ -38,9 +38,9 @@ public sealed partial class FinanceView : DetailsPageWithAuxillarySupport<Financ
                 new NumericColumn<ProductModel>(
                     LocalizationManager.Instance["Quantity"],
                     model => model.Quantity,
-                    (model, newValue) => model.Quantity = (int)newValue,
+                    nameof(ProductModel.Quantity),
                     width: GridLength.Star,
-                    displayFormat: "#"),
+                    displayFormat: "N0"),
 
                 new TemplateColumn<ProductModel>(
                     LocalizationManager.Instance["Name"],
