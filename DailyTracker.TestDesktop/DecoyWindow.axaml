@@ -1,32 +1,19 @@
 <UserControl
     x:Class="DailyTracker.DecoyWindow"
-    x:DataType="local:Context"
     xmlns="https://github.com/avaloniaui"
-    xmlns:controls="clr-namespace:DailyTracker.Controls;assembly=DailyTracker.Presentation"
     xmlns:local="using:DailyTracker"
-    xmlns:notificationTest="clr-namespace:DailyTracker.Aval.TESTING.NotificationTest;assembly=DailyTracker.Presentation"
     xmlns:notificationTest1="clr-namespace:DailyTracker.Aval.TESTING.NotificationTest"
-    xmlns:notificationsTest="clr-namespace:DailyTracker.TESTING.NotificationsTest"
     xmlns:testing="using:DailyTracker.Infrastructure.TESTING"
-    xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-            <controls:DateTimePicker
-                AllowNullInput="True"
-                DockPanel.Dock="Top"
-                EmptyPlaceholder="SimpleTest"
-                HorizontalAlignment="Stretch" />
 
-            <testing:ProductBinding
+            <testing:LoadingControlTest
                 DockPanel.Dock="Top"
                 HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
                 MinHeight="500" />
 
-            <notificationsTest:NotificationsTest
-                DockPanel.Dock="Top"
-                MinHeight="500"
-                MinWidth="500" />
             <!--
         <testing:LoadingControlTest
             DockPanel.Dock="Top"

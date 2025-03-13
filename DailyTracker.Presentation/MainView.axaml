@@ -44,6 +44,8 @@
             <Setter Property="BorderThickness" Value="1,0" />
             <Setter Property="BorderBrush" Value="{StaticResource defaultTreeGridBorderBrush}" />
         </Style>
+
+
     </UserControl.Styles>
 
     <Grid RowDefinitions="Auto,Auto,*" VerticalAlignment="Stretch">

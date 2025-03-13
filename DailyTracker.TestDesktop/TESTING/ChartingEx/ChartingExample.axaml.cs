@@ -15,7 +15,6 @@ using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Drawing;
 using LiveChartsCore.SkiaSharpView.Painting;
-using OxyPlot;
 using SkiaSharp;
 using Extensions = DailyTracker.Base.Domain.Common.Extensions.Extensions;
 
@@ -26,9 +25,9 @@ public sealed partial class ChartingExample : UserControl
     public ChartingExample()
     {
         InitializeComponent();
-        todoCircleChart.ActualModel.PlotView.ActualController.BindMouseDown(OxyMouseButton.Left, OxyPlot.PlotCommands.HoverSnapTrack);
-        financeColumnChart.ActualModel.PlotView.ActualController.BindMouseDown(OxyMouseButton.Left, OxyPlot.PlotCommands.HoverSnapTrack);
-        todoLineChart.ActualModel.PlotView.ActualController.BindMouseDown(OxyMouseButton.Left, OxyPlot.PlotCommands.HoverSnapTrack);
+        // todoCircleChart.ActualModel.PlotView.ActualController.BindMouseDown(OxyMouseButton.Left, OxyPlot.PlotCommands.HoverSnapTrack);
+        // financeColumnChart.ActualModel.PlotView.ActualController.BindMouseDown(OxyMouseButton.Left, OxyPlot.PlotCommands.HoverSnapTrack);
+        // todoLineChart.ActualModel.PlotView.ActualController.BindMouseDown(OxyMouseButton.Left, OxyPlot.PlotCommands.HoverSnapTrack);
 
         Loaded += ChartingExample_Loaded;
 

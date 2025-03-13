@@ -7,16 +7,11 @@ using Avalonia.Controls;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using DailyTracker.Application.Todos.ViewModels.ListViewModels;
 using DailyTracker.Base.Application.Services.Activation;
-using OxyPlot;
-using OxyPlot.Avalonia.Converters;
-using OxyPlot.Series;
 
 namespace DailyTracker;
 
 public sealed partial class DecoyWindow : UserControl, IStartupControl
 {
-    public static readonly OxyColorConverter OxyColorConverter = new OxyColorConverter();
-
     public static TodoGridListViewModel TestVM = Ioc.Default.GetService<TodoGridListViewModel>();
     
     //private readonly int _counter = 0;
@@ -26,7 +21,7 @@ public sealed partial class DecoyWindow : UserControl, IStartupControl
     public DecoyWindow()
     {
         InitializeComponent();
-        DataContext = new Context();
+        //DataContext = new Context();
     }
     
     public ValueTask PrepareForDisplay() => ValueTask.CompletedTask;
@@ -39,6 +34,7 @@ public sealed partial class DecoyWindow : UserControl, IStartupControl
     }
 }
 
+/*
 public class Context
 {
     public PlotModel Model
@@ -52,3 +48,4 @@ public class Context
         }
     }
 }
+*/

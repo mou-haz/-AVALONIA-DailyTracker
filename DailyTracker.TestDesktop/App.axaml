@@ -24,7 +24,6 @@
     </Application.DataTemplates>
 
     <Application.Styles>
-        <StyleInclude Source="avares://OxyPlot.Avalonia/Themes/Default.axaml" />
         <localStyles:ConvertersRegistration />
         <localStyles:TemplatesRegistration />
         <FluentTheme />

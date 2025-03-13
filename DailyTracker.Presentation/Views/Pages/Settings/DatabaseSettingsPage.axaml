@@ -48,9 +48,14 @@
                         <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=DbProviderTypeSettingsCard.Header}">
 
                             <StackPanel Orientation="Vertical">
-                                <ComboBox ItemsSource="{local:EnumValues Type=enums:DataProviderType}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
+                                <ComboBox
+                                    HorizontalAlignment="Center"
+                                    ItemsSource="{local:EnumValues Type=enums:DataProviderType}"
+                                    SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
                                 <ToggleButton
+                                    Classes="Hyperlink"
                                     Content="{local:Localize Key=AdvancedSettings}"
+                                    HorizontalAlignment="Center"
                                     IsChecked="False"
                                     x:Name="advancedSettingsToggle" />
                             </StackPanel>

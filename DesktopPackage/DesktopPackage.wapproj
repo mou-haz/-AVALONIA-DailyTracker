@@ -52,11 +52,11 @@
   <PropertyGroup>
     <ProjectGuid>a7bd9269-f041-45ee-800a-a737f93b032b</ProjectGuid>
     <TargetPlatformVersion>10.0.19041.0</TargetPlatformVersion>
-    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <DefaultLanguage>en-US</DefaultLanguage>
     <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
     <NoWarn>$(NoWarn);NU1702</NoWarn>
-    <EntryPointProjectUniqueName>..\DailyTracker.Desktop\DailyTracker.Desktop.csproj</EntryPointProjectUniqueName>
+    <EntryPointProjectUniqueName>..\DailyTracker.Windows\DailyTracker.Windows.csproj</EntryPointProjectUniqueName>
     <GenerateAppInstallerFile>True</GenerateAppInstallerFile>
     <PackageCertificateThumbprint>A44E83EC1D15722E2C98AA960149BF25AF7E9C89</PackageCertificateThumbprint>
     <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
@@ -120,6 +120,6 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\DailyTracker.Desktop\DailyTracker.Desktop.csproj" />
+    <ProjectReference Include="..\DailyTracker.Windows\DailyTracker.Windows.csproj" />
   </ItemGroup>
 </Project>

@@ -68,4 +68,8 @@
     <AdditionalFiles Include="TESTING\Tests\SettingsExpanderSample.axaml" />
     <AdditionalFiles Include="TESTING\Tests\SettingsPageExample.axaml" />
   </ItemGroup>
+  
+  <ItemGroup>
+    <Folder Include="TESTING\TestingShimmer\" />
+  </ItemGroup>
 </Project>

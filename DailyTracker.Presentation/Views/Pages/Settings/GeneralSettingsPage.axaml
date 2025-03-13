@@ -1,8 +1,7 @@
 <UserControl
-    mc:Ignorable="d"
     x:Class="DailyTracker.Views.GeneralSettingsPage"
-    x:DataType="generalSettings:GeneralSettingsViewModel"
     xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:generalSettings="clr-namespace:DailyTracker.Application.Settings.ViewModels.GeneralSettings;assembly=DailyTracker.Application"
@@ -11,13 +10,14 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:settingService="clr-namespace:DailyTracker.Base.Application.Services.SettingService;assembly=BuildBase.Application"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    x:DataType="generalSettings:GeneralSettingsViewModel"
+    mc:Ignorable="d">
 
     <ScrollViewer>
         <Grid>
             <StackPanel
-                HorizontalAlignment="Stretch"
                 MaxWidth="1000"
+                HorizontalAlignment="Stretch"
                 Spacing="{StaticResource SettingsCardSpacing}">
 
                 <TextBlock Text="{local:Localize Key=GeneralSettingsOptions.Text}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
@@ -54,22 +54,22 @@
                     <fluControls:NumberBox Minimum="1" Value="{Binding RecentCount, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
-                <myControls:SettingsCard Header="{local:Localize Key=ShortcutHistoryLifeInDays}">
+                <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=ShortcutHistoryLifeInDays}">
                     <fluControls:NumberBox Minimum="1" Value="{Binding ShortcutHistoryLifeInDays, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
             </StackPanel>
 
             <myControls:Loading
+                x:Name="LoadingLayer"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
                 BlurAmount="8"
                 Content="{Binding LoadingItem, Mode=OneWay}"
                 ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
-                HorizontalAlignment="Stretch"
                 IsLoading="{Binding IsBusy, Mode=OneWay}"
                 TintColor="Black"
-                TintOpacity="0.4"
-                VerticalAlignment="Stretch"
-                x:Name="LoadingLayer" />
+                TintOpacity="0.4" />
         </Grid>
     </ScrollViewer>
 </UserControl>

@@ -52,7 +52,7 @@
 
                 <TextBox
                     Classes="revealPasswordButton"
-                    PasswordChar="*"
+                    PasswordChar="●"
                     RevealPassword="True">
                     Password Revealed
                 </TextBox>

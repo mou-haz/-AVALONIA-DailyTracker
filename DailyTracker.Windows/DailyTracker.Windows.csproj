@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+	<ApplicationIcon>Assets\avatar.ico</ApplicationIcon>
+	<TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>AnyCPU;x64;x86;ARM64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.0" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\WINUI3.DailyTracker\DailyTracker\DailyTracker.SharedUI.Windows\DailyTracker.SharedUI.Windows.csproj" />
+    <ProjectReference Include="..\DailyTracker.Presentation\DailyTracker.Presentation.csproj" />
+    <ProjectReference Include="..\DailyTracker\DailyTracker.csproj" />
+  </ItemGroup>
+</Project>

@@ -20,7 +20,7 @@ public class AppTitleBar : TemplatedControl
     }
 
     private void InitializeNotificationManager()
-    {
+    {  
         var manager = NativeNotificationManager.Current;
         if (manager != null)
         {

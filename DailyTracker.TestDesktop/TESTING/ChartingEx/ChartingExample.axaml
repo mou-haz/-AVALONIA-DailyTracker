@@ -13,11 +13,11 @@
     xmlns:controls="clr-namespace:DailyTracker.Controls;assembly=DailyTracker.Presentation"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:oxyPlot="clr-namespace:OxyPlot;assembly=OxyPlot"
     xmlns:testing="clr-namespace:DailyTracker.Infrastructure.TESTING"
     xmlns:visualElements="clr-namespace:LiveChartsCore.SkiaSharpView.VisualElements;assembly=LiveChartsCore.SkiaSharpView"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!--
     <UserControl.Resources>
         <DataTemplate x:DataType="chartLineSeries:ChartLineSeries" x:Key="LineSeriesTemplate">
             <avalonia:LineSeries
@@ -31,6 +31,7 @@
                 StrokeThickness="3" />
         </DataTemplate>
     </UserControl.Resources>
+    -->
 
     <TabControl>
 
@@ -50,6 +51,7 @@
                     </avalonia1:PieChart>
                 </controls:LiveChartWrapper>
 
+                <!--
                 <controls:SfCartesianChartExt
                     Background="White"
                     FontFamily="El Messiri"
@@ -74,11 +76,11 @@
                             ValueField="Value" />
                     </controls:SfCartesianChartExt.Series>
 
-                    <!--
+                    ~1~
                         <controls:SfCartesianChartExt.Legends>
                             <avalonia:Legend LegendPosition="BottomCenter" LegendTitle="[Charting Ex] Title: SfCartesianChartExt"/>
                         </controls:SfCartesianChartExt.Legends>
-                    -->
+                    @1@
 
                     <controls:SfCartesianChartExt.DefaultTrackerTemplate>
                         <ControlTemplate x:DataType="oxyPlot:TrackerHitResult">
@@ -104,7 +106,7 @@
                             </avalonia:TrackerControl>
                         </ControlTemplate>
                     </controls:SfCartesianChartExt.DefaultTrackerTemplate>
-                </controls:SfCartesianChartExt>
+                </controls:SfCartesianChartExt>-->
             </Grid>
 
         </TabItem>
@@ -135,6 +137,7 @@
                     </avalonia1:CartesianChart>
                 </controls:LiveChartWrapper>
 
+                <!--
                 <controls:SfCartesianChartExt
                     Background="White"
                     FontFamily="El Messiri"
@@ -145,10 +148,10 @@
                     SeriesTemplate="{StaticResource LineSeriesTemplate}"
                     Source="{Binding ChartSeries}"
                     VerticalAlignment="Stretch">
-                    <!--
+                    ~1~
                         Source="{Binding FinancesLineChartSeries}"
                         SeriesTemplate="{StaticResource LineSeriesTemplate}"
-                    -->
+                    @1@
 
                     <controls:SfCartesianChartExt.Axes>
                         <avalonia:DateTimeAxis
@@ -158,11 +161,11 @@
                         <avalonia:LinearAxis Position="Left" />
                     </controls:SfCartesianChartExt.Axes>
 
-                    <!--
+                    ~1~
                         <controls:SfCartesianChartExt.Legends>
                             <avalonia:Legend LegendPosition="BottomCenter" LegendTitle="[Charting Ex] Title: SfCartesianChartExt"/>
                         </controls:SfCartesianChartExt.Legends>
-                    -->
+                    @1@
 
                     <controls:SfCartesianChartExt.DefaultTrackerTemplate>
                         <ControlTemplate x:DataType="oxyPlot:TrackerHitResult">
@@ -188,7 +191,7 @@
                             </avalonia:TrackerControl>
                         </ControlTemplate>
                     </controls:SfCartesianChartExt.DefaultTrackerTemplate>
-                </controls:SfCartesianChartExt>
+                </controls:SfCartesianChartExt>-->
             </Grid>
         </TabItem>
 
@@ -212,6 +215,7 @@
                     </avalonia1:CartesianChart>
                 </controls:LiveChartWrapper>
 
+                <!--
                 <controls:SfCartesianChartExt
                     Background="White"
                     FontFamily="El Messiri"
@@ -222,12 +226,12 @@
                     SeriesTemplate="{StaticResource LineSeriesTemplate}"
                     Source="{Binding ChartSeries}"
                     VerticalAlignment="Stretch">
-                    <!--
+                    ~1~
                         Source="{Binding FinancesLineChartSeries}"
                         SeriesTemplate="{StaticResource LineSeriesTemplate}"
-                    -->
+                    @1@
 
-                    <!--
+                    ~1~
                     <controls:SfCartesianChartExt.Series>
                         <avalonia:LineSeries
                             DataFieldX="Name"
@@ -239,7 +243,7 @@
                             MarkerType="Circle"
                             MarkerFill="Green"/>
                     </controls:SfCartesianChartExt.Series>
-                    -->
+                    @1@
 
                     <controls:SfCartesianChartExt.Axes>
                         <avalonia:DateTimeAxis
@@ -249,11 +253,11 @@
                         <avalonia:LinearAxis Position="Left" />
                     </controls:SfCartesianChartExt.Axes>
 
-                    <!--
+                    ~1~
                         <controls:SfCartesianChartExt.Legends>
                             <avalonia:Legend LegendPosition="BottomCenter" LegendTitle="[Charting Ex] Title: SfCartesianChartExt"/>
                         </controls:SfCartesianChartExt.Legends>
-                    -->
+                    @1@
 
                     <controls:SfCartesianChartExt.DefaultTrackerTemplate>
                         <ControlTemplate x:DataType="oxyPlot:TrackerHitResult">
@@ -279,7 +283,7 @@
                             </avalonia:TrackerControl>
                         </ControlTemplate>
                     </controls:SfCartesianChartExt.DefaultTrackerTemplate>
-                </controls:SfCartesianChartExt>
+                </controls:SfCartesianChartExt>-->
             </Grid>
         </TabItem>
 

@@ -27,9 +27,10 @@
                                         Orientation="Horizontal"
                                         Spacing="4">
 
-                                        <TextBlock FontSize="18">
-                                            <Run Text="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=CountLabel, Mode=OneWay}" />
-                                        </TextBlock>
+                                        <TextBlock
+                                            FontSize="18"
+                                            Text="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=CountLabel, Mode=OneWay}"
+                                            VerticalAlignment="Center" />
 
                                         <myControls:OperationBusyContentSwitcher
                                             BaseOperation="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=ViewModel.RefreshTotalCountOperation, Mode=OneWay}"

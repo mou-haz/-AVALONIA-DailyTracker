@@ -1,5 +1,4 @@
 ﻿<UserControl
-    FlowDirection="RightToLeft"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.SettingsPage"
     x:DataType="homeViewModel:SettingsViewModel"
@@ -15,12 +14,15 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <fluControls:NavigationView
+        FlowDirection="RightToLeft"
         IsBackButtonVisible="False"
-        IsPaneOpen="True"
+        IsHitTestVisible="True"
         IsPaneToggleButtonVisible="True"
         IsSettingsVisible="False"
+        IsTabStop="False"
         MenuItemTemplateSelector="{StaticResource NavigationItemTemplateSelector}"
         MenuItemsSource="{Binding NavigationItems, Mode=OneWay}"
+        PaneDisplayMode="LeftCompact"
         SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
         x:Name="navView">
         <!--  not working here, but work if a listbox is used ?? SelectedItem="{Binding SelectedItem, Mode=TwoWay}"  -->
@@ -53,6 +55,7 @@
                 Width="320" />
         </fluControls:NavigationView.PaneHeader>
 
+        <!--
         <fluControls:NavigationView.PaneFooter>
             <StackPanel Orientation="Vertical">
                 <TextBlock
@@ -67,7 +70,8 @@
                 </TextBlock>
             </StackPanel>
         </fluControls:NavigationView.PaneFooter>
+        -->
 
-        <fluControls:Frame x:Name="rootFrame" />
+        <fluControls:Frame FlowDirection="LeftToRight" x:Name="rootFrame" />
     </fluControls:NavigationView>
 </UserControl>

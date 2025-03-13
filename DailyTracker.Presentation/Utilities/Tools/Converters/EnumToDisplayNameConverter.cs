@@ -6,7 +6,7 @@ public sealed class EnumToDisplayNameConverter : IValueConverter
         value switch
         {
             Enum @enum => @enum.GetDisplayName(),
-            _ => value.ToString()
+            _ => value?.ToString()
         };
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>

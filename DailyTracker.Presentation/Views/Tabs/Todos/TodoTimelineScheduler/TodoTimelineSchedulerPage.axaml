@@ -33,7 +33,17 @@
             <Grid ColumnDefinitions="Auto,*">
 
                 <Border Grid.Column="0" Padding="5,0">
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel
+                        Orientation="Horizontal"
+                        Spacing="4"
+                        VerticalAlignment="Center">
+
+                        <TextBlock
+                            FontSize="18"
+                            HorizontalAlignment="Center"
+                            Margin="6,6,0,0"
+                            Text="{local:Localize Key=TodosCount}"
+                            VerticalAlignment="Center" />
 
                         <controls:OperationBusyContentSwitcher
                             BaseOperation="{Binding RefreshOperation, Mode=OneWay}"
@@ -53,16 +63,10 @@
                                 FontSize="18"
                                 Foreground="Gray"
                                 HorizontalAlignment="Center"
-                                Text="{Binding Title, Mode=OneWay}" />
+                                Text="{Binding Title, Mode=OneWay}"
+                                VerticalAlignment="Center" />
                         </controls:OperationBusyContentSwitcher>
 
-                        <TextBlock
-                            FontSize="18"
-                            HorizontalAlignment="Center"
-                            Margin="6,6,0,0"
-                            VerticalAlignment="Center">
-                            <Run Text="{local:Localize Key=TodosCount}" />
-                        </TextBlock>
                     </StackPanel>
                 </Border>
                 <StackPanel

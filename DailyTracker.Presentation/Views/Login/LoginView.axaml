@@ -17,18 +17,6 @@
 
     <Grid RowDefinitions="2*,1*">
 
-        <TextBox
-            Grid.Row="0"
-            Grid.RowSpan="2"
-            Opacity="0"
-            x:Name="outsideTextbox">
-            <Interaction.Behaviors>
-                <EventTriggerBehavior EventName="GotFocus">
-                    <RemoveClassAction ClassName="InputFocused" StyledElement="LogoImage" />
-                </EventTriggerBehavior>
-            </Interaction.Behaviors>
-        </TextBox>
-
         <Grid Grid.Row="0" RowDefinitions="1*,1*">
             <StackPanel
                 Grid.Row="1"
@@ -40,6 +28,10 @@
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="GotFocus">
                             <AddClassAction ClassName="InputFocused" StyledElement="LogoImage" />
+                        </EventTriggerBehavior>
+
+                        <EventTriggerBehavior EventName="LostFocus">
+                            <RemoveClassAction ClassName="InputFocused" StyledElement="LogoImage" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
 
@@ -65,12 +57,13 @@
                             BorderThickness="1"
                             Command="{Binding LoginCommand}"
                             CommandParameter="{Binding #passWord.Text, Converter={StaticResource PasswordToLoginArgs}, Mode=OneWay}"
+                            Content="&#xF0AF;"
                             DockPanel.Dock="Right"
+                            FontFamily="{StaticResource SymbolThemeFontFamily}"
+                            FontSize="14"
                             IsTabStop="False"
                             Margin="5"
-                            VerticalAlignment="Bottom">
-                            <controls1:SymbolIcon Foreground="Gray" Symbol="{dailyTracker:Localize Key=loginButtonSymbol.Symbol}" />
-                        </Button>
+                            VerticalAlignment="Bottom" />
 
                         <TextBox
                             BorderBrush="Gray"
@@ -79,7 +72,7 @@
                             DockPanel.Dock="Right"
                             FontSize="18"
                             HorizontalAlignment="Stretch"
-                            PasswordChar="*"
+                            PasswordChar="●"
                             Watermark="{dailyTracker:Localize Key=PasswordBox.PlaceholderText}"
                             x:Name="passWord" />
 

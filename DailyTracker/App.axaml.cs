@@ -65,12 +65,21 @@ public partial class App : Avalonia.Application, IStartupControl
 
     private static IHost? _host;
 
+    public static Action<IContainer>? SetupContainer { get; set; }
+
     private static void PrepareAppHost(string serilogIOutputTemplate)
     {
         _host = new HostBuilder()
             .UseContentRoot(AppContext.BaseDirectory)
             .UseServiceProviderFactory(new DryIocServiceProviderFactory())
-            .ConfigureContainer<Container>(container => container.SetupDailyTrackerCoreModule().SetupAvaloniaHead())
+            .ConfigureContainer<Container>(container =>
+            {
+                container
+                    .SetupDailyTrackerCoreModule()
+                    .SetupAvaloniaHead();
+                
+                SetupContainer?.Invoke(container);
+            })
             .UseSerilog((_, loggerConfiguration) =>
             {
                 loggerConfiguration

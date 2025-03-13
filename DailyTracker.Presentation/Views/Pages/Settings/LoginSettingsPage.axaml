@@ -1,7 +1,8 @@
 <UserControl
+    mc:Ignorable="d"
     x:Class="DailyTracker.Views.LoginSettingsPage"
+    x:DataType="loginSettings:LoginSettingsViewModel"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:local="using:DailyTracker"
@@ -9,14 +10,13 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:views="clr-namespace:DailyTracker.Views"
-    x:DataType="loginSettings:LoginSettingsViewModel"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <ScrollViewer>
         <Grid>
             <StackPanel
-                MaxWidth="1000"
                 HorizontalAlignment="Stretch"
+                MaxWidth="1000"
                 Spacing="{StaticResource SettingsCardSpacing}">
 
                 <TextBlock Text="{local:Localize Key=LoginSettingsOptions.Text}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
@@ -44,73 +44,73 @@
                     IsExpanded="True">
                     <myControls:SettingsExpander.Items>
                         <StackPanel
-                            Margin="0,0,0,5"
                             HorizontalAlignment="Stretch"
+                            Margin="0,0,0,5"
                             Orientation="Vertical">
 
                             <DockPanel IsVisible="{Binding IncludeOldPasswordSupport, Mode=OneWay}" LastChildFill="True">
 
                                 <myControls:StateInfoBadge
-                                    Margin="5,0"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
                                     DockPanel.Dock="Right"
+                                    HorizontalAlignment="Center"
                                     IsVisible="{Binding OldPasswordCorrect, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
-                                    Severity="{Binding OldPasswordCorrect, Mode=OneWay, Converter={x:Static views:LoginSettingsPage.GetSeverityFromOldPasswordCorrect}}" />
+                                    Margin="10,0"
+                                    Severity="{Binding OldPasswordCorrect, Mode=OneWay, Converter={x:Static views:LoginSettingsPage.GetSeverityFromOldPasswordCorrect}}"
+                                    VerticalAlignment="Center" />
 
                                 <TextBox
-                                    x:Name="oldPassword"
-                                    Margin="20,10,10,10"
                                     BorderBrush="Gray"
                                     BorderThickness="1"
                                     Classes="revealPasswordButton"
                                     FontSize="16"
-                                    PasswordChar="*"
+                                    Margin="20,10,10,10"
+                                    PasswordChar="●"
                                     RevealPassword="False"
                                     Text="{Binding OldPassword, Mode=TwoWay}"
                                     UseFloatingWatermark="True"
-                                    Watermark="{local:Localize Key=OldPasswordBox.PlaceholderText}" />
+                                    Watermark="{local:Localize Key=OldPasswordBox.PlaceholderText}"
+                                    x:Name="oldPassword" />
 
                             </DockPanel>
 
                             <fluControls:NavigationViewItemSeparator IsVisible="{Binding IncludeOldPasswordSupport, Mode=OneWay}" />
 
                             <TextBox
-                                x:Name="newPassword"
-                                Margin="20,10,10,5"
                                 BorderBrush="Gray"
                                 BorderThickness="1"
                                 Classes="revealPasswordButton"
                                 FontSize="16"
-                                PasswordChar="*"
+                                Margin="20,10,10,5"
+                                PasswordChar="●"
                                 RevealPassword="False"
                                 Text="{Binding NewPassword, Mode=TwoWay}"
                                 UseFloatingWatermark="True"
-                                Watermark="{local:Localize Key=NewPasswordBox.PlaceholderText}" />
+                                Watermark="{local:Localize Key=NewPasswordBox.PlaceholderText}"
+                                x:Name="newPassword" />
 
                             <TextBox
-                                Margin="20,5,10,10"
                                 BorderBrush="Gray"
                                 BorderThickness="1"
                                 Classes="revealPasswordButton"
                                 FontSize="16"
-                                PasswordChar="*"
+                                Margin="20,5,10,10"
+                                PasswordChar="●"
                                 RevealPassword="False"
                                 Text="{Binding NewPasswordRepeat, Mode=TwoWay}"
                                 UseFloatingWatermark="True"
                                 Watermark="{local:Localize Key=RepeatNewPasswordBox.PlaceholderText}" />
 
                             <TextBlock
-                                Margin="20,5,10,5"
                                 Foreground="Red"
                                 IsVisible="{Binding UnMatch, Mode=OneWay}"
+                                Margin="20,5,10,5"
                                 Text="{local:Localize Key=UnmatchedPasswordLabel.Text}" />
 
                             <TextBlock
-                                x:Name="oldSameAsNewComment"
-                                Margin="20,5,10,5"
                                 Foreground="Red"
-                                Text="{local:Localize Key=OldPasswordIsSameAsNewPassword}">
+                                Margin="20,5,10,5"
+                                Text="{local:Localize Key=OldPasswordIsSameAsNewPassword}"
+                                x:Name="oldSameAsNewComment">
                                 <TextBlock.IsVisible>
                                     <MultiBinding Converter="{x:Static views:LoginSettingsPage.IsOldPasswordSimilarToNewPassword}">
                                         <Binding Mode="OneWay" Path="NewPassword" />
@@ -120,10 +120,10 @@
                             </TextBlock>
 
                             <Button
-                                Margin="5,0,5,0"
-                                HorizontalAlignment="Right"
                                 Command="{Binding UpdatePasswordCommand}"
-                                Content="{local:Localize Key=UpdatePasswordButton.Content}" />
+                                Content="{local:Localize Key=UpdatePasswordButton.Content}"
+                                HorizontalAlignment="Right"
+                                Margin="10,0" />
 
                         </StackPanel>
                     </myControls:SettingsExpander.Items>
@@ -132,15 +132,15 @@
             </StackPanel>
 
             <myControls:Loading
-                x:Name="LoadingLayer"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
                 BlurAmount="8"
                 Content="{Binding LoadingItem, Mode=OneWay}"
                 ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+                HorizontalAlignment="Stretch"
                 IsLoading="{Binding IsBusy, Mode=OneWay}"
                 TintColor="Black"
-                TintOpacity="0.4" />
+                TintOpacity="0.4"
+                VerticalAlignment="Stretch"
+                x:Name="LoadingLayer" />
         </Grid>
     </ScrollViewer>
 

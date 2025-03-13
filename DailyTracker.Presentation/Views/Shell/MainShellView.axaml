@@ -25,7 +25,7 @@
             IsTabStop="False"
             MenuItemTemplateSelector="{StaticResource NavigationItemTemplateSelector}"
             MenuItemsSource="{Binding Items, Mode=OneWay}"
-            PaneDisplayMode="LeftMinimal"
+            PaneDisplayMode="LeftCompact"
             SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
 
             <fluControls:NavigationView.Resources>

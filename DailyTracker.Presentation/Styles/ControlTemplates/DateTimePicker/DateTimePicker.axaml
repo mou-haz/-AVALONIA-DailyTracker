@@ -73,10 +73,10 @@
                     Center
                 </TextBox>
                 <TextBox Classes="clearButton">Clear</TextBox>
-                <TextBox Classes="revealPasswordButton" PasswordChar="*">Reveal Password</TextBox>
+                <TextBox Classes="revealPasswordButton" PasswordChar="●">Reveal Password</TextBox>
                 <TextBox
                     Classes="revealPasswordButton"
-                    PasswordChar="*"
+                    PasswordChar="●"
                     RevealPassword="True">
                     Password Revealed
                 </TextBox>

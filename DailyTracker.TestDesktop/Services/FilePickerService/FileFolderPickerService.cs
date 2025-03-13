@@ -10,7 +10,8 @@ namespace DailyTracker.Infrastructure.Services.FilePickerService;
 
 public sealed class FileFolderPickerService() : IFileFolderPickerService
 {
-    public async ValueTask<PickerResult> PickFileAsync(string buttonText = "Select", bool ThumbanailView = false, IList<string> filterTypes = null)
+    public async ValueTask<PickerResult> PickFileAsync(string buttonText = "Select", bool ThumbanailView = false,
+        IList<string>? filterTypes = null)
     {
         var topLevel = App.GetTopLevel();
         var storageProvider = topLevel.StorageProvider;

@@ -144,7 +144,7 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
             var stopwatch = Stopwatch.StartNew();
             Debug.WriteLine($"begin Navigate To {viewModelType.Name} {stopwatch.ElapsedMilliseconds} ms");
 
-            var navigationTransitionInfo = TransitionInfo as NavigationTransitionInfo;
+            var navigationTransitionInfo = TransitionInfo as NavigationTransitionInfo ?? new DrillInNavigationTransitionInfo();
 
             var content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content);
             await CheckAndHandleINavigatedFrom(content).ConfigureAwait(false);

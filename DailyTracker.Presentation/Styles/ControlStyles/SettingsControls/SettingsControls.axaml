@@ -4,6 +4,7 @@
 
     <ControlTheme TargetType="TextBlock" x:Key="SettingsSectionHeaderTextBlockStyle">
         <Setter Property="Margin" Value="1,29,0,5" />
+        <Setter Property="TextAlignment" Value="Left" />
     </ControlTheme>
 
 </ResourceDictionary>
