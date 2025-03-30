@@ -7,6 +7,7 @@ using Avalonia.Experimental.Data;
 using CommunityToolkit.Mvvm.Input;
 using DailyTracker.Application.Finances.Models.ProductModels;
 using DailyTracker.Base.Application.Extensions;
+using DailyTracker.Base.Domain.Common.Extensions.Expressions;
 
 namespace DailyTracker.Infrastructure.TESTING;
 

@@ -12,7 +12,6 @@ using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.VisualElements;
 using LiveChartsCore.VisualElements;
 using SkiaSharp;
-using Extensions = DailyTracker.Base.Domain.Common.Extensions.Extensions;
 
 namespace DailyTracker.Views;
 
@@ -53,7 +52,7 @@ public sealed partial class FinancesDashboardPage : UserControl, IPageWithViewMo
             return null;
         }
 
-        var fillColor = Extensions.StringToColor(chartSeries.DisplayName);
+        var fillColor = DailyTracker.Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
         var fillPaint = new SolidColorPaint(fillColor.AsSKColor());
 
         return

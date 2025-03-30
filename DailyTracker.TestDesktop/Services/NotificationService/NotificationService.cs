@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Avalonia;
 using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Base.Application.Services.NotificationService;
+using DailyTracker.Base.Application.Services.NotificationService.PushNotificationHelpers;
 using DailyTracker.Controls;
 
 namespace DailyTracker.Services.NotificationService;

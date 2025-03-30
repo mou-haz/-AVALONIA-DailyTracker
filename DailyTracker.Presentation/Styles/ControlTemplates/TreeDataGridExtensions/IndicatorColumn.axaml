@@ -23,15 +23,21 @@
                         <ToolTip Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Value.AllErrors, Mode=OneWay}" IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Value.ValidationResult, Mode=OneWay, Converter={x:Static myControls:TreeDataGridIndicatorCell.IsInErrorState}, TargetNullValue='false'}" />
                     </ToolTip.Tip>
 
-                    <!--  index doesn't update when sort is updated
+                    <!--  index doesn't update when sort is updated  -->
                     <TextBlock
                         FontFamily="{StaticResource ElMessiriFont}"
                         Foreground="Black"
                         HorizontalAlignment="Center"
-                        Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=RowIndex, Mode=OneWay, Converter={StaticResource AddConverter}, ConverterParameter=1}"
                         TextAlignment="Center"
                         VerticalAlignment="Center"
-                        ZIndex="1" />-->
+                        ZIndex="1">
+                        <TextBlock.Text>
+                            <MultiBinding>
+                                <Binding RelativeSource="{RelativeSource AncestorType=TreeDataGridRow}" />
+                                <Binding Path="Source.Rows.Count" RelativeSource="{RelativeSource AncestorType=TreeDataGrid}" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
 
                 </Border>
             </ControlTemplate>

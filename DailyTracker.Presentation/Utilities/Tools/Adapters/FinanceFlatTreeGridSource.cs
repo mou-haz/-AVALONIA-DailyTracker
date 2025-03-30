@@ -1,6 +1,7 @@
 using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
 using DailyTracker.Application.Finances.Models.FinanceModels;
+using DailyTracker.Base.Domain.Enums.FinanceType;
 using DailyTracker.Domain.Entities.FinanceEntities;
 
 namespace DailyTracker;

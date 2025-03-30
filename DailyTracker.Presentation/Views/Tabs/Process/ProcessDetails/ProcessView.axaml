@@ -13,6 +13,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:processEntities="clr-namespace:DailyTracker.Domain.Entities.ProcessEntities;assembly=DailyTracker.Domain"
     xmlns:processModels="clr-namespace:DailyTracker.Application.Process.ProcessModels;assembly=DailyTracker.Application"
+    xmlns:processOutputs="clr-namespace:DailyTracker.Base.Domain.Enums.ProcessOutputs;assembly=BuildBase.Domain"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -57,7 +58,7 @@
                             <ComboBox
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Center"
-                                ItemsSource="{x:Static datamodels:ProcessOutput.List}"
+                                ItemsSource="{x:Static processOutputs:ProcessOutput.List}"
                                 Margin="0,2,0,2"
                                 PlaceholderText="{local:Localize Key=ProcessOutput}"
                                 SelectedItem="{Binding EditableItem.NoOutput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">

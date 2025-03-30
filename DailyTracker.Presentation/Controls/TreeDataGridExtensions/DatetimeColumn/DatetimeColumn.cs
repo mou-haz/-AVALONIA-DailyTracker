@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls.Models.TreeDataGrid;
+using DailyTracker.Base.Domain.Common.Extensions.Expressions;
 
 namespace DailyTracker.Controls;
 

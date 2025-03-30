@@ -16,7 +16,7 @@ using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Drawing;
 using LiveChartsCore.SkiaSharpView.Painting;
 using SkiaSharp;
-using Extensions = DailyTracker.Base.Domain.Common.Extensions.Extensions;
+using Extensions = DailyTracker.Base.Domain.Common.Extensions.ObjectExtensions.Extensions;
 
 namespace DailyTracker.Infrastructure.TESTING;
 

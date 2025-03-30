@@ -144,7 +144,7 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
             var stopwatch = Stopwatch.StartNew();
             Debug.WriteLine($"begin Navigate To {viewModelType.Name} {stopwatch.ElapsedMilliseconds} ms");
 
-            var navigationTransitionInfo = TransitionInfo as NavigationTransitionInfo ?? new DrillInNavigationTransitionInfo();
+            var navigationTransitionInfo = TransitionInfo as NavigationTransitionInfo ?? new SuppressNavigationTransitionInfo();
 
             var content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content);
             await CheckAndHandleINavigatedFrom(content).ConfigureAwait(false);
@@ -158,11 +158,6 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
             }
 
             var result = frame.Navigate(pageService.GetPageType(viewModelType), parameter, navigationTransitionInfo);
-
-            if (!result)
-            {
-
-            }
 
             GetContentViewModelType = viewModelType;
 

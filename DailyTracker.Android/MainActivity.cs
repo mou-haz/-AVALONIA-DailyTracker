@@ -19,7 +19,7 @@ namespace DailyTracker.Android;
     Theme = "@style/MyTheme.NoActionBar",
     Icon = "@drawable/icon",
     MainLauncher = true,
-    ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
+    ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation)]
 public class MainActivity : AvaloniaMainActivity<App>
 {
     protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
@@ -29,8 +29,8 @@ public class MainActivity : AvaloniaMainActivity<App>
             .ConfigureFonts(fontManager => { fontManager.AddFontCollection(new SegoeFontCollection()); })
             .WithAppNotifications(this, new AppNotificationOptions()
             {
-                Channels = new[]
-                {
+                Channels =
+                [
                     new NotificationChannel(TitlebarViewModel.alertsNotificationsKey, "Alerts")
                     {
                         Actions =
@@ -45,8 +45,8 @@ public class MainActivity : AvaloniaMainActivity<App>
                         Avalonia.Labs.Notifications.NotificationPriority.High)
                     {
                         Actions = [new NativeNotificationAction("Reply", "reply")]
-                    },
-                }
+                    }
+                ]
             });
 
         Services.NotificationService.NotificationService.UpdatePushNotifier(pushNotification =>

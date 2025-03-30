@@ -108,7 +108,7 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
             return null;
         }
 
-        var fillColor = Base.Domain.Common.Extensions.Extensions.StringToColor(model.Title);
+        var fillColor = DailyTracker.Base.Domain.Common.Extensions.Extensions.StringToColor(model.Title);
         var fillPaint = new SolidColorPaint(fillColor.AsSKColor(), 7);
 
         return

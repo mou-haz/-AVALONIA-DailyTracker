@@ -1,6 +1,7 @@
 using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
 using DailyTracker.Application.Process.ProcessModels;
+using DailyTracker.Base.Domain.Enums.ProcessOutputs;
 using DailyTracker.Domain.Entities.ProcessEntities;
 
 namespace DailyTracker;

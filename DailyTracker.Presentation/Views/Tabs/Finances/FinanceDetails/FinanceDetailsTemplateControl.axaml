@@ -10,6 +10,7 @@
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.DetailsViewModel;assembly=DailyTracker.Application"
+    xmlns:financeType="clr-namespace:DailyTracker.Base.Domain.Enums.FinanceType;assembly=BuildBase.Domain"
     xmlns:fintype="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -60,7 +61,7 @@
                                 Background="{Binding EditableItem.Type, Mode=OneWay, Converter={StaticResource FinanceTypeToBrushConverter}}"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Center"
-                                ItemsSource="{x:Static fintype:FinanceType.List}"
+                                ItemsSource="{x:Static financeType:FinanceType.List}"
                                 PlaceholderText="{local:Localize Key=FinanceType}"
                                 SelectedItem="{Binding EditableItem.Type, Mode=TwoWay}"
                                 x:Name="financeTypeBox">

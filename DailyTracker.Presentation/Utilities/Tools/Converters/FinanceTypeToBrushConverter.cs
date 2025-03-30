@@ -1,4 +1,7 @@
-﻿namespace DailyTracker;
+﻿using DailyTracker.Base.Domain.Common.Extensions.ObjectExtensions;
+using DailyTracker.Base.Domain.Enums.FinanceType;
+
+namespace DailyTracker;
 
 public sealed class FinanceTypeToBrushConverter : IValueConverter
 {

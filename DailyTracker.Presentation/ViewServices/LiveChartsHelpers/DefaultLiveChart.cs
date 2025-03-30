@@ -143,7 +143,7 @@ public static class DefaultLiveChart
     public static ColumnSeries<ChartDataPoint>[] GetDefaultColumnSeries(ChartLineSeries chartSeries,
         Func<ChartDataPoint, int, Coordinate>? mapping)
     {
-        var fillColor = Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
+        var fillColor = DailyTracker.Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
         var fillPaint = new SolidColorPaint(fillColor.AsSKColor(), 7);
 
         return
@@ -204,7 +204,7 @@ public static class DefaultLiveChart
         Func<ChartPoint<T, VariableSVGPathGeometry, LabelGeometry>, string> customDataLabelsFormatter,
         double smoothness = 8)
     {
-        var strokeColor = Base.Domain.Common.Extensions.Extensions.StringToColor(displayName);
+        var strokeColor = DailyTracker.Base.Domain.Common.Extensions.Extensions.StringToColor(displayName);
         //var strokeColor = DefaultColors[new Random(displayName.GetHashCode()).Next(0, DefaultColors.Length)];
         var strokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 2.5f);
         var geometryStrokePaint = new SolidColorPaint(strokeColor.AsSKColor(), 4f);
@@ -254,7 +254,7 @@ public static class DefaultLiveChart
             return null;
         }
 
-        var pieFillColor = Base.Domain.Common.Extensions.Extensions.StringToColor(point.Name.ToString());
+        var pieFillColor = DailyTracker.Base.Domain.Common.Extensions.Extensions.StringToColor(point.Name.ToString());
         //var index = new Random(point.Name.GetHashCode()).Next(0, DefaultColors.Length);
         //var pieFillColor = DefaultColors[index];
         var pieFillPaint = new SolidColorPaint(pieFillColor.AsSKColor())
