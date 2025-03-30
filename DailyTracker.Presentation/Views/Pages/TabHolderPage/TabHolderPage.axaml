@@ -90,21 +90,14 @@
                     </StackPanel>
                 </fluControls:TabViewItem.Header>
 
-                <ContentControl HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-                    <fluControls:Frame
-                        Background="{DynamicResource SystemChromeMediumColor}"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Stretch"
-                        VerticalAlignment="Stretch"
-                        VerticalContentAlignment="Stretch"
-                        x:Name="mainFrame">
-                        <Interaction.Behaviors>
-                            <EventTriggerBehavior EventName="Loaded">
-                                <InvokeCommandAction Command="{StaticResource initializeNavigationCommand}" CommandParameter="{Binding #mainFrame, Mode=OneWay}" />
-                            </EventTriggerBehavior>
-                        </Interaction.Behaviors>
-                    </fluControls:Frame>
-                </ContentControl>
+                <!--  using anything other than the defualt navigation entrance transition result in the problematic top padding ?!  -->
+                <fluControls:Frame Background="{DynamicResource SystemChromeMediumColor}" x:Name="mainFrame">
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Loaded">
+                            <InvokeCommandAction Command="{StaticResource initializeNavigationCommand}" CommandParameter="{Binding #mainFrame, Mode=OneWay}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </fluControls:Frame>
 
             </fluControls:TabViewItem>
         </DataTemplate>
