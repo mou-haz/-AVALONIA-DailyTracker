@@ -23,9 +23,12 @@
         MenuItemTemplateSelector="{StaticResource NavigationItemTemplateSelector}"
         MenuItemsSource="{Binding NavigationItems, Mode=OneWay}"
         PaneDisplayMode="LeftCompact"
-        SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
         x:Name="navView">
         <!--  not working here, but work if a listbox is used ?? SelectedItem="{Binding SelectedItem, Mode=TwoWay}"  -->
+
+        <fluControls:NavigationView.SelectedItem>
+            <Binding Mode="TwoWay" Path="SelectedItem" />
+        </fluControls:NavigationView.SelectedItem>
 
         <fluControls:NavigationView.AutoCompleteBox>
             <AutoCompleteBox

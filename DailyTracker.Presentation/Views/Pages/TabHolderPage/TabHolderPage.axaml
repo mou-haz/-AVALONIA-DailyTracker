@@ -4,6 +4,7 @@
     x:Class="DailyTracker.Views.TabHolderPage"
     x:DataType="tabHolderViewModel:MainTabsHolderViewModel"
     xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:genericTabViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;assembly=DailyTracker.Application"
@@ -18,11 +19,20 @@
         <input:XamlUICommand Command="{Binding CloseTabCommand}" x:Key="CloseTabCommand" />
         <input:XamlUICommand Command="{Binding DuplicateTabCommand}" x:Key="DuplicateTabCommand" />
 
+        <ControlTheme
+            BasedOn="{StaticResource TransparentButton}"
+            TargetType="Button"
+            x:Key="NavigationButtonTheme">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontFamily" Value="{StaticResource SymbolThemeFontFamily}" />
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="25" />
+        </ControlTheme>
+
         <DataTemplate x:DataType="genericTabViewModel:BaseTabViewModel" x:Key="TabTemplate">
-            <fluControls:TabViewItem IconSource="{Binding Icon, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}" Padding="0,5,0,0">
+            <fluControls:TabViewItem Padding="0,5,0,0">
                 <fluControls:TabViewItem.Resources>
                     <input:XamlUICommand Command="{Binding InitializeNavigationCommand}" x:Key="initializeNavigationCommand" />
-
                 </fluControls:TabViewItem.Resources>
 
                 <fluControls:TabViewItem.Styles>
@@ -70,24 +80,36 @@
                 -->
 
                 <fluControls:TabViewItem.Header>
-                    <StackPanel Orientation="Horizontal">
+                    <DockPanel>
+                        <fluControls:IconSourceElement
+                            DockPanel.Dock="Left"
+                            Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
+                            IconSource="{Binding Icon, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}"
+                            Margin="0,0,8,0" />
+
+                        <Button
+                            Command="{Binding GoForwardCommand, Mode=OneWay}"
+                            Content="&#xE72A;"
+                            DockPanel.Dock="Right"
+                            Theme="{StaticResource NavigationButtonTheme}" />
+
+                        <Button
+                            Command="{Binding GoBackCommand, Mode=OneWay}"
+                            Content="&#xE72B;"
+                            DockPanel.Dock="Right"
+                            Theme="{StaticResource NavigationButtonTheme}" />
 
                         <TextBlock
+                            FontFamily="Cairo"
+                            FontSize="14"
                             HorizontalAlignment="Center"
-                            MaxLines="1"
+                            Margin="3,0"
+                            MaxHeight="24"
                             Text="{Binding Title, Mode=OneWay}"
-                            TextAlignment="Center"
+                            ToolTip.Tip="{Binding Title, Mode=OneWay}"
                             VerticalAlignment="Center" />
 
-                        <Button Command="{Binding GoBackCommand}">
-                            <fluControls:FontIcon Glyph="&#xE72B;" />
-                        </Button>
-
-                        <Button Command="{Binding GoForwardCommand}">
-                            <fluControls:FontIcon Glyph="&#xE72A;" />
-                        </Button>
-
-                    </StackPanel>
+                    </DockPanel>
                 </fluControls:TabViewItem.Header>
 
                 <!--  using anything other than the defualt navigation entrance transition result in the problematic top padding ?!  -->

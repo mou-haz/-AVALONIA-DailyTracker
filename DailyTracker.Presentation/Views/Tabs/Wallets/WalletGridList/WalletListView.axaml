@@ -112,11 +112,13 @@
                             TextWrapping="Wrap"
                             Theme="{StaticResource PageTitleStyle}" />
 
-                        <DockPanel>
+                        <DockPanel VerticalAlignment="Top">
                             <TextBlock
                                 DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
+                                TextTrimming="None"
+                                TextWrapping="NoWrap"
+                                Theme="{StaticResource BodyTextStyle}"
+                                VerticalAlignment="Top">
                                 <Run
                                     FontFamily="Times New Roman"
                                     Foreground="DarkGray"
@@ -124,17 +126,19 @@
                                 <Run
                                     FontFamily="Times New Roman"
                                     Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
+                                    Text=":" />
+                                <Run
+                                    FontFamily="Times New Roman"
+                                    Foreground="DarkGray"
+                                    Text="  " />
                             </TextBlock>
+
                             <TextBlock
                                 DockPanel.Dock="Right"
+                                Text="{Binding Credit, Mode=OneWay, Converter={StaticResource ToStringConverter}, ConverterParameter='N2'}"
                                 TextAlignment="Right"
                                 TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run Text="{Binding Credit, Mode=OneWay, Converter={StaticResource ToStringConverter}, ConverterParameter='#.##'}" />
-                                <LineBreak />
-                            </TextBlock>
+                                Theme="{StaticResource BodyTextStyle}" />
 
                         </DockPanel>
 

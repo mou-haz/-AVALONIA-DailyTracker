@@ -7,6 +7,7 @@
     x:DataType="listViewModels:NotificationGridListViewModel"
     x:TypeArguments="notificationModel:NotificationModel, notificationEntities:NotificationEntity"
     xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
@@ -115,283 +116,34 @@
                             TextWrapping="Wrap"
                             Theme="{StaticResource PageSubTitleStyle}" />
 
-                        <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=NotificationStartDate}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Right"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
+                        <controls:LabelValueItem Label="{local:Localize Key=NotificationStartDate}" Value="{Binding NotificationFirstDueDate, Mode=OneWay}" />
 
-                                <Run Text="{Binding NotificationFirstDueDate, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
+                        <controls:LabelValueItem Label="{local:Localize Key=NextDateBasis}" Value="{Binding NextDateBasis, Mode=OneWay}" />
 
-                        </DockPanel>
+                        <controls:LabelValueItem Label="{local:Localize Key=NotificationNextDate}" Value="{Binding NextDateString, Mode=OneWay}" />
 
-                        <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=NextDateBasis}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Right"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
+                        <controls:LabelValueItem Label="{local:Localize Key=NotificationLastDoneDate}" Value="{Binding DoneDateString, Mode=OneWay}" />
 
-                                <Run Text="{Binding NextDateBasis, Mode=OneWay, Converter={StaticResource EnumDisplayName}}" />
-                                <LineBreak />
-                            </TextBlock>
+                        <controls:LabelValueItem Label="{local:Localize Key=NotificationRepeat}" Value="{Binding Repeat, Mode=OneWay}" />
 
-                        </DockPanel>
+                        <controls:LabelValueItem
+                            IsVisible="{Binding ShoultRepeatTillCount, Mode=OneWay}"
+                            Label="{local:Localize Key=NotificationRepetitionCount}"
+                            Value="{Binding NumberOfRepititions, Mode=OneWay}" />
 
-                        <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=NotificationNextDate}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Right"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
+                        <controls:LabelValueItem
+                            IsVisible="{Binding ShoultRepeatTillDate, Mode=OneWay}"
+                            Label="{local:Localize Key=NotificationRepetitionUnitl}"
+                            Value="{Binding RepetitionUntil, Mode=OneWay}" />
 
-                                <Run Text="{Binding NextDateString, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
+                        <controls:LabelValueItem Label="{local:Localize Key=NotificationFrequency}" Value="{Binding Frequency, Mode=OneWay}" />
 
-                        </DockPanel>
+                        <controls:LabelValueItem
+                            IsVisible="{Binding ManualFrequency, Mode=OneWay}"
+                            Label="{local:Localize Key=NotificationFrequencyDetailed}"
+                            Value="{Binding FrequencyByDays, Mode=OneWay}" />
 
-                        <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=NotificationLastDoneDate}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Right"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-
-                                <Run Text="{Binding DoneDateString, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
-
-                        <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=NotificationRepeat}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Right"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-
-                                <Run Text="{Binding Repeat.Name, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
-
-                        <DockPanel IsVisible="{Binding ShoultRepeatTillCount, Mode=OneWay}">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=NotificationRepetitionCount}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Right"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-
-                                <Run Text="{Binding NumberOfRepititions, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
-
-                        <DockPanel IsVisible="{Binding ShoultRepeatTillDate, Mode=OneWay}">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=NotificationRepetitionCount}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Right"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-
-                                <Run Text="{Binding RepetitionUntil, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
-
-                        <DockPanel>
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=NotificationFrequency}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Right"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-
-                                <Run Text="{Binding Frequency.Name, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
-
-                        <DockPanel IsVisible="{Binding ManualFrequency, Mode=OneWay}">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=NotificationRepeat}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Right"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-
-                                <Run Text="{Binding FrequencyByDays, Mode=OneWay}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" " />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=Day}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
-
-                        <DockPanel>
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=LastModified}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Right"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-
-                                <Run Text="{Binding LastModified, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
+                        <controls:LabelValueItem Label="{local:Localize Key=LastModified}" Value="{Binding LastModified, Mode=OneWay}" />
 
                     </StackPanel>
 

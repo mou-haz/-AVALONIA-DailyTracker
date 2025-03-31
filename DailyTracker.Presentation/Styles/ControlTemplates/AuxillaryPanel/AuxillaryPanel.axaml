@@ -1,5 +1,6 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -20,17 +21,23 @@
                             Margin="5"
                             MaxHeight="350"
                             MinWidth="250">
+
+                            <TreeView.ItemContainerTheme>
+                                <ControlTheme
+                                    BasedOn="{StaticResource {x:Type TreeViewItem}}"
+                                    TargetType="TreeViewItem"
+                                    x:DataType="stringDecoy:NodeStringDecoy">
+                                    <Setter Property="(dailyTracker:ControlExtensions.DoubleTappedCommand)" Value="{Binding ClickCommand, Mode=OneWay}" />
+                                </ControlTheme>
+                            </TreeView.ItemContainerTheme>
+
                             <TreeView.ItemTemplate>
                                 <TreeDataTemplate ItemsSource="{Binding Children, Mode=OneWay}" x:DataType="stringDecoy:NodeStringDecoy">
-                                    <Button
-                                        Command="{Binding ClickCommand, Mode=OneWay}"
-                                        CommandParameter="{Binding .}"
-                                        Content="{Binding Text, Mode=OneWay}"
+                                    <TextBlock
                                         HorizontalAlignment="Stretch"
-                                        HorizontalContentAlignment="Stretch"
-                                        Padding="0"
-                                        Theme="{StaticResource SimpleButtonStyleWithNoAdditions}"
-                                        VerticalContentAlignment="Stretch" />
+                                        Padding="0,3"
+                                        Text="{Binding Text, Mode=OneWay}"
+                                        TextAlignment="Left" />
                                 </TreeDataTemplate>
                             </TreeView.ItemTemplate>
                         </TreeView>

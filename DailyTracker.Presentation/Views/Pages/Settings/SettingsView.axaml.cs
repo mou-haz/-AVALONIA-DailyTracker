@@ -20,9 +20,8 @@ public sealed partial class SettingsPage : UserControl, IPageWithViewModel<Setti
             return Dispatcher.UIThread.InvokeAsync(() => SetViewModelImpl(viewModel), DispatcherPriority.Send);
         }
 
-        viewModel.OnInitialiazeNavigation(rootFrame);
         DataContext = viewModel;
-
+        viewModel.OnInitialiazeNavigation(rootFrame);
         return Task.CompletedTask;
     }
 

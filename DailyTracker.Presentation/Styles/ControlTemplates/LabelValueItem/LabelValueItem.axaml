@@ -1,0 +1,52 @@
+<ResourceDictionary
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ControlTheme TargetType="myControls:LabelValueItem" x:Key="{x:Type myControls:LabelValueItem}">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:LabelValueItem">
+
+                    <DockPanel DockPanel.Dock="Top">
+                        <TextBlock
+                            DockPanel.Dock="Left"
+                            TextTrimming="None"
+                            TextWrapping="NoWrap"
+                            Theme="{StaticResource BodyTextStyle}"
+                            VerticalAlignment="Top">
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="{TemplateBinding Label}" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text=":" />
+                            <Run
+                                FontFamily="Times New Roman"
+                                Foreground="DarkGray"
+                                Text="  " />
+                        </TextBlock>
+
+                        <TextBlock
+                            DockPanel.Dock="Right"
+                            Text="{TemplateBinding Value}"
+                            TextAlignment="Right"
+                            TextWrapping="Wrap"
+                            Theme="{StaticResource BodyTextStyle}" />
+
+                        <TextBlock DockPanel.Dock="Bottom" IsVisible="{TemplateBinding NeedLineBreak}">
+                            <LineBreak />
+                        </TextBlock>
+                    </DockPanel>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

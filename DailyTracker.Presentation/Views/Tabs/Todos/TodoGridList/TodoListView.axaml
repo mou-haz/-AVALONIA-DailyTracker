@@ -44,7 +44,6 @@
                 BorderThickness="2"
                 CornerRadius="{StaticResource ItemCornerRadius}"
                 HorizontalAlignment="Stretch"
-                MinHeight="385"
                 Padding="5,3,5,10"
                 VerticalAlignment="Stretch">
                 <Grid
@@ -94,15 +93,15 @@
 
                     </DropDownButton>
 
-                    <DockPanel
+                    <StackPanel
                         HorizontalAlignment="Stretch"
                         Margin="10,4"
+                        Orientation="Vertical"
                         ToolTip.Tip="{Binding Notes, Mode=OneWay}"
                         ZIndex="0"
                         x:Name="itemPanel">
 
                         <TextBlock
-                            DockPanel.Dock="Top"
                             IsHitTestVisible="True"
                             Margin="0,0,0,10"
                             Text="{Binding Category, Mode=OneWay}"
@@ -111,107 +110,28 @@
                             Theme="{StaticResource PageTitleStyle}" />
 
                         <TextBlock
-                            DockPanel.Dock="Top"
                             Margin="0,0,0,10"
                             Text="{Binding Todo, Mode=OneWay}"
                             TextAlignment="Center"
                             TextWrapping="Wrap"
                             Theme="{StaticResource PageSubTitleStyle}" />
 
-                        <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=Dueto}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run Text="{Binding Dueto, Mode=OneWay}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" --- ID: " />
-                                <Run Text="{Binding Id, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
+                        <controls:LabelValueItem Label="{local:Localize Key=Dueto}" Value="{Binding Dueto, Mode=OneWay}" />
 
-                        </DockPanel>
+                        <controls:LabelValueItem Label="{local:Localize Key=AddedDate}" Value="{Binding AddedDate, Mode=OneWay}" />
 
-                        <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=AddedDate}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-
-                                <Run Text="{Binding AddedDate, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
-
-                        <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=LastModified}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run Text="{Binding LastModified, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
+                        <controls:LabelValueItem Label="{local:Localize Key=LastModified}" Value="{Binding LastModified, Mode=OneWay}" />
 
                         <controls:ComparableRange
                             DockPanel.Dock="Top"
                             HorizontalAlignment="Stretch"
-                            Margin="20,0"
+                            Margin="20,10,20,0"
                             Orientation="Horizontal"
                             Source="{Binding Timeline, Mode=OneWay}"
                             ToolTip.Tip="{Binding Duration, Mode=OneWay, Converter={StaticResource DatetimeConverter}}"
                             VerticalAlignment="Center" />
 
-                    </DockPanel>
+                    </StackPanel>
                 </Grid>
 
             </Border>

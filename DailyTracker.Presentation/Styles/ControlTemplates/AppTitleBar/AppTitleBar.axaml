@@ -160,6 +160,7 @@
                             <myControls:FontIconButton
                                 Content="&#xECC5;"
                                 CornerRadius="99"
+                                FontSize="18"
                                 Margin="0,0,0,0"
                                 x:Name="backgroundTimersPopupButton">
                                 <Interaction.Behaviors>
@@ -177,7 +178,7 @@
                                 FontWeight="Bold"
                                 Foreground="White"
                                 HorizontalAlignment="Right"
-                                Margin="0,-3,3,0"
+                                Margin="0,-3,0,0"
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers.Count, Mode=OneWay}"
                                 VerticalAlignment="Top" />
 
@@ -186,7 +187,7 @@
                                 FontWeight="Bold"
                                 Foreground="White"
                                 HorizontalAlignment="Right"
-                                Margin="0,-3,3,0"
+                                Margin="0,-3,0,0"
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.RunningTimers, Mode=OneWay}"
                                 VerticalAlignment="Bottom" />
 

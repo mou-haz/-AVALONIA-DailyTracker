@@ -53,8 +53,7 @@
                 <Rectangle
                     Fill="#7f7f7f7f"
                     HorizontalAlignment="Stretch"
-                    Margin="5,0"
-                    MinHeight="45"
+                    MinHeight="35"
                     RadiusX="4"
                     RadiusY="4"
                     VerticalAlignment="Center"

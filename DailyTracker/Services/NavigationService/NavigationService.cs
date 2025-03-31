@@ -11,6 +11,11 @@ namespace DailyTracker.Application.Services;
 
 public sealed class NavigationService(IPageService pageService) : INavigationService
 {
+    private static readonly EntranceNavigationTransitionInfo DefaultNavigationTransitionInfo = new()
+    {
+        FromVerticalOffset = 0,
+    };
+
     private Func<object, Task> NavigatedToPreparationFunction { get; set; } = _ => Task.CompletedTask;
 
     public INavigationInstance ConfigureNavigatedToPreparationFunction(
@@ -99,7 +104,7 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
 
     public async Task UpdateUILanguage()
     {
-        await Frame.ClearHistory(HandleContentFunc);
+        await Frame.ClearHistory(HandleContentFunc).ConfigureAwait(false);
 
         Task<bool> HandleContentFunc(object _content) => Navigate(pageService.GetViewModelType(
                 _content.GetType())!,
@@ -131,10 +136,8 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
     }
 
     private Task<bool> NavigateInternal<T>(Func<object, Task> contentHandleTask, Type viewModelType,
-        T? parameter = default, object? TransitionInfo = null)
-    {
-        return NavigateForFrame(Frame, contentHandleTask, viewModelType, parameter, TransitionInfo);
-    }
+        T? parameter = default, object? TransitionInfo = null) =>
+        NavigateForFrame(Frame, contentHandleTask, viewModelType, parameter, TransitionInfo);
 
     private async Task<bool> NavigateForFrame<T>(Frame frame, Func<object, Task> setViewModelTask, Type viewModelType,
         T? parameter = default, object? TransitionInfo = null)
@@ -144,7 +147,8 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
             var stopwatch = Stopwatch.StartNew();
             Debug.WriteLine($"begin Navigate To {viewModelType.Name} {stopwatch.ElapsedMilliseconds} ms");
 
-            var navigationTransitionInfo = TransitionInfo as NavigationTransitionInfo /*?? new SuppressNavigationTransitionInfo()*/;
+            var navigationTransitionInfo = TransitionInfo as NavigationTransitionInfo ??
+                                           DefaultNavigationTransitionInfo;
 
             var content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content);
             await CheckAndHandleINavigatedFrom(content).ConfigureAwait(false);

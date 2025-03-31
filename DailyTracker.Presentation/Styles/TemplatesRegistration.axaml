@@ -8,6 +8,7 @@
     <Styles.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/LabelValueItem/LabelValueItem.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlTemplates/AppTitleBar/AppTitleBar.axaml" />
 

@@ -7,6 +7,7 @@
     x:DataType="listViewModels:FinanceGridListViewModel"
     x:TypeArguments="financeModels:FinanceModel, financeEntities:FinanceEntity"
     xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:financeEntities="clr-namespace:DailyTracker.Domain.Entities.FinanceEntities;assembly=DailyTracker.Domain"
@@ -116,86 +117,12 @@
                             TextWrapping="WrapWithOverflow"
                             Theme="{StaticResource PageSubTitleStyle}" />
 
-                        <DockPanel>
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=Dueto}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run Text="{Binding Relatedentity, Mode=OneWay}" />
-                                <Run Text="{Binding Id, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
+                        <controls:LabelValueItem Label="{local:Localize Key=Dueto}" Value="{Binding Relatedentity, Mode=OneWay}" />
 
-                        </DockPanel>
+                        <controls:LabelValueItem Label="{local:Localize Key=FinanceType}" Value="{Binding Type, Mode=OneWay}" />
 
-                        <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=FinanceType}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
+                        <controls:LabelValueItem Label="{local:Localize Key=LastModified}" Value="{Binding LastModified, Mode=OneWay}" />
 
-                                <Run Text="{Binding Type.Name, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
-
-                        <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                DockPanel.Dock="Left"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text="{local:Localize Key=LastModified}" />
-                                <Run
-                                    FontFamily="Times New Roman"
-                                    Foreground="DarkGray"
-                                    Text=" : " />
-                                <LineBreak />
-                            </TextBlock>
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap"
-                                Theme="{StaticResource BodyTextStyle}">
-
-                                <Run Text="{Binding LastModified, Mode=OneWay}" />
-                                <LineBreak />
-                            </TextBlock>
-
-                        </DockPanel>
                     </StackPanel>
                 </Grid>
             </Border>

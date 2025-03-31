@@ -8,15 +8,10 @@
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Todos.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
-    xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:local="using:DailyTracker"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-
-    <UserControl.Resources>
-        <input:StandardUICommand Command="{Binding NodeIdTappedCommand, Mode=OneWay}" x:Key="nodeTappedCommand" />
-    </UserControl.Resources>
 
     <Border
         HorizontalAlignment="Stretch"
@@ -99,18 +94,22 @@
 
                                 <ListBox ItemsSource="{Binding QuickSearchResults}">
 
+                                    <ListBox.ItemContainerTheme>
+                                        <ControlTheme
+                                            BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                            TargetType="ListBoxItem"
+                                            x:DataType="stringDecoy:NodeStringDecoy">
+                                            <Setter Property="(local:ControlExtensions.DoubleTappedCommand)" Value="{Binding ElementName=root, Path=((homeViewModel:TodoViewModel)DataContext).NodeIdTappedCommand, Mode=OneWay}" />
+                                        </ControlTheme>
+                                    </ListBox.ItemContainerTheme>
+
                                     <ListBox.ItemTemplate>
                                         <DataTemplate x:DataType="stringDecoy:NodeStringDecoy">
-                                            <Button
-                                                Command="{StaticResource nodeTappedCommand}"
-                                                CommandParameter="{Binding .}"
-                                                Content="{Binding Text, Mode=OneWay}"
+                                            <TextBlock
                                                 HorizontalAlignment="Stretch"
-                                                HorizontalContentAlignment="Stretch"
-                                                Padding="0"
-                                                Theme="{StaticResource SimpleButtonStyleWithNoAdditions}"
-                                                VerticalAlignment="Stretch"
-                                                VerticalContentAlignment="Stretch" />
+                                                Padding="3,5"
+                                                Text="{Binding Text, Mode=OneWay}"
+                                                VerticalAlignment="Stretch" />
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
                                 </ListBox>

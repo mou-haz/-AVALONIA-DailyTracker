@@ -14,10 +14,6 @@
     xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <UserControl.Resources>
-        <input:StandardUICommand Command="{Binding NodeIdTappedCommand, Mode=OneWay}" x:Key="nodeTappedCommand" />
-    </UserControl.Resources>
-
     <Border
         HorizontalAlignment="Stretch"
         Padding="5,3"
@@ -102,18 +98,22 @@
 
                                 <ListBox ItemsSource="{Binding QuickSearchResults}">
 
+                                    <ListBox.ItemContainerTheme>
+                                        <ControlTheme
+                                            BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                            TargetType="ListBoxItem"
+                                            x:DataType="stringDecoy:NodeStringDecoy">
+                                            <Setter Property="(local:ControlExtensions.DoubleTappedCommand)" Value="{Binding ElementName=root, Path=((homeViewModel:FinanceViewModel)DataContext).NodeIdTappedCommand, Mode=OneWay}" />
+                                        </ControlTheme>
+                                    </ListBox.ItemContainerTheme>
+
                                     <ListBox.ItemTemplate>
                                         <DataTemplate x:DataType="stringDecoy:NodeStringDecoy">
-                                            <Button
-                                                Command="{StaticResource nodeTappedCommand}"
-                                                CommandParameter="{Binding .}"
-                                                Content="{Binding Text, Mode=OneWay}"
+                                            <TextBlock
                                                 HorizontalAlignment="Stretch"
-                                                HorizontalContentAlignment="Stretch"
-                                                Padding="0"
-                                                Theme="{StaticResource SimpleButtonStyleWithNoAdditions}"
-                                                VerticalAlignment="Stretch"
-                                                VerticalContentAlignment="Stretch" />
+                                                Padding="3,5"
+                                                Text="{Binding Text, Mode=OneWay}"
+                                                VerticalAlignment="Stretch" />
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
                                 </ListBox>
