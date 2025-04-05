@@ -22,6 +22,9 @@ public sealed partial class SettingsPage : UserControl, IPageWithViewModel<Setti
 
         DataContext = viewModel;
         viewModel.OnInitialiazeNavigation(rootFrame);
+        
+        navView.UpdateLayout();
+
         return Task.CompletedTask;
     }
 

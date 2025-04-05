@@ -2,10 +2,13 @@
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.Application"
     xmlns:styles="using:DailyTracker.Styles"
+    xmlns:ui="using:FluentAvalonia.UI.Controls"
+    xmlns:uip="clr-namespace:FluentAvalonia.UI.Controls.Primitives;assembly=FluentAvalonia"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <styles:NavigationItemTemplateSelector
@@ -21,7 +24,8 @@
         <fluControls:NavigationViewItem
             Content="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
             IconSource="{Binding IconSource, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}"
-            MenuItemsSource="{Binding NavigationItems, Mode=OneWay}">
+            MenuItemsSource="{Binding NavigationItems, Mode=OneWay}"
+            dailyTracker:NVIExtensions.PositionAfterTemplating="True">
 
             <fluControls:NavigationViewItem.InfoBadge>
                 <fluControls:InfoBadge

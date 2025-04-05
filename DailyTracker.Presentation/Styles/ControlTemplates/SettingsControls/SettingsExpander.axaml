@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:utilities="clr-namespace:DailyTracker.Presentation.Utilities"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <x:String x:Key="SettingsExpanderChevronToolTip">Show all settings</x:String>
@@ -132,6 +133,11 @@
                         MinWidth="{TemplateBinding MinWidth}"
                         Name="RootGrid"
                         RowDefinitions="Auto,*">
+
+                        <Grid.Resources>
+                            <utilities:DoubleValueHolder x:Key="Slider" />
+                        </Grid.Resources>
+
                         <ToggleButton
                             AutomationProperties.AutomationId="ExpanderToggleButton"
                             AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
@@ -152,10 +158,7 @@
                             Theme="{StaticResource SettingsExpanderHeaderDownStyle}"
                             VerticalContentAlignment="{StaticResource ExpanderHeaderVerticalContentAlignment}"
                             x:Name="ExpanderHeader" />
-                        <!--
-                            The clip is a composition clip applied in code for microsoft ui controls, here it will be applied
-                            on template application for settingsExpander ?
-                        -->
+
                         <Border
                             ClipToBounds="True"
                             Grid.Row="1"
@@ -171,12 +174,45 @@
                                 Padding="{TemplateBinding Padding}"
                                 VerticalAlignment="Stretch"
                                 x:Name="ExpanderContent">
+
+                                <Border.RenderTransform>
+                                    <TranslateTransform>
+                                        <!--<TranslateTransform.X>
+                                            <MultiBinding Converter="{StaticResource MultiplyConverter}">
+                                                <Binding
+                                                    Mode="OneWay"
+                                                    Path="X"
+                                                    Source="{StaticResource Slider}" />
+                                                <Binding
+                                                    ElementName="ContentPresenter"
+                                                    Mode="OneWay"
+                                                    Path="Bounds.Height"
+                                                    Source="{StaticResource Slider}" />
+                                            </MultiBinding>
+                                        </TranslateTransform.X>
+                                        <TranslateTransform.Y>
+                                            <MultiBinding Converter="{StaticResource MultiplyConverter}">
+                                                <Binding
+                                                    Mode="OneWay"
+                                                    Path="Y"
+                                                    Source="{StaticResource Slider}" />
+                                                <Binding
+                                                    ElementName="ContentPresenter"
+                                                    Mode="OneWay"
+                                                    Path="Bounds.Height"
+                                                    Source="{StaticResource Slider}" />
+                                            </MultiBinding>
+                                        </TranslateTransform.Y>-->
+                                    </TranslateTransform>
+                                </Border.RenderTransform>
+
                                 <ContentPresenter
                                     Content="{TemplateBinding Content}"
                                     ContentTemplate="{TemplateBinding ContentTemplate}"
                                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     Margin="0,-2,0,0"
-                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    x:Name="ContentPresenter" />
                             </Border>
                         </Border>
                     </Grid>
@@ -191,8 +227,17 @@
         <Style Selector="^:expanded:up /template/ Border#ExpanderContent">
             <Style.Animations>
                 <Animation Duration="0:0:0.333" FillMode="Forward">
+                    <Animation.Easing>
+                        <SplineEasing
+                            X1="0"
+                            X2="0"
+                            Y1="0"
+                            Y2="1" />
+                    </Animation.Easing>
                     <KeyFrame Cue="0%">
-                        <Setter Property="TranslateTransform.Y" Value="200" />
+                        <Setter Property="TranslateTransform.Y">
+                            <Setter.Value />
+                        </Setter>
                         <Setter Property="IsVisible" Value="True" />
                     </KeyFrame>
                     <KeyFrame Cue="100%">

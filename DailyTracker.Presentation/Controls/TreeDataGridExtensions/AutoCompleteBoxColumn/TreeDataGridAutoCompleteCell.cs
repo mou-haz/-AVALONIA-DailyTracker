@@ -48,11 +48,7 @@ public class TreeDataGridAutoCompleteCell : TreeDataGridTextCell
             BoundPropertyName = cell.BoundPropertyName;
             SuggestionSource = cell.SuggestionSource;
         }
-        else
-        {
-            throw new InvalidOperationException("[TreeDataGridAutoCompleteCell] Invalid cell model.");
-        }
-
+        
         base.Realize(factory, selection, model, columnIndex, rowIndex);
     }
 }

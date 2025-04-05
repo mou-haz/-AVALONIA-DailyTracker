@@ -27,7 +27,10 @@
         <!--  not working here, but work if a listbox is used ?? SelectedItem="{Binding SelectedItem, Mode=TwoWay}"  -->
 
         <fluControls:NavigationView.SelectedItem>
+            <!--<MultiBinding Converter="{x:Static views:SettingsPage.GetSelectedItemOnlyIfThereAreItems}">
+                <Binding Mode="OneWay" Path="NavigationItems" />-->
             <Binding Mode="TwoWay" Path="SelectedItem" />
+            <!--</MultiBinding>-->
         </fluControls:NavigationView.SelectedItem>
 
         <fluControls:NavigationView.AutoCompleteBox>

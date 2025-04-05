@@ -93,7 +93,7 @@
                             VerticalAlignment="Top"
                             x:Name="buttonSave" />
 
-                        <controls:CommandBarSeparator IsVisible="False" x:Name="addSeparator" />
+                        <controls:CommandBarSeparator IsVisible="True" x:Name="addSeparator" />
 
                         <myControls:FontIconButton
                             Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DetailsCommandsBar}, Path=EntityDetailsToolbarHandler.AddCommand, Mode=OneWay}"
