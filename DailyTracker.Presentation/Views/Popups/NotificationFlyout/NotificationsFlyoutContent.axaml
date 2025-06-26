@@ -9,7 +9,6 @@
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
-    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"

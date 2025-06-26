@@ -296,13 +296,15 @@
                                 <Viewbox
                                     HorizontalAlignment="Stretch"
                                     Margin="0"
-                                    Stretch="Uniform">
+                                    MaxHeight="500"
+                                    Stretch="{Binding ElementName=PART_RootGrid, Path=Bounds.Width, Mode=OneWay, Converter={x:Static dailyTracker:StaticHelpers.ShouldTitlebarViewboxStretchForWidth}}">
                                     <Border
                                         Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                                         BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
                                         BorderThickness="{DynamicResource PopupBorderThemeThickness}"
                                         CornerRadius="{DynamicResource OverlayCornerRadius}"
                                         HorizontalAlignment="Stretch"
+                                        MaxHeight="500"
                                         Padding="{StaticResource PopupContentPadding}"
                                         VerticalAlignment="Stretch"
                                         Width="600">
@@ -358,25 +360,25 @@
                                 Margin="{StaticResource PopupContentPadding}"
                                 MaxHeight="500"
                                 MaxWidth="635"
-                                Opacity="1"
                                 Placement="TopEdgeAlignedRight"
                                 PlacementTarget="{Binding #notificationFlyoutPopupButton}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
                                 Topmost="False"
-                                WindowManagerAddShadowHint="True"
                                 x:Name="PART_NotificationsFlyoutPopup">
 
                                 <Viewbox
                                     HorizontalAlignment="Stretch"
                                     Margin="0"
-                                    Stretch="Uniform">
+                                    MaxHeight="500"
+                                    Stretch="{Binding ElementName=PART_RootGrid, Path=Bounds.Width, Mode=OneWay, Converter={x:Static dailyTracker:StaticHelpers.ShouldTitlebarViewboxStretchForWidth}}">
                                     <Border
                                         Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                                         BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
-                                        BorderThickness="{DynamicResource PopupBorderThemeThickness}"
+                                        BorderThickness="1,1,2,1"
                                         CornerRadius="{DynamicResource OverlayCornerRadius}"
                                         HorizontalAlignment="Stretch"
+                                        MaxHeight="500"
                                         Padding="{StaticResource PopupContentPadding}"
                                         VerticalAlignment="Stretch"
                                         Width="635">

@@ -34,12 +34,6 @@ public class TreeDataGridIndicatorCell : TreeDataGridCell
         int columnIndex,
         int rowIndex)
     {
-        // var grid = FindTreeDataGrid(this);
-        // if (grid is not null)
-        // {
-        //     grid.LayoutUpdated += OnLayoutUpdated;
-        // }
-        
         if (model is IndicatorCell cell)
         {
             Value = cell.Value;
@@ -52,28 +46,6 @@ public class TreeDataGridIndicatorCell : TreeDataGridCell
         base.Realize(factory, selection, model, columnIndex, rowIndex);
     }
 
-    // private void OnLayoutUpdated(object? sender, EventArgs e)
-    // {
-    //     var grid = FindTreeDataGrid(this);
-    //     //RowIndex = grid.Source.Items.IndexOf(DataContext);
-    // }
-
-    private static TreeDataGrid FindTreeDataGrid(Visual visual)
-    {
-        var parent = visual.GetLogicalParent();
-        while (parent is not null)
-        {
-            if (parent is TreeDataGrid grid)
-            {
-                return grid;
-            }
-
-            parent = parent.GetLogicalParent();
-        }
-
-        return null;
-    }
-    
     public static FuncValueConverter<ModelValidationResult, bool> IsInErrorState = new(
         result => result is ModelValidationResult.NotValid);
 

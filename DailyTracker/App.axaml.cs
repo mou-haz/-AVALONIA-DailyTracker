@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Common.Services.Activation;
+using DailyTracker.Application.Common.Services.SettingService;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
@@ -80,35 +81,53 @@ public partial class App : Avalonia.Application, IStartupControl
                 
                 SetupContainer?.Invoke(container);
             })
-            .UseSerilog((_, loggerConfiguration) =>
-            {
-                loggerConfiguration
-                    .Enrich.FromLogContext()
-                    .WriteTo.Debug(
-                        restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
-                        outputTemplate: serilogIOutputTemplate);
-
-                if (Design.IsDesignMode || OperatingSystem.IsBrowser())
-                {
-                    return;
-                }
-
-                var loggingPath = System.IO.Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "LoggingDb.db");
-
-                loggerConfiguration.WriteTo.UseDbLogService(
-                    WeakReferenceMessenger.Default,
-                    restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
-                    logDbPath: loggingPath,
-                    outputTemplate: serilogIOutputTemplate,
-                    maxDatabaseSizeinBytes: 15 * 1024 * 1024);
-            })
             .ConfigureAppConfiguration((_, configurationBuilder) =>
                 configurationBuilder.AddJsonFile("appsettings.json", optional: true))
             .ConfigureServices((_, services) => services.AddMinimalMediator(
                 _ => true, true, ServiceLifetime.Transient,
                 [ExternalAssemblies.CoreModule, ExternalAssemblies.ApplicationLayer]))
+            .UseSerilog( (_, loggerConfiguration) =>
+            {
+                var logDbPath =
+                    DefaultLocalSettingsService.GetFullPathForFileInDataFolder("LoggingDb.db");
+
+#if WINDOWS8_0_OR_GREATER
+                if (RuntimeHelper.IsMSIX)
+                {
+                    logDbPath = Infrastructure.Services.SettingsService.PackagedLocalSettingsService.Instance
+                        .GetFullPathForFileInPersistanceDataFolder("Logging.db");
+
+                    loggerConfiguration
+                        .WriteTo.File(
+                            Infrastructure.Services.SettingsService.PackagedLocalSettingsService.Instance
+                                .GetFullPathForFileInPersistanceDataFolder("Logging.txt"),
+                            restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
+                            rollingInterval: RollingInterval.Day,
+                            outputTemplate: serilogIOutputTemplate,
+                            fileSizeLimitBytes: 10 * 1024 * 1024,
+                            rollOnFileSizeLimit: true,
+                            retainedFileCountLimit: 5);
+                }
+#endif
+                loggerConfiguration
+                    .Enrich.FromLogContext()
+                    .WriteTo.Debug(
+                        restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
+                        outputTemplate: serilogIOutputTemplate);
+                
+                if (Design.IsDesignMode || OperatingSystem.IsBrowser())
+                {
+                    return;
+                }
+
+                loggerConfiguration
+                    .WriteTo.UseDbLogService(
+                        WeakReferenceMessenger.Default,
+                        logDbPath,
+                        restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
+                        outputTemplate: serilogIOutputTemplate,
+                        maxDatabaseSizeinBytes: 15 * 1024 * 1024);
+            })
             .Build();
 
         Ioc.Default.ConfigureServices(_host.Services);

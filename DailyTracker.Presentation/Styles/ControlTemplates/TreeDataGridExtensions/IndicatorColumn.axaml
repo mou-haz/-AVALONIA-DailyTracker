@@ -2,7 +2,9 @@
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:DailyTracker.Base.Application.BaseModels"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
@@ -28,22 +30,10 @@
                         FontFamily="{StaticResource ElMessiriFont}"
                         Foreground="Black"
                         HorizontalAlignment="Center"
+                        Text="{Binding RelativeSource={RelativeSource AncestorType=TreeDataGridRow}, Path=RowIndex, Mode=OneWay, Converter={x:Static dailyTracker:StaticHelpers.GetIndexForTreeDataGrid}}"
                         TextAlignment="Center"
                         VerticalAlignment="Center"
-                        ZIndex="1">
-                        <TextBlock.Text>
-                            <MultiBinding>
-                                <Binding
-                                    Mode="OneWay"
-                                    Path="RowIndex"
-                                    RelativeSource="{RelativeSource Mode=TemplatedParent}" />
-                                <Binding
-                                    Mode="OneWay"
-                                    Path="Source.Rows.Count"
-                                    RelativeSource="{RelativeSource AncestorType=TreeDataGrid}" />
-                            </MultiBinding>
-                        </TextBlock.Text>
-                    </TextBlock>
+                        ZIndex="1" />
 
                 </Border>
             </ControlTemplate>

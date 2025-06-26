@@ -1,9 +1,19 @@
 using DailyTracker.Base.Domain.Entities.BaseEntity;
+using FluentAvalonia.Core;
 
 namespace DailyTracker;
 
 public static class StaticHelpers
 {
+    public static readonly FuncValueConverter<int, string> GetIndexForTreeDataGrid = new(args => (args + 1).ToString());
+
+    public static readonly FuncValueConverter<double, Stretch> ShouldTitlebarViewboxStretchForWidth = new(result =>
+        result switch
+        {
+            < 700 => Stretch.Uniform,
+            _ => Stretch.None
+        });
+
     public static readonly FuncValueConverter<ModelValidationResult, Brush> ValidationResultBrush = new(result =>
         result switch
         {
