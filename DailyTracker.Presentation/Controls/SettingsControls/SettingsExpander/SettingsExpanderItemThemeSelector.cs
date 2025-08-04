@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using Avalonia.Styling;
+using LiveChartsCore.Themes;
 
 namespace DailyTracker.Controls;
 

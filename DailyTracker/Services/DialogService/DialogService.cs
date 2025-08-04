@@ -58,6 +58,18 @@ public sealed class DialogService : IDialogService
             : Result<double>.Error("Error : operation cancelled by user");
     }
 
+    public async ValueTask<Result<double>> GetWalletProfitDialogAsync(WalletProfitDialogMessage message)
+    {
+        var result = await CommonShowAsync(message, _message => new WalletProfitPopup
+        {
+            DataContext = _message.Context
+        }).ConfigureAwait(false);
+
+        return result.Item1 is ContentDialogResult.Primary
+            ? Result<double>.Ok(await Dispatcher.UIThread.InvokeAsync(() => (double)result.Item2.GetProfit()))
+            : Result<double>.Error("Error : operation cancelled by user");
+    }
+
     public async ValueTask<Result<DateTime?>> InputDateTimeDialogAsync(DatetimeInputDialogMessage message)
     {
         var result = await CommonShowAsync(message, _message =>

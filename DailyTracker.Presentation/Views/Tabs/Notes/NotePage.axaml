@@ -8,10 +8,10 @@
     xmlns:controls="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
-    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Notes.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
+    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Notes.ViewModels.HomeViewModel;assembly=DailyTracker.MVVM"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
+    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.MVVM"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>

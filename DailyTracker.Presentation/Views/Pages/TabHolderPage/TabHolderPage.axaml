@@ -7,10 +7,10 @@
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:genericTabViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;assembly=DailyTracker.Application"
+    xmlns:genericTabViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;assembly=DailyTracker.MVVM"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:tabHolderViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;assembly=DailyTracker.Application"
+    xmlns:tabHolderViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;assembly=DailyTracker.MVVM"
     xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 

@@ -18,6 +18,11 @@ public sealed class DecoyDialogService : IDialogService
     public ValueTask<Result<bool>> ShowAsync(DialogMessage message) => ValueTask.FromResult(Result<bool>.Ok(default));
     public ValueTask<Result<string>> GetTextDialogAsync(TextInputDialogMessage message) => ValueTask.FromResult(Result<string>.Ok(default));
     public ValueTask<Result<double>> InputDigitDialogAsync(NumericInputDialogMessage message) => ValueTask.FromResult(Result<double>.Ok(default));
+    public ValueTask<Result<double>> GetWalletProfitDialogAsync(WalletProfitDialogMessage message)
+    {
+        throw new NotImplementedException();
+    }
+
     public ValueTask<Result<DateTime?>> InputDateTimeDialogAsync(DatetimeInputDialogMessage message) => ValueTask.FromResult(Result<DateTime?>.Ok(DateTime.Now));
     public ValueTask<Result<T>> InputClosedMultipleChoiceDialogAsync<T>(ClosedEnumerationInputDialogMessage<T> message) => ValueTask.FromResult(Result<T>.Ok(default));
 }

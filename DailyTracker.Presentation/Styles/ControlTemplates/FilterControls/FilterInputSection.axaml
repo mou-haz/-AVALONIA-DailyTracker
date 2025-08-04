@@ -3,17 +3,19 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
-    xmlns:domainEntityFilter="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter;assembly=BuildBase.Application"
-    xmlns:filterCriteriaItems="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter.FilterCriteriaItems;assembly=BuildBase.Application"
+    xmlns:domainEntityFilter="clr-namespace:DailyTracker.Base.Application.Filtering;assembly=BuildBase.MVVM"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:membersWithDisplayName="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter.Wrappers.MembersWithDisplayName;assembly=BuildBase.Application"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:ref="using:System.Reflection"
-    xmlns:specificPropertyFilters="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter.SpecificPropertyFilters;assembly=BuildBase.Application"
+    xmlns:specificPropertyFilters="clr-namespace:DailyTracker.Base.Application.Filtering.PropertyFilters;assembly=BuildBase.MVVM"
     xmlns:stylePreviewHelpers="clr-namespace:DailyTracker.Styles.StylePreviewHelpers"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:propertyFilters="clr-namespace:DailyTracker.Base.Application.Filtering.PropertyFilters;assembly=BuildBase.MVVM"
+    xmlns:filterCriteriaItems="clr-namespace:DailyTracker.Base.Application.Filtering.FilterCriteriaItems;assembly=BuildBase.Application"
+    xmlns:membersWithDisplayName="clr-namespace:DailyTracker.Base.Application.Filtering.Wrappers.MembersWithDisplayName;assembly=BuildBase.Application"
+    xmlns:filtering="clr-namespace:DailyTracker.Base.Application.Filtering;assembly=BuildBase.Application">
 
     <Design.PreviewWith>
         <Border Padding="20" Width="550">
@@ -59,7 +61,7 @@
                                     </myControls:FilterInputSectionParameterControlTemplateSelector.TextDataTemplate>
 
                                     <myControls:FilterInputSectionParameterControlTemplateSelector.PropertiesSuggestionDataTemplate>
-                                        <DataTemplate x:DataType="specificPropertyFilters:CompareToSelfPropertyFilter">
+                                        <DataTemplate x:DataType="propertyFilters:CompareToSelfPropertyFilter">
                                             <ComboBox
                                                 HorizontalAlignment="Stretch"
                                                 HorizontalContentAlignment="Center"
@@ -76,7 +78,7 @@
                                     </myControls:FilterInputSectionParameterControlTemplateSelector.PropertiesSuggestionDataTemplate>
 
                                     <myControls:FilterInputSectionParameterControlTemplateSelector.ClosedEnumerationDataTemplate>
-                                        <DataTemplate x:DataType="specificPropertyFilters:BaseFilter">
+                                        <DataTemplate x:DataType="propertyFilters:BaseFilter">
                                             <ComboBox
                                                 HorizontalAlignment="Stretch"
                                                 HorizontalContentAlignment="Center"
@@ -87,13 +89,13 @@
                                     </myControls:FilterInputSectionParameterControlTemplateSelector.ClosedEnumerationDataTemplate>
 
                                     <myControls:FilterInputSectionParameterControlTemplateSelector.DatetimeDataTemplate>
-                                        <DataTemplate x:DataType="specificPropertyFilters:DatetimeFilter">
+                                        <DataTemplate x:DataType="propertyFilters:DatetimeFilter">
                                             <myControls:DateTimePicker HorizontalAlignment="Stretch" SelectedValue="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
                                         </DataTemplate>
                                     </myControls:FilterInputSectionParameterControlTemplateSelector.DatetimeDataTemplate>
 
                                     <myControls:FilterInputSectionParameterControlTemplateSelector.NumericDataTemplate>
-                                        <DataTemplate x:DataType="specificPropertyFilters:DoubleFilter">
+                                        <DataTemplate x:DataType="propertyFilters:DoubleFilter">
                                             <fluControls:NumberBox
                                                 HorizontalAlignment="Stretch"
                                                 PlaceholderText="parameter for method"
@@ -112,10 +114,10 @@
 
                             <ComboBox
                                 DockPanel.Dock="Left"
-                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.CanSpecifyConcatationMethod, Mode=OneWay}"
-                                ItemsSource="{dailyTracker:EnumValues Type=filterCriteriaItems:FilterItemsConcatationMethod}"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.CanSpecifyConcatenationMethod, Mode=OneWay}"
+                                ItemsSource="{dailyTracker:EnumValues Type=filterCriteriaItems:FilterItemsConcatenationMethod}"
                                 Margin="5,0"
-                                SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedConcatationMethod, Mode=TwoWay}" />
+                                SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedConcatenationMethod, Mode=TwoWay}" />
 
                             <ComboBox
                                 DockPanel.Dock="Left"
@@ -145,7 +147,7 @@
                             <ComboBox
                                 DockPanel.Dock="Left"
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.NeedsParameter, Mode=OneWay}"
-                                ItemsSource="{dailyTracker:EnumValues Type=domainEntityFilter:ComparisonMode}"
+                                ItemsSource="{dailyTracker:EnumValues Type=filtering:ComparisonMode}"
                                 Margin="5,0"
                                 SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedComparisonMode, Mode=TwoWay}"
                                 VerticalAlignment="Center">

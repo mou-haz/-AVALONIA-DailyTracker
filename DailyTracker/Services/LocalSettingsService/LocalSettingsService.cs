@@ -6,7 +6,7 @@ namespace DailyTracker.Services;
 public sealed class TempLocalSettingsService : ILocalSettingsService
 {
     private readonly IDictionary<string, object> _settings;
-    public string GetFullPathForFileInPersistanceDataFolder(string fileName) => fileName;
+    public string GetFullPathForFileInPersistenceDataFolder(string fileName) => fileName;
 
     public string AppName => "App name";
 

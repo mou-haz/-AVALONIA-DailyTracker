@@ -10,13 +10,13 @@
     xmlns:behaviours="using:DailyTracker.Behaviours"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:financesDashboard="clr-namespace:DailyTracker.Application.Dashboard.FinancesDashboard;assembly=DailyTracker.Application"
+    xmlns:financesDashboard="clr-namespace:DailyTracker.Application.Dashboard.FinancesDashboard;assembly=DailyTracker.MVVM"
     xmlns:interactions="using:Avalonia.Xaml.Interactions.Core"
     xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
+    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.MVVM"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Border

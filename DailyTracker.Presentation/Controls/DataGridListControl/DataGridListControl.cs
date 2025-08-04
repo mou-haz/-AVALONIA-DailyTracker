@@ -1,4 +1,5 @@
 ﻿using DailyTracker.Application.Common.CommonViewModels.ListViewModels;
+using DailyTracker.Base.Application.Extensions.Commands;
 
 namespace DailyTracker.Controls;
 

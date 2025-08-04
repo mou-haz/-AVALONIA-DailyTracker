@@ -2,14 +2,14 @@
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:domainEntityFilter="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter;assembly=BuildBase.Application"
-    xmlns:filterCriteriaItem="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter.FilterCriteriaItems;assembly=BuildBase.Application"
+    xmlns:domainEntityFilter="clr-namespace:DailyTracker.Base.Application.Filtering;assembly=BuildBase.MVVM"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:propertyExtensions="clr-namespace:DailyTracker.Base.Application.Utilities.DomainEntityFilter.PropertyExtensions;assembly=BuildBase.Application"
+    xmlns:propertyExtensions="clr-namespace:DailyTracker.Base.Application.Filtering.PropertyExtensions;assembly=BuildBase.MVVM"
     xmlns:stylePreviewHelpers="clr-namespace:DailyTracker.Styles.StylePreviewHelpers"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:filterCriteriaItem="clr-namespace:DailyTracker.Base.Application.Filtering.FilterCriteriaItems;assembly=BuildBase.Application">
 
     <Design.PreviewWith>
         <Border Padding="20" Width="550">
@@ -41,7 +41,7 @@
                                             Margin="5,0" />
                                         <TextBlock
                                             Margin="10,0,25,0"
-                                            Text="{Binding ConcatationMethod}"
+                                            Text="{Binding ConcatenationMethod}"
                                             VerticalAlignment="Center" />
                                         <TextBlock
                                             Margin="3,0"

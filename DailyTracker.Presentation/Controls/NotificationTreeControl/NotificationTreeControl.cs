@@ -5,6 +5,16 @@ namespace DailyTracker.Controls;
 
 public sealed class NotificationTreeControl : TemplatedControl
 {
+    public SelectionMode SelectionMode
+    {
+        get => GetValue(SelectionModeProperty);
+        set => SetValue(SelectionModeProperty, value);
+    }
+
+    public static readonly StyledProperty<SelectionMode> SelectionModeProperty =
+        TreeView.SelectionModeProperty.AddOwner<NotificationTreeControl>(
+            new StyledPropertyMetadata<SelectionMode>(SelectionMode.Multiple));
+
     public TooltipItemDecoy Root
     {
         get => GetValue(RootProperty);
@@ -75,4 +85,14 @@ public sealed class NotificationTreeControl : TemplatedControl
     public static readonly StyledProperty<IList<object>> SelectedItemsProperty =
         AvaloniaProperty.Register<NotificationTreeControl, IList<object>>(
             nameof(SelectedItems));
+
+    public object SelectedItem
+    {
+        get => GetValue(SelectedItemProperty);
+        set => SetValue(SelectedItemProperty, value);
+    }
+
+    public static readonly StyledProperty<object> SelectedItemProperty =
+        AvaloniaProperty.Register<NotificationTreeControl, object>(
+            nameof(SelectedItem));
 }

@@ -1,4 +1,5 @@
-using DailyTracker.Base.Application.Utilities.DomainEntityFilter;
+using DailyTracker.Application.Common.Helpers;
+using DailyTracker.Base.Application.Filtering;
 
 namespace DailyTracker.Controls;
 

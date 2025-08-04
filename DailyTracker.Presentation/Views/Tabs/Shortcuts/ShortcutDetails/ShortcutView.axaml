@@ -10,9 +10,9 @@
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:shortcutEntities="clr-namespace:DailyTracker.Domain.Entities.ShortcutEntities;assembly=DailyTracker.Domain"
-    xmlns:shortcutModels="clr-namespace:DailyTracker.Application.Shortcut.Models.ShortcutModels;assembly=DailyTracker.Application"
+    xmlns:shortcutModels="clr-namespace:DailyTracker.Application.Shortcut.Models.ShortcutModels;assembly=DailyTracker.MVVM"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
-    xmlns:viewModels="clr-namespace:DailyTracker.Application.Shortcut.ViewModels.DetailsViewModel;assembly=DailyTracker.Application"
+    xmlns:viewModels="clr-namespace:DailyTracker.Application.Shortcut.ViewModels.DetailsViewModel;assembly=DailyTracker.MVVM"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 

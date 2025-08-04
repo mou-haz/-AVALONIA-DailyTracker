@@ -104,7 +104,7 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
         Frame?.ForwardStack.Clear();
     }
 
-    public async Task UpdateUILanguage()
+    public async Task UpdateUiLanguage()
     {
         await Frame.ClearHistory(HandleContentFunc);
 

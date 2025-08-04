@@ -13,7 +13,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
-    xmlns:viewModel="clr-namespace:DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;assembly=DailyTracker.Application"
+    xmlns:viewModel="clr-namespace:DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;assembly=DailyTracker.MVVM"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
@@ -98,6 +98,27 @@
 
     </myControls:FontIconButton>
 
+    <myControls:FontIconButton
+        Classes="DefaultButton"
+        Command="{Binding UpdateWalletCommand}"
+        CommandParameter="{Binding #requiredWalletsTreeView.SelectedItem, Mode=OneWay}"
+        Content="&#xE107;"
+        Foreground="Green"
+        Grid.Column="0"
+        Grid.ColumnSpan="2"
+        Grid.Row="0"
+        Margin="7.5,0"
+        x:Name="updateWalletButton">
+
+        <Button.IsVisible>
+            <MultiBinding Converter="{x:Static views:NotificationsFlyoutContent.GetUpdateWalletButtonVisibility}">
+                <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
+                <Binding Mode="OneWay" Path="#alertsTabItem" />
+            </MultiBinding>
+        </Button.IsVisible>
+
+    </myControls:FontIconButton>
+
     <TabControl
         Grid.Column="0"
         Grid.ColumnSpan="2"
@@ -142,11 +163,23 @@
                     <TextBlock Text="{Binding AlertsNotificationsNode.Text, Mode=OneWay}" Theme="{StaticResource BodyStrongTextBlockStyle}" />
                 </TabItem.Header>
 
-                <myControls:NotificationTreeControl
-                    IsExpandedAtStart="True"
-                    Root="{Binding AlertsNotificationsNode}"
-                    x:Name="alertsTreeView" />
-
+                <DockPanel>
+                    <myControls:NotificationTreeControl
+                        IsExpandedAtStart="True"
+                        Focusable="False"
+                        Root="{Binding AlertsNotificationsNode}"
+                        x:Name="alertsTreeView"
+                        DockPanel.Dock="Top"/>
+                    
+                    <myControls:NotificationTreeControl
+                        HeaderCommand="{Binding LoadRequiredWalletsCommand}"
+                        PredictedCount="{Binding RequiredWalletsCount, Mode=OneWay}"
+                        RefreshOperation="{Binding RefreshRequiredWalletsOperation}"
+                        Root="{Binding RequiredWalletsNode}"
+                        SelectionChangedCommand="{Binding SelectionChangedCommand}"
+                        SelectionMode="Single"
+                        x:Name="requiredWalletsTreeView" />
+                </DockPanel>
             </TabItem>
 
         </TabControl.Items>

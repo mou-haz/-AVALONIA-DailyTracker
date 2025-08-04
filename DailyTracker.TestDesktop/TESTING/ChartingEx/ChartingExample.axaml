@@ -7,8 +7,6 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:avalonia="http://oxyplot.org/avalonia"
     xmlns:avalonia1="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
-    xmlns:chartDataPoint="clr-namespace:DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;assembly=BuildBase.Application"
-    xmlns:chartLineSeries="clr-namespace:DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;assembly=BuildBase.Application"
     xmlns:chartViewModelBase="clr-namespace:DailyTracker.Base.Application.ViewModels.ChartViewModelBase;assembly=BuildBase.Application"
     xmlns:controls="clr-namespace:DailyTracker.Controls;assembly=DailyTracker.Presentation"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"

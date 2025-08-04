@@ -9,16 +9,16 @@
     xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.DetailsViewModel;assembly=DailyTracker.Application"
+    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.DetailsViewModel;assembly=DailyTracker.MVVM"
     xmlns:financeType="clr-namespace:DailyTracker.Base.Domain.Enums.FinanceType;assembly=BuildBase.Domain"
     xmlns:fintype="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="clr-namespace:DailyTracker.Controls"
-    xmlns:productModels="clr-namespace:DailyTracker.Application.Finances.Models.ProductModels;assembly=DailyTracker.Application"
+    xmlns:productModels="clr-namespace:DailyTracker.Application.Finances.Models.ProductModels;assembly=DailyTracker.MVVM"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="clr-namespace:DailyTracker.Views"
-    xmlns:walletModel="clr-namespace:DailyTracker.Application.Wallet.WalletModels;assembly=DailyTracker.Application"
+    xmlns:walletModel="clr-namespace:DailyTracker.Application.Wallet.WalletModels;assembly=DailyTracker.MVVM"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid ColumnDefinitions="*,10,45">

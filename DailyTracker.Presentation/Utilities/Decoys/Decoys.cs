@@ -13,13 +13,14 @@ using DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;
 using DailyTracker.Application.TitleBar;
 using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
+using DailyTracker.Base.Application.Charting.ChartingView.ChartDataPoint;
+using DailyTracker.Base.Application.Charting.ChartingView.ChartLineSeries;
+using DailyTracker.Base.Application.Enums;
+using DailyTracker.Base.Application.Extensions.Commands;
 using DailyTracker.Base.Application.Services.CommonServices;
 using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Base.Application.Services.NotificationService;
 using DailyTracker.Base.Application.Services.SettingService;
-using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
-using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
-using DailyTracker.Base.Application.Utilities.Enums;
 using DailyTracker.Base.Application.Utilities.Operation;
 using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
 using DailyTracker.Domain.Entities.FinanceEntities;
@@ -32,7 +33,7 @@ namespace DailyTracker.Presentation.Utilities.Decoys;
 internal static class Decoys
 {
     public static LoadingItem TestLoadingItemIntermediate = new("Intermediate Loading Item");
-    public static TitlebarViewModel DeocyTitlebarViewModel = new(DecoyCommonServices, new DecoyAlertsMonitor(), new DecoyNotificationsMonitor());
+    public static TitlebarViewModel DeocyTitlebarViewModel = new(DecoyCommonServices, new DecoyAlertsMonitor(), new DecoyNotificationsMonitor(), null);
 
     public static BaseOperation TestOperationLoading = new(
         new OperationInformation("Some Operation", false, 0, null, true),
@@ -68,7 +69,7 @@ internal static class Decoys
         DecoyCommonServices);
 
     public static NotificationFlyoutViewModel DecoyNotificationFlyoutViewModel = new NotificationFlyoutViewModel(
-        DecoyCommonServices, new DecoyNotificationsMonitor(), new DecoyAlertsMonitor());
+        DecoyCommonServices, new DecoyNotificationsMonitor(), new DecoyAlertsMonitor(), null);
     
     internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new(new DetailsViewModelConstructorArg<FinanceEntity>(DecoyCommonServices, null));
     internal static TodoDetailsViewModel DecoyTodoDetailsViewModel = new(new DetailsViewModelConstructorArg<TodoEntity>(DecoyCommonServices, null));
@@ -162,7 +163,7 @@ public sealed partial class DecoyGridListViewModel : GenericListViewModel<TodoMo
                 null,
                 null,
                 now,
-                FilterItemsConcatationMethod.And,
+                FilterItemsConcatenationMethod.And,
                 false),*/
         ]);
 

@@ -1,5 +1,6 @@
 using DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;
 using DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;
+using DailyTracker.Base.Application.Extensions.Commands;
 
 namespace DailyTracker.Views;
 

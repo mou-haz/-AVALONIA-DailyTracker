@@ -31,12 +31,12 @@ public class MainActivity : AvaloniaMainActivity<App>
             {
                 Channels =
                 [
-                    new NotificationChannel(TitlebarViewModel.alertsNotificationsKey, "Alerts")
+                    new NotificationChannel(TitlebarViewModel.AlertsNotificationsKey, "Alerts")
                     {
                         Actions =
                         [
-                            new NativeNotificationAction(TitlebarViewModel.alertsNotificationsKey,
-                                TitlebarViewModel.alertsNotificationsKey),
+                            new NativeNotificationAction(TitlebarViewModel.AlertsNotificationsKey,
+                                TitlebarViewModel.AlertsNotificationsKey),
                         ]
                     },
                     new NotificationChannel("custom", "Send Notification with Custom Actions",

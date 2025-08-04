@@ -1,6 +1,7 @@
-using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartDataPoint;
-using DailyTracker.Base.Application.Utilities.Charting.ChartingView.ChartLineSeries;
-using DailyTracker.Base.Application.Utilities.Enums;
+using DailyTracker.Base.Application.Charting;
+using DailyTracker.Base.Application.Charting.ChartingView.ChartDataPoint;
+using DailyTracker.Base.Application.Charting.ChartingView.ChartLineSeries;
+using DailyTracker.Base.Application.Enums;
 using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
 using DailyTracker.Base.Application.ViewModels.ChartViewModelBase.ChartPropertySelectors;
 using DailyTracker.Base.Domain.Attributes;
@@ -64,18 +65,18 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
 
             Axis GetAxisForPercision(object? percisionArg, string axisHeader, Padding? _padding)
             {
-                if (percisionArg is not DateTimePercision percision)
+                if (percisionArg is not DateTimePrecision percision)
                 {
                     return DefaultLiveChart.GetDatetimeAxis(axisHeader, padding: _padding);
                 }
 
                 (TimeSpan timeSpan, string format) = percision switch
                 {
-                    DateTimePercision.Year => (TimeSpan.FromDays(365.25), "yyyy"),
-                    DateTimePercision.Month => (TimeSpan.FromDays(DefaultLiveChart.daysInMonth), "MMM - yyyy"),
-                    DateTimePercision.Week => (TimeSpan.FromDays(7), "dd - MMM - yy"),
-                    DateTimePercision.Day => (TimeSpan.FromDays(1), "dd - MMM - yy"),
-                    DateTimePercision.Hour => (TimeSpan.FromHours(1), "dd - MM - yy - hh tt"),
+                    DateTimePrecision.Year => (TimeSpan.FromDays(365.25), "yyyy"),
+                    DateTimePrecision.Month => (TimeSpan.FromDays(DefaultLiveChart.daysInMonth), "MMM - yyyy"),
+                    DateTimePrecision.Week => (TimeSpan.FromDays(7), "dd - MMM - yy"),
+                    DateTimePrecision.Day => (TimeSpan.FromDays(1), "dd - MMM - yy"),
+                    DateTimePrecision.Hour => (TimeSpan.FromHours(1), "dd - MM - yy - hh tt"),
                     _ => (TimeSpan.FromMinutes(1), "dd - MM - yy - hh:mm tt"),
                 };
 

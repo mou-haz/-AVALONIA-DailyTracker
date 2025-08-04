@@ -1,0 +1,34 @@
+﻿<UserControl
+    mc:Ignorable="d"
+    x:Class="DailyTracker.Views.WalletProfitPopup"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:walletModels="clr-namespace:DailyTracker.Application.Wallet.WalletModels;assembly=DailyTracker.MVVM"
+    xmlns:views="clr-namespace:DailyTracker.Views"
+    xmlns:local="clr-namespace:DailyTracker"
+    x:DataType="walletModels:WalletModel">
+
+    <StackPanel>
+        <TextBlock HorizontalAlignment="Center"
+                   TextAlignment="Center"
+                   Text="{Binding Name}" />
+
+        <HeaderedContentControl Header="{local:Localize Key=WalletProfitPercent}">
+            <NumericUpDown Margin="2,3"
+                           ValueChanged="OnProfitPercentageChanged"
+                           x:Name="profitPercentNumberBox"
+                           FormatString="P" />
+        </HeaderedContentControl>
+
+        <HeaderedContentControl Header="{local:Localize Key=WalletProfit}">
+            <NumericUpDown Margin="2,3"
+                           ValueChanged="OnProfitChanged"
+                           x:Name="profitNumberBox"
+                           FormatString="4N" />
+        </HeaderedContentControl>
+
+    </StackPanel>
+
+</UserControl>

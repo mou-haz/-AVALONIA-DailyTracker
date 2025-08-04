@@ -7,7 +7,7 @@
     xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
-    xmlns:todoModel="clr-namespace:DailyTracker.Application.Todos.Models.TodoModels;assembly=DailyTracker.Application"
+    xmlns:todoModel="clr-namespace:DailyTracker.Application.Todos.Models.TodoModels;assembly=DailyTracker.MVVM"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>

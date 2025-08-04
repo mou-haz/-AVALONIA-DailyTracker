@@ -1,4 +1,4 @@
-using DailyTracker.Base.Application.Utilities.Enums;
+using DailyTracker.Base.Application.Enums;
 
 namespace DailyTracker;
 

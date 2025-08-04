@@ -1,6 +1,6 @@
 using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Controls.Selection;
-using DailyTracker.Base.Application.Utilities.SuggestionsHelpers;
+using DailyTracker.Base.Application.Suggestions;
 
 namespace DailyTracker.Controls;
 

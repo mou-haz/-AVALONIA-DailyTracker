@@ -150,8 +150,9 @@
                                 ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=Root.Children, Mode=OneWay}"
                                 MaxHeight="450"
                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                SelectedItem="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=SelectedItem, Mode=OneWayToSource}"
                                 SelectedItems="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=SelectedItems, Mode=OneWayToSource}"
-                                SelectionMode="Multiple"
+                                SelectionMode="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path= SelectionMode, Mode=OneWay}"
                                 x:Name="treeView">
 
                                 <TreeView.ItemTemplate>

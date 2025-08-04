@@ -6,12 +6,12 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
+    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.HomeViewModel;assembly=DailyTracker.MVVM"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.Application"
+    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.MVVM"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Border

@@ -1,7 +1,9 @@
 ﻿using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Common.Helpers.StreamResolver;
 using DailyTracker.Application.Common.Helpers.SuggestionsHelpers;
-using DailyTracker.Base.Application.Utilities.DomainEntityFilter;
+using DailyTracker.Base.Application.Filtering;
+using DailyTracker.Base.Application.Filtering.PropertyExtensions;
+using DailyTracker.Base.Application.Filtering.PropertyFilters;
 using DailyTracker.Domain.Entities.TodoEntities;
 using MinimalMediator.Abstractions.Messages.Streams;
 
@@ -40,8 +42,23 @@ internal static class StylePreviewHelpers
         }
     }
 
-    public sealed class DecoyFilter() : DomainEntityFilterBase(typeof(TodoEntity))
+    public sealed class DecoyFilter() : DomainEntityFilterBase(null,typeof(TodoEntity))
     {
+        protected override IBasePropertyFilter? GetFilterForComparisonMode(IBasePropertyFilter currentFilter, ComparisonMode? value)
+        {
+            return null;
+        }
+
+        protected override IPropertyExtension? GetPropertyExtension()
+        {
+            return null;
+        }
+
+        protected override IBasePropertyFilter? GetNewFilter(Type? typeNeededForParameter)
+        {
+            return null;
+        }
+
         public override Expression? GetCurrentFilter() => Expression.Constant(true);
 
         protected override DomainEntityFilterBase GetFilterForType(Type type) => this;

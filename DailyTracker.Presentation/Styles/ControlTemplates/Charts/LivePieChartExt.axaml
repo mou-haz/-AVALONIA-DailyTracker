@@ -2,7 +2,7 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
-    xmlns:chartPropertySelectors="clr-namespace:DailyTracker.Base.Application.ViewModels.ChartViewModelBase.ChartPropertySelectors;assembly=BuildBase.Application"
+    xmlns:chartPropertySelectors="clr-namespace:DailyTracker.Base.Application.ViewModels.ChartViewModelBase.ChartPropertySelectors;assembly=BuildBase.MVVM"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:enums="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
@@ -24,7 +24,7 @@
             <HeaderedContentControl Header="{dailyTracker:Localize Key=DateRangeGrouping}" IsVisible="{Binding CanSelectPercision, Mode=OneWay}">
                 <ComboBox
                     Margin="10,0"
-                    ItemsSource="{dailyTracker:EnumValues Type=enums:DateTimePercision}"
+                    ItemsSource="{dailyTracker:EnumValues Type=enums:DateTimePrecision}"
                     SelectedItem="{Binding Percision, Mode=TwoWay}" />
             </HeaderedContentControl>
 

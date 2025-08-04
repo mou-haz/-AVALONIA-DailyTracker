@@ -1,6 +1,6 @@
 ﻿using Avalonia.Media.Imaging;
 using DailyTracker.Application.Common.Helpers;
-using DailyTracker.Base.Application.Utilities.IconHelpers;
+using DailyTracker.Base.Application.Icons;
 
 namespace DailyTracker;
 

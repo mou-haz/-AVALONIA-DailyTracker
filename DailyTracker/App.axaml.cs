@@ -76,7 +76,7 @@ public partial class App : Avalonia.Application, IStartupControl
             .ConfigureContainer<Container>(container =>
             {
                 container
-                    .SetupDailyTrackerCoreModule()
+                    .SetupDailyTrackerMvvmModule()
                     .SetupAvaloniaHead();
                 
                 SetupContainer?.Invoke(container);
@@ -126,7 +126,7 @@ public partial class App : Avalonia.Application, IStartupControl
                         logDbPath,
                         restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
                         outputTemplate: serilogIOutputTemplate,
-                        maxDatabaseSizeinBytes: 15 * 1024 * 1024);
+                        maxDatabaseSizeInBytes: 15 * 1024 * 1024);
             })
             .Build();
 

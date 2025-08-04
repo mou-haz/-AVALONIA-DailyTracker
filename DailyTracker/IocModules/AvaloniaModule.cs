@@ -1,5 +1,7 @@
 ﻿using DailyTracker.Core.IocModules;
 using DailyTracker.Infrastructure.IocModules;
+using NavigationModule = DailyTracker.Infrastructure.IocModules.NavigationModule;
+using ServicesModule = DailyTracker.Infrastructure.IocModules.ServicesModule;
 
 namespace DailyTracker.IocModules;
 

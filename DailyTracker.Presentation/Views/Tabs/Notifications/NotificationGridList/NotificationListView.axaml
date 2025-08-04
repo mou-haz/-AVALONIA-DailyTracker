@@ -11,11 +11,11 @@
     xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
-    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Notifications.ViewModel.ListViewModels;assembly=DailyTracker.Application"
+    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Notifications.ViewModel.ListViewModels;assembly=DailyTracker.MVVM"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:notificationEntities="clr-namespace:DailyTracker.Domain.Entities.NotificationEntities;assembly=DailyTracker.Domain"
-    xmlns:notificationModel="clr-namespace:DailyTracker.Application.Notifications.Models.NotificationModels;assembly=DailyTracker.Application"
+    xmlns:notificationModel="clr-namespace:DailyTracker.Application.Notifications.Models.NotificationModels;assembly=DailyTracker.MVVM"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
@@ -127,12 +127,12 @@
                         <controls:LabelValueItem Label="{local:Localize Key=NotificationRepeat}" Value="{Binding Repeat, Mode=OneWay}" />
 
                         <controls:LabelValueItem
-                            IsVisible="{Binding ShoultRepeatTillCount, Mode=OneWay}"
+                            IsVisible="{Binding ShouldRepeatTillCount, Mode=OneWay}"
                             Label="{local:Localize Key=NotificationRepetitionCount}"
                             Value="{Binding NumberOfRepititions, Mode=OneWay}" />
 
                         <controls:LabelValueItem
-                            IsVisible="{Binding ShoultRepeatTillDate, Mode=OneWay}"
+                            IsVisible="{Binding ShouldRepeatTillDate, Mode=OneWay}"
                             Label="{local:Localize Key=NotificationRepetitionUnitl}"
                             Value="{Binding RepetitionUntil, Mode=OneWay}" />
 

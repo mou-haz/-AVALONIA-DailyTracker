@@ -6,10 +6,10 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Settings.ViewModels.HomeViewModel;assembly=DailyTracker.Application"
+    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Settings.ViewModels.HomeViewModel;assembly=DailyTracker.MVVM"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.Application"
+    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.MVVM"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 

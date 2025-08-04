@@ -46,4 +46,11 @@
     <ProjectReference Include="..\..\SimpleShimmer\SimpleShimmer.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Update="Views\Tabs\Wallets\WalletProfitPopup\WalletProfitPopup.axaml.cs">
+      <DependentUpon>WalletListView.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+
 </Project>

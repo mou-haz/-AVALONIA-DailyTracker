@@ -5,16 +5,18 @@
     x:DataType="chartViewModelBase:ChartFlyoutViewModelBase"
     xmlns="https://github.com/avaloniaui"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
-    xmlns:chartViewModelBase="clr-namespace:DailyTracker.Base.Application.ViewModels.ChartViewModelBase;assembly=BuildBase.Application"
+    xmlns:chartViewModelBase="clr-namespace:DailyTracker.Base.Application.ViewModels.ChartViewModelBase;assembly=BuildBase.MVVM"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:custom="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:enums="clr-namespace:DailyTracker.Base.Application.Utilities.Enums;assembly=BuildBase.Application"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:views="clr-namespace:DailyTracker.Presentation.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:chartViewModelBase1="clr-namespace:DailyTracker.Base.Application.ViewModels.ChartViewModelBase;assembly=BuildBase.Application"
+    xmlns:enums="clr-namespace:DailyTracker.Base.Application.Enums;assembly=BuildBase.Application"
+    xmlns:charting="clr-namespace:DailyTracker.Base.Application.Charting;assembly=BuildBase.Application">
 
     <Grid Margin="0,5,0,0" RowDefinitions="Auto,Auto,*">
 
@@ -107,7 +109,7 @@
                 <custom:Case>
 
                     <custom:Case.Values>
-                        <chartViewModelBase:GeneralChartType>Cartesian</chartViewModelBase:GeneralChartType>
+                        <charting:GeneralChartType>Cartesian</charting:GeneralChartType>
                     </custom:Case.Values>
 
                     <custom:Case.Content>
@@ -142,7 +144,7 @@
                 <custom:Case>
 
                     <custom:Case.Values>
-                        <chartViewModelBase:GeneralChartType>Pie</chartViewModelBase:GeneralChartType>
+                        <charting:GeneralChartType>Pie</charting:GeneralChartType>
                     </custom:Case.Values>
 
                     <custom:Case.Content>

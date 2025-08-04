@@ -1,6 +1,6 @@
 ﻿using Avalonia.Controls.Templates;
-using DailyTracker.Base.Application.Utilities.Charting.ChartingView;
-using DailyTracker.Base.Application.Utilities.Enums;
+using DailyTracker.Base.Application.Charting.ChartingView;
+using DailyTracker.Base.Application.Enums;
 using LiveChartsCore;
 using LiveChartsCore.Kernel.Sketches;
 

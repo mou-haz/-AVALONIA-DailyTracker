@@ -1,4 +1,5 @@
-using DailyTracker.Base.Application.Utilities.SuggestionsHelpers;
+using DailyTracker.Base.Application.Extensions.Commands;
+using DailyTracker.Base.Application.Suggestions;
 using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
 
 namespace DailyTracker.Styles;

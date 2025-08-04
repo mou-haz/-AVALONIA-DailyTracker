@@ -6,7 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:local="using:DailyTracker"
-    xmlns:loginSettings="clr-namespace:DailyTracker.Application.Settings.ViewModels.LoginSettings;assembly=DailyTracker.Application"
+    xmlns:loginSettings="clr-namespace:DailyTracker.Application.Settings.ViewModels.LoginSettings;assembly=DailyTracker.MVVM"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:views="clr-namespace:DailyTracker.Views"

@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:generalSettings="clr-namespace:DailyTracker.Application.Settings.ViewModels.GeneralSettings;assembly=DailyTracker.Application"
+    xmlns:generalSettings="clr-namespace:DailyTracker.Application.Settings.ViewModels.GeneralSettings;assembly=DailyTracker.MVVM"
     xmlns:local="using:DailyTracker"
     xmlns:localizationService="clr-namespace:DailyTracker.Application.Common.Services.LocalizationService;assembly=BuildBase.Application"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"

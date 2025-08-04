@@ -32,7 +32,7 @@ public class AppTitleBar : TemplatedControl
     {
         switch (e.ActionTag)
         {
-            case TitlebarViewModel.alertsNotificationsKey:
+            case TitlebarViewModel.AlertsNotificationsKey:
                 if (notificationsFlyoutPopup is not null)
                 {
                     Dispatcher.UIThread.InvokeAsync(() => { notificationsFlyoutPopup.IsOpen = true; },

@@ -1,5 +1,6 @@
 ﻿using Avalonia.Layout;
 using DailyTracker.Application.Finances.ViewModels.HomeViewModel;
+using DailyTracker.Base.Application.Extensions.Commands;
 using DailyTracker.Base.Domain.Common.EventListener;
 using LiveChartsCore;
 using LiveChartsCore.Drawing;

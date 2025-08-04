@@ -118,7 +118,7 @@ public partial class App : Avalonia.Application, IStartupControl
                     restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
                     logDbPath: loggingPath,
                     outputTemplate: serilogIOutputTemplate,
-                    maxDatabaseSizeinBytes: 15 * 1024 * 1024);
+                    maxDatabaseSizeInBytes: 15 * 1024 * 1024);
             })
             .ConfigureAppConfiguration((_, configurationBuilder) =>
                 configurationBuilder.AddJsonFile("appsettings.json", optional: true))

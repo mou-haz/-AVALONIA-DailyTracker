@@ -1,7 +1,6 @@
 <ResourceDictionary
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:backgroundTimers="clr-namespace:DailyTracker.Application.TitleBar.BackgroundTimers;assembly=BuildBase.Application"
     xmlns:behaviours="clr-namespace:DailyTracker.Presentation.Utilities.Behaviours"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -11,7 +10,9 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:views="clr-namespace:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:backgroundTimers="clr-namespace:DailyTracker.Base.Application.BackgroundTimers;assembly=BuildBase.Application"
+    xmlns:timer="clr-namespace:DailyTracker.Application.TitleBar;assembly=DailyTracker.MVVM">
 
     <Design.PreviewWith>
         <Border Padding="20" Width="500">
@@ -244,7 +245,7 @@
                                                         </TextBlock>
                                                         <myControls:FontIconButton
                                                             Background="Red"
-                                                            Command="{Binding CancelTimerCommand}"
+                                                            Command="{Binding (timer:ObservableBackgroundTimerDecorator).CancelTimerCommand}"
                                                             Content="&#xE711;"
                                                             CornerRadius="99"
                                                             DockPanel.Dock="Right"

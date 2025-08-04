@@ -8,7 +8,7 @@
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:databaseRelatedSettingsViewModels="clr-namespace:DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;assembly=DailyTracker.Application"
+    xmlns:databaseRelatedSettingsViewModels="clr-namespace:DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;assembly=DailyTracker.MVVM"
     xmlns:enums="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -87,6 +87,25 @@
                                 Content="{local:Localize Key=SelectBackupPathButton.Content}"
                                 ToolTip.Tip="{local:Localize Key=SelectBackupPathButton.ToolTip}" />
 
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard
+                            ContentAlignment="Right"
+                            Header="{local:Localize Key=OnlineBackup}"
+                            IsVisible="{Binding CanUseCloud, Mode=OneWay}">
+                            <CheckBox IsChecked="{Binding CloudBackup, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard
+                            ContentAlignment="Right"
+                            Header="{local:Localize Key=OnlineBackupKey}">
+                            <controls:SettingsCard.IsVisible>
+                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                    <Binding Path="CanUseCloud" Mode="OneWay"/>
+                                    <Binding Path="CloudBackup" Mode="OneWay"/>
+                                </MultiBinding>
+                            </controls:SettingsCard.IsVisible>
+                            <TextBox Text="{Binding CloudBackupKey, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
                         <controls:SettingsCard

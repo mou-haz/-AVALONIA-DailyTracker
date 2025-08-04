@@ -1,4 +1,6 @@
-﻿namespace DailyTracker.Controls;
+﻿using DailyTracker.Base.Application.Extensions.Commands;
+
+namespace DailyTracker.Controls;
 
 public sealed class CustomTreeView : TreeView
 {

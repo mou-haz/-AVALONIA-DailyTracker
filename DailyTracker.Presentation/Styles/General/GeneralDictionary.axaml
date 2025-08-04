@@ -4,12 +4,12 @@
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dashboardLabelSources="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericDashboardViewModels.DashboardLabelSources;assembly=DailyTracker.Application"
-    xmlns:dashboardRecords="clr-namespace:DailyTracker.Base.Application.Utilities.DashboardRecords;assembly=BuildBase.Application"
+    xmlns:dashboardLabelSources="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericDashboardViewModels.DashboardLabelSources;assembly=DailyTracker.MVVM"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.Application"
+    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.MVVM"
     xmlns:shimmer="using:SimpleShimmer"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dashboardRecords="clr-namespace:DailyTracker.Base.Application.Dashboard;assembly=BuildBase.Application">
 
     <DataTemplate x:DataType="controls:BaseShimmerInfo" x:Key="LabelShimmerTemplate">
 

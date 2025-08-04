@@ -61,6 +61,20 @@ public sealed partial class NotificationsFlyoutContent : Grid
             return ReferenceEquals(selectedItem, paramArray[1]);
         });
 
+    public static FuncMultiValueConverter<TabItem?, bool> GetUpdateWalletButtonVisibility = new(
+        parameters =>
+        {
+            var paramArray = parameters.AsArray();
+            if (paramArray.Length < 2)
+            {
+                return false;
+            }
+            
+            var selectedItem = paramArray[0];
+            
+            return ReferenceEquals(selectedItem, paramArray[1]);
+        });
+
     public static FuncMultiValueConverter<TabItem?, bool> GetDeleteSelectionButtonVisibility = new(
         parameters =>
         {
