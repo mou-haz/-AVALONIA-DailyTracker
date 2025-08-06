@@ -8,48 +8,50 @@ internal class IconSourceGenerator : IValueConverter
 {
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        var _result = value switch
+        var result = GenerateIconFromSource(value);
+
+        return result;
+    }
+
+    public static IconSource? GenerateIconFromSource(object? value) => value switch
+    {
+        FontIconVariant fontIcon => new FontIconSource
         {
-            FontIconVariant _fontIcon => new FontIconSource
-            {
-                Glyph = char.ConvertFromUtf32(_fontIcon.Glyph),
-                FontSize = _fontIcon.FontSize,
-                FontFamily = new FontFamily("avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons")
-            },
-            PathIconVariant _pathIcon => new PathIconSource
-            {
-                Data = Geometry.Parse(_pathIcon.Data)
-            },
-            ImageResourceIconVariant _imageResource => HandleImageResourceIconVariant(_imageResource),
-            _ => null
-        };
-
-        return _result;
-
-        static IconSource HandleImageResourceIconVariant(ImageResourceIconVariant _imageResource)
+            Glyph = char.ConvertFromUtf32(fontIcon.Glyph),
+            FontSize = fontIcon.FontSize,
+            FontFamily = new FontFamily("avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons")
+        },
+        PathIconVariant pathIcon => new PathIconSource
         {
-            if (Uri.TryCreate($@"avares:///{_imageResource.UriPath.Replace('\\', '/')}", UriKind.RelativeOrAbsolute,
-                    out var _adjustedUri))
-            {
-                return new BitmapIconSource { UriSource = _adjustedUri };
-            }
+            Data = Geometry.Parse(pathIcon.Data)
+        },
+        ImageResourceIconVariant imageResource => HandleImageResourceIconVariant(imageResource),
+        _ => null
+    };
 
-            try
-            {
-                var _image = ResourceFileLocator.GetResource(_imageResource.UriPath.Replace('\\', '.'),
-                    _imageResource.ResourceAssembly);
+    private static IconSource HandleImageResourceIconVariant(ImageResourceIconVariant imageResource)
+    {
+        if (Uri.TryCreate($@"avares:///{imageResource.UriPath.Replace('\\', '/')}", UriKind.RelativeOrAbsolute,
+                out var adjustedUri))
+        {
+            return new BitmapIconSource { UriSource = adjustedUri };
+        }
 
-                var _source = new ImageIconSource
-                {
-                    Source = WriteableBitmap.Decode(_image)
-                };
+        try
+        {
+            var image = ResourceFileLocator.GetResource(imageResource.UriPath.Replace('\\', '.'),
+                imageResource.ResourceAssembly);
 
-                return _source;
-            }
-            catch (Exception)
+            var source = new ImageIconSource
             {
-                return null;
-            }
+                Source = WriteableBitmap.Decode(image)
+            };
+
+            return source;
+        }
+        catch (Exception)
+        {
+            return null;
         }
     }
 

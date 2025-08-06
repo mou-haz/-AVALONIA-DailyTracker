@@ -103,27 +103,6 @@
                     </controls:SettingsExpander.Items>
                 </controls:SettingsExpander>
 
-                <controls:SettingsExpander
-                    Description="{local:Localize Key=RestoreAndSyncCommandsSection.Description}"
-                    Header="{local:Localize Key=RestoreAndSyncCommandsSection.Header}"
-                    IsVisible="{Binding CanExecuteDbCommands}">
-                    <controls:SettingsExpander.HeaderIcon>
-                        <controls1:FontIcon Glyph="&#xE895;" />
-                    </controls:SettingsExpander.HeaderIcon>
-
-                    <controls:SettingsExpander.Items>
-
-                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=RestoreCommandSettingsCard.Header}">
-                            <Button Command="{Binding RestoreCommand, Mode=OneWay}" Content="{local:Localize Key=RestoreCommandButton.Content}" />
-                        </controls:SettingsCard>
-
-                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=SyncCommandSettingsCard.Header}">
-                            <Button Command="{Binding SyncCommand, Mode=OneWay}" Content="{local:Localize Key=SyncCommandButton.Content}" />
-                        </controls:SettingsCard>
-
-                    </controls:SettingsExpander.Items>
-                </controls:SettingsExpander>
-
             </StackPanel>
 
             <controls:Loading

@@ -4,189 +4,729 @@
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.BackupSettingsPage"
     x:DataType="databaseRelatedSettingsViewModels:BackupSettingsViewModel"
+    x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:databaseRelatedSettingsViewModels="clr-namespace:DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;assembly=DailyTracker.MVVM"
-    xmlns:enums="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="clr-namespace:DailyTracker.Views"
+    xmlns:utilities="clr-namespace:DailyTracker.Presentation.Utilities">
 
-    <ScrollViewer>
-        <Grid>
-            <StackPanel
-                HorizontalAlignment="Stretch"
-                MaxWidth="1000"
-                Spacing="{StaticResource SettingsCardSpacing}">
+    <UserControl.Resources>
 
-                <TextBlock Text="{local:Localize Key=BackupSettingsOptions}" Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+        <ControlTheme TargetType="Expander" x:Key="SettingsExpanderExpanderStyle">
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="Background" Value="{DynamicResource ExpanderContentBackground}" />
+            <Setter Property="MinWidth" Value="{DynamicResource FlyoutThemeMinWidth}" />
+            <Setter Property="MinHeight" Value="{StaticResource ExpanderMinHeight}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource ExpanderContentDownBorderThickness}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ExpanderContentBorderBrush}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Expander">
+                        <Grid
+                            MaxWidth="{TemplateBinding MaxWidth}"
+                            MinWidth="{TemplateBinding MinWidth}"
+                            Name="RootGrid"
+                            RowDefinitions="Auto,*">
 
-                <controls:SettingsExpander Description="{local:Localize Key=BackupSettingsSection.Description}" Header="{local:Localize Key=BackupSettingsSection.Header}">
-                    <controls:SettingsExpander.HeaderIcon>
-                        <controls1:FontIcon Glyph="&#xE777;" />
-                    </controls:SettingsExpander.HeaderIcon>
+                            <Grid.Resources>
+                                <utilities:DoubleValueHolder x:Key="Slider" />
+                            </Grid.Resources>
 
-                    <controls:SettingsExpander.Content>
-                        <ToggleSwitch
-                            HorizontalAlignment="Right"
-                            IsChecked="{Binding RegularBackup, Mode=TwoWay}"
-                            OffContent="{local:Localize Key=RegularBackupToogleSwitch.OffContent}"
-                            OnContent="{local:Localize Key=RegularBackupToogleSwitch.OnContent}" />
-                    </controls:SettingsExpander.Content>
+                            <ToggleButton
+                                AutomationProperties.AutomationId="ExpanderToggleButton"
+                                AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
+                                Background="{DynamicResource SettingsCardBackground}"
+                                BorderBrush="{DynamicResource ExpanderHeaderBorderBrush}"
+                                BorderThickness="{DynamicResource ExpanderHeaderBorderThickness}"
+                                Content="{TemplateBinding Header}"
+                                ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Foreground="{TemplateBinding Foreground}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="{StaticResource ExpanderHeaderHorizontalContentAlignment}"
+                                IsChecked="{Binding Path=IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                IsEnabled="{TemplateBinding IsEnabled}"
+                                IsTabStop="True"
+                                MinHeight="{TemplateBinding MinHeight}"
+                                Padding="{StaticResource ExpanderHeaderPadding}"
+                                Theme="{StaticResource SettingsExpanderHeaderDownStyle}"
+                                VerticalContentAlignment="{StaticResource ExpanderHeaderVerticalContentAlignment}"
+                                x:Name="ExpanderHeader" />
 
-                    <controls:SettingsExpander.ItemsFooter>
-                        <DockPanel Margin="10">
-                            <Button
-                                Command="{Binding SaveChangesCommand}"
-                                Content="{local:Localize Key=SaveBackupSettingsButton.Content}"
-                                DockPanel.Dock="Right"
-                                HorizontalAlignment="Right" />
-                        </DockPanel>
-                    </controls:SettingsExpander.ItemsFooter>
-
-                    <controls:SettingsExpander.Items>
-
-                        <controls:SettingsCard
-                            ContentAlignment="Right"
-                            Description="{local:Localize Key=RestoreFromLastBackupSettings.Description}"
-                            Header="{local:Localize Key=RestoreFromLastBackupSettings.Header}">
-                            <ToggleSwitch IsChecked="{Binding RestoreFromLastBackup, Mode=TwoWay}" />
-                        </controls:SettingsCard>
-
-                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=RestoreFromLastBackupSettings.Header}">
-                            <controls:SettingsCard.HeaderIcon>
-                                <controls1:FontIcon Glyph="&#xE916;" />
-                            </controls:SettingsCard.HeaderIcon>
-                            <controls1:NumberBox Minimum="1" Value="{Binding BackupInterval, Mode=TwoWay}" />
-                        </controls:SettingsCard>
-
-                        <controls1:NavigationViewItemSeparator />
-                        <controls1:NavigationViewItemSeparator />
-
-                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=DbProviderTypeSettingsCard.Header}">
-                            <ComboBox ItemsSource="{local:EnumValues Type=enums:DataProviderType}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" />
-                        </controls:SettingsCard>
-
-                        <controls:SettingsCard
-                            ContentAlignment="Right"
-                            Header="{local:Localize Key=CurrentBackupLocationSettings.Header}"
-                            IsVisible="{Binding IsLocalProvider, Mode=OneWay}">
-                            <controls:SettingsCard.Description>
-                                <TextBlock>
-                                    <Run Text="{local:Localize Key=CurrentBackupLocationSettingsHeader}" />
-                                    <Run Text=": " />
-                                    <LineBreak />
-                                    <Run Text="{Binding LocalDbFilePath, Mode=OneWay}" />
-                                </TextBlock>
-                            </controls:SettingsCard.Description>
-
-                            <Button
-                                Command="{Binding SelectBackupPathCommand, Mode=OneWay}"
-                                Content="{local:Localize Key=SelectBackupPathButton.Content}"
-                                ToolTip.Tip="{local:Localize Key=SelectBackupPathButton.ToolTip}" />
-
-                        </controls:SettingsCard>
-
-                        <controls:SettingsCard
-                            ContentAlignment="Right"
-                            Header="{local:Localize Key=OnlineBackup}"
-                            IsVisible="{Binding CanUseCloud, Mode=OneWay}">
-                            <CheckBox IsChecked="{Binding CloudBackup, Mode=TwoWay}" />
-                        </controls:SettingsCard>
-
-                        <controls:SettingsCard
-                            ContentAlignment="Right"
-                            Header="{local:Localize Key=OnlineBackupKey}">
-                            <controls:SettingsCard.IsVisible>
-                                <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                    <Binding Path="CanUseCloud" Mode="OneWay"/>
-                                    <Binding Path="CloudBackup" Mode="OneWay"/>
-                                </MultiBinding>
-                            </controls:SettingsCard.IsVisible>
-                            <TextBox Text="{Binding CloudBackupKey, Mode=TwoWay}" />
-                        </controls:SettingsCard>
-
-                        <controls:SettingsCard
-                            ContentAlignment="Right"
-                            Header="{local:Localize Key=Compress}"
-                            IsVisible="{Binding CanUseCompression, Mode=OneWay}">
-                            <CheckBox IsChecked="{Binding CompressBackup, Mode=TwoWay}" />
-                        </controls:SettingsCard>
-
-                        <controls:SettingsCard
-                            ContentAlignment="Right"
-                            Header="{local:Localize Key=UseCompressPassword}"
-                            IsVisible="{Binding CanUseCompressionPassword, Mode=OneWay}">
-                            <CheckBox IsChecked="{Binding UsePasswordForCompressedBackup, Mode=TwoWay}" />
-                        </controls:SettingsCard>
-
-                        <controls:SettingsCard
-                            ContentAlignment="Right"
-                            Header="{local:Localize Key=CompressionPassword}"
-                            IsVisible="{Binding CompressionPasswordVisible, Mode=OneWay}">
-                            <TextBox Text="{Binding CompressedBackupPassword, Mode=TwoWay}" />
-                        </controls:SettingsCard>
-
-                        <controls:SettingsCard Header="{local:Localize Key=DbConnectionStringSettingsCard.Header}" IsVisible="{Binding NeedConnectionString, Mode=OneWay}">
-                            <DockPanel LastChildFill="True" ScrollViewer.HorizontalScrollBarVisibility="Auto">
-                                <Button
-                                    Command="{Binding ValidateSqlConnectionCommand}"
-                                    Content="{local:Localize Key=ValidateConnectionButton.Content}"
-                                    DockPanel.Dock="Bottom"
-                                    HorizontalAlignment="Right"
-                                    Margin="16,7" />
-
-                                <controls1:InfoBadge
-                                    Classes="Critical Icon"
-                                    DockPanel.Dock="Right"
-                                    IsVisible="{Binding IsValidSqlConnection, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
-                                    x:Name="failConnection" />
-                                <controls1:InfoBadge
-                                    Classes="Success Icon"
-                                    DockPanel.Dock="Right"
-                                    IsVisible="{Binding IsValidSqlConnection, Mode=OneWay}"
-                                    x:Name="successConnection" />
-
-                                <TextBox
+                            <Border
+                                ClipToBounds="True"
+                                Grid.Row="1"
+                                x:Name="ExpanderContentClip">
+                                <Border
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{StaticResource ExpanderContentDownBorderThickness}"
+                                    CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BottomCornerRadiusFilterConverter}}"
                                     HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Stretch"
-                                    Margin="3,0"
-                                    Text="{Binding ConnectionString, Mode=TwoWay}"
-                                    TextWrapping="Wrap" />
-                            </DockPanel>
-                        </controls:SettingsCard>
+                                    IsVisible="True"
+                                    MinHeight="{DynamicResource SettingsExpanderContentMinHeight}"
+                                    Padding="{TemplateBinding Padding}"
+                                    VerticalAlignment="Stretch"
+                                    x:Name="ExpanderContent">
 
-                    </controls:SettingsExpander.Items>
-                </controls:SettingsExpander>
+                                    <Border.RenderTransform>
+                                        <TranslateTransform>
+                                            <!--<TranslateTransform.X>
+                                            <MultiBinding Converter="{StaticResource MultiplyConverter}">
+                                                <Binding
+                                                    Mode="OneWay"
+                                                    Path="X"
+                                                    Source="{StaticResource Slider}" />
+                                                <Binding
+                                                    ElementName="ContentPresenter"
+                                                    Mode="OneWay"
+                                                    Path="Bounds.Height"
+                                                    Source="{StaticResource Slider}" />
+                                            </MultiBinding>
+                                        </TranslateTransform.X>
+                                        <TranslateTransform.Y>
+                                            <MultiBinding Converter="{StaticResource MultiplyConverter}">
+                                                <Binding
+                                                    Mode="OneWay"
+                                                    Path="Y"
+                                                    Source="{StaticResource Slider}" />
+                                                <Binding
+                                                    ElementName="ContentPresenter"
+                                                    Mode="OneWay"
+                                                    Path="Bounds.Height"
+                                                    Source="{StaticResource Slider}" />
+                                            </MultiBinding>
+                                        </TranslateTransform.Y>-->
+                                        </TranslateTransform>
+                                    </Border.RenderTransform>
 
-                <controls:SettingsExpander
-                    Description="{local:Localize Key=RestoreAndSyncCommandsSection.Description}"
-                    Header="{local:Localize Key=RestoreAndSyncCommandsSection.Header}"
-                    IsVisible="{Binding CanExecuteDbCommands}">
-                    <controls:SettingsExpander.HeaderIcon>
-                        <controls1:FontIcon Glyph="&#xE895;" />
-                    </controls:SettingsExpander.HeaderIcon>
+                                    <ContentPresenter
+                                        Content="{TemplateBinding Content}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        Margin="0,-2,0,0"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        x:Name="ContentPresenter" />
+                                </Border>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
 
-                    <controls:SettingsExpander.Items>
+            <!--  ExpandUp  -->
+            <Style Selector="^:expanded:up /template/ ToggleButton#ExpanderHeader">
+                <Setter Property="CornerRadius"
+                        Value="{TemplateBinding CornerRadius, Converter={StaticResource BottomCornerRadiusFilterConverter}}" />
+            </Style>
+            <Style Selector="^:expanded:up /template/ Border#ExpanderContent">
+                <Style.Animations>
+                    <Animation Duration="0:0:0.333" FillMode="Forward">
+                        <Animation.Easing>
+                            <SplineEasing
+                                X1="0"
+                                X2="0"
+                                Y1="0"
+                                Y2="1" />
+                        </Animation.Easing>
+                        <KeyFrame Cue="0%">
+                            <Setter Property="TranslateTransform.Y">
+                                <Setter.Value />
+                            </Setter>
+                            <Setter Property="IsVisible" Value="True" />
+                        </KeyFrame>
+                        <KeyFrame Cue="100%">
+                            <Setter Property="TranslateTransform.Y" Value="0" />
+                            <Setter Property="IsVisible" Value="True" />
+                        </KeyFrame>
+                    </Animation>
+                </Style.Animations>
+            </Style>
 
-                        <controls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=BackupCommandSettingsCard.Header}">
-                            <Button Command="{Binding BackupCommand, Mode=OneWay}" Content="{local:Localize Key=BackupCommandButton.Content}" />
-                        </controls:SettingsCard>
+            <!--  ExpandDown  -->
+            <Style Selector="^:expanded:down /template/ ToggleButton#ExpanderHeader">
+                <Setter Property="CornerRadius"
+                        Value="{TemplateBinding CornerRadius, Converter={StaticResource TopCornerRadiusFilterConverter}}" />
+            </Style>
+            <Style Selector="^:expanded:down /template/ Border#ExpanderContent">
+                <Style.Animations>
+                    <Animation Duration="0:0:0.333" FillMode="Forward">
+                        <KeyFrame Cue="0%">
+                            <Setter Property="TranslateTransform.Y" Value="-200" />
+                            <Setter Property="IsVisible" Value="True" />
+                        </KeyFrame>
+                        <KeyFrame Cue="100%">
+                            <Setter Property="TranslateTransform.Y" Value="0" />
+                            <Setter Property="IsVisible" Value="True" />
+                        </KeyFrame>
+                    </Animation>
+                </Style.Animations>
+            </Style>
 
-                    </controls:SettingsExpander.Items>
-                </controls:SettingsExpander>
+            <!--  CollapseUp  -->
+            <Style Selector="^:not(:expanded):up /template/ Border#ExpanderContent">
+                <Style.Animations>
+                    <Animation Duration="0:0:0.167" FillMode="Forward">
+                        <KeyFrame Cue="0%">
+                            <Setter Property="TranslateTransform.Y" Value="0" />
+                        </KeyFrame>
+                        <KeyFrame Cue="100%">
+                            <Setter Property="TranslateTransform.Y" Value="200" />
+                            <Setter Property="IsVisible" Value="False" />
+                        </KeyFrame>
+                    </Animation>
+                </Style.Animations>
+            </Style>
+
+            <!--  CollapseDown  -->
+            <Style Selector="^:not(:expanded):down /template/ Border#ExpanderContent">
+                <Style.Animations>
+                    <Animation Duration="0:0:0.167" FillMode="Forward">
+                        <KeyFrame Cue="0%">
+                            <Setter Property="TranslateTransform.Y" Value="0" />
+                        </KeyFrame>
+                        <KeyFrame Cue="100%">
+                            <Setter Property="TranslateTransform.Y" Value="-200" />
+                            <Setter Property="IsVisible" Value="False" />
+                        </KeyFrame>
+                    </Animation>
+                </Style.Animations>
+            </Style>
+
+            <!--  ExpandDirectionStates  -->
+            <Style Selector="^:up /template/ ToggleButton#ExpanderHeader">
+                <Setter Property="Theme" Value="{StaticResource FluentExpanderToggleButtonUpTheme}" />
+                <Setter Property="(Grid.Row)" Value="1" />
+            </Style>
+
+            <Style Selector="^:up /template/ Border#ExpanderContent">
+                <Setter Property="BorderThickness" Value="{StaticResource ExpanderContentUpBorderThickness}" />
+                <Setter Property="CornerRadius"
+                        Value="{TemplateBinding CornerRadius, Converter={StaticResource TopCornerRadiusFilterConverter}}" />
+            </Style>
+
+            <Style Selector="^:up /template/ Border#ExpanderContentClip">
+                <Setter Property="(Grid.Row)" Value="0" />
+            </Style>
+            <Style Selector="^:up /template/ Grid#RootGrid">
+                <!--<Setter Property="Grid.RowDefinitions">
+                <Setter.Value>
+                    <RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </RowDefinitions>
+                </Setter.Value>
+            </Setter>-->
+            </Style>
+
+        </ControlTheme>
+
+        <ControlTheme TargetType="ToggleButton" x:Key="SettingsExpanderHeaderDownStyle">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border
+                            Background="{DynamicResource SettingsCardBackground}"
+                            BorderBrush="{DynamicResource ExpanderHeaderBorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                            x:Name="ToggleButtonBorder">
+                            <Grid
+                                MaxWidth="{TemplateBinding MaxWidth}"
+                                MinHeight="{TemplateBinding MinHeight}"
+                                MinWidth="{TemplateBinding MinWidth}"
+                                Width="{TemplateBinding Width}"
+                                x:Name="ToggleButtonGrid">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <ContentPresenter
+                                    AutomationProperties.AccessibilityView="Raw"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    Transitions="{TemplateBinding Transitions}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    x:Name="ContentPresenter" />
+
+                                <ContentControl
+                                    AutomationProperties.Name="{StaticResource SettingsExpanderChevronToolTip}"
+                                    Background="{DynamicResource ExpanderChevronBackground}"
+                                    BorderBrush="{DynamicResource ExpanderChevronBorderBrush}"
+                                    BorderThickness="{DynamicResource ExpanderChevronBorderThickness}"
+                                    CornerRadius="{DynamicResource ControlCornerRadius}"
+                                    Grid.Column="1"
+                                    Height="{StaticResource SettingsExpanderChevronButtonHeight}"
+                                    HorizontalAlignment="Center"
+                                    HorizontalContentAlignment="Center"
+                                    IsTabStop="False"
+                                    Margin="0,0,8,0"
+                                    ToolTip.Tip="{StaticResource SettingsExpanderChevronToolTip}"
+                                    VerticalAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    Width="{StaticResource SettingsExpanderChevronButtonWidth}"
+                                    x:Name="ExpandCollapseChevronBorder">
+
+                                    <PathIcon
+                                        AutomationProperties.AccessibilityView="Raw"
+                                        Data="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"
+                                        FontSize="16"
+                                        Foreground="{DynamicResource ExpanderChevronForeground}"
+                                        Height="16"
+                                        HorizontalAlignment="Center"
+                                        Name="ExpandCollapseChevron"
+                                        VerticalAlignment="Center"
+                                        Width="16">
+                                        <PathIcon.RenderTransform>
+                                            <RotateTransform />
+                                        </PathIcon.RenderTransform>
+                                    </PathIcon>
+                                </ContentControl>
+
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <!--  PointerOver  -->
+            <Style Selector="^:pointerover /template/ ContentPresenter#ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderForegroundPointerOver}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#ToggleButtonBorder">
+                <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPointerOver}" />
+                <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPointerOver}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ PathIcon#ExpandCollapseChevron">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPointerOverForeground}" />
+            </Style>
+
+            <!--  Pressed  -->
+            <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderForegroundPressed}" />
+            </Style>
+            <Style Selector="^:pressed /template/ Border#ToggleButtonBorder">
+                <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPressed}" />
+                <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPressed}" />
+            </Style>
+            <Style Selector="^:pressed /template/ PathIcon#ExpandCollapseChevron">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPressedForeground}" />
+            </Style>
+
+            <!--  Disabled  -->
+            <Style Selector="^:disabled /template/ ContentPresenter#ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderDisabledForeground}" />
+            </Style>
+            <Style Selector="^:disabled /template/ Border#ToggleButtonBorder">
+                <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushDisabled}" />
+            </Style>
+            <Style Selector="^:disabled /template/ PathIcon#ExpandCollapseChevron">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderDisabledForeground}" />
+            </Style>
+
+            <!--  Checked  -->
+            <Style Selector="^:checked /template/ ContentPresenter#ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderForeground}" />
+            </Style>
+            <Style Selector="^:checked /template/ Border#ExpandCollapseChevronBorder">
+                <Setter Property="BorderBrush" Value="{DynamicResource ExpanderChevronBorderBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ExpanderChevronBackground}" />
+            </Style>
+            <Style Selector="^:checked /template/ PathIcon#ExpandCollapseChevron">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronForeground}" />
+            </Style>
+
+            <!--  CheckedPointerOver  -->
+            <Style Selector="^:checked:pointerover /template/ ContentPresenter#ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderForegroundPointerOver}" />
+            </Style>
+            <Style Selector="^:checked:pointerover /template/ Border#ToggleButtonBorder">
+                <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPointerOver}" />
+                <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPointerOver}" />
+            </Style>
+            <Style Selector="^:checked:pointerover /template/ PathIcon#ExpandCollapseChevron">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPointerOverForeground}" />
+            </Style>
+
+            <!--  CheckedPressed  -->
+            <Style Selector="^:checked:pressed /template/ ContentPresenter#ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderForegroundPressed}" />
+            </Style>
+            <Style Selector="^:checked:pressed /template/ Border#ToggleButtonBorder">
+                <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPressed}" />
+                <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPressed}" />
+            </Style>
+            <Style Selector="^:checked:pressed /template/ PathIcon#ExpandCollapseChevron">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPressedForeground}" />
+            </Style>
+
+            <!--  CheckedDisabled  -->
+            <Style Selector="^:checked:disabled /template/ ContentPresenter#ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderDisabledForeground}" />
+            </Style>
+            <Style Selector="^:checked:disabled /template/ Border#ToggleButtonBorder">
+                <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushDisabled}" />
+            </Style>
+            <Style Selector="^:checked:disabled /template/ PathIcon#ExpandCollapseChevron">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderDisabledForeground}" />
+            </Style>
+
+            <Style Selector="^:checked /template/ PathIcon#ExpandCollapseChevron">
+                <Style.Animations>
+                    <Animation Duration="0:0:0.333" FillMode="Forward">
+                        <KeyFrame Cue="0%">
+                            <Setter Property="RotateTransform.Angle" Value="0" />
+                        </KeyFrame>
+                        <KeyFrame Cue="100%">
+                            <Setter Property="RotateTransform.Angle" Value="180" />
+                        </KeyFrame>
+                    </Animation>
+                </Style.Animations>
+            </Style>
+
+            <Style Selector="^:not(:checked) /template/ PathIcon#ExpandCollapseChevron">
+                <Style.Animations>
+                    <Animation Duration="0:0:0.167" FillMode="Forward">
+                        <KeyFrame Cue="0%">
+                            <Setter Property="RotateTransform.Angle" Value="180" />
+                        </KeyFrame>
+                        <KeyFrame Cue="100%">
+                            <Setter Property="RotateTransform.Angle" Value="0" />
+                        </KeyFrame>
+                    </Animation>
+                </Style.Animations>
+            </Style>
+
+        </ControlTheme>
+
+        <DataTemplate x:Key="SQLiteHandlerTemplate"
+                      DataType="databaseRelatedSettingsViewModels:ObservableSqLiteBackupRestoreHandler">
+            <StackPanel Spacing="3">
+                <DockPanel>
+                    <Button
+                        DockPanel.Dock="Right"
+                        Command="{Binding SelectBackupPathCommand, Mode=OneWay}"
+                        Content="{local:Localize Key=SelectBackupPathButton.Content}"
+                        ToolTip.Tip="{local:Localize Key=SelectBackupPathButton.ToolTip}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="5,2,10,2" />
+                    <StackPanel Margin="5,2,5,2" Orientation="Vertical" VerticalAlignment="Center">
+                        <TextBlock Text="{local:Localize Key=CurrentBackupLocationSettings.Header}"
+                                   VerticalAlignment="Center" HorizontalAlignment="Left" />
+                        <TextBlock FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Left">
+                            <Run Text="{local:Localize Key=CurrentBackupLocationSettingsHeader}" />
+                            <Run Text=": " />
+                            <LineBreak />
+                            <Run Text="{Binding DbFilePath, Mode=OneWay}" />
+                            <LineBreak />
+                        </TextBlock>
+                        <TextBox Text="{Binding ConnectionString , Mode=TwoWay}" />
+                    </StackPanel>
+                </DockPanel>
+
+                <Separator MinHeight="5" Background="Black" Margin="0,0,5,0" />
+
+                <DockPanel>
+                    <CheckBox
+                        DockPanel.Dock="Right"
+                        IsChecked="{Binding Compress, Mode=TwoWay}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="5,2,10,2" />
+                    <TextBlock
+                        Margin="5,2,5,2"
+                        Text="{local:Localize Key=Compress}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                </DockPanel>
+
+                <DockPanel IsVisible="{Binding Compress, Mode=OneWay}">
+                    <CheckBox
+                        DockPanel.Dock="Right"
+                        IsChecked="{Binding UsePasswordForCompress, Mode=TwoWay}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="5,2,10,2" />
+                    <TextBlock
+                        Margin="5,2,5,2"
+                        Text="{local:Localize Key=UseCompressPassword}" VerticalAlignment="Center"
+                        HorizontalAlignment="Left" />
+                </DockPanel>
+
+                <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
+                    <Grid.IsVisible>
+                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                            <Binding Path="Compress" />
+                            <Binding Path="UsePasswordForCompress" />
+                        </MultiBinding>
+                    </Grid.IsVisible>
+                    <TextBlock Text="{local:Localize Key=CompressionPassword}" VerticalAlignment="Center"
+                               HorizontalAlignment="Left" Grid.Column="0" />
+                    <TextBox Text="{Binding CompressPassword, Mode=TwoWay}" VerticalAlignment="Center" Grid.Column="1" />
+                </Grid>
 
             </StackPanel>
+        </DataTemplate>
 
-            <controls:Loading
-                Content="{Binding LoadingItem, Mode=OneWay}"
-                ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
-                HorizontalAlignment="Stretch"
-                IsLoading="{Binding IsBusy, Mode=OneWay}"
-                VerticalAlignment="Stretch"
-                x:Name="LoadingLayer" />
-        </Grid>
-    </ScrollViewer>
+        <DataTemplate x:Key="SQLServerHandlerTemplate"
+                      DataType="databaseRelatedSettingsViewModels:ObservableSqlServerBackupRestoreHandler">
+            <StackPanel Spacing="3">
+                <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
+                    <TextBlock Text="SQL Server Connection String" VerticalAlignment="Center"
+                               HorizontalAlignment="Left" Grid.Column="0" />
+                    <TextBox Text="{Binding ConnectionString, Mode=TwoWay}" VerticalAlignment="Center" Grid.Column="1" />
+                </Grid>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="MySQLHandlerTemplate"
+                      DataType="databaseRelatedSettingsViewModels:ObservableMySqlBackupRestoreHandler">
+            <StackPanel Spacing="3">
+                <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
+                    <TextBlock Text="MySQL Connection String" VerticalAlignment="Center" HorizontalAlignment="Left"
+                               Grid.Column="0" />
+                    <TextBox Text="{Binding ConnectionString, Mode=TwoWay}" VerticalAlignment="Center" Grid.Column="1" />
+                </Grid>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="CloudHandlerTemplate"
+                      DataType="databaseRelatedSettingsViewModels:ObservableCloudBackupRestoreHandler">
+            <StackPanel Spacing="3">
+
+                <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
+                    <TextBlock Text="Cloud Backup File Name" VerticalAlignment="Center" HorizontalAlignment="Left"
+                               Grid.Column="0" />
+                    <TextBox Text="{Binding FileName, Mode=TwoWay}" VerticalAlignment="Center" Grid.Column="1" />
+                </Grid>
+            </StackPanel>
+        </DataTemplate>
+
+        <views:ObservableBackupRestoreHandlerTemplate x:Key="BackupRestoreHandlerTemplate"
+                                                      SQLiteTemplate="{StaticResource SQLiteHandlerTemplate}"
+                                                      SQLServerTemplate="{StaticResource SQLServerHandlerTemplate}"
+                                                      MySQLTemplate="{StaticResource MySQLHandlerTemplate}"
+                                                      CloudTemplate="{StaticResource CloudHandlerTemplate}" />
+    </UserControl.Resources>
+
+    <Grid RowDefinitions="Auto,7*,3*" MaxWidth="1000" Width="1000" HorizontalAlignment="Center">
+        <TextBlock Text="{local:Localize Key=BackupSettingsOptions}"
+                   Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+        <Expander Margin="0,4,0,0" Grid.Row="1" Theme="{DynamicResource SettingsExpanderExpanderStyle}"
+                  IsExpanded="True"
+                  VerticalAlignment="Top"
+                  HorizontalAlignment="Stretch">
+            <Expander.Header>
+                <controls:SettingsCard
+                    Background="Transparent"
+                    BorderThickness="0"
+                    IsClickEnabled="False"
+                    IsHitTestVisible="True"
+                    VerticalAlignment="Center"
+                    Description="{local:Localize Key=BackupSettingsSection.Description}"
+                    Header="{local:Localize Key=BackupSettingsSection.Header}">
+                    <controls:SettingsCard.HeaderIcon>
+                        <controls1:FontIcon Glyph="&#xE777;" />
+                    </controls:SettingsCard.HeaderIcon>
+                </controls:SettingsCard>
+            </Expander.Header>
+
+            <Grid Background="{DynamicResource SettingsCardBackground}">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" MaxHeight="700" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <ListBox SelectionMode="Multiple"
+                         ItemsSource="{Binding BackupRestoreHandlers}"
+                         x:Name="BackupRestoreItemsBox"
+                         ScrollViewer.VerticalScrollBarVisibility="Visible">
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{DynamicResource SettingsCardBorderBrush}"
+                                    BorderThickness="0,1"
+                                    Padding="1,4">
+                                <DockPanel>
+                                    <CheckBox Margin="5,3,0,3" DockPanel.Dock="Left"
+                                              IsChecked="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=IsSelected, Mode=TwoWay}" />
+
+                                    <DockPanel DockPanel.Dock="Bottom">
+                                        <CheckBox
+                                            DockPanel.Dock="Right"
+                                            IsChecked="{Binding RestoreFromLastBackup, Mode=TwoWay}"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Center"
+                                            Margin="5,2,10,2" />
+                                        <TextBlock
+                                            Margin="5,2,5,2"
+                                            Text="{local:Localize Key=RestoreFromLastBackupSettings.Header}"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Left" />
+                                    </DockPanel>
+
+                                    <DockPanel DockPanel.Dock="Bottom">
+                                        <CheckBox
+                                            DockPanel.Dock="Right"
+                                            IsChecked="{Binding RegularBackup, Mode=TwoWay}"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Center"
+                                            Margin="5,2,10,2" />
+                                        <TextBlock
+                                            Margin="5,2,5,2"
+                                            Text="{local:Localize Key=RegularBackupToogleSwitch.OnContent}"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Left" />
+                                    </DockPanel>
+
+                                    <Separator DockPanel.Dock="Bottom" MinHeight="5" Background="Black"
+                                               Margin="0,0,5,0" />
+
+                                    <Grid DockPanel.Dock="Top" ColumnDefinitions="2*,7*,2*" Margin="5,2,10,2">
+                                        <TextBlock Text="Name" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                                   Grid.Column="0" />
+                                        <TextBox Text="{Binding FriendlyName, Mode=TwoWay}"
+                                                 VerticalAlignment="Center" Grid.Column="1" />
+                                    </Grid>
+
+                                    <Separator DockPanel.Dock="Top" MinHeight="5" Background="Black" Margin="0,0,5,0" />
+
+                                    <ContentPresenter Content="{Binding}"
+                                                      ContentTemplate="{StaticResource BackupRestoreHandlerTemplate}"
+                                                      MinHeight="{DynamicResource SettingsCardMinHeight}" />
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+
+                    <ListBox.Styles>
+                        <Style Selector="ListBoxItem">
+                            <Setter Property="Padding" Value="0" />
+                        </Style>
+
+                        <Style Selector="ListBoxItem:selected /template/ Rectangle#SelectionIndicator">
+                            <Setter Property="IsVisible" Value="False" />
+                        </Style>
+                    </ListBox.Styles>
+
+                </ListBox>
+
+                <Separator Grid.Row="1" MinHeight="5" Background="Black" />
+
+                <Grid Margin="2,1,5,5" Grid.Row="2" ColumnDefinitions="2*,*,2*,*,2*,*,Auto">
+
+                    <Button Command="{Binding BackupToHandlersCommand, Mode=OneWay}"
+                            CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
+                            Content="{local:Localize Key=BackupCommandButton.Content}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Margin="5,3" />
+
+                    <Button Grid.Column="2"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Margin="5,3"
+                            Command="{Binding RestoreFromHandlerCommand, Mode=OneWay}"
+                            Content="{local:Localize Key=RestoreCommandButton.Content}">
+                        <Button.CommandParameter>
+                            <MultiBinding Converter="{x:Static views:BackupSettingsPage.FirstItemConverter}">
+                                <Binding ElementName="BackupRestoreItemsBox" Path="SelectedItems" Mode="OneWay" />
+                                <Binding ElementName="BackupRestoreItemsBox" Path="SelectedItems.Count" Mode="OneWay" />
+                                <Binding ElementName="BackupRestoreItemsBox" Path="SelectedItem" Mode="OneWay" />
+                            </MultiBinding>
+                        </Button.CommandParameter>
+                    </Button>
+
+                    <Button Grid.Column="4"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Margin="5,3"
+                            CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
+                            Command="{Binding SyncFromHandlersCommand, Mode=OneWay}"
+                            Content="{local:Localize Key=SyncCommandButton.Content}" />
+
+                    <StackPanel Grid.Column="6" Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                ZIndex="1"
+                                Spacing="4">
+
+                        <Button FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                Content="&#xE73E;"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Center"
+                                Margin="0,3"
+                                FontSize="20"
+                                Foreground="Green"
+                                Command="{Binding SaveBackupRestoreHandlerCommand}" />
+
+                        <Button FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Center"
+                                Margin="0,3"
+                                FontSize="20"
+                                Content="&#xF8AA;">
+                            <Button.Flyout>
+                                <MenuFlyout>
+                                    <MenuFlyout.ItemsSource>
+                                        <MultiBinding
+                                            Converter="{x:Static views:BackupSettingsPage.OptionToItemsConverter}">
+                                            <Binding Path="BackupRestoreOptions" Mode="OneWay" />
+                                            <Binding Path="AddBackupRestoreHandlerCommand" />
+                                            <Binding>
+                                                <Binding.Source>
+                                                    <DataTemplate
+                                                        DataType="databaseRelatedSettingsViewModels:BackupRestoreHandlerOption">
+                                                        <DockPanel>
+                                                            <controls1:IconSourceElement DockPanel.Dock="Left"
+                                                                VerticalAlignment="Center"
+                                                                HorizontalAlignment="Stretch"
+                                                                Margin="3,3,6,3"
+                                                                IconSource="{Binding Icon, Converter={StaticResource IconSourceGenerator}}" />
+                                                            <TextBlock Text="{Binding Name}"
+                                                                       HorizontalAlignment="Stretch"
+                                                                       VerticalAlignment="Center"
+                                                                       TextAlignment="Center" />
+                                                        </DockPanel>
+                                                    </DataTemplate>
+                                                </Binding.Source>
+                                            </Binding>
+                                        </MultiBinding>
+                                    </MenuFlyout.ItemsSource>
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
+
+                </Grid>
+            </Grid>
+        </Expander>
+
+        <controls:Loading
+            Grid.Row="1"
+            Content="{Binding LoadingItem, Mode=OneWay}"
+            ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
+            HorizontalAlignment="Stretch"
+            IsLoading="{Binding IsBusy, Mode=OneWay}"
+            VerticalAlignment="Stretch"
+            x:Name="LoadingLayer" />
+    </Grid>
 </UserControl>
