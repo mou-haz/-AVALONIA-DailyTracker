@@ -49,6 +49,6 @@ public sealed partial class BackupSettingsPage : UserControl, IPageWithViewModel
         FirstItemConverter = new(args =>
         {
             var argsArray = args.AsArray();
-            return argsArray.Length < 1 ? null : argsArray[0];
+            return argsArray.Length < 1 ? null : argsArray[0] as IList<object>;
         });
 }

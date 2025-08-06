@@ -1,0 +1,153 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:databaseRelatedSettingsViewModels="clr-namespace:DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;assembly=DailyTracker.MVVM"
+                    xmlns:local="clr-namespace:DailyTracker"
+                    xmlns:views="clr-namespace:DailyTracker.Views">
+
+    <DataTemplate x:Key="SqLiteHandlerTemplate"
+                  DataType="databaseRelatedSettingsViewModels:ObservableSqLiteBackupRestoreHandler">
+        <StackPanel Spacing="3">
+            <DockPanel>
+                <Button
+                    DockPanel.Dock="Right"
+                    Command="{Binding SelectBackupPathCommand, Mode=OneWay}"
+                    Content="{local:Localize Key=SelectBackupPathButton.Content}"
+                    ToolTip.Tip="{local:Localize Key=SelectBackupPathButton.ToolTip}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="5,2,10,2" />
+                <StackPanel Margin="5,2,5,2" Orientation="Vertical" VerticalAlignment="Center">
+                    <TextBlock Text="{local:Localize Key=CurrentBackupLocationSettings.Header}"
+                               VerticalAlignment="Center" HorizontalAlignment="Left" />
+                    <TextBlock FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <Run Text="{local:Localize Key=CurrentBackupLocationSettingsHeader}" />
+                        <Run Text=": " />
+                        <LineBreak />
+                        <Run Text="{Binding DbFilePath, Mode=OneWay}" />
+                        <LineBreak />
+                    </TextBlock>
+                    <TextBox Text="{Binding ConnectionString , Mode=TwoWay}" />
+                </StackPanel>
+            </DockPanel>
+
+            <Separator MinHeight="5" Background="Black" Margin="0,0,5,0" />
+
+            <DockPanel>
+                <CheckBox
+                    DockPanel.Dock="Right"
+                    IsChecked="{Binding Compress, Mode=TwoWay}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="5,2,10,2" />
+                <TextBlock
+                    Margin="5,2,5,2"
+                    Text="{local:Localize Key=Compress}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+            </DockPanel>
+
+            <DockPanel IsVisible="{Binding Compress, Mode=OneWay}">
+                <CheckBox
+                    DockPanel.Dock="Right"
+                    IsChecked="{Binding UsePasswordForCompress, Mode=TwoWay}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="5,2,10,2" />
+                <TextBlock
+                    Margin="5,2,5,2"
+                    Text="{local:Localize Key=UseCompressPassword}" VerticalAlignment="Center"
+                    HorizontalAlignment="Left" />
+            </DockPanel>
+
+            <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
+                <Grid.IsVisible>
+                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                        <Binding Path="Compress" />
+                        <Binding Path="UsePasswordForCompress" />
+                    </MultiBinding>
+                </Grid.IsVisible>
+                <TextBlock Text="{local:Localize Key=CompressionPassword}" VerticalAlignment="Center"
+                           HorizontalAlignment="Left" Grid.Column="0" />
+                <TextBox Text="{Binding CompressPassword, Mode=TwoWay}" VerticalAlignment="Center" Grid.Column="1" />
+            </Grid>
+
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="SqlServerHandlerTemplate"
+                  DataType="databaseRelatedSettingsViewModels:ObservableSqlServerBackupRestoreHandler">
+        <StackPanel Spacing="3">
+            <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
+                <TextBlock Text="SQL Server Connection String" VerticalAlignment="Center"
+                           HorizontalAlignment="Left" Grid.Column="0" />
+                <TextBox Text="{Binding ConnectionString, Mode=TwoWay}" VerticalAlignment="Center" Grid.Column="1" />
+            </Grid>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="MySqlHandlerTemplate"
+                  DataType="databaseRelatedSettingsViewModels:ObservableMySqlBackupRestoreHandler">
+        <StackPanel Spacing="3">
+            <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
+                <TextBlock Text="MySQL Connection String" VerticalAlignment="Center" HorizontalAlignment="Left"
+                           Grid.Column="0" />
+                <TextBox Text="{Binding ConnectionString, Mode=TwoWay}" VerticalAlignment="Center" Grid.Column="1" />
+            </Grid>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="CloudHandlerTemplate"
+                  DataType="databaseRelatedSettingsViewModels:ObservableCloudBackupRestoreHandler">
+        <StackPanel Spacing="3">
+
+            <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
+                <TextBlock Text="Cloud Backup File Name" VerticalAlignment="Center" HorizontalAlignment="Left"
+                           Grid.Column="0" />
+                <TextBox Text="{Binding FileName, Mode=TwoWay}" VerticalAlignment="Center" Grid.Column="1" />
+            </Grid>
+            
+            <Separator MinHeight="5" Background="Black" Margin="0,0,5,0" />
+
+            <DockPanel>
+                <CheckBox
+                    DockPanel.Dock="Right"
+                    IsChecked="{Binding Compress, Mode=TwoWay}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="5,2,10,2" />
+                <TextBlock
+                    Margin="5,2,5,2"
+                    Text="{local:Localize Key=Compress}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+            </DockPanel>
+
+            <DockPanel IsVisible="{Binding Compress, Mode=OneWay}">
+                <CheckBox
+                    DockPanel.Dock="Right"
+                    IsChecked="{Binding UsePasswordForCompress, Mode=TwoWay}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="5,2,10,2" />
+                <TextBlock
+                    Margin="5,2,5,2"
+                    Text="{local:Localize Key=UseCompressPassword}" VerticalAlignment="Center"
+                    HorizontalAlignment="Left" />
+            </DockPanel>
+
+            <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
+                <Grid.IsVisible>
+                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                        <Binding Path="Compress" />
+                        <Binding Path="UsePasswordForCompress" />
+                    </MultiBinding>
+                </Grid.IsVisible>
+                <TextBlock Text="{local:Localize Key=CompressionPassword}" VerticalAlignment="Center"
+                           HorizontalAlignment="Left" Grid.Column="0" />
+                <TextBox Text="{Binding CompressPassword, Mode=TwoWay}" VerticalAlignment="Center" Grid.Column="1" />
+            </Grid>
+
+        </StackPanel>
+    </DataTemplate>
+
+    <views:ObservableBackupRestoreHandlerTemplate x:Key="BackupRestoreHandlerTemplate"
+                                                  SQLiteTemplate="{StaticResource SqLiteHandlerTemplate}"
+                                                  SQLServerTemplate="{StaticResource SqlServerHandlerTemplate}"
+                                                  MySQLTemplate="{StaticResource MySqlHandlerTemplate}"
+                                                  CloudTemplate="{StaticResource CloudHandlerTemplate}" />
+</ResourceDictionary>

@@ -46,19 +46,4 @@
     <ProjectReference Include="..\..\SimpleShimmer\SimpleShimmer.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Compile Update="Views\Tabs\Wallets\WalletProfitPopup\WalletProfitPopup.axaml.cs">
-      <DependentUpon>WalletListView.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Views\Pages\Settings\OldDatabaseSettingsPage.axaml.cs">
-      <DependentUpon>OldDatabaseSettingsPage.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Views\Pages\Settings\OldBackupSettingsPage.axaml.cs">
-      <DependentUpon>OldBackupSettingsPage.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-  </ItemGroup>
-
 </Project>

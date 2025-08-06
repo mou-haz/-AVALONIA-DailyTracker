@@ -37,6 +37,8 @@
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/LoadingControl/LoadingControl.axaml" />
 
                 <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/PlainButtonStyle.axaml" />
+                
+                <MergeResourceInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/BackupRestoreOptionsTemplates/BackupRestoreOptions.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>
