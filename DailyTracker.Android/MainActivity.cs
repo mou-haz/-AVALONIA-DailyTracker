@@ -1,10 +1,8 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Threading.Tasks;
 using Android.App;
 using Android.Content;
 using Android.Content.PM;
-
 using Avalonia;
 using Avalonia.Android;
 using Avalonia.Labs.Notifications;
@@ -18,8 +16,14 @@ namespace DailyTracker.Android;
     Label = "DailyTracker.Android",
     Theme = "@style/MyTheme.NoActionBar",
     Icon = "@drawable/icon",
+    Exported = true,
     MainLauncher = true,
+    LaunchMode = LaunchMode.SingleTop,
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation)]
+[IntentFilter(new[] { Intent.ActionView },
+    Categories = new[] { Intent.CategoryDefault, Intent.CategoryBrowsable },
+    DataSchemes = new[] { "dailytracker" },
+    DataHosts = new[] { "auth" })]
 public class MainActivity : AvaloniaMainActivity<App>
 {
     protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)

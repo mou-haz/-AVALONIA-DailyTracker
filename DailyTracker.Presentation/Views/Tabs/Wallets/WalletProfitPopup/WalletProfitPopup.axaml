@@ -13,7 +13,8 @@
     <StackPanel>
         <TextBlock HorizontalAlignment="Center"
                    TextAlignment="Center"
-                   Text="{Binding Name}" />
+                    Margin="4,8"
+		Text="{Binding Name}" />
 
         <HeaderedContentControl Header="{local:Localize Key=WalletProfitPercent}">
             <NumericUpDown Margin="2,3"

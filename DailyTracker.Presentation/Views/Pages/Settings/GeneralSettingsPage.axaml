@@ -46,6 +46,13 @@
                     <ToggleSwitch IsChecked="{Binding ShowLandingPageForMainTabs, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
+                <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=RegularBackupInterval}">
+                    <myControls:SettingsCard.HeaderIcon>
+                        <fluControls:FontIcon Glyph="&#xE916;" />
+                    </myControls:SettingsCard.HeaderIcon>
+                    <fluControls:NumberBox Minimum="1" Value="{Binding BackupInterval, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+
                 <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=NotificationRefreshFrequencySettingsCard.Header}">
                     <fluControls:NumberBox Minimum="1" Value="{Binding NotificationRefreshMins, Mode=TwoWay}" />
                 </myControls:SettingsCard>

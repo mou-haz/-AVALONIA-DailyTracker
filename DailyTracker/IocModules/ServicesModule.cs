@@ -1,4 +1,5 @@
 ﻿using System.Runtime.InteropServices;
+using System.Threading;
 using Avalonia.Threading;
 using DailyTracker.Application.Applogs.Models;
 using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
@@ -13,6 +14,7 @@ using DailyTracker.Application.Process.ProcessModels;
 using DailyTracker.Application.Shortcut.Models.ShortcutModels;
 using DailyTracker.Application.Todos.Models.TodoModels;
 using DailyTracker.Application.Wallet.WalletModels;
+using DailyTracker.Base.Application.Services.CloudBackup;
 using DailyTracker.Base.Application.Services.NotificationService;
 using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
 using DailyTracker.Core.IocModules.Helpers;
@@ -30,12 +32,38 @@ using DryIoc;
 
 namespace DailyTracker.Infrastructure.IocModules;
 
+internal sealed class UriLauncher : IUriLauncher
+{
+    public async ValueTask LaunchUriAsync(string uri, CancellationToken cancellationToken)
+    {
+        Console.WriteLine(App.GetTopLevel()?.GetType().Name);
+        Console.WriteLine(App.GetTopLevel()?.Launcher.GetType().Name);
+        Console.WriteLine(new Uri(uri));
+
+        var result = await App.GetTopLevel().Launcher.LaunchUriAsync(new Uri(uri)).ConfigureAwait(false);
+        Console.WriteLine($"LaunchUriAsync: {result}");
+    }
+
+    public ValueTask LaunchSelfAsync(CancellationToken cancellationToken) =>
+        ValueTask.CompletedTask;
+
+    public ValueTask BringSelfToFront(CancellationToken cancellationToken)
+    {
+        App.GetTopLevel()?.BringIntoView();
+        return ValueTask.CompletedTask;
+    }
+
+    //LaunchUriAsync("dailytracker://auth", cancellationToken);
+}
+
 internal sealed class ServicesModule : IModule
 {
     public void Load(IRegistrator builder)
     {
         AvaloniaSynchronizationContext.InstallIfNeeded();
 
+        builder.Register<IUriLauncher, UriLauncher>(Reuse.Singleton);
+        
         builder.Register<INotificationService, NotificationService>(reuse: Reuse.Singleton);
         builder.Register<IDispatcherService, DispatcherService>(Reuse.Singleton);
         builder.Register<ILocalizationService, LocalizationService>(Reuse.Singleton);

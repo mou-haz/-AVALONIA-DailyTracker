@@ -177,7 +177,6 @@
                             <TextBlock
                                 FontSize="14"
                                 FontWeight="Bold"
-                                Foreground="White"
                                 HorizontalAlignment="Right"
                                 Margin="0,-3,0,0"
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers.Count, Mode=OneWay}"
@@ -186,7 +185,6 @@
                             <TextBlock
                                 FontSize="14"
                                 FontWeight="Bold"
-                                Foreground="White"
                                 HorizontalAlignment="Right"
                                 Margin="0,-3,0,0"
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.RunningTimers, Mode=OneWay}"

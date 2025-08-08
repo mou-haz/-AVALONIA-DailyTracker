@@ -32,7 +32,7 @@
             <Separator MinHeight="5" Background="Black" Margin="0,0,5,0" />
 
             <DockPanel>
-                <CheckBox
+                <ToggleSwitch
                     DockPanel.Dock="Right"
                     IsChecked="{Binding Compress, Mode=TwoWay}"
                     HorizontalAlignment="Right"
@@ -44,7 +44,7 @@
             </DockPanel>
 
             <DockPanel IsVisible="{Binding Compress, Mode=OneWay}">
-                <CheckBox
+                <ToggleSwitch
                     DockPanel.Dock="Right"
                     IsChecked="{Binding UsePasswordForCompress, Mode=TwoWay}"
                     HorizontalAlignment="Right"
@@ -106,7 +106,7 @@
             <Separator MinHeight="5" Background="Black" Margin="0,0,5,0" />
 
             <DockPanel>
-                <CheckBox
+                <ToggleSwitch
                     DockPanel.Dock="Right"
                     IsChecked="{Binding Compress, Mode=TwoWay}"
                     HorizontalAlignment="Right"
@@ -118,7 +118,7 @@
             </DockPanel>
 
             <DockPanel IsVisible="{Binding Compress, Mode=OneWay}">
-                <CheckBox
+                <ToggleSwitch
                     DockPanel.Dock="Right"
                     IsChecked="{Binding UsePasswordForCompress, Mode=TwoWay}"
                     HorizontalAlignment="Right"

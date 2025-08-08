@@ -45,10 +45,32 @@ public sealed partial class BackupSettingsPage : UserControl, IPageWithViewModel
             });
         });
 
-    public static FuncMultiValueConverter<object, object?>
-        FirstItemConverter = new(args =>
+    public static FuncMultiValueConverter<object, SolidColorBrush>
+        GetValidationBackground = new(args =>
         {
             var argsArray = args.AsArray();
-            return argsArray.Length < 1 ? null : argsArray[0] as IList<object>;
+            if (argsArray.Length < 6 || argsArray[2] is not SolidColorBrush success ||
+                argsArray[3] is not SolidColorBrush failure || argsArray[4] is not SolidColorBrush caution ||
+                argsArray[5] is not SolidColorBrush background)
+            {
+                return new SolidColorBrush(Colors.Transparent);
+            }
+
+            if (argsArray[0] is null && argsArray[1] is null)
+            {
+                return background;
+            }
+
+            if (argsArray[0] is true ^ argsArray[1] is true)
+            {
+                return caution;
+            }
+
+            if (argsArray[0] is true && argsArray[2] is true)
+            {
+                return success;
+            }
+
+            return failure;
         });
 }

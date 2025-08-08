@@ -1,6 +1,6 @@
 <UserControl
-    d:DesignHeight="350"
-    d:DesignWidth="350"
+    d:DesignHeight="250"
+    d:DesignWidth="300"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.BackupSettingsPage"
     x:DataType="databaseRelatedSettingsViewModels:BackupSettingsViewModel"
@@ -417,203 +417,309 @@
 
     </UserControl.Resources>
 
-    <Grid RowDefinitions="Auto,7*,3*" MaxWidth="1000" Width="1000" HorizontalAlignment="Center">
-        <TextBlock Text="{local:Localize Key=BackupSettingsOptions}"
-                   Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+    <Grid RowDefinitions="7*,3*" MaxWidth="1000" HorizontalAlignment="Stretch">
+        <StackPanel
+            x:Name="container"
+            HorizontalAlignment="Stretch"
+            MaxWidth="1000"
+            Spacing="{StaticResource SettingsCardSpacing}">
 
-        <Expander Margin="0,4,0,0" Grid.Row="1" Theme="{DynamicResource SettingsExpanderExpanderStyle}"
-                  IsExpanded="True"
-                  VerticalAlignment="Top"
-                  HorizontalAlignment="Stretch">
-            <Expander.Header>
-                <controls:SettingsCard
-                    Background="Transparent"
-                    BorderThickness="0"
-                    IsClickEnabled="False"
-                    IsHitTestVisible="True"
-                    VerticalAlignment="Center"
-                    Description="{local:Localize Key=BackupSettingsSection.Description}"
-                    Header="{local:Localize Key=BackupSettingsSection.Header}">
-                    <controls:SettingsCard.HeaderIcon>
-                        <controls1:FontIcon Glyph="&#xE777;" />
-                    </controls:SettingsCard.HeaderIcon>
-                </controls:SettingsCard>
-            </Expander.Header>
+            <TextBlock Text="{local:Localize Key=BackupSettingsOptions}"
+                       Theme="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-            <Grid Background="{DynamicResource SettingsCardBackground}">
+            <!--CAUTION: need max height, otherwise, won't have list box scrollers.-->
+            <Expander Margin="0,4,0,0" Grid.Row="1" Theme="{DynamicResource SettingsExpanderExpanderStyle}"
+                      IsExpanded="True"
+                      MaxHeight="{Binding #container.Bounds.Height,Mode=OneWay}"
+                      VerticalAlignment="Top"
+                      HorizontalAlignment="Stretch">
+                <Expander.Header>
+                    <controls:SettingsCard
+                        Background="Transparent"
+                        BorderThickness="0"
+                        IsClickEnabled="False"
+                        IsHitTestVisible="True"
+                        VerticalAlignment="Center"
+                        Description="{local:Localize Key=BackupSettingsSection.Description}"
+                        Header="{local:Localize Key=BackupSettingsSection.Header}">
+                        <controls:SettingsCard.HeaderIcon>
+                            <controls1:FontIcon Glyph="&#xE777;" />
+                        </controls:SettingsCard.HeaderIcon>
+                    </controls:SettingsCard>
+                </Expander.Header>
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*" MaxHeight="700" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+                <Grid Background="{DynamicResource SettingsCardBackground}" RowDefinitions="*,Auto,Auto">
 
-                <ListBox SelectionMode="Multiple"
-                         ItemsSource="{Binding BackupRestoreHandlers}"
-                         x:Name="BackupRestoreItemsBox"
-                         ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <ListBox SelectionMode="Multiple"
+                             ItemsSource="{Binding BackupRestoreHandlers}"
+                             x:Name="BackupRestoreItemsBox"
+                             ScrollViewer.VerticalScrollBarVisibility="Visible">
 
-                    <Interaction.Behaviors>
-                        <EventTriggerBehavior EventName="SelectionChanged">
-                            <InvokeCommandAction Command="{Binding SelectionChangedCommand}"/>
-                        </EventTriggerBehavior>
-                    </Interaction.Behaviors>
-                    
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <Border BorderBrush="{DynamicResource SettingsCardBorderBrush}"
-                                    BorderThickness="0,1"
-                                    Padding="1,4">
-                                <DockPanel>
-                                    <CheckBox Margin="5,3,0,3" DockPanel.Dock="Left"
-                                              IsChecked="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=IsSelected, Mode=TwoWay}" />
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="SelectionChanged">
+                                <InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
 
-                                    <DockPanel DockPanel.Dock="Bottom">
-                                        <CheckBox
-                                            DockPanel.Dock="Right"
-                                            IsChecked="{Binding RestoreFromLastBackup, Mode=TwoWay}"
-                                            HorizontalAlignment="Right"
-                                            VerticalAlignment="Center"
-                                            Margin="5,2,10,2" />
-                                        <TextBlock
-                                            Margin="5,2,5,2"
-                                            Text="{local:Localize Key=RestoreFromLastBackupSettings.Header}"
-                                            VerticalAlignment="Center"
-                                            HorizontalAlignment="Left" />
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource SettingsCardBorderBrush}"
+                                        BorderThickness="0,1"
+                                        Padding="1,4">
+                                    <DockPanel>
+                                        <CheckBox Margin="5,3,0,3" DockPanel.Dock="Left"
+                                                  IsChecked="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=IsSelected, Mode=TwoWay}" />
+
+                                        <Border Margin="0,-4" Padding="3,3,5,3" DockPanel.Dock="Right"
+                                                CornerRadius="0,4,4,0">
+
+                                            <Border.Background>
+                                                <MultiBinding
+                                                    Converter="{x:Static views:BackupSettingsPage.GetValidationBackground}">
+                                                    <Binding Path="IsValidForBackup" />
+                                                    <Binding Path="IsValidForSyncAndRestore" />
+                                                    <Binding>
+                                                        <Binding.Source>
+                                                            <SolidColorBrush Color="Red" />
+                                                        </Binding.Source>
+                                                    </Binding>
+                                                    <Binding>
+                                                        <Binding.Source>
+                                                            <SolidColorBrush Color="Yellow" />
+                                                        </Binding.Source>
+                                                    </Binding>
+                                                    <Binding>
+                                                        <Binding.Source>
+                                                            <SolidColorBrush Color="Green" />
+                                                        </Binding.Source>
+                                                    </Binding>
+                                                    <Binding>
+                                                        <Binding.Source>
+                                                            <SolidColorBrush Color="Gray" />
+                                                        </Binding.Source>
+                                                    </Binding>
+                                                </MultiBinding>
+                                            </Border.Background>
+
+                                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                                                <controls1:InfoBadge
+                                                    Classes="Critical Icon"
+                                                    DockPanel.Dock="Right">
+                                                    <controls1:InfoBadge.IsVisible>
+                                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                            <Binding Path="!IsValidForBackup" />
+                                                            <Binding Path="!IsValidForSyncAndRestore" />
+                                                        </MultiBinding>
+                                                    </controls1:InfoBadge.IsVisible>
+                                                </controls1:InfoBadge>
+
+                                                <controls1:InfoBadge
+                                                    Classes="Caution  Icon"
+                                                    DockPanel.Dock="Right"
+                                                    ToolTip.Tip="Not valid for sync/restore">
+                                                    <controls1:InfoBadge.IsVisible>
+                                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                            <Binding Path="IsValidForBackup" />
+                                                            <Binding Path="!IsValidForSyncAndRestore" />
+                                                        </MultiBinding>
+                                                    </controls1:InfoBadge.IsVisible>
+                                                </controls1:InfoBadge>
+
+                                                <controls1:InfoBadge
+                                                    Classes="Success Icon"
+                                                    DockPanel.Dock="Right">
+                                                    <controls1:InfoBadge.IsVisible>
+                                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                            <Binding Path="IsValidForBackup" />
+                                                            <Binding Path="IsValidForSyncAndRestore" />
+                                                        </MultiBinding>
+                                                    </controls1:InfoBadge.IsVisible>
+                                                </controls1:InfoBadge>
+
+                                            </Grid>
+                                            
+                                        </Border>
+                                        <DockPanel DockPanel.Dock="Bottom">
+                                            <ToggleSwitch
+                                                DockPanel.Dock="Right"
+                                                IsChecked="{Binding RestoreFromLastBackup, Mode=TwoWay}"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Margin="5,2,10,2" />
+                                            <TextBlock
+                                                Margin="5,2,5,2"
+                                                Text="{local:Localize Key=RestoreFromLastBackupSettings.Header}"
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Left" />
+                                        </DockPanel>
+
+                                        <DockPanel DockPanel.Dock="Bottom">
+                                            <ToggleSwitch
+                                                DockPanel.Dock="Right"
+                                                IsChecked="{Binding RegularBackup, Mode=TwoWay}"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Margin="5,2,10,2" />
+                                            <TextBlock
+                                                Margin="5,2,5,2"
+                                                Text="{local:Localize Key=RegularBackupToogleSwitch.OnContent}"
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Left" />
+                                        </DockPanel>
+
+                                        <Separator DockPanel.Dock="Bottom" MinHeight="5" Background="Black"
+                                                   Margin="0,0,5,0" />
+
+                                        <Grid DockPanel.Dock="Top" ColumnDefinitions="2*,7*,2*" Margin="5,2,10,2">
+                                            <TextBlock Text="Name" VerticalAlignment="Center"
+                                                       HorizontalAlignment="Left"
+                                                       Grid.Column="0" />
+                                            <TextBox Text="{Binding FriendlyName, Mode=TwoWay}"
+                                                     VerticalAlignment="Center" Grid.Column="1" />
+                                        </Grid>
+
+                                        <Separator DockPanel.Dock="Top" MinHeight="5" Background="Black"
+                                                   Margin="0,0,5,0" />
+
+                                        <ContentPresenter Content="{Binding}"
+                                                          ContentTemplate="{StaticResource BackupRestoreHandlerTemplate}"
+                                                          MinHeight="{DynamicResource SettingsCardMinHeight}" />
                                     </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
 
-                                    <DockPanel DockPanel.Dock="Bottom">
-                                        <CheckBox
-                                            DockPanel.Dock="Right"
-                                            IsChecked="{Binding RegularBackup, Mode=TwoWay}"
-                                            HorizontalAlignment="Right"
-                                            VerticalAlignment="Center"
-                                            Margin="5,2,10,2" />
-                                        <TextBlock
-                                            Margin="5,2,5,2"
-                                            Text="{local:Localize Key=RegularBackupToogleSwitch.OnContent}"
-                                            VerticalAlignment="Center"
-                                            HorizontalAlignment="Left" />
-                                    </DockPanel>
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="Padding" Value="0" />
+                            </Style>
 
-                                    <Separator DockPanel.Dock="Bottom" MinHeight="5" Background="Black"
-                                               Margin="0,0,5,0" />
+                            <Style Selector="ListBoxItem:selected /template/ Rectangle#SelectionIndicator">
+                                <Setter Property="IsVisible" Value="False" />
+                            </Style>
+                        </ListBox.Styles>
 
-                                    <Grid DockPanel.Dock="Top" ColumnDefinitions="2*,7*,2*" Margin="5,2,10,2">
-                                        <TextBlock Text="Name" VerticalAlignment="Center" HorizontalAlignment="Left"
-                                                   Grid.Column="0" />
-                                        <TextBox Text="{Binding FriendlyName, Mode=TwoWay}"
-                                                 VerticalAlignment="Center" Grid.Column="1" />
-                                    </Grid>
+                    </ListBox>
 
-                                    <Separator DockPanel.Dock="Top" MinHeight="5" Background="Black" Margin="0,0,5,0" />
+                    <Separator Grid.Row="1" MinHeight="5" Background="Black" />
 
-                                    <ContentPresenter Content="{Binding}"
-                                                      ContentTemplate="{StaticResource BackupRestoreHandlerTemplate}"
-                                                      MinHeight="{DynamicResource SettingsCardMinHeight}" />
-                                </DockPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
+                    <Grid Margin="2,1,5,5" Grid.Row="2" ColumnDefinitions="2*,*,2*,*,2*,*,Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                          MinWidth="450">
 
-                    <ListBox.Styles>
-                        <Style Selector="ListBoxItem">
-                            <Setter Property="Padding" Value="0" />
-                        </Style>
-
-                        <Style Selector="ListBoxItem:selected /template/ Rectangle#SelectionIndicator">
-                            <Setter Property="IsVisible" Value="False" />
-                        </Style>
-                    </ListBox.Styles>
-
-                </ListBox>
-
-                <Separator Grid.Row="1" MinHeight="5" Background="Black" />
-
-                <Grid Margin="2,1,5,5" Grid.Row="2" ColumnDefinitions="2*,*,2*,*,2*,*,Auto">
-
-                    <Button Command="{Binding BackupToHandlersCommand, Mode=OneWay}"
-                            CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
-                            Content="{local:Localize Key=BackupCommandButton.Content}"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Center"
-                            Margin="5,3" />
-
-                    <Button Grid.Column="2"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Center"
-                            Margin="5,3"
-                            Command="{Binding RestoreFromHandlerCommand, Mode=OneWay}"
-                            CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
-                            Content="{local:Localize Key=RestoreCommandButton.Content}"/>
-
-                    <Button Grid.Column="4"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Center"
-                            Margin="5,3"
-                            CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
-                            Command="{Binding SyncFromHandlersCommand, Mode=OneWay}"
-                            Content="{local:Localize Key=SyncCommandButton.Content}" />
-
-                    <StackPanel Grid.Column="6" Orientation="Horizontal"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                ZIndex="1"
-                                Spacing="4">
-
-                        <Button FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                Content="&#xE73E;"
+                        <Button Command="{Binding BackupToHandlersCommand, Mode=OneWay}"
+                                CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
+                                Content="{local:Localize Key=BackupCommandButton.Content}"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Center"
-                                Margin="0,3"
-                                FontSize="20"
-                                Foreground="Green"
-                                Command="{Binding SaveBackupRestoreHandlerCommand}" />
+                                Margin="5,3" />
 
-                        <Button FontFamily="{StaticResource SymbolThemeFontFamily}"
+                        <Button Grid.Column="2"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Center"
-                                Margin="0,3"
-                                FontSize="20"
-                                Content="&#xF8AA;">
-                            <Button.Flyout>
-                                <MenuFlyout>
-                                    <MenuFlyout.ItemsSource>
-                                        <MultiBinding
-                                            Converter="{x:Static views:BackupSettingsPage.OptionToItemsConverter}">
-                                            <Binding Path="BackupRestoreOptions" Mode="OneWay" />
-                                            <Binding Path="AddBackupRestoreHandlerCommand" />
-                                            <Binding>
-                                                <Binding.Source>
-                                                    <DataTemplate
-                                                        DataType="databaseRelatedSettingsViewModels:BackupRestoreHandlerOption">
-                                                        <DockPanel>
-                                                            <controls1:IconSourceElement DockPanel.Dock="Left"
-                                                                VerticalAlignment="Center"
-                                                                HorizontalAlignment="Stretch"
-                                                                Margin="3,3,6,3"
-                                                                IconSource="{Binding Icon, Converter={StaticResource IconSourceGenerator}}" />
-                                                            <TextBlock Text="{Binding Name}"
-                                                                       HorizontalAlignment="Stretch"
-                                                                       VerticalAlignment="Center"
-                                                                       TextAlignment="Center" />
-                                                        </DockPanel>
-                                                    </DataTemplate>
-                                                </Binding.Source>
-                                            </Binding>
-                                        </MultiBinding>
-                                    </MenuFlyout.ItemsSource>
-                                </MenuFlyout>
-                            </Button.Flyout>
-                        </Button>
-                    </StackPanel>
+                                Margin="5,3"
+                                Command="{Binding RestoreFromHandlerCommand, Mode=OneWay}"
+                                CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
+                                Content="{local:Localize Key=RestoreCommandButton.Content}" />
 
+                        <Button Grid.Column="4"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Center"
+                                Margin="5,3"
+                                CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
+                                Command="{Binding SyncFromHandlersCommand, Mode=OneWay}"
+                                Content="{local:Localize Key=SyncCommandButton.Content}" />
+
+                        <StackPanel Grid.Column="6" Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    ZIndex="1"
+                                    Spacing="4">
+
+                            <Button FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                    Content="&#xE72C;"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    Margin="0,3"
+                                    FontSize="20"
+                                    Command="{Binding ResetBackupRestoreHandlersCommand}" />
+
+                            <Button FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                    Content="&#xE73E;"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    Margin="0,3,3,3"
+                                    FontSize="20"
+                                    Foreground="Green"
+                                    Command="{Binding SaveChangesCommand}" />
+
+                            <Button FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                    Content="&#xEA1F;"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    Margin="3"
+                                    FontSize="20"
+                                    Foreground="Gray"
+                                    CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
+                                    Command="{Binding ValidateBackupRestoreHandlerCommand}" />
+
+                            <Button FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                    Content="&#xE74D;"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    Margin="0,3"
+                                    FontSize="20"
+                                    Foreground="Red"
+                                    Command="{Binding RemoveBackupRestoreHandlerCommand}"
+                                    CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}" />
+
+                            <Button FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    Margin="0,3"
+                                    FontSize="20"
+                                    Content="&#xF8AA;">
+                                <Button.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyout.ItemsSource>
+                                            <MultiBinding
+                                                Converter="{x:Static views:BackupSettingsPage.OptionToItemsConverter}">
+                                                <Binding Path="BackupRestoreOptions" Mode="OneWay" />
+                                                <Binding Path="AddBackupRestoreHandlerCommand" />
+                                                <Binding>
+                                                    <Binding.Source>
+                                                        <DataTemplate
+                                                            DataType="databaseRelatedSettingsViewModels:BackupRestoreHandlerOption">
+                                                            <DockPanel>
+                                                                <controls1:IconSourceElement DockPanel.Dock="Left"
+                                                                    VerticalAlignment="Center"
+                                                                    HorizontalAlignment="Stretch"
+                                                                    Margin="3,3,6,3"
+                                                                    IconSource="{Binding Icon, Converter={StaticResource IconSourceGenerator}}" />
+                                                                <TextBlock Text="{Binding Name}"
+                                                                           HorizontalAlignment="Stretch"
+                                                                           VerticalAlignment="Center"
+                                                                           TextAlignment="Center" />
+                                                            </DockPanel>
+                                                        </DataTemplate>
+                                                    </Binding.Source>
+                                                </Binding>
+                                            </MultiBinding>
+                                        </MenuFlyout.ItemsSource>
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                        </StackPanel>
+
+                    </Grid>
                 </Grid>
-            </Grid>
-        </Expander>
+            </Expander>
+
+        </StackPanel>
 
         <controls:Loading
-            Grid.Row="1"
+            Grid.Row="0"
             Content="{Binding LoadingItem, Mode=OneWay}"
             ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
             HorizontalAlignment="Stretch"

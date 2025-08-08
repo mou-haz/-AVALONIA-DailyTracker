@@ -1,5 +1,7 @@
 ﻿using Avalonia.Data;
 using Avalonia.Threading;
+using DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;
+using DailyTracker.Base.Application.Services.BackupRestoreService;
 using DailyTracker.Base.Application.Services.DialogService.DialogMessages;
 using DailyTracker.Base.Domain.Helpers.ResultRecords;
 using DailyTracker.Controls;
@@ -105,6 +107,27 @@ public sealed class DialogService : IDialogService
         return result.Item1 is ContentDialogResult.Primary
             ? Result<T>.Ok(await Dispatcher.UIThread.InvokeAsync(() => (T)result.Item2.SelectedItem))
             : Result<T>.Error("Error : operation cancelled by user");
+    }
+
+    public async ValueTask<Result<T>> SendDialogWithReturn<T>(InputDialogMessage<T> message)
+    {
+        if (message is BackupRestoreHandlerMessage actualMessage)
+        {
+            return (T)(await HandleBackupRestoreHandlerMessage(actualMessage).ConfigureAwait(false)).Value;
+        }
+
+        return message.DefaultValue;
+    }
+
+    private async ValueTask<Result<IBackupRestoreHandler>> HandleBackupRestoreHandlerMessage(
+        BackupRestoreHandlerMessage actualMessage)
+    {
+        var result = await CommonShowAsync(actualMessage, _message =>
+            new BackupRestoreOptionsDialog(_message.Options)).ConfigureAwait(false);
+
+        return result.Item1 is ContentDialogResult.Primary
+            ? Result<IBackupRestoreHandler>.Ok(await Dispatcher.UIThread.InvokeAsync(() => result.Item2.GetHandler()))
+            : Result<IBackupRestoreHandler>.Error("Error : operation cancelled by user");
     }
 
     private Task<(ContentDialogResult, TContent)> CommonShowAsync<T, TContent>(T message,

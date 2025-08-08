@@ -1,8 +1,10 @@
-﻿using Avalonia;
+﻿using System.Threading;
+using Avalonia;
 using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Common.Services.Activation;
 using DailyTracker.Application.Common.Services.SettingService;
+using DailyTracker.Base.Application.Services.CloudBackup;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
@@ -168,6 +170,11 @@ public partial class App : Avalonia.Application, IStartupControl
     }
 
     ValueTask IStartupControl.Activate() => ValueTask.CompletedTask;
+    /*{
+        var cloudService = Ioc.Default.GetService<ICloudBackupService>();
+        await cloudService.RestoreAsync("filename", "somepath", CancellationToken.None);
+        return;
+    }*/
 
     private MainView? GetMainView() => ApplicationLifetime switch
     {
