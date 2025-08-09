@@ -417,7 +417,7 @@
 
     </UserControl.Resources>
 
-    <Grid RowDefinitions="7*,3*" MaxWidth="1000" HorizontalAlignment="Stretch">
+    <Grid RowDefinitions="7*,3*" HorizontalAlignment="Stretch">
         <StackPanel
             x:Name="container"
             HorizontalAlignment="Stretch"
@@ -480,17 +480,17 @@
                                                     <Binding Path="IsValidForSyncAndRestore" />
                                                     <Binding>
                                                         <Binding.Source>
+                                                            <SolidColorBrush Color="Green" />
+                                                        </Binding.Source>
+                                                    </Binding>
+                                                    <Binding>
+                                                        <Binding.Source>
                                                             <SolidColorBrush Color="Red" />
                                                         </Binding.Source>
                                                     </Binding>
                                                     <Binding>
                                                         <Binding.Source>
                                                             <SolidColorBrush Color="Yellow" />
-                                                        </Binding.Source>
-                                                    </Binding>
-                                                    <Binding>
-                                                        <Binding.Source>
-                                                            <SolidColorBrush Color="Green" />
                                                         </Binding.Source>
                                                     </Binding>
                                                     <Binding>
@@ -604,38 +604,41 @@
 
                     <Separator Grid.Row="1" MinHeight="5" Background="Black" />
 
-                    <Grid Margin="2,1,5,5" Grid.Row="2" ColumnDefinitions="2*,*,2*,*,2*,*,Auto"
-                          ScrollViewer.HorizontalScrollBarVisibility="Visible"
-                          MinWidth="450">
+                    <Grid Margin="2,1,5,5" Grid.Row="2" ColumnDefinitions="2*,*,2*,*,2*,*,Auto" x:Name="buttonsGrid" SizeChanged="OnSizeChanged">
 
                         <Button Command="{Binding BackupToHandlersCommand, Mode=OneWay}"
                                 CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
                                 Content="{local:Localize Key=BackupCommandButton.Content}"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Center"
+                                x:Name="backupButton"
                                 Margin="5,3" />
 
                         <Button Grid.Column="2"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Center"
                                 Margin="5,3"
-                                Command="{Binding RestoreFromHandlerCommand, Mode=OneWay}"
                                 CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
-                                Content="{local:Localize Key=RestoreCommandButton.Content}" />
+                                Command="{Binding SyncFromHandlersCommand, Mode=OneWay}"
+                                Content="{local:Localize Key=SyncCommandButton.Content}" 
+                                x:Name="syncButton"/>
 
                         <Button Grid.Column="4"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Center"
                                 Margin="5,3"
+                                Command="{Binding RestoreFromHandlerCommand, Mode=OneWay}"
                                 CommandParameter="{Binding #BackupRestoreItemsBox.SelectedItems, Mode=OneWay}"
-                                Command="{Binding SyncFromHandlersCommand, Mode=OneWay}"
-                                Content="{local:Localize Key=SyncCommandButton.Content}" />
+                                x:Name="restoreButton"
+                                Content="{local:Localize Key=RestoreCommandButton.Content}" />
 
-                        <StackPanel Grid.Column="6" Orientation="Horizontal"
+                        <StackPanel Grid.Column="6"
+                                    Orientation="Horizontal"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     ZIndex="1"
-                                    Spacing="4">
+                                    Spacing="4"
+                                    x:Name="commandsPanel">
 
                             <Button FontFamily="{StaticResource SymbolThemeFontFamily}"
                                     Content="&#xE72C;"
@@ -720,6 +723,7 @@
 
         <controls:Loading
             Grid.Row="0"
+            Grid.RowSpan="2"
             Content="{Binding LoadingItem, Mode=OneWay}"
             ContentTemplate="{StaticResource ProgressBarProgressionTemplate}"
             HorizontalAlignment="Stretch"

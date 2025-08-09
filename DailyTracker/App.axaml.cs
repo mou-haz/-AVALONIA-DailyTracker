@@ -172,8 +172,7 @@ public partial class App : Avalonia.Application, IStartupControl
     ValueTask IStartupControl.Activate() => ValueTask.CompletedTask;
     /*{
         var cloudService = Ioc.Default.GetService<ICloudBackupService>();
-        await cloudService.RestoreAsync("filename", "somepath", CancellationToken.None);
-        return;
+        await cloudService.RestoreAsync("bkup.db", System.IO.Path.GetTempFileName(), CancellationToken.None);
     }*/
 
     private MainView? GetMainView() => ApplicationLifetime switch

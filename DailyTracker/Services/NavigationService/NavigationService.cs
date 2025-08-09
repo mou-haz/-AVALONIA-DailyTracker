@@ -6,6 +6,7 @@ using DailyTracker.Presentation.Extensions;
 using FluentAvalonia.UI.Controls;
 using FluentAvalonia.UI.Media.Animation;
 using Microsoft.Extensions.DependencyInjection;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Application.Services;
 
@@ -168,7 +169,7 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
             Debug.WriteLine(
                 $"Navigate To {viewModelType.Name}: frame.Navigate done {stopwatch.ElapsedMilliseconds} ms");
 
-            content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content);
+            content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content, DispatcherPriority.Send);
 
             await setViewModelTask(content).ConfigureAwait(false);
 

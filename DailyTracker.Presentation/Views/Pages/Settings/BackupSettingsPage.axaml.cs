@@ -10,7 +10,65 @@ public sealed partial class BackupSettingsPage : UserControl, IPageWithViewModel
     {
         InitializeComponent();
     }
+    
+    #region IsMini
 
+    public bool IsMini
+    {
+        get;
+        set
+        {
+            if (field == value)
+            {
+                return;
+            }
+
+            field = value;
+            if (value)
+            {
+                UpdateToMiniLayout();
+            }
+            else
+            {
+                UpdateToNormalLayout();
+            }
+        }
+    }
+
+    #endregion
+
+    private void UpdateToMiniLayout()
+    {
+        Grid.SetColumn(backupButton, 0);
+        Grid.SetColumn(syncButton, 0);
+        Grid.SetColumn(restoreButton, 0);
+        Grid.SetColumn(commandsPanel, 0);
+        
+        buttonsGrid.ColumnDefinitions = ColumnDefinitions.Parse("*");
+        buttonsGrid.RowDefinitions = RowDefinitions.Parse("*,5,*,5,*,5,*");
+        
+        Grid.SetRow(commandsPanel, 0);
+        Grid.SetRow(backupButton, 2);
+        Grid.SetRow(syncButton, 4);
+        Grid.SetRow(restoreButton, 6);
+    }
+
+    private void UpdateToNormalLayout()
+    {
+        Grid.SetRow(backupButton, 0);
+        Grid.SetRow(syncButton, 0);
+        Grid.SetRow(restoreButton, 0);
+        Grid.SetRow(commandsPanel, 0);
+        
+        buttonsGrid.RowDefinitions = RowDefinitions.Parse("*");
+        buttonsGrid.ColumnDefinitions = ColumnDefinitions.Parse("2*,*,2*,*,2*,*,Auto");
+        
+        Grid.SetColumn(backupButton, 0);
+        Grid.SetColumn(syncButton, 2);
+        Grid.SetColumn(restoreButton, 4);
+        Grid.SetColumn(commandsPanel, 6);
+    }
+    
     public BackupSettingsViewModel PageViewModelImpl => DataContext as BackupSettingsViewModel;
 
     public Task SetViewModelImpl(BackupSettingsViewModel viewModel)
@@ -66,11 +124,18 @@ public sealed partial class BackupSettingsPage : UserControl, IPageWithViewModel
                 return caution;
             }
 
-            if (argsArray[0] is true && argsArray[2] is true)
+            if (argsArray[0] is true && argsArray[1] is true)
             {
                 return success;
             }
 
             return failure;
         });
+
+    private const double MiniLimit = 450;
+
+    private void OnSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        IsMini = buttonsGrid.Bounds.Width <= MiniLimit;
+    }
 }

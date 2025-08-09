@@ -6,6 +6,7 @@ using Avalonia.Labs.Notifications;
 using Avalonia.Logging;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using DailyTracker.Infrastructure.Services.WindowHandleService;
+using DailyTracker.Services.CredentialManager;
 using DailyTracker.SharedUI;
 using DailyTracker.Windows.Services;
 using DryIoc;
@@ -50,10 +51,15 @@ class Program
                 reuse: Reuse.Singleton,
                 ifAlreadyRegistered: IfAlreadyRegistered.Replace);
 
+            container.RegisterMany<CredentialService>(
+                reuse: Reuse.Singleton,
+                ifAlreadyRegistered: IfAlreadyRegistered.Replace);
+
             container.RegisterMany<WindowHandleService>(
                 reuse: Reuse.Singleton,
                 ifAlreadyRegistered: IfAlreadyRegistered.Replace);
         };
+
 
         var appBuilder = AppBuilder
             .Configure<App>()

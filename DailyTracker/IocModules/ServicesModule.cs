@@ -63,7 +63,8 @@ internal sealed class ServicesModule : IModule
         AvaloniaSynchronizationContext.InstallIfNeeded();
 
         builder.Register<IUriLauncher, UriLauncher>(Reuse.Singleton);
-        
+        //builder.Register<ICredentialService, CredentialService>(Reuse.Transient);
+
         builder.Register<INotificationService, NotificationService>(reuse: Reuse.Singleton);
         builder.Register<IDispatcherService, DispatcherService>(Reuse.Singleton);
         builder.Register<ILocalizationService, LocalizationService>(Reuse.Singleton);

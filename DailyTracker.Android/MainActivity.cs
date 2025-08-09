@@ -8,6 +8,8 @@ using Avalonia.Android;
 using Avalonia.Labs.Notifications;
 using DailyTracker.Application.TitleBar;
 using DailyTracker.Infrastructure;
+using DailyTracker.Services.CredentialManager;
+using DryIoc;
 using NotificationChannel = Avalonia.Labs.Notifications.NotificationChannel;
 
 namespace DailyTracker.Android;
@@ -28,6 +30,13 @@ public class MainActivity : AvaloniaMainActivity<App>
 {
     protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
     {
+        App.SetupContainer = container =>
+        {
+            container.RegisterMany<CredentialService>(reuse: Reuse.Singleton, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
+            container.RegisterInstanceMany(this, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
+
+        };
+
         var _builder = base.CustomizeAppBuilder(builder)
             .WithInterFont()
             .ConfigureFonts(fontManager => { fontManager.AddFontCollection(new SegoeFontCollection()); })
