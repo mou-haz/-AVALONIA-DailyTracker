@@ -1,5 +1,6 @@
-﻿using DailyTracker.Application.Process.ProcessModels;
-using DailyTracker.Application.Shortcut.ViewModels.ListViewModels;
+﻿using DailyTracker.MVVM.Process.ProcessModels;
+using DailyTracker.MVVM.Shortcut.ViewModels.List;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 

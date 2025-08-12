@@ -1,10 +1,20 @@
-﻿using DailyTracker.Base.Application.Utilities.Operation;
-using DailyTracker.Base.Application.Utilities.StringDecoy;
+﻿using DailyTracker.MVVM.Base.Operation;
+using DailyTracker.MVVM.Base.SummaryItems;
 
 namespace DailyTracker.Controls;
 
 public sealed class NotificationTreeControl : TemplatedControl
 {
+    public IDataTemplate? ItemTemplate
+    {
+        get => GetValue(ItemTemplateProperty);
+        set => SetValue(ItemTemplateProperty, value);
+    }
+
+    public static readonly StyledProperty<IDataTemplate?> ItemTemplateProperty =
+        ItemsControl.ItemTemplateProperty.AddOwner<NotificationTreeControl>(
+            new StyledPropertyMetadata<IDataTemplate?>(null));
+
     public SelectionMode SelectionMode
     {
         get => GetValue(SelectionModeProperty);
@@ -15,14 +25,14 @@ public sealed class NotificationTreeControl : TemplatedControl
         TreeView.SelectionModeProperty.AddOwner<NotificationTreeControl>(
             new StyledPropertyMetadata<SelectionMode>(SelectionMode.Multiple));
 
-    public TooltipItemDecoy Root
+    public ISummaryItem Root
     {
         get => GetValue(RootProperty);
         set => SetValue(RootProperty, value);
     }
 
-    public static readonly StyledProperty<TooltipItemDecoy> RootProperty =
-        AvaloniaProperty.Register<NotificationTreeControl, TooltipItemDecoy>(
+    public static readonly StyledProperty<ISummaryItem> RootProperty =
+        AvaloniaProperty.Register<NotificationTreeControl, ISummaryItem>(
             nameof(Root));
 
     public IBaseOperation RefreshOperation

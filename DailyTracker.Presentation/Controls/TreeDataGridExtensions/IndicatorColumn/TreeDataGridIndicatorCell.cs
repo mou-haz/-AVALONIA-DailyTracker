@@ -1,9 +1,4 @@
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Controls.Selection;
-using Avalonia.LogicalTree;
-using DailyTracker.Base.Application.BaseModels;
-using DailyTracker.Base.Domain.Entities.BaseEntity;
-using FluentAvalonia.Core;
+using DailyTracker.MVVM.Base.BaseModels;
 
 namespace DailyTracker.Controls;
 

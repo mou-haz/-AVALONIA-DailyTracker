@@ -2,39 +2,39 @@
     DetailsTemplate="{StaticResource DetailsTemplate}"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.NoteView"
-    x:DataType="detailsViewModel:NoteDetailsViewModel"
+    x:DataType="details:NoteDetailsViewModel"
     x:Name="root"
-    x:TypeArguments="models:NoteModel, noteEntities:NoteEntity"
+    x:TypeArguments="models1:NoteModel, noteEntities:NoteEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Notes.ViewModels.DetailsViewModel;assembly=DailyTracker.MVVM"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:models="clr-namespace:DailyTracker.Application.Notes.Models;assembly=DailyTracker.MVVM"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:noteEntities="clr-namespace:DailyTracker.Domain.Entities.NoteEntities;assembly=DailyTracker.Domain"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
     xmlns:visualElements="clr-namespace:LiveChartsCore.SkiaSharpView.VisualElements;assembly=LiveChartsCore.SkiaSharpView"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:details="clr-namespace:DailyTracker.MVVM.Notes.ViewModels.Details;assembly=DailyTracker.MVVM"
+    xmlns:models1="clr-namespace:DailyTracker.MVVM.Notes.Models;assembly=DailyTracker.MVVM">
 
     <UserControl.Resources>
 
-        <DataTemplate x:DataType="models:NotepointModel" x:Key="DescriptionColumn">
+        <DataTemplate x:DataType="models1:NotepointModel" x:Key="DescriptionColumn">
             <myControls:CustomAutoCompleteBox
                 HorizontalAlignment="Stretch"
                 IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
                 Text="{Binding Description, Mode=TwoWay}">
                 <Interaction.Behaviors>
-                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource BoundPropertyName="Description" SuggestionSource="{Binding #root.((detailsViewModel:NoteDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}" />
+                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource BoundPropertyName="Description" SuggestionSource="{Binding #root.((details:NoteDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}" />
                 </Interaction.Behaviors>
             </myControls:CustomAutoCompleteBox>
         </DataTemplate>
 
-        <DataTemplate x:DataType="models:NotepointModel" x:Key="DatetimeColumn">
+        <DataTemplate x:DataType="models1:NotepointModel" x:Key="DatetimeColumn">
             <myControls:DateTimePicker
                 AllowNullInput="False"
                 DisplayFormat="yyyy-MMMM-dd hh:mm tt"
@@ -43,7 +43,7 @@
                 SelectedValue="{Binding Datetime, Mode=TwoWay}" />
         </DataTemplate>
 
-        <DataTemplate x:DataType="models:NotepointModel" x:Key="ValueColumn">
+        <DataTemplate x:DataType="models1:NotepointModel" x:Key="ValueColumn">
             <controls:NumberBox
                 HorizontalAlignment="Stretch"
                 IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
@@ -55,7 +55,7 @@
                 Value="{Binding Value, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
         </DataTemplate>
 
-        <DataTemplate x:DataType="detailsViewModel:NoteDetailsViewModel" x:Key="DetailsTemplate">
+        <DataTemplate x:DataType="details:NoteDetailsViewModel" x:Key="DetailsTemplate">
 
             <Grid
                 ColumnDefinitions="*,10,42"

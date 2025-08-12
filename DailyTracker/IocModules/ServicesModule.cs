@@ -1,22 +1,15 @@
 ﻿using System.Runtime.InteropServices;
 using System.Threading;
 using Avalonia.Threading;
-using DailyTracker.Application.Applogs.Models;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Application.Common.Services.Activation;
-using DailyTracker.Application.Common.Services.FilePickerService;
-using DailyTracker.Application.Common.Services.LocalizationService;
-using DailyTracker.Application.Common.Services.ThemeSelectorService;
-using DailyTracker.Application.Finances.Models.FinanceModels;
-using DailyTracker.Application.Notes.Models;
-using DailyTracker.Application.Notifications.Models.NotificationModels;
-using DailyTracker.Application.Process.ProcessModels;
-using DailyTracker.Application.Shortcut.Models.ShortcutModels;
-using DailyTracker.Application.Todos.Models.TodoModels;
-using DailyTracker.Application.Wallet.WalletModels;
+using DailyTracker.Application.Services.Activation;
+using DailyTracker.Application.Services.FilePicker;
+using DailyTracker.Application.Services.Localization;
+using DailyTracker.Application.Services.ThemeSelector;
 using DailyTracker.Base.Application.Services.CloudBackup;
-using DailyTracker.Base.Application.Services.NotificationService;
-using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
+using DailyTracker.Base.Application.Services.Dialog;
+using DailyTracker.Base.Application.Services.Dispatcher;
+using DailyTracker.Base.Application.Services.Launcher;
+using DailyTracker.Base.Application.Services.Notification;
 using DailyTracker.Core.IocModules.Helpers;
 using DailyTracker.Domain.Entities.ApplogEntities;
 using DailyTracker.Domain.Entities.FinanceEntities;
@@ -27,12 +20,22 @@ using DailyTracker.Domain.Entities.ShortcutEntities;
 using DailyTracker.Domain.Entities.TodoEntities;
 using DailyTracker.Domain.Entities.WalletEntities;
 using DailyTracker.Infrastructure.Services.FilePickerService;
+using DailyTracker.MVVM.Applogs.Models;
+using DailyTracker.MVVM.Base.ViewModels.List.Helpers;
+using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource;
+using DailyTracker.MVVM.Notifications.Models.NotificationModels;
+using DailyTracker.MVVM.Process.ProcessModels;
+using DailyTracker.MVVM.Wallet.Models;
 using DailyTracker.Services.NotificationService;
 using DryIoc;
+using FinanceModel = DailyTracker.MVVM.Finances.Models.FinanceModels.FinanceModel;
+using NoteModel = DailyTracker.MVVM.Notes.Models.NoteModel;
+using ShortcutModel = DailyTracker.MVVM.Shortcut.Models.ShortcutModels.ShortcutModel;
+using TodoModel = DailyTracker.MVVM.Todos.Models.TodoModels.TodoModel;
 
 namespace DailyTracker.Infrastructure.IocModules;
 
-internal sealed class UriLauncher : IUriLauncher
+public class UriLauncher : IUriLauncher
 {
     public async ValueTask LaunchUriAsync(string uri, CancellationToken cancellationToken)
     {
@@ -44,12 +47,11 @@ internal sealed class UriLauncher : IUriLauncher
         Console.WriteLine($"LaunchUriAsync: {result}");
     }
 
-    public ValueTask LaunchSelfAsync(CancellationToken cancellationToken) =>
+    public virtual ValueTask LaunchSelfAsync(CancellationToken cancellationToken) =>
         ValueTask.CompletedTask;
 
-    public ValueTask BringSelfToFront(CancellationToken cancellationToken)
+    public virtual ValueTask BringSelfToFront(CancellationToken cancellationToken)
     {
-        App.GetTopLevel()?.BringIntoView();
         return ValueTask.CompletedTask;
     }
 

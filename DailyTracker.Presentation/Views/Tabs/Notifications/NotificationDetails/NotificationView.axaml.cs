@@ -1,5 +1,4 @@
-﻿using DailyTracker.Application.Notifications.Models.NotificationModels;
-using DailyTracker.Domain.Entities.NotificationEntities;
+﻿using DailyTracker.MVVM.Notifications.Models.NotificationModels;
 
 namespace DailyTracker.Views;
 

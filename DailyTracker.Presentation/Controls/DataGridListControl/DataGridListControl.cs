@@ -1,5 +1,4 @@
-﻿using DailyTracker.Application.Common.CommonViewModels.ListViewModels;
-using DailyTracker.Base.Application.Extensions.Commands;
+﻿using DailyTracker.MVVM.Base.ViewModels.List.Common;
 
 namespace DailyTracker.Controls;
 

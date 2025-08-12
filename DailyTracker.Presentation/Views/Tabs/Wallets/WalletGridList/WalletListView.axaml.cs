@@ -1,6 +1,4 @@
-﻿using DailyTracker.Application.Wallet.ViewModels.ListViewModels;
-using DailyTracker.Application.Wallet.WalletModels;
-using DailyTracker.Domain.Entities.WalletEntities;
+﻿using DailyTracker.MVVM.Wallet.Models;
 
 namespace DailyTracker.Views;
 

@@ -3,23 +3,22 @@
     d:DesignWidth="800"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.FinanceDetailsTemplateControl"
-    x:DataType="detailsViewModel:FinanceDetailsViewModel"
+    x:DataType="details:FinanceDetailsViewModel"
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.DetailsViewModel;assembly=DailyTracker.MVVM"
-    xmlns:financeType="clr-namespace:DailyTracker.Base.Domain.Enums.FinanceType;assembly=BuildBase.Domain"
-    xmlns:fintype="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="clr-namespace:DailyTracker.Controls"
-    xmlns:productModels="clr-namespace:DailyTracker.Application.Finances.Models.ProductModels;assembly=DailyTracker.MVVM"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="clr-namespace:DailyTracker.Views"
-    xmlns:walletModel="clr-namespace:DailyTracker.Application.Wallet.WalletModels;assembly=DailyTracker.MVVM"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:details="clr-namespace:DailyTracker.MVVM.Finances.ViewModels.Details;assembly=DailyTracker.MVVM"
+    xmlns:productModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.ProductModels;assembly=DailyTracker.MVVM"
+    xmlns:financeType="clr-namespace:DailyTracker.Base.Domain.Enums.Finance;assembly=BuildBase.Domain"
+    xmlns:walletModel="clr-namespace:DailyTracker.Application.Wallets.Views;assembly=DailyTracker.Application">
 
     <Grid ColumnDefinitions="*,10,45">
         <ScrollViewer x:Name="scroller">
@@ -95,7 +94,7 @@
                             Margin="0,0,0,5">
                             <Run Text="{local:Localize Key=WalletCredit}" />
                             <Run Text=" : " />
-                            <Run Text="{Binding #walletCombobox.((walletModel:WalletModel)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
+                            <Run Text="{Binding #walletCombobox.((walletModel:MinimalWallet)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
                         </TextBlock>
 
                         <HeaderedContentControl
@@ -142,7 +141,7 @@
                             x:Name="transferWalletCredit">
                             <Run Text="{local:Localize Key=WalletCredit}" />
                             <Run Text=" : " />
-                            <Run Text="{Binding #transferWalletCombobox.((walletModel:WalletModel)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
+                            <Run Text="{Binding #transferWalletCombobox.((walletModel:MinimalWallet)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
                         </TextBlock>
 
                         <HeaderedContentControl
@@ -350,11 +349,11 @@
                                     <Style Selector="TreeDataGridRow">
                                         <Setter Property="ToolTip.Tip">
                                             <Template>
-                                                <ToolTip Content="{Binding $self.((productModels:ProductModelWrapper)DataContext).StateTooltip, Mode=OneWay, FallbackValue='FallbackValue'}" />
+                                                <ToolTip Content="{Binding $self.((productModels1:ProductModelWrapper)DataContext).StateTooltip, Mode=OneWay, FallbackValue='FallbackValue'}" />
                                             </Template>
                                         </Setter>
 
-                                        <Setter Property="Background" Value="{Binding $self.((productModels:ProductModelWrapper)DataContext).ProductState, Mode=OneWay, Converter={x:Static views:FinanceView.StateToBrushConverter}, FallbackValue=Transparent}" />
+                                        <Setter Property="Background" Value="{Binding $self.((productModels1:ProductModelWrapper)DataContext).ProductState, Mode=OneWay, Converter={x:Static views:FinanceView.StateToBrushConverter}, FallbackValue=Transparent}" />
                                     </Style>
                                 </TreeDataGrid.Styles>
 

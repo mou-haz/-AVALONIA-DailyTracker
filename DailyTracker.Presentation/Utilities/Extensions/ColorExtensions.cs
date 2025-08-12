@@ -1,5 +1,4 @@
-﻿using SkiaSharp;
-using Color = System.Drawing.Color;
+﻿using Color = System.Drawing.Color;
 
 namespace DailyTracker.Presentation.Utilities.Extensions;
 
@@ -88,7 +87,7 @@ public static class ColorExtensions
 
     public static Avalonia.Media.Color AsAvaColor(this Color color)
     {
-        return new  Avalonia.Media.Color(color.R, color.G, color.B, color.A);
+        return new  Avalonia.Media.Color(color.A, color.R, color.G, color.B);
     }
     
     public static Avalonia.Media.Color AsAvaColor(this SKColor skColor)

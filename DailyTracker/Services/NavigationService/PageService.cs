@@ -1,8 +1,8 @@
 ﻿using Avalonia;
 using Avalonia.Controls.Templates;
 using CommunityToolkit.Mvvm.ComponentModel;
-using DailyTracker.Base.Application.Utilities.Navigation.NavigableInterfaces;
 using DailyTracker.Base.Domain.Common.Extensions;
+using DailyTracker.MVVM.Base.Navigation.NavigableInterfaces;
 
 //using DailyTracker.Presentation.Views;
 

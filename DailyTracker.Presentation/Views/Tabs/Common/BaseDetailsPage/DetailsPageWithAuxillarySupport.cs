@@ -1,7 +1,8 @@
-using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModels;
-using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModels;
-using DailyTracker.Base.Application.DerivedModels.ViewWrapper;
 using DailyTracker.Base.Domain.Entities.BaseAuditableEntity;
+using DailyTracker.MVVM.Base.DerivedModels.ViewWrapper;
+using DailyTracker.MVVM.Base.ViewModels.Details;
+using DailyTracker.MVVM.Base.ViewModels.QuickInfo;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 
@@ -46,16 +47,16 @@ public partial class DetailsPageWithAuxillarySupport<TModel, TEntity> : GenericD
 
     private Flyout auxillaryFlyout = null;
 
-    private static GenericAuxillaryViewModel<TModel, TEntity> auxillaryViewModel;
+    private static GenericQuickInfoViewModel<TModel, TEntity> auxillaryViewModel;
 
-    async Task<GenericAuxillaryViewModel<TModel, TEntity>> GetViewModelAsync()
+    async Task<GenericQuickInfoViewModel<TModel, TEntity>> GetViewModelAsync()
     {
         if (auxillaryViewModel is not null)
         {
             return auxillaryViewModel;
         }
 
-        auxillaryViewModel = Ioc.Default.GetService<GenericAuxillaryViewModel<TModel, TEntity>>();
+        auxillaryViewModel = Ioc.Default.GetService<GenericQuickInfoViewModel<TModel, TEntity>>();
         auxillaryViewModel.UpdateUnitChannelId(PageViewModelImpl.GetCommonMessageChannelId);
 
         await auxillaryViewModel.LoadAsync();

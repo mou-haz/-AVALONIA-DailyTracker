@@ -1,7 +1,3 @@
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Controls.Selection;
-using Avalonia.Data;
-
 namespace DailyTracker.Controls;
 
 public class TreeDataGridWrapperForCellWithPropertyPath<TCell,TValue> : TreeDataGridWrapperForCellWithPropertyPath 

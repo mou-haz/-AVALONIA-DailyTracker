@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
@@ -13,24 +13,23 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.3.2" />
-    <PackageReference Include="Avalonia.Controls.ItemsRepeater" Version="11.1.5" />
-    <PackageReference Include="Avalonia.Labs.Notifications" Version="11.3.0" />
-    <PackageReference Include="Avalonia.Skia" Version="11.3.2" />
-    <PackageReference Include="Avalonia.Controls.TreeDataGrid" Version="11.1.1" />
-    <PackageReference Include="Avalonia.Labs.Controls" Version="11.3.0" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.2" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.2" />
-    <PackageReference Include="Avalonia.Xaml.Behaviors" Version="11.3.0.6" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Controls.ItemsRepeater" />
+    <PackageReference Include="Avalonia.Labs.Notifications" />
+    <PackageReference Include="Avalonia.Skia" />
+    <PackageReference Include="Avalonia.Labs.Controls" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Xaml.Behaviors" />
 
     <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
-    <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.3.2" />
-    <PackageReference Include="Avalonia.Xaml.Interactions" Version="11.3.0.6" />
-    <PackageReference Include="Avalonia.Xaml.Interactions.Custom" Version="11.3.0.6" />
-    <PackageReference Include="Avalonia.Xaml.Interactivity" Version="11.3.0.6" />
-    <PackageReference Include="CalendarControl.Avalonia" Version="11.2.5" />
+    <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" />
+    <PackageReference Include="Avalonia.Xaml.Interactions" />
+    <PackageReference Include="Avalonia.Xaml.Interactions.Custom" />
+    <PackageReference Include="Avalonia.Xaml.Interactivity" />
+    <PackageReference Include="CalendarControl.Avalonia" />
     
-	<PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" Version="2.0.0-rc5.4" />
+	<PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" />
 
 	  <!--
 
@@ -41,6 +40,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\WINUI3.DailyTracker\DailyTracker\DailyTracker.SharedUI\DailyTracker.SharedUI.csproj" />
+    <ProjectReference Include="..\..\Avalonia.Controls.TreeDataGrid\src\Avalonia.Controls.TreeDataGrid\Avalonia.Controls.TreeDataGrid.csproj" />
     <ProjectReference Include="..\..\FluentAvalonia\FluentAvalonia\src\FluentAvalonia\FluentAvalonia.csproj" />
     <ProjectReference Include="..\..\SimpleShimmer\SimpleShimmer.csproj" />
   </ItemGroup>

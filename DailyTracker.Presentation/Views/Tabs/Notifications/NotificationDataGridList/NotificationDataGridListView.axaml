@@ -1,16 +1,16 @@
 ﻿<UserControl
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.NotificationDataGridListView"
-    x:DataType="listViewModels:NotificationDataGridListViewModel"
+    x:DataType="list1:NotificationDataGridListViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Notifications.ViewModel.ListViewModels;assembly=DailyTracker.MVVM"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:notificationModel="clr-namespace:DailyTracker.Application.Notifications.Models.NotificationModels;assembly=DailyTracker.MVVM"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:notificationModel="clr-namespace:DailyTracker.MVVM.Notifications.Models.NotificationModels;assembly=DailyTracker.MVVM"
+    xmlns:list1="clr-namespace:DailyTracker.MVVM.Notifications.ViewModels.List;assembly=DailyTracker.MVVM">
 
     <controls:DataGridListControl CountLabel="{local:Localize Key=NotificationsCount}" ViewModel="{Binding Mode=OneWay}">
         <controls:DataGridListControl.Styles>

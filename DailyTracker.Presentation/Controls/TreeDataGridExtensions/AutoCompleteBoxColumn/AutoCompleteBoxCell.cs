@@ -1,11 +1,9 @@
 using System.Reactive.Subjects;
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Data;
 using DailyTracker.Base.Application.Suggestions;
 
 namespace DailyTracker.Controls;
 
-public class AutoCompleteCell : TextCell<string>
+public class AutoCompleteCell : TextCell<string?>
 {
     public AutoCompleteCell(string value) : base(value)
     {

@@ -1,8 +1,6 @@
-﻿using Avalonia.Controls.Models.TreeDataGrid;
-using DailyTracker.Application.Finances.Models.FinanceModels;
-using DailyTracker.Application.Finances.Models.ProductModels;
-using DailyTracker.Application.Finances.ViewModels.DetailsViewModel;
-using DailyTracker.Domain.Entities.FinanceEntities;
+﻿using DailyTracker.MVVM.Finances.Models.FinanceModels;
+using DailyTracker.MVVM.Finances.Models.ProductModels;
+using DailyTracker.MVVM.Finances.ViewModels.Details;
 
 namespace DailyTracker.Views;
 
@@ -50,21 +48,21 @@ public sealed partial class FinanceView : DetailsPageWithAuxillarySupport<Financ
 
                 new NumericColumn<ProductModel>(
                     LocalizationManager.Instance["ProductDue"],
-                    model => model.ProductDue,
+                    model => (double)model.ProductDue,
                     nameof(ProductModel.ProductDue),
                     width: GridLength.Star,
                     displayFormat: "N2"),
 
                 new NumericColumn<ProductModel>(
                     LocalizationManager.Instance["ProductPaid"],
-                    model => model.ProductPaid,
+                    model =>(double) model.ProductPaid,
                     nameof(ProductModel.ProductPaid),
                     width: GridLength.Star,
                     displayFormat: "N2"),
 
                 new NumericColumn<ProductModel>(
                     LocalizationManager.Instance["FinalPrice"],
-                    model => model.FinalPrice,
+                    model =>(double) model.FinalPrice,
                     nameof(ProductModel.FinalPrice),
                     width: GridLength.Star,
                     displayFormat: "N2"),

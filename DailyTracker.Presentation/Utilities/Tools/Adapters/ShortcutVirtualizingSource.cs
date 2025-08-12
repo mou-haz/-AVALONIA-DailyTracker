@@ -1,8 +1,4 @@
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
-using DailyTracker.Application.Shortcut.Models.ShortcutModels;
-using DailyTracker.Base.Application.Services.DispatcherService;
-using DailyTracker.Domain.Entities.ShortcutEntities;
+using DailyTracker.MVVM.Shortcut.Models.ShortcutModels;
 
 namespace DailyTracker;
 

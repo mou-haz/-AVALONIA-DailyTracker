@@ -1,6 +1,4 @@
-﻿using DailyTracker.Base.Application.Extensions.Commands;
-
-namespace DailyTracker.Styles;
+﻿namespace DailyTracker.Styles;
 
 public sealed class AutoSuggestBoxIsTextFromSuggestionsBehavior : Behavior<AutoCompleteBox>
 {

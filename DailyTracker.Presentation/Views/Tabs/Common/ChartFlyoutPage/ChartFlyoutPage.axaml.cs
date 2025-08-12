@@ -1,15 +1,10 @@
 using DailyTracker.Base.Application.Charting;
-using DailyTracker.Base.Application.Charting.ChartingView.ChartDataPoint;
-using DailyTracker.Base.Application.Charting.ChartingView.ChartLineSeries;
-using DailyTracker.Base.Application.Enums;
-using DailyTracker.Base.Application.ViewModels.ChartViewModelBase;
-using DailyTracker.Base.Application.ViewModels.ChartViewModelBase.ChartPropertySelectors;
+using DailyTracker.Base.Application.Charting.ChartingView.Point;
+using DailyTracker.Base.Application.Charting.ChartingView.Series;
 using DailyTracker.Base.Domain.Attributes;
-using LiveChartsCore;
-using LiveChartsCore.Drawing;
-using LiveChartsCore.Kernel;
-using LiveChartsCore.Kernel.Sketches;
-using LiveChartsCore.SkiaSharpView;
+using DailyTracker.MVVM.Base.ViewModels.Chart;
+using DailyTracker.MVVM.Base.ViewModels.Chart.ChartPropertySelectors;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Presentation.Views;
 

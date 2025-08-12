@@ -1,5 +1,6 @@
 ﻿using Avalonia.Threading;
-using DispatcherPriority = DailyTracker.Base.Application.Services.DispatcherService.DispatcherPriority;
+using DailyTracker.Base.Application.Services.Dispatcher;
+using DispatcherPriority = DailyTracker.Base.Application.Services.Dispatcher.DispatcherPriority;
 
 namespace DailyTracker.Infrastructure.Services;
 

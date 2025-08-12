@@ -1,5 +1,4 @@
-﻿using Avalonia.Data;
-using Avalonia.Metadata;
+﻿using Avalonia.Metadata;
 
 namespace DailyTracker;
 

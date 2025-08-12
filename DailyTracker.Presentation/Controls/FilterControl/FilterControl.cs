@@ -1,6 +1,3 @@
-using DailyTracker.Application.Common.Helpers;
-using DailyTracker.Base.Application.Filtering;
-
 namespace DailyTracker.Controls;
 
 public sealed class FilterControl : TemplatedControl

@@ -1,5 +1,5 @@
-using DailyTracker.Application.Todos.Models.CheckpointModels;
-using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
+using DailyTracker.MVVM.Todos.Models.CheckpointModels;
+using DailyTracker.MVVM.Todos.ViewModels.Details;
 
 namespace DailyTracker.Views;
 
@@ -27,6 +27,8 @@ public sealed partial class TodoDetailsTemplateControl : BaseCustomDetails
         Grid.SetColumn(datesAndCheckpointsPanel, 0);
         Grid.SetRow(datesAndCheckpointsPanel, 2);
         Grid.SetRowSpan(datesAndCheckpointsPanel, 1);
+
+        detailsGrid.MaxHeight = 300;
     }
 
     protected override void UpdateToNormalLayout()
@@ -41,6 +43,8 @@ public sealed partial class TodoDetailsTemplateControl : BaseCustomDetails
         Grid.SetColumn(datesAndCheckpointsPanel, 2);
         Grid.SetRow(datesAndCheckpointsPanel, 0);
         Grid.SetRowSpan(datesAndCheckpointsPanel, 3);
+      
+        detailsGrid.MaxHeight = double.PositiveInfinity;
     }
 
     private static FuncMultiValueConverter<object, FlatTreeDataGridSource<CheckpointModel>>?

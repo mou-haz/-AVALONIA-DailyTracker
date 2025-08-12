@@ -1,5 +1,4 @@
 using System.Reactive.Subjects;
-using Avalonia.Data;
 
 namespace DailyTracker.Controls;
 
@@ -19,7 +18,7 @@ public class NumericCell(
     }
 
     public NumericCell(
-        ISubject<BindingValue<double?>> binding,
+        IObservable<BindingValue<double?>> binding,
         bool isReadOnly,
         bool allowNullInput,
         string displayFormat)

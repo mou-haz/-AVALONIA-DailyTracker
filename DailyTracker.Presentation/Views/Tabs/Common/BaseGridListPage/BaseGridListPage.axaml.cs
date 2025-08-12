@@ -1,6 +1,4 @@
-﻿using Avalonia.Controls.Templates;
-
-namespace DailyTracker.Views;
+﻿namespace DailyTracker.Views;
 
 public partial class BaseGridListPage : UserControl
 {

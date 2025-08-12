@@ -1,4 +1,4 @@
-﻿using DailyTracker.Application.Wallet.ViewModels.HomeViewModel;
+﻿using DailyTracker.MVVM.Wallet.ViewModels.Home;
 
 namespace DailyTracker.Views;
 

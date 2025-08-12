@@ -1,5 +1,5 @@
-using DailyTracker.Application.Notifications.Monitors.AlertsMonitor;
-using DailyTracker.Application.Notifications.Monitors.Helpers;
+using DailyTracker.Application.Monitors;
+using DailyTracker.Application.Monitors.Helpers;
 
 namespace DailyTracker.Presentation.Utilities.Decoys;
 

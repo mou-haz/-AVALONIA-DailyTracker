@@ -5,8 +5,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:i="using:Avalonia.Xaml.Interactivity"
-    xmlns:ir="using:Avalonia.Xaml.Interactions.Responsive"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">

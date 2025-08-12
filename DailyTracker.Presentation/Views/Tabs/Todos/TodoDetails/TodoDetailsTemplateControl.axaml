@@ -3,22 +3,22 @@
     d:DesignWidth="800"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.TodoDetailsTemplateControl"
-    x:DataType="detailsViewModel:TodoDetailsViewModel"
+    x:DataType="details:TodoDetailsViewModel"
     x:Name="todoDetailsTemplateRoot"
     xmlns="https://github.com/avaloniaui"
     xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Todos.ViewModels.DetailsViewModel;assembly=DailyTracker.MVVM"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="clr-namespace:DailyTracker.Controls"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="clr-namespace:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:details="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Details;assembly=DailyTracker.MVVM">
 
     <Grid ColumnDefinitions="*,10,45">
-        <ScrollViewer x:Name="scroller">
+        <ScrollViewer x:Name="scroller" VerticalScrollBarVisibility="Disabled">
             <Grid
                 ColumnDefinitions="*,10,*"
                 HorizontalAlignment="Stretch"
@@ -67,7 +67,8 @@
                                     Watermark="{local:Localize Key=Dueto}">
                                     <myControls:CustomAutoCompleteBox.Resources>
 
-                                        <SolidColorBrush Color="#ff222222" x:Key="AutoCompleteBoxSuggestionsListBorderBrush" />
+                                        <SolidColorBrush Color="#ff222222"
+                                                         x:Key="AutoCompleteBoxSuggestionsListBorderBrush" />
                                         <Thickness x:Key="AutoCompleteListBorderThemeThickness">1.25</Thickness>
                                     </myControls:CustomAutoCompleteBox.Resources>
                                     <Interaction.Behaviors>
@@ -207,7 +208,8 @@
                                 Value="{Binding EditableItem.Duration, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                 x:Name="durationSpin" />
 
-                            <TextBlock Text="{Binding #durationSpin.Value, Converter={StaticResource DatetimeConverter}, Mode=OneWay}" />
+                            <TextBlock
+                                Text="{Binding #durationSpin.Value, Converter={StaticResource DatetimeConverter}, Mode=OneWay}" />
 
                         </StackPanel>
                     </Border>
@@ -308,13 +310,14 @@
                                 DockPanel.Dock="Top"
                                 HorizontalAlignment="Stretch"
                                 Margin="3,0"
-                                MaxHeight="200"
                                 MinHeight="200"
                                 VerticalAlignment="Stretch"
-                                x:Name="detailsGrid">
+                                x:Name="detailsGrid"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible">
 
                                 <TreeDataGrid.Source>
-                                    <MultiBinding Converter="{x:Static views:TodoDetailsTemplateControl.ObservableCheckpointsToTreeListConverter}">
+                                    <MultiBinding
+                                        Converter="{x:Static views:TodoDetailsTemplateControl.ObservableCheckpointsToTreeListConverter}">
                                         <Binding Mode="OneWay" Path="." />
                                         <Binding Mode="OneWay" Path="EditableItem.Checkpoints" />
                                     </MultiBinding>

@@ -5,16 +5,34 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:walletModels="clr-namespace:DailyTracker.Application.Wallet.WalletModels;assembly=DailyTracker.MVVM"
-    xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:local="clr-namespace:DailyTracker"
+    xmlns:updateWalletProfit="clr-namespace:DailyTracker.Application.Wallets.UpdateWalletProfit;assembly=DailyTracker.Application"
+    xmlns:walletModels="clr-namespace:DailyTracker.MVVM.Wallet.Models;assembly=DailyTracker.MVVM"
     x:DataType="walletModels:WalletModel">
 
     <StackPanel>
         <TextBlock HorizontalAlignment="Center"
                    TextAlignment="Center"
-                    Margin="4,8"
-		Text="{Binding Name}" />
+                   Margin="4,8"
+                   Text="{Binding Name}" />
+
+        <HeaderedContentControl Header="{local:Localize Key=WalletType}">
+            <ComboBox
+                Margin="0,0,0,5"
+                SelectedIndex="0"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                ItemsSource="{local:EnumValues Type=updateWalletProfit:ProfitMode}"
+                PlaceholderText="{local:Localize Key=WalletType}"
+                SelectionChanged="OnProfitModeChanged"
+                x:Name="profitModeCombobox">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="updateWalletProfit:ProfitMode">
+                        <TextBlock Text="{Binding Converter={StaticResource EnumDisplayName}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </HeaderedContentControl>
 
         <HeaderedContentControl Header="{local:Localize Key=WalletProfitPercent}">
             <NumericUpDown Margin="2,3"
@@ -27,7 +45,7 @@
             <NumericUpDown Margin="2,3"
                            ValueChanged="OnProfitChanged"
                            x:Name="profitNumberBox"
-                           FormatString="4N" />
+                           FormatString="0.####" />
         </HeaderedContentControl>
 
     </StackPanel>

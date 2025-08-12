@@ -1,8 +1,5 @@
 ﻿using Avalonia.Controls.Shapes;
-using Avalonia.Layout;
-using Avalonia.Markup.Xaml.Templates;
-using DailyTracker.Application.Todos.Models.TodoTimelines;
-using DailyTracker.Base.Domain.Common.EventListener;
+using DailyTracker.MVVM.Todos.Models.TodoTimelines;
 
 namespace DailyTracker.Controls;
 

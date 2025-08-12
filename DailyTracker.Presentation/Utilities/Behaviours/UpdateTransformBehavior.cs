@@ -1,4 +1,5 @@
 using Avalonia.Media.Transformation;
+using Visual = Avalonia.Visual;
 
 namespace DailyTracker.Presentation.Utilities.Behaviours;
 

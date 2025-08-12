@@ -1,5 +1,3 @@
-using Avalonia.Layout;
-
 namespace DailyTracker.Controls;
 
 public sealed class Separator : TemplatedControl

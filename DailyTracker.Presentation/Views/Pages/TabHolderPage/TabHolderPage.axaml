@@ -2,17 +2,15 @@
     Background="{DynamicResource SolidBackgroundFillColorBase}"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.TabHolderPage"
-    x:DataType="tabHolderViewModel:MainTabsHolderViewModel"
+    x:DataType="tabHolders:MainTabsHolderViewModel"
     xmlns="https://github.com/avaloniaui"
-    xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:genericTabViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;assembly=DailyTracker.MVVM"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:tabHolderViewModel="clr-namespace:DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;assembly=DailyTracker.MVVM"
-    xmlns:views="clr-namespace:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tabs="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Tabs;assembly=BuildBase.MVVM"
+    xmlns:tabHolders="clr-namespace:DailyTracker.MVVM.ViewHolders.TabHolders;assembly=DailyTracker.MVVM">
 
     <UserControl.Resources>
 
@@ -29,7 +27,7 @@
             <Setter Property="Height" Value="25" />
         </ControlTheme>
 
-        <DataTemplate x:DataType="genericTabViewModel:BaseTabViewModel" x:Key="TabTemplate">
+        <DataTemplate x:DataType="tabs:BaseTabViewModel" x:Key="TabTemplate">
             <fluControls:TabViewItem Padding="0,5,0,0">
                 <fluControls:TabViewItem.Resources>
                     <input:XamlUICommand Command="{Binding InitializeNavigationCommand}" x:Key="initializeNavigationCommand" />

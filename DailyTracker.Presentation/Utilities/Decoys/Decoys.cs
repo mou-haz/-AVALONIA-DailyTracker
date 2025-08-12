@@ -1,31 +1,21 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModels.DetailsViewModelConstructorArgs;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericGridListViewModel;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelConstructorArgs;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
-using DailyTracker.Application.Common.Helpers;
-using DailyTracker.Application.Dashboard;
-using DailyTracker.Application.Dashboard.FinancesDashboard;
-using DailyTracker.Application.Dashboard.TodosDashboard;
-using DailyTracker.Application.Finances.ViewModels.DetailsViewModel;
-using DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;
-using DailyTracker.Application.TitleBar;
-using DailyTracker.Application.Todos.Models.TodoModels;
-using DailyTracker.Application.Todos.ViewModels.DetailsViewModel;
-using DailyTracker.Base.Application.Charting.ChartingView.ChartDataPoint;
-using DailyTracker.Base.Application.Charting.ChartingView.ChartLineSeries;
-using DailyTracker.Base.Application.Enums;
-using DailyTracker.Base.Application.Extensions.Commands;
-using DailyTracker.Base.Application.Services.CommonServices;
-using DailyTracker.Base.Application.Services.DispatcherService;
-using DailyTracker.Base.Application.Services.NotificationService;
+using DailyTracker.Base.Application.Charting.ChartingView.Point;
+using DailyTracker.Base.Application.Charting.ChartingView.Series;
+using DailyTracker.Base.Application.Services.Common;
+using DailyTracker.Base.Application.Services.Dialog;
 using DailyTracker.Base.Application.Services.SettingService;
-using DailyTracker.Base.Application.Utilities.Operation;
-using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
-using DailyTracker.Domain.Entities.FinanceEntities;
-using DailyTracker.Domain.Entities.TodoEntities;
-using DailyTracker.Domain.RepositoryConfig;
+using DailyTracker.Base.Domain.Common.Collections.Observable;
+using DailyTracker.MVVM.Base.Operation;
+using DailyTracker.MVVM.Base.ViewModels.Details.ConstructorArgs;
+using DailyTracker.MVVM.Base.ViewModels.List.ConstructorArgs;
+using DailyTracker.MVVM.Base.ViewModels.List.GridList;
+using DailyTracker.MVVM.Dashboard;
+using DailyTracker.MVVM.Finances.ViewModels.Details;
+using DailyTracker.MVVM.Finances.ViewModels.Details.Args;
+using DailyTracker.MVVM.Notifications.ViewModels.Flyout;
+using DailyTracker.MVVM.TitleBar;
+using DailyTracker.MVVM.Todos.ViewModels.Details;
+using DailyTracker.MVVM.Todos.ViewModels.List;
 using MinimalMediator.Abstractions.Mediator;
 
 namespace DailyTracker.Presentation.Utilities.Decoys;
@@ -61,20 +51,22 @@ internal static class Decoys
         WeakReferenceMessenger.Default,
         DecoyMediator, 
         decoyNotificationService, 
-        DecoySettingsService);
+        DecoySettingsService,
+        null);
     
     internal static DashboardViewModel DecoyDashboardViewModel => new DashboardViewModel(
-        DecoyTodoDashboardViewModel,
-        DecoyFinanceDashboardViewModel,
         DecoyCommonServices);
 
     public static NotificationFlyoutViewModel DecoyNotificationFlyoutViewModel = new NotificationFlyoutViewModel(
-        DecoyCommonServices, new DecoyNotificationsMonitor(), new DecoyAlertsMonitor(), null);
-    
-    internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new(new DetailsViewModelConstructorArg<FinanceEntity>(DecoyCommonServices, null));
+        DecoyCommonServices, new DecoyNotificationsMonitor());
+
+    internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new(new FinanceDetailsViewModelArgs(
+        new DetailsViewModelConstructorArg<FinanceEntity>(DecoyCommonServices, null),
+        null));
     internal static TodoDetailsViewModel DecoyTodoDetailsViewModel = new(new DetailsViewModelConstructorArg<TodoEntity>(DecoyCommonServices, null));
     internal static DecoyAuxillaryViewModel DecoyAuxillaryViewModel = new(DecoyCommonServices);
 
+    /*
     internal static TodosDashboardViewModel DecoyTodoDashboardViewModel =
         new TodosDashboardViewModel(DecoyCommonServices, new DecoyAlertsMonitor())
         {
@@ -87,6 +79,7 @@ internal static class Decoys
                 new ChartDataPoint("Test5", 350),
             ])
         };
+        */
 
     internal static IDispatcherService DecoyDispatcher = new MockDispatcherService();
     internal static IDialogService DecoyDialog = new DecoyDialogService();
@@ -94,22 +87,21 @@ internal static class Decoys
     internal static ILocalSettingsService DecoySettingsService = new TempLocalSettingsService();
     internal static IMediator DecoyMediator = new MockMediator();
 
-    internal static FinancesDashboardViewModel DecoyFinanceDashboardViewModel = new FinancesDashboardViewModel(DecoyCommonServices, new DecoyAlertsMonitor())
-    {
-        LineChartSeries = new ObservableRangedCollection<ChartLineSeries>(
-        [
-            new ChartLineSeries("Income", [new ChartDataPoint(new DateTime(2024,1,1),150)],ChartType.Column),
-            new ChartLineSeries("Expense", [new ChartDataPoint(new DateTime(2024,1,1),-50)],ChartType.Column),
-            new ChartLineSeries("Net", [new ChartDataPoint(new DateTime(2024,1,1),100)],ChartType.Column),
-        ])
-    };
+    // internal static FinancesDashboardViewModel DecoyFinanceDashboardViewModel = new FinancesDashboardViewModel(DecoyCommonServices, new DecoyAlertsMonitor())
+    // {
+    //     LineChartSeries = new ObservableRangedCollection<ChartLineSeries>(
+    //     [
+    //         new ChartLineSeries("Income", [new ChartDataPoint(new DateTime(2024,1,1),150)],ChartType.Column),
+    //         new ChartLineSeries("Expense", [new ChartDataPoint(new DateTime(2024,1,1),-50)],ChartType.Column),
+    //         new ChartLineSeries("Net", [new ChartDataPoint(new DateTime(2024,1,1),100)],ChartType.Column),
+    //     ])
+    // };
 
     internal static DecoyGridListViewModel DecoyGridListViewModel = new(
         new CommonListViewModelArgs<TodoModel, TodoEntity>(
             DecoyCommonServices,
             null,
-            new DefaultAsyncIncrementalSource<TodoModel, TodoEntity>(DecoyDispatcher,
-                new TodoModelsItemsSource(DecoyMediator)),
+            new DefaultAsyncIncrementalSource<TodoModel, TodoEntity>(new TodoModelsItemsSource(DecoyMediator)),
             new DomainEntityFilter<TodoEntity>(null)));
 }
 
@@ -120,7 +112,7 @@ public sealed partial class DecoyGridListViewModel : GenericListViewModel<TodoMo
     public DecoyGridListViewModel(ICommonListViewModelArgs<TodoModel, TodoEntity> commonListViewModelArgs)
         : base(commonListViewModelArgs)
     {
-        commonListViewModelArgs.ItemsAdapter.ConfigureAdditonalConfig(() => new TodoAdditionalConfig(true));
+        commonListViewModelArgs.ItemsAdapter.ConfigureAdditionalConfig(null);
         Items = new List<TodoModel>()
         {
             new TodoModel()

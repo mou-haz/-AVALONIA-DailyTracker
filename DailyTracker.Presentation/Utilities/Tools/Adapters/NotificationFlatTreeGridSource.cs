@@ -1,9 +1,6 @@
-using Avalonia.Controls.Models.TreeDataGrid;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Application.Notifications.Models.NotificationModels;
-using DailyTracker.Base.Domain.Enums.NotificationFrequency;
-using DailyTracker.Base.Domain.Enums.NotificationRepeat;
-using DailyTracker.Domain.Entities.NotificationEntities;
+using DailyTracker.Base.Domain.Enums.Notification.Frequency;
+using DailyTracker.Base.Domain.Enums.Notification.Repeat;
+using DailyTracker.MVVM.Notifications.Models.NotificationModels;
 
 namespace DailyTracker;
 

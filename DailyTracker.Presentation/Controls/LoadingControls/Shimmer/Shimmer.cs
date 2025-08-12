@@ -1,7 +1,4 @@
-﻿using Avalonia.Controls.Templates;
-using Avalonia.Layout;
-
-namespace DailyTracker.Controls;
+﻿namespace DailyTracker.Controls;
 
 public sealed class Shimmer : LoadingControlBase
 {

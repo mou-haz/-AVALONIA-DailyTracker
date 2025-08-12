@@ -1,12 +1,11 @@
 ﻿<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
-    xmlns:local="using:DailyTracker"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:shimmer="using:SimpleShimmer"
-    xmlns:stringDecoy="using:DailyTracker.Base.Application.Utilities.StringDecoy"
     xmlns:styles="using:DailyTracker.Styles"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:summaryItems="clr-namespace:DailyTracker.MVVM.Base.SummaryItems;assembly=BuildBase.MVVM">
 
     <Design.PreviewWith>
         <Border Padding="20">
@@ -58,20 +57,29 @@
         </StackPanel>
     </DataTemplate>
 
+    <TreeDataTemplate ItemsSource="{Binding (summaryItems:ITreeSummaryItem).SubItems, Mode=OneWay}" x:Key="NotificationDecoyTemplate" x:DataType="summaryItems:ISummaryItem">
+        <TextBlock
+            FontFamily="{StaticResource ElMessiriFont}"
+            FontSize="16"
+            Foreground="{DynamicResource TextControlForeground}"
+            Padding="3"
+            Text="{Binding Text, Mode=OneWay}" />
+    </TreeDataTemplate>
+
     <ControlTheme TargetType="myControls:NotificationTreeControl" x:Key="{x:Type myControls:NotificationTreeControl}">
 
         <Setter Property="HorizontalAlignment" Value="Stretch" />
-
         <Setter Property="VerticalAlignment" Value="Stretch" />
-
+        
+        <Setter Property="ItemTemplate" Value="{StaticResource NotificationDecoyTemplate}"/>
+        
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:NotificationTreeControl">
                     <HeaderedContentControl
                         HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Stretch"
-                        Padding="0"
-                        ToolTip.Tip="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Root.TooltipText, Mode=OneWay}">
+                        Padding="0">
 
                         <HeaderedContentControl.Header>
                             <ToggleButton
@@ -114,7 +122,7 @@
                                         Foreground="{DynamicResource ExpanderChevronForeground}"
                                         Height="12"
                                         HorizontalAlignment="Center"
-                                        IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Root.HasChildren, Mode=OneWay}"
+                                        IsVisible="{ReflectionBinding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Root.HasSubItems, Mode=OneWay}"
                                         RenderTransformOrigin="0.5, 0.5"
                                         Text="&#xE70D;"
                                         VerticalAlignment="Center"
@@ -147,27 +155,14 @@
                             <TreeView
                                 BorderThickness="0"
                                 HorizontalAlignment="Stretch"
-                                ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=Root.Children, Mode=OneWay}"
+                                ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=((summaryItems:ITreeSummaryItem)Root).SubItems, Mode=OneWay}"
                                 MaxHeight="450"
                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ItemTemplate="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=ItemTemplate, Mode=OneWay}"
                                 SelectedItem="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=SelectedItem, Mode=OneWayToSource}"
                                 SelectedItems="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=SelectedItems, Mode=OneWayToSource}"
                                 SelectionMode="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path= SelectionMode, Mode=OneWay}"
                                 x:Name="treeView">
-
-                                <TreeView.ItemTemplate>
-
-                                    <TreeDataTemplate ItemsSource="{Binding Children, Mode=OneWay}" x:DataType="stringDecoy:TooltipItemDecoy">
-                                        <TextBlock
-                                            FontFamily="{StaticResource ElMessiriFont}"
-                                            FontSize="16"
-                                            Foreground="{DynamicResource TextControlForeground}"
-                                            Padding="3"
-                                            Text="{Binding Text, Mode=OneWay}"
-                                            ToolTip.Tip="{Binding TooltipText, Mode=OneWay}" />
-                                    </TreeDataTemplate>
-
-                                </TreeView.ItemTemplate>
 
                                 <TreeView.ItemContainerTheme>
                                     <ControlTheme BasedOn="{StaticResource {x:Type TreeViewItem}}" TargetType="TreeViewItem">

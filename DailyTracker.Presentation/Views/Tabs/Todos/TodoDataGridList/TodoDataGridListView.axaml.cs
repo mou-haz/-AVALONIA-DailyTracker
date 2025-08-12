@@ -1,6 +1,5 @@
-﻿using DailyTracker.Application.Common.Services.TimeConverterService;
-using DailyTracker.Application.Todos.ViewModels.ListViewModels;
-using DailyTracker.Presentation.Utilities.Extensions;
+﻿using DailyTracker.MVVM.Todos.ViewModels.List;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 
@@ -102,6 +101,6 @@ public sealed partial class TodoDataGridListView : UserControl, IPageWithViewMod
 
             return isLoading
                 ? Application.Localization.Resources.Loading
-                : TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(duration));
+                : TimeConverterService.Instance.GetStringFromTimeSpan(TimeSpan.FromMinutes(duration));
         });
 }

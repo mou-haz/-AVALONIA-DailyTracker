@@ -1,11 +1,5 @@
-﻿using System.Collections.Specialized;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
-using DailyTracker.Base.Application.DerivedModels.ViewWrapper;
-using DailyTracker.Base.Application.Services.DispatcherService;
-using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
-using DailyTracker.Base.Domain.Common.EventListener;
-using DailyTracker.Base.Domain.Entities.BaseEntity;
+﻿using DailyTracker.MVVM.Base.DerivedModels.ViewWrapper;
+using DailyTracker.MVVM.Base.ViewModels.List.Helpers;
 
 namespace DailyTracker;
 
@@ -14,6 +8,7 @@ public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSour
     where TModel : BaseEntityViewWrapper<TEntity>, new()
     where TEntity : class, IBaseEntity
 {
+    private readonly IDispatcherService _dispatcherService;
     private readonly SourceWithIndexMonitor<TModel, TEntity> _itemsImpl;
 
     private readonly WeakEventListener<VirtualizingSource<TModel, TEntity>, object, NotifyCollectionChangedEventArgs>
@@ -22,15 +17,16 @@ public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSour
     public VirtualizingSource(IDispatcherService dispatcherService, ModelItemsSource<TModel, TEntity> itemsLoader)
         : base(itemsLoader)
     {
-        _itemsImpl = new SourceWithIndexMonitor<TModel, TEntity>(dispatcherService, itemsLoader);
+        _dispatcherService = dispatcherService;
+        _itemsImpl = new SourceWithIndexMonitor<TModel, TEntity>(itemsLoader);
 
         _weakListener = new(this)
         {
-            OnEventAction = (instance, _, args) =>
+            OnEventAction = async (instance, _, args) =>
             {
                 var _sourceCasted = instance._itemsImpl;
 
-                instance.NotifyCollectionChanged(args);
+                await instance._dispatcherService.InvokeAsync(() => instance.NotifyCollectionChanged(args));
                 instance.NotifyItemsLoaded(_sourceCasted.Count);
                 instance.HasMoreItems = _sourceCasted.HasMoreItems;
             },
@@ -48,11 +44,26 @@ public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSour
         _itemsImpl.CollectionChanged -= _weakListener.OnEvent!;
     }
 
-    public override Task LoadPageAsync(int _pageSize = 15, CancellationToken cancellationToken = default) =>
-        _itemsImpl.LoadPageAsync(_pageSize, cancellationToken);
+    public override Task LoadPageAsync(int page = 15, CancellationToken cancellationToken = default) =>
+        _itemsImpl.LoadPageAsync(page, cancellationToken);
 
-    protected override void ClearItems()
+    protected override async void ClearItems()
     {
         _itemsImpl.Clear();
+    }
+
+    public override void Remove(Predicate<TModel> filter)
+    {
+        _itemsImpl.Remove(filter);
+    }
+
+    public override int FirstIndex(Predicate<TModel> filter)
+    {
+        return _itemsImpl.FindFirstIndex(filter);
+    }
+
+    public override void Replace(int index, TModel newModel)
+    {
+        _itemsImpl[index] = newModel;
     }
 }

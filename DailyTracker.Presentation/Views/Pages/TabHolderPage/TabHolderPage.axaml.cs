@@ -1,6 +1,5 @@
-using DailyTracker.Application.Common.CommonViewModels.GenericTabViewModel;
-using DailyTracker.Application.Common.CommonViewModels.TabHolderViewModel;
-using DailyTracker.Base.Application.Extensions.Commands;
+using DailyTracker.MVVM.Base.ViewModels.Tabs;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 

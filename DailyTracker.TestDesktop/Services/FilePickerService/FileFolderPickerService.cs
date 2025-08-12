@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Platform.Storage;
-using DailyTracker.Application.Common.Services.FilePickerService;
+using DailyTracker.Application.Services.FilePicker;
 using DailyTracker.TestDesktop;
 
 namespace DailyTracker.Infrastructure.Services.FilePickerService;

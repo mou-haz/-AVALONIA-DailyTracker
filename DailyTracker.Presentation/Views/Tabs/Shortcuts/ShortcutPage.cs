@@ -1,4 +1,4 @@
-﻿using DailyTracker.Application.Shortcut.ViewModels.HomeViewModel;
+﻿using DailyTracker.MVVM.Shortcut.ViewModels.Home;
 
 namespace DailyTracker.Views;
 

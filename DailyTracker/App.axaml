@@ -20,9 +20,11 @@
         <StaticResource ResourceKey="ElMessiriFontImpl" x:Key="ElMessiriFont" />
     </Application.Resources>
 
+    <!--
     <Application.DataTemplates>
         <services:PageService />
     </Application.DataTemplates>
+    -->
 
     <Application.Styles>
         <localStyles:ConvertersRegistration />

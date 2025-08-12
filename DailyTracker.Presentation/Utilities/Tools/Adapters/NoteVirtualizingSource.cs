@@ -1,8 +1,5 @@
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
-using DailyTracker.Application.Notes.Models;
-using DailyTracker.Base.Application.Services.DispatcherService;
 using DailyTracker.Domain.Entities.NoteEntities;
+using DailyTracker.MVVM.Notes.Models;
 
 namespace DailyTracker;
 

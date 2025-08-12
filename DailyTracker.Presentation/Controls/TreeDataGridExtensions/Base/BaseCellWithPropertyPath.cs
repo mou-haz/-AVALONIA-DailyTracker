@@ -1,5 +1,4 @@
 using Avalonia.Controls.Models;
-using Avalonia.Controls.Models.TreeDataGrid;
 
 namespace DailyTracker.Controls;
 
@@ -8,7 +7,9 @@ public abstract class BaseCellWithPropertyPath(
     string? displayFormat,
     bool isReadOnly = false,
     bool allowNullInput = false)
+#pragma warning disable TDG001
     : NotifyingBase, ICell
+#pragma warning restore TDG001
 {
     public string? PropertyPath { get; } = propertyPath;
 

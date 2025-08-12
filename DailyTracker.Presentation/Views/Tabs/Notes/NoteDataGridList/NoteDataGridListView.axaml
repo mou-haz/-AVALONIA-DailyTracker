@@ -4,11 +4,11 @@
     x:DataType="listViewModels:NoteDataGridListViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Notes.ViewModels.ListViewModels;assembly=DailyTracker.MVVM"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:listViewModels="clr-namespace:DailyTracker.MVVM.Notes.ViewModels.List;assembly=DailyTracker.MVVM">
 
     <myControls:DataGridListControl CountLabel="{local:Localize Key=NotesCount}" ViewModel="{Binding Mode=OneWay}" />
 

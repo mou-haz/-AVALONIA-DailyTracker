@@ -2,8 +2,8 @@ using Avalonia.Controls;
 using Avalonia.Labs.Notifications;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Input;
-using DailyTracker.Base.Application.Services.NotificationService;
-using DailyTracker.Base.Application.Services.NotificationService.PushNotificationHelpers;
+using DailyTracker.Base.Application.Services.Notification;
+using DailyTracker.Base.Application.Services.Notification.PushNotifications;
 
 namespace DailyTracker.TESTING.NotificationsTest;
 

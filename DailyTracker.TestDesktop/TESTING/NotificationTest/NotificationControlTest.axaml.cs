@@ -3,7 +3,8 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Input;
-using DailyTracker.Base.Application.Services.NotificationService;
+using DailyTracker.Base.Application.Services.Notification;
+using DailyTracker.Base.Application.Services.Notification.ActionNotifications;
 
 namespace DailyTracker.Aval.TESTING.NotificationTest;
 

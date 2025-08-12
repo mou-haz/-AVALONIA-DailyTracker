@@ -2,80 +2,98 @@
     Name="root"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.DashboardPage"
-    x:DataType="dashboard:DashboardViewModel"
+    x:DataType="dashboard1:DashboardViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
+    xmlns:myControls="clr-namespace:DailyTracker.Controls"
     xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dashboard="using:DailyTracker.Application.Dashboard"
-    xmlns:data="clr-namespace:FluentAvalonia.UI.Data;assembly=FluentAvalonia"
-    xmlns:extensions="clr-namespace:DailyTracker.Presentation.Utilities.Extensions"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:shimmer="using:SimpleShimmer"
-    xmlns:views="using:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-
-    <!--
-    <UserControl.Styles>
-        <Style Selector="views|DashboardPage.IsMini">
-
-            <Style Selector="^ views|FinancesDashboardPage">
-                <Setter Property="extensions:GridExtensions.AttachedRow" Value="2" />
-                <Setter Property="extensions:GridExtensions.AttachedColumn" Value="0" />
-            </Style>
-
-            <Style Selector="^ Grid#mainGrid">
-                <Setter Property="extensions:GridExtensions.AttachedColumns" Value="*" />
-                <Setter Property="extensions:GridExtensions.AttachedRows" Value="7*,10,7*,10,3*" />
-                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Visible" />
-            </Style>
-
-            <Style Selector="^ Border#newThisMonthSection">
-                <Setter Property="Grid.Row" Value="4" />
-            </Style>
-
-        </Style>
-
-    </UserControl.Styles>
-    -->
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dashboard1="clr-namespace:DailyTracker.MVVM.Dashboard;assembly=DailyTracker.MVVM"
+    xmlns:labelsource="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Dashboard.LabelSource;assembly=BuildBase.MVVM"
+    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia">
 
     <UserControl.Resources>
 
-        <data:CollectionViewSource
-            IsSourceGrouped="True"
-            Source="{Binding NewThisMonth, Mode=OneWay}"
-            x:Key="newItemsSource" />
+        <DataTemplate x:DataType="labelsource:IDefaultDashboardLabelSource"
+                      x:Key="DashboardLabelTemplate">
+            <Border
+                BorderBrush="{Binding DashboardLabel.Description.Brush, Converter={StaticResource ColorToBrushConverter}, Mode=OneWay}"
+                IsVisible="{Binding DashboardLabel.Value.Value, Converter={StaticResource NonNullConverter}, Mode=OneWay}"
+                BorderThickness="0,0,0,2"
+                CornerRadius="8"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Top"
+                Background="DimGray">
+                <Grid ColumnSpacing="5" ColumnDefinitions="*,Auto" RowDefinitions="Auto,*">
 
-        <DataTemplate x:DataType="controls:BaseShimmerInfo" x:Key="TitleWithContentLabelShimmer">
+                    <TextBlock HorizontalAlignment="Stretch"
+                               TextAlignment="Start"
+                               Margin="10,5,5,5"
+                               VerticalAlignment="Center"
+                               FontSize="22">
+                        <Run Text="{Binding DashboardLabel.Title.Value, Mode=OneWay}" />
+                        <LineBreak />
+                        <Run Text="{Binding DashboardLabel.Value.Value, Mode=OneWay}"
+                             FontSize="33"/>
+                        <Run Text=" " />
+                        <Run Text="{Binding DashboardLabel.Description.Value, Mode=OneWay}"
+                             Foreground="{Binding DashboardLabel.Description.Brush, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}, Mode=OneWay}" />
+                    </TextBlock>
 
-            <StackPanel>
-                <Rectangle
-                    Fill="#7f7f7f7f"
-                    HorizontalAlignment="Stretch"
-                    MinHeight="35"
-                    RadiusX="4"
-                    RadiusY="4"
-                    VerticalAlignment="Center"
-                    shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                    shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                    shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
+                    <StackPanel Grid.Row="0"
+                                HorizontalAlignment="Stretch"
+                                Margin="10,27,10,5"
+                                Orientation="Vertical"
+                                Spacing="4"
+                                IsVisible="{Binding IsLoading, Mode=OneWay}">
 
-                <controls1:NavigationViewItemSeparator />
+                        <Rectangle MinHeight="40"
+                                   HorizontalAlignment="Stretch"
+                                   Fill="#7f7f7f7f"
+                                   RadiusX="4"
+                                   RadiusY="4"
+                                   VerticalAlignment="Top"
+                                   shimmer:ShimmerExtensions.IsActive="{Binding IsLoading, Mode=OneWay}" />
 
-                <Rectangle
-                    Fill="#7f7f7f7f"
-                    HorizontalAlignment="Stretch"
-                    Margin="15,0,5,10"
-                    MinHeight="30"
-                    RadiusX="4"
-                    RadiusY="4"
-                    VerticalAlignment="Center"
-                    shimmer:ShimmerExtensions.Color="{Binding Color, Mode=OneWay}"
-                    shimmer:ShimmerExtensions.Duration="{Binding Duration, Mode=OneWay}"
-                    shimmer:ShimmerExtensions.IsActive="{Binding IsActive, Mode=OneWay}" />
-            </StackPanel>
+                        <Rectangle MinHeight="30"
+                                   HorizontalAlignment="Stretch"
+                                   Fill="#7f7f7f7f"
+                                   RadiusX="4"
+                                   RadiusY="4"
+                                   VerticalAlignment="Top"
+                                   shimmer:ShimmerExtensions.IsActive="{Binding IsLoading, Mode=OneWay}" />
 
+                    </StackPanel>
+
+                    <Button Grid.Row="0"
+                            Grid.Column="1"
+                            Margin="0,5,5,0"
+                            Background="{DynamicResource SystemFillColorNeutralBrush}"
+                            Command="{Binding ActionCommand.ActionCommand, Mode=OneWay}"
+                            IsVisible="{Binding ActionCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Theme="{StaticResource TransparentButton}">
+                        <controls1:IconSourceElement
+                            IconSource="{Binding ActionCommand.Icon, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}" />
+                    </Button>
+                    
+                    <controls:YPlot
+                        Average="{Binding DashboardLabel.Trend.Average, Mode=OneWay}"
+                        Source="{Binding DashboardLabel.Trend.Points, Mode=OneWay}"
+                        IsVisible="{Binding  DashboardLabel.Trend.Points.HasItems, Mode=OneWay, FallbackValue=False}"
+                        HorizontalAlignment="Stretch"
+                        Height="45"
+                        Margin="10,7"
+                        Grid.Row="1" 
+                        Grid.Column="0" 
+                        Grid.ColumnSpan="2" />
+                </Grid>
+            </Border>
         </DataTemplate>
 
     </UserControl.Resources>
@@ -85,111 +103,275 @@
         VerticalScrollBarVisibility="Disabled"
         x:Name="scroller">
         <Grid
-            ColumnDefinitions="*,10,*"
+            Margin="7,15,7,5"
+            ColumnDefinitions="3*,10,4*,10,4*"
             HorizontalAlignment="Stretch"
-            RowDefinitions="7*,10,3*"
+            RowDefinitions="Auto,10,Auto,10,*,10,Auto,10,*"
             SizeChanged="OnGridSizeChanged"
             VerticalAlignment="Stretch"
             x:Name="mainGrid">
 
-            <views:TodosDashboardPage
-                DataContext="{Binding TodosDashboardViewModel, Mode=OneWay}"
-                Grid.Column="0"
-                Grid.Row="0"
-                x:Name="todoDashboard" />
-
-            <views:FinancesDashboardPage
-                DataContext="{Binding FinancesDashboardViewModel, Mode=OneWay}"
-                Grid.Column="2"
-                Grid.Row="0"
-                x:Name="financeDashboard" />
-
             <Border
-                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                 CornerRadius="9"
                 Grid.Column="0"
-                Grid.ColumnSpan="3"
-                Grid.Row="2"
-                HorizontalAlignment="Stretch"
-                MaxHeight="275"
-                Padding="10,5"
-                VerticalAlignment="Stretch"
-                x:Name="newThisMonthSection">
-                <Grid RowDefinitions="Auto,*">
+                Grid.ColumnSpan="5"
+                Background="DimGray">
+                <Grid>
+                    <TextBlock HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="10,15,10,0"
+                               MinHeight="40"
+                               Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding !#timelinePanel.IsVisible, Mode=OneWay}"
+                               x:Name="TimelineLabel" />
 
-                    <TextBlock
-                        FontFamily="{StaticResource CairoFont}"
-                        FontSize="24"
-                        Foreground="Red"
-                        Grid.Row="0"
-                        HorizontalAlignment="Left"
-                        Margin="7,0"
-                        Text="{local:Localize Key=NewThisMonth}"
-                        VerticalAlignment="Top" />
+                    <StackPanel
+                        Margin="0,0,0,5"
+                        IsVisible="{Binding RecentTimeline, Mode=OneWay, Converter={StaticResource NonEmptyListConverter}}"
+                        x:Name="timelinePanel">
+                        <TextBlock Text="Recent 48 Hours"
+                                   FontSize="35"
+                                   Margin="5,0,0,0" />
+                        <myControls:OperationBusyContentSwitcher
+                            BaseOperation="{Binding LoadLast48TimelineOperation}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
 
-                    <controls:OperationBusyContentSwitcher
-                        BaseOperation="{Binding RefreshNewThisMonthOperation}"
-                        Grid.Row="1"
-                        HorizontalAlignment="Stretch"
-                        Margin="5,0"
-                        VerticalAlignment="Stretch">
+                            <myControls:OperationBusyContentSwitcher.LoadingControl>
 
-                        <controls:OperationBusyContentSwitcher.LoadingControl>
-                            <controls:Shimmer
-                                Count="2"
-                                IsLoading="{Binding RefreshNewThisMonthOperation.InProgress, Mode=OneWay}"
-                                ItemTemplate="{StaticResource TitleWithContentLabelShimmer}"
-                                Padding="5,0" />
-                        </controls:OperationBusyContentSwitcher.LoadingControl>
+                                <myControls:Shimmer CornerRadius="9"
+                                                    ItemTemplate="{StaticResource RectangleShimmerTemplate}"
+                                                    IsLoading="{Binding LoadFinanceTypesSeriesOperation.InProgress, Mode=OneWay}"
+                                                    Count="1" />
 
-                        <Grid Margin="5,0">
-                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                                <ItemsRepeater
-                                    HorizontalAlignment="Stretch"
-                                    IsVisible="{Binding HaveNewThisMonth, Mode=OneWay}"
-                                    ItemsSource="{Binding Path=NewThisMonth, Mode=OneWay}"
-                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                    x:Name="newThisMonthView">
+                            </myControls:OperationBusyContentSwitcher.LoadingControl>
 
-                                    <ItemsRepeater.ItemTemplate>
-                                        <DataTemplate DataType="dashboard:GroupInfoList">
-                                            <StackPanel IsVisible="{Binding HaveItems, Mode=OneWay}" Margin="0,0,0,7">
-                                                <TextBlock
-                                                    AutomationProperties.AccessibilityView="Raw"
-                                                    Text="{Binding Key, Mode=OneWay}"
-                                                    Theme="{StaticResource TitleTextBlockStyle}" />
-                                                <ListBox ItemsSource="{Binding ., Mode=OneWay}" SelectionMode="Single">
-                                                    <ListBox.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Text="{Binding ., Mode=OneWay}" />
-                                                        </DataTemplate>
-                                                    </ListBox.ItemTemplate>
-                                                </ListBox>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </ItemsRepeater.ItemTemplate>
-                                </ItemsRepeater>
-                            </ScrollViewer>
-
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                Margin="0,10,0,0"
-                                Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
-                                TextAlignment="Center"
-                                VerticalAlignment="Center"
-                                x:Name="newThisMonth">
-                                <TextBlock.IsVisible>
-                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                        <Binding Mode="OneWay" Path="!HaveNewThisMonth" />
-                                        <Binding Mode="OneWay" Path="!RefreshNewThisMonthOperation.InProgress" />
-                                    </MultiBinding>
-                                </TextBlock.IsVisible>
-                            </TextBlock>
-                        </Grid>
-                    </controls:OperationBusyContentSwitcher>
-
+                            <myControls:ComparableRange Source="{Binding RecentTimeline, Mode=OneWay}"
+                                                        EndMarginPercent="0.01"
+                                                        x:Name="TimelineRange" />
+                        </myControls:OperationBusyContentSwitcher>
+                    </StackPanel>
                 </Grid>
+
             </Border>
+            <controls1:NavigationViewItemSeparator Grid.Row="2"
+                                                   HorizontalAlignment="Stretch"
+                                                   VerticalAlignment="Bottom"
+                                                   Grid.Column="0"
+                                                   Grid.ColumnSpan="5" />
+
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                          ClipToBounds="True"
+                          Grid.Column="0"
+                          Padding="0,0,10,0"
+                          Grid.Row="4">
+                <ItemsRepeater HorizontalAlignment="Stretch"
+                               ItemTemplate="{StaticResource DashboardLabelTemplate}"
+                               ItemsSource="{Binding TodoLabels, Mode=OneWay}"
+                               Layout="{StaticResource VerticalStackLayout}"
+                               VerticalAlignment="Top"
+                               Margin="3,0" />
+            </ScrollViewer>
+
+            <myControls:OperationBusyContentSwitcher BaseOperation="{Binding LoadTopRecentTodosOperation}"
+                                                     Grid.Row="4"
+                                                     Grid.Column="2"
+                                                     HorizontalAlignment="Stretch"
+                                                     VerticalAlignment="Stretch"
+                                                     Background="DimGray"
+                                                     CornerRadius="8">
+
+                <myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                    <myControls:Loading
+                        Content="{Binding LoadTopRecentTodosOperation.LoadingItem, Mode=OneWay}"
+                        ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                        CornerRadius="9"
+                        IsLoading="{Binding LoadTopRecentTodosOperation.InProgress, Mode=OneWay}" />
+
+                </myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                <Grid>
+
+                    <TextBlock HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="10,15,10,0"
+                               Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding LoadTopRecentTodosOperation.HaveSeries, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+                               x:Name="todoLineChartLabel" />
+
+                    <myControls:LiveChartWrapper
+                        FontFamily="{StaticResource ElMessiriFont}"
+                        IsVisible="{Binding LoadTopRecentTodosOperation.HaveSeries, Mode=OneWay}"
+                        LegendPositionAdjusted="Bottom"
+                        SeriesGetter="{Binding #root.TodoSeriesGetter}"
+                        Source="{Binding LoadTopRecentTodosOperation.Series, Mode=OneWay}">
+
+                        <avalonia:CartesianChart
+                            LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                            Name="todosLineChart"
+                            Title="{Binding #root.TodoSeriesTitleElement}"
+                            XAxes="{Binding #root.TodoXAxis}"
+                            YAxes="{Binding #root.TodoYAxis}"
+                            ZoomMode="None" />
+                    </myControls:LiveChartWrapper>
+                </Grid>
+
+            </myControls:OperationBusyContentSwitcher>
+
+            <myControls:OperationBusyContentSwitcher BaseOperation="{Binding LoadTodoCategoriesPieOperation}"
+                                                     Grid.Row="4"
+                                                     Grid.Column="4"
+                                                     HorizontalAlignment="Stretch"
+                                                     VerticalAlignment="Stretch"
+                                                     Background="DimGray"
+                                                     CornerRadius="8">
+
+                <myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                    <myControls:Loading
+                        Content="{Binding LoadTodoCategoriesPieOperation.LoadingItem, Mode=OneWay}"
+                        ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                        CornerRadius="9"
+                        IsLoading="{Binding LoadTodoCategoriesPieOperation.InProgress, Mode=OneWay}" />
+
+                </myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                <Grid>
+                    <TextBlock HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="10,15,10,0"
+                               Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding LoadTodoCategoriesPieOperation.HavePoints, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+                               x:Name="CircularChartLabel" />
+
+                    <controls:LiveChartWrapper
+                        FontFamily="{StaticResource ElMessiriFont}"
+                        FontSize="10"
+                        IsVisible="{Binding LoadTodoCategoriesPieOperation.HavePoints, Mode=OneWay}"
+                        LegendPositionAdjusted="Bottom"
+                        SeriesGetter="{x:Static local:DefaultLiveChart.DefaultPieSeriesGetter}"
+                        Source="{Binding LoadTodoCategoriesPieOperation.Points, Mode=OneWay}"
+                        x:Name="recentTodosChart">
+
+                        <avalonia:PieChart Title="{local:Localize Key=DurationByCategoryLabel}" />
+
+                    </controls:LiveChartWrapper>
+                </Grid>
+
+            </myControls:OperationBusyContentSwitcher>
+
+            <controls1:NavigationViewItemSeparator Grid.Row="6"
+                                                   HorizontalAlignment="Stretch"
+                                                   VerticalAlignment="Bottom"
+                                                   Grid.Column="0"
+                                                   Grid.ColumnSpan="5" />
+
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                          Grid.Row="8"
+                          Padding="0,0,10,0"
+                          Grid.Column="0">
+                <ItemsRepeater HorizontalAlignment="Stretch"
+                               ItemTemplate="{StaticResource DashboardLabelTemplate}"
+                               ItemsSource="{Binding FinanceLabels, Mode=OneWay}"
+                               Layout="{StaticResource VerticalStackLayout}"
+                               VerticalAlignment="Top"
+                               Margin="3,0" />
+            </ScrollViewer>
+
+            <myControls:OperationBusyContentSwitcher BaseOperation="{Binding LoadFinanceTypesSeriesOperation}"
+                                                     Grid.Row="8"
+                                                     Grid.Column="2"
+                                                     HorizontalAlignment="Stretch"
+                                                     VerticalAlignment="Stretch"
+                                                     Background="DimGray"
+                                                     CornerRadius="8">
+
+                <myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                    <myControls:Loading
+                        Content="{Binding LoadFinanceTypesSeriesOperation.LoadingItem, Mode=OneWay}"
+                        ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                        CornerRadius="9"
+                        IsLoading="{Binding LoadFinanceTypesSeriesOperation.InProgress, Mode=OneWay}" />
+
+                </myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                <Grid>
+
+                    <TextBlock HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="10,15,10,0"
+                               Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding LoadFinanceTypesSeriesOperation.HaveSeries, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+                               x:Name="financesLineChartLabel" />
+
+                    <myControls:LiveChartWrapper
+                        FontFamily="{StaticResource ElMessiriFont}"
+                        IsVisible="{Binding LoadFinanceTypesSeriesOperation.HaveSeries, Mode=OneWay}"
+                        LegendPositionAdjusted="Bottom"
+                        SeriesGetter="{Binding #root.FinanceSeriesGetter}"
+                        Source="{Binding LoadFinanceTypesSeriesOperation.Series, Mode=OneWay}">
+
+                        <avalonia:CartesianChart
+                            LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                            Name="financesColumnChart"
+                            Title="{Binding #root.FinanceSeriesTitleElement}"
+                            XAxes="{Binding #root.FinanceXAxis}"
+                            YAxes="{Binding #root.FinanceYAxis}"
+                            ZoomMode="None" />
+                    </myControls:LiveChartWrapper>
+                </Grid>
+
+            </myControls:OperationBusyContentSwitcher>
+
+            <myControls:OperationBusyContentSwitcher BaseOperation="{Binding LoadWalletsPortfolioOperation}"
+                                                     Grid.Row="8"
+                                                     Grid.Column="4"
+                                                     HorizontalAlignment="Stretch"
+                                                     VerticalAlignment="Stretch"
+                                                     Background="DimGray"
+                                                     CornerRadius="8">
+
+                <myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                    <myControls:Loading
+                        Content="{Binding LoadWalletsPortfolioOperation.LoadingItem, Mode=OneWay}"
+                        ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                        CornerRadius="9"
+                        IsLoading="{Binding LoadWalletsPortfolioOperation.InProgress, Mode=OneWay}" />
+
+                </myControls:OperationBusyContentSwitcher.LoadingControl>
+
+                <Grid>
+                    <TextBlock HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="10,15,10,0"
+                               Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding LoadWalletsPortfolioOperation.HavePoints, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
+                               x:Name="walletChartLabel" />
+
+                    <controls:LiveChartWrapper
+                        FontFamily="{StaticResource ElMessiriFont}"
+                        FontSize="10"
+                        IsVisible="{Binding LoadWalletsPortfolioOperation.HavePoints, Mode=OneWay}"
+                        LegendPositionAdjusted="Bottom"
+                        SeriesGetter="{x:Static local:DefaultLiveChart.DefaultPieSeriesGetter}"
+                        Source="{Binding LoadWalletsPortfolioOperation.Points, Mode=OneWay}"
+                        x:Name="portfolioChart">
+
+                        <avalonia:PieChart />
+
+                    </controls:LiveChartWrapper>
+                </Grid>
+
+            </myControls:OperationBusyContentSwitcher>
+
 
         </Grid>
     </ScrollViewer>

@@ -1,8 +1,4 @@
-﻿using Avalonia.Controls.Templates;
-using Avalonia.Data;
-using Avalonia.Markup.Xaml.Templates;
-
-namespace DailyTracker;
+﻿namespace DailyTracker;
 
 public class PanelExtensions
 {

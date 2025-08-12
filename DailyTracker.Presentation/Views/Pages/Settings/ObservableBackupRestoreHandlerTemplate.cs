@@ -1,7 +1,5 @@
-using Avalonia.Controls.Templates;
-using Avalonia.Markup.Xaml.Templates;
-using DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;
-using DailyTracker.Base.Application.Services.BackupRestoreService;
+using DailyTracker.Base.Application.Enums.CustomProvider;
+using DailyTracker.MVVM.Settings.ViewModels.Backup.Handlers;
 
 namespace DailyTracker.Views;
 
@@ -16,8 +14,8 @@ public sealed class ObservableBackupRestoreHandlerTemplate : IDataTemplate
     public Control? Build(object? param) => param switch
     {
         ObservableSqLiteBackupRestoreHandler => SQLiteTemplate.Build(param),
-        ObservableDbBackupRestoreHandlerBase<SQLServerProvider> => SQLServerTemplate.Build(param),
-        ObservableDbBackupRestoreHandlerBase<MySQLProvider> => MySQLTemplate.Build(param),
+        ObservableDbBackupRestoreHandlerBase<SqlServerProvider> => SQLServerTemplate.Build(param),
+        ObservableDbBackupRestoreHandlerBase<MySqlProvider> => MySQLTemplate.Build(param),
         ObservableCloudBackupRestoreHandler => CloudTemplate.Build(param),
         _ => throw new ArgumentOutOfRangeException(nameof(param), param, null)
     };

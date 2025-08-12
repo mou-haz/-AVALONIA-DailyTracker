@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using DailyTracker.Application.Settings.ViewModels.HomeViewModel;
-using DailyTracker.Base.Application.Utilities.Navigation;
+using DailyTracker.Base.Application.Navigation;
+using DailyTracker.MVVM.Settings.ViewModels.HomeViewModel;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 
@@ -30,7 +31,7 @@ public sealed partial class SettingsPage : UserControl, IPageWithViewModel<Setti
 
     private void OnNavigationItemSelected(object? sender, SelectionChangedEventArgs e)
     {
-        if (PageViewModelImpl is not null && tabsSearchBox.SelectedItem is NavigationItem navItem)
+        if (PageViewModelImpl is not null && tabsSearchBox.SelectedItem is INavigationItem navItem)
         {
             PageViewModelImpl.SelectedItem = navItem;
         }
@@ -38,6 +39,6 @@ public sealed partial class SettingsPage : UserControl, IPageWithViewModel<Setti
 
     [field: AllowNull, MaybeNull]
     public static AutoCompleteFilterPredicate<object?> SettingsNavMenuItemFilter => field ??= (searchTerm, item) =>
-        item is NavigationItem navItem &&
-        navItem.Label().Contains(searchTerm, StringComparison.InvariantCultureIgnoreCase);
+        item is INavigationItem navItem &&
+        navItem.Label.Contains(searchTerm, StringComparison.InvariantCultureIgnoreCase);
 }

@@ -1,4 +1,6 @@
-﻿namespace DailyTracker.Views;
+﻿using DailyTracker.Base.Application.Services.Dialog;
+
+namespace DailyTracker.Views;
 
 public partial class MainWindow : Window
 {
@@ -43,7 +45,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            var response = await Ioc.Default.GetRequiredService<IDialogService>().ShowAsync(new(
+            var response = await Ioc.Default.GetRequiredService<IDialogService>().ShowMessageAsync(new(
                 SharedUI.Strings.Resources.Warning,
                 SharedUI.Strings.Resources.AppWillExit,
                 SharedUI.Strings.Resources.Ok,

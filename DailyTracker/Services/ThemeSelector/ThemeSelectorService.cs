@@ -1,5 +1,6 @@
 ﻿using Avalonia.Styling;
-using DailyTracker.Application.Common.Services.ThemeSelectorService;
+using DailyTracker.Application.Services.ThemeSelector;
+using DailyTracker.Base.Application.Services.Dispatcher;
 using DailyTracker.Base.Application.Services.SettingService;
 
 namespace DailyTracker.Application.Services;

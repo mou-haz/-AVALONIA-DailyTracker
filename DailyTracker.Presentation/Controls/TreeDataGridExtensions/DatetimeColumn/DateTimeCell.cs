@@ -1,7 +1,4 @@
 using System.Reactive.Subjects;
-using Avalonia.Controls.Models;
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Data;
 
 namespace DailyTracker.Controls;
 
@@ -24,7 +21,7 @@ public sealed class DateTimeCell(
     }
 
     public DateTimeCell(
-        ISubject<BindingValue<DateTime?>> binding,
+        IObservable<BindingValue<DateTime?>> binding,
         string? nullText,
         bool isReadOnly,
         bool allowNullInput,

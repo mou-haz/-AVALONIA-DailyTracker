@@ -1,5 +1,3 @@
-using Avalonia.Controls.Models.TreeDataGrid;
-
 namespace DailyTracker.Controls;
 
 public abstract class BaseColumnWithPropertyPath<TModel, TReturn> : ColumnBase<TModel, TReturn>

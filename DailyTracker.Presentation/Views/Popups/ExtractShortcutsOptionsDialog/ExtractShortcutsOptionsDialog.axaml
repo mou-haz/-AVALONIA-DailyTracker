@@ -1,0 +1,46 @@
+﻿<StackPanel mc:Ignorable="d"
+            xmlns="https://github.com/avaloniaui"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:local="using:DailyTracker"
+            xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+            xmlns:extractShortcuts="clr-namespace:DailyTracker.Application.Shortcut.ExtractShortcuts;assembly=DailyTracker.Application"
+            MinWidth="350"
+            x:Class="DailyTracker.Views.ExtractShortcutsOptionsDialog"
+            Spacing="10"
+            x:DataType="extractShortcuts:ExtractShortcutsRequestDetails"
+            x:Name="root">
+
+    <DockPanel HorizontalSpacing="2">
+        <Button Content="&#xE712;"
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
+                DockPanel.Dock="Right"
+                VerticalAlignment="Center"
+                Click="ChoosePath" />
+
+        <HeaderedContentControl Header="{local:Localize Key=Path}"
+                                VerticalAlignment="Center">
+            <TextBox
+                Watermark="{local:Localize Key=Path}"
+                VerticalAlignment="Center"
+                Text="{Binding  ToExtractPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                x:Name="PathBox" />
+        </HeaderedContentControl>
+    </DockPanel>
+
+    <controls:NumberBox Header="{local:Localize Key=Depth}"
+                        PlaceholderText="{local:Localize Key=Depth}"
+                        HorizontalAlignment="Stretch"
+                        Classes="NoClearButton"
+                        Value="{Binding Depth, Mode=OneWayToSource, Converter={StaticResource TargetTypeAsserterConverter}}"
+                        Minimum="1"
+                        NumberFormatter="{StaticResource NoPointFormatter}" />
+
+    <HeaderedContentControl Header="{local:Localize Key=IncludeHidden}"
+                            HorizontalAlignment="Stretch">
+        <ToggleSwitch HorizontalAlignment="Stretch"
+                      IsChecked="{Binding  GetHidden, Mode=OneWayToSource}"
+                      Theme="{StaticResource HorizontalToggleSwitchStyle}" />
+    </HeaderedContentControl>
+</StackPanel>

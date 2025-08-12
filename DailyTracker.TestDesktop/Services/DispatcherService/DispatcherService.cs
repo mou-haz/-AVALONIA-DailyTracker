@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Threading;
-using DailyTracker.Base.Application.Services.DispatcherService;
-using DispatcherPriority = DailyTracker.Base.Application.Services.DispatcherService.DispatcherPriority;
+using DailyTracker.Base.Application.Services.Dispatcher;
+using DispatcherPriority = DailyTracker.Base.Application.Services.Dispatcher.DispatcherPriority;
 
 namespace DailyTracker.Infrastructure.Services;
 

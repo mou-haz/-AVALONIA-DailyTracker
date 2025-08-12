@@ -10,6 +10,7 @@ using Avalonia.Xaml.Interactions.Custom;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using DailyTracker.Application.Finances.Models.ProductModels;
+using DailyTracker.MVVM.Finances.Models.ProductModels;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace DailyTracker.TestDesktop.Benchmarks;

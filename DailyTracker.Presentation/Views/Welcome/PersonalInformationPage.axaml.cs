@@ -1,4 +1,4 @@
-using DailyTracker.Application.Welcome;
+using DailyTracker.MVVM.Welcome;
 
 namespace DailyTracker.Views;
 

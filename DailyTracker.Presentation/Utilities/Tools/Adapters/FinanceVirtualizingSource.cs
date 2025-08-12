@@ -1,8 +1,4 @@
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource.ModelItemsSource;
-using DailyTracker.Application.Finances.Models.FinanceModels;
-using DailyTracker.Base.Application.Services.DispatcherService;
-using DailyTracker.Domain.Entities.FinanceEntities;
+using DailyTracker.MVVM.Finances.Models.FinanceModels;
 
 namespace DailyTracker;
 

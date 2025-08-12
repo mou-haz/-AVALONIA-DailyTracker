@@ -1,9 +1,5 @@
-﻿using System.Collections.Specialized;
-using Avalonia.Controls.Templates;
-using Avalonia.Metadata;
-using DailyTracker.Base.Application.Charting.ChartingView.ChartLineSeries;
-using LiveChartsCore;
-using LiveChartsCore.Kernel.Sketches;
+﻿using Avalonia.Metadata;
+using DailyTracker.Base.Application.Charting.ChartingView.Series;
 using LiveChartsCore.SkiaSharpView.Avalonia;
 
 namespace DailyTracker.Controls;

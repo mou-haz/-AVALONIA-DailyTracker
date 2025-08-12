@@ -1,5 +1,4 @@
 ﻿using Avalonia.Media.Imaging;
-using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Base.Application.Icons;
 
 namespace DailyTracker;
@@ -15,12 +14,7 @@ internal class IconSourceGenerator : IValueConverter
 
     public static IconSource? GenerateIconFromSource(object? value) => value switch
     {
-        FontIconVariant fontIcon => new FontIconSource
-        {
-            Glyph = char.ConvertFromUtf32(fontIcon.Glyph),
-            FontSize = fontIcon.FontSize,
-            FontFamily = new FontFamily("avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons")
-        },
+        FontIconVariant fontIcon => GetFontIcon(fontIcon),
         PathIconVariant pathIcon => new PathIconSource
         {
             Data = Geometry.Parse(pathIcon.Data)
@@ -28,6 +22,23 @@ internal class IconSourceGenerator : IValueConverter
         ImageResourceIconVariant imageResource => HandleImageResourceIconVariant(imageResource),
         _ => null
     };
+
+    private static FontIconSource GetFontIcon(FontIconVariant fontIcon)
+    {
+        var result = new FontIconSource
+        {
+            Glyph = char.ConvertFromUtf32(fontIcon.Glyph),
+            FontSize = fontIcon.FontSize,
+            FontFamily = new FontFamily("avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons"),
+        };
+
+        if (fontIcon.Foreground is { } color)
+        {
+            result.Foreground = new SolidColorBrush(color.AsAvaColor());
+        }
+        
+        return result;
+    }
 
     private static IconSource HandleImageResourceIconVariant(ImageResourceIconVariant imageResource)
     {

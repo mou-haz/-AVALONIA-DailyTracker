@@ -1,5 +1,4 @@
-﻿using Avalonia.Markup.Xaml.Templates;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels;
+﻿using DailyTracker.MVVM.Base.ViewModels.List.Common;
 
 namespace DailyTracker.Controls;
 

@@ -1,6 +1,4 @@
-﻿using DailyTracker.Presentation.Utilities.Extensions;
-
-namespace DailyTracker.Views;
+﻿namespace DailyTracker.Views;
 
 public sealed partial class ApplogDataGridList : UserControl
 {

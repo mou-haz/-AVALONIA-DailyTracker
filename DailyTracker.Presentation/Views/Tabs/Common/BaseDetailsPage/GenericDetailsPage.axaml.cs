@@ -1,5 +1,3 @@
-using Avalonia.Controls.Templates;
-
 namespace DailyTracker.Views;
 
 public partial class GenericDetailsPage : UserControl

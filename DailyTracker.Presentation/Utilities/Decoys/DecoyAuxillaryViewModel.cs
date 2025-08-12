@@ -1,17 +1,17 @@
-using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModels;
-using DailyTracker.Base.Application.Services.CommonServices;
-using DailyTracker.Base.Application.Utilities.StringDecoy;
-using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
+using DailyTracker.Base.Application.Services.Common;
+using DailyTracker.Base.Domain.Common.Collections.Observable;
+using DailyTracker.MVVM.Base.SummaryItems;
+using DailyTracker.MVVM.Base.ViewModels.QuickInfo;
 
 namespace DailyTracker.Presentation.Utilities.Decoys;
 
-public sealed class DecoyAuxillaryViewModel(ICommonServices commonServices) : BaseAuxillaryViewModel(commonServices, false)
+public sealed class DecoyAuxillaryViewModel(ICommonServices commonServices) : BaseQuickInfoViewModel(commonServices, false)
 {
-    private ObservableRangedCollection<NodeStringDecoy>? _treeNodes;
+    private ObservableRangedCollection<ITreeSummaryItem<ITaggedSummaryItem<long>>>? _treeNodes;
 
-    public override ObservableRangedCollection<NodeStringDecoy> TreeNodes => _treeNodes ??=
+    public override ObservableRangedCollection<ITreeSummaryItem<ITaggedSummaryItem<long>>> TreeNodes => _treeNodes ??=
     [
-        new NodeStringDecoy(
+        /*new NodeStringDecoy(
             "Test Node Without Children",
             clickCommand: new RelayCommand(() => Debug.WriteLine("Test Node Without Children Got Clicked!"))),
 
@@ -26,7 +26,7 @@ public sealed class DecoyAuxillaryViewModel(ICommonServices commonServices) : Ba
                     "Child 2",
                     clickCommand: new RelayCommand(() => Debug.WriteLine("Child 2 Got Clicked!"))),
             ],
-            clickCommand: new RelayCommand(() => Debug.WriteLine("Test Node With Children Got Clicked!"))),
+            clickCommand: new RelayCommand(() => Debug.WriteLine("Test Node With Children Got Clicked!"))),*/
     ];
     
     protected override Task OnViewIsRequested(CancellationToken cancellationToken) => Task.CompletedTask;

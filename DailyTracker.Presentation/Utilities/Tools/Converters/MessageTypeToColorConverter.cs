@@ -1,6 +1,4 @@
-﻿using DailyTracker.Base.Application.Enums;
-
-namespace DailyTracker;
+﻿namespace DailyTracker;
 
 internal sealed class MessageTypeToForeColorConverter : IValueConverter
 {

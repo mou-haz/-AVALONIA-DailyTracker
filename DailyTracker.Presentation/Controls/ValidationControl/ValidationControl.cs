@@ -1,5 +1,4 @@
-﻿using DailyTracker.Base.Application.BaseModels;
-using DailyTracker.Base.Domain.Entities.BaseEntity;
+﻿using DailyTracker.MVVM.Base.BaseModels;
 
 namespace DailyTracker.Controls;
 

@@ -1,4 +1,4 @@
-﻿using DailyTracker.Application.Common.CommonViewModels.GenericDetailsViewModels.Abstractions;
+﻿using DailyTracker.MVVM.Base.ViewModels.Details.Abstractions;
 
 namespace DailyTracker.Controls;
 

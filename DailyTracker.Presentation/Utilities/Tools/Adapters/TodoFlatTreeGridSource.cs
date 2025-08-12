@@ -1,9 +1,3 @@
-using Avalonia.Controls.Models.TreeDataGrid;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Application.Common.Services.TimeConverterService;
-using DailyTracker.Application.Todos.Models.TodoModels;
-using DailyTracker.Domain.Entities.TodoEntities;
-
 namespace DailyTracker;
 
 public sealed class TodoFlatTreeGridSource : FlatTreeDataGridSourceWithEnumeration<TodoModel, TodoEntity>
@@ -87,7 +81,7 @@ public sealed class TodoFlatTreeGridSource : FlatTreeDataGridSourceWithEnumerati
             RegisterColumn(
                 new TextColumn<TodoModel, string>(
                     LocalizationManager.Instance["Duration"],
-                    model => TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(model.Duration)),
+                    model => TimeConverterService.Instance.GetStringFromTimeSpan(TimeSpan.FromMinutes(model.Duration)),
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<TodoModel>(new(150))),
                 [nameof(TodoEntity.Duration)]),
 

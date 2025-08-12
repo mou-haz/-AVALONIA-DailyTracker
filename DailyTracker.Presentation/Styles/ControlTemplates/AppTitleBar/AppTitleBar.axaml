@@ -1,18 +1,16 @@
 <ResourceDictionary
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
-    xmlns:behaviours="clr-namespace:DailyTracker.Presentation.Utilities.Behaviours"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
-    xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:backgroundTimers="clr-namespace:DailyTracker.Base.Application.BackgroundTimers;assembly=BuildBase.Application"
-    xmlns:timer="clr-namespace:DailyTracker.Application.TitleBar;assembly=DailyTracker.MVVM">
+    xmlns:titleBar="clr-namespace:DailyTracker.MVVM.TitleBar;assembly=DailyTracker.MVVM">
 
     <Design.PreviewWith>
         <Border Padding="20" Width="500">
@@ -42,14 +40,15 @@
 
                     <Grid
                         Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Background, Mode=OneWay}"
-                        ColumnDefinitions="0,Auto,Auto,*,Auto,Auto,Auto,Auto,0"
+                        ColumnDefinitions="0,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,0"
                         Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BarHeight, Mode=OneWay}"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Center"
                         x:Name="PART_RootGrid">
 
                         <Interaction.Behaviors>
-                            <AdaptiveBehavior SourceControl="{Binding #PART_RootGrid}" TargetControl="{Binding $parent[myControls:AppTitleBar]}">
+                            <AdaptiveBehavior SourceControl="{Binding #PART_RootGrid}"
+                                              TargetControl="{Binding $parent[myControls:AppTitleBar]}">
                                 <AdaptiveClassSetter
                                     ClassName="IsMini"
                                     MaxWidth="1000"
@@ -221,9 +220,11 @@
                                         Padding="{StaticResource PopupContentPadding}"
                                         VerticalAlignment="Stretch"
                                         Width="400">
-                                        <ListBox ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers, Mode=OneWay}">
+                                        <ListBox
+                                            ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers, Mode=OneWay}">
                                             <ListBox.ItemContainerTheme>
-                                                <ControlTheme BasedOn="{StaticResource {x:Type ListBoxItem}}" TargetType="ListBoxItem">
+                                                <ControlTheme BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                                              TargetType="ListBoxItem">
                                                     <Setter Property="Padding" Value="3,0,0,0" />
                                                     <Setter Property="MinHeight" Value="0" />
                                                 </ControlTheme>
@@ -239,11 +240,12 @@
                                                             <Run Text="{Binding Name}" />
                                                             <LineBreak />
                                                             <Run Text="{dailyTracker:Localize Key=InvokedAt}" />
-                                                            <Run Text="{Binding InvokedTime, Mode=OneWay, StringFormat=g}" />
+                                                            <Run
+                                                                Text="{Binding InvokedTime, Mode=OneWay, StringFormat=g}" />
                                                         </TextBlock>
                                                         <myControls:FontIconButton
                                                             Background="Red"
-                                                            Command="{Binding (timer:ObservableBackgroundTimerDecorator).CancelTimerCommand}"
+                                                            Command="{Binding (titleBar:ObservableBackgroundTimerDecorator).CancelTimerCommand}"
                                                             Content="&#xE711;"
                                                             CornerRadius="99"
                                                             DockPanel.Dock="Right"
@@ -264,18 +266,18 @@
                             Grid.Column="5"
                             IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
                             Margin="2.5,5"
-                            x:Name="shortcutsButtonRegion">
+                            x:Name="financesButtonRegion">
                             <myControls:FontIconButton
                                 Classes="CommandButton"
-                                Content="{StaticResource ShortcutsButtonGlyph}"
+                                Content="&#xE8EF;"
                                 Margin="0,0,0,0"
-                                x:Name="shortcutFlyoutPopupButton">
+                                x:Name="financesFlyoutPopupButton">
                                 <Interaction.Behaviors>
                                     <EventTriggerBehavior EventName="Click">
                                         <ChangePropertyAction
                                             PropertyName="IsOpen"
-                                            TargetObject="{Binding #shortcutFlyoutPopup, Mode=OneWay}"
-                                            Value="{Binding !#shortcutFlyoutPopup.IsOpen, Mode=OneWay}" />
+                                            TargetObject="{Binding #PART_FinancesFlyoutPopup, Mode=OneWay}"
+                                            Value="{Binding !#PART_FinancesFlyoutPopup.IsOpen, Mode=OneWay}" />
                                     </EventTriggerBehavior>
                                 </Interaction.Behaviors>
                             </myControls:FontIconButton>
@@ -284,18 +286,17 @@
                                 IsLightDismissEnabled="True"
                                 IsOpen="False"
                                 Margin="{StaticResource PopupContentPadding}"
-                                MaxHeight="500"
-                                MaxWidth="600"
-                                Placement="TopEdgeAlignedRight"
+                                MaxHeight="350"
+                                Placement="BottomEdgeAlignedRight"
                                 PlacementTarget="{Binding #shortcutFlyoutPopupButton}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                x:Name="shortcutFlyoutPopup">
+                                x:Name="PART_FinancesFlyoutPopup">
 
                                 <Viewbox
                                     HorizontalAlignment="Stretch"
                                     Margin="0"
-                                    MaxHeight="500"
+                                    MaxHeight="350"
                                     Stretch="{Binding ElementName=PART_RootGrid, Path=Bounds.Width, Mode=OneWay, Converter={x:Static dailyTracker:StaticHelpers.ShouldTitlebarViewboxStretchForWidth}}">
                                     <Border
                                         Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
@@ -306,8 +307,9 @@
                                         MaxHeight="500"
                                         Padding="{StaticResource PopupContentPadding}"
                                         VerticalAlignment="Stretch"
-                                        Width="600">
-                                        <views:ShortcutsFlyoutContent Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" x:Name="mainContent" />
+                                        Width="480">
+                                        <views:FinancesFlyoutContent
+                                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
                                     </Border>
                                 </Viewbox>
                             </Popup>
@@ -381,7 +383,63 @@
                                         Padding="{StaticResource PopupContentPadding}"
                                         VerticalAlignment="Stretch"
                                         Width="635">
-                                        <views:NotificationsFlyoutContent Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
+                                        <views:NotificationsFlyoutContent
+                                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
+                                    </Border>
+                                </Viewbox>
+                            </Popup>
+                        </Grid>
+
+                        <Grid
+                            Grid.Column="7"
+                            IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
+                            Margin="2.5,5"
+                            x:Name="shortcutsButtonRegion">
+                            <myControls:FontIconButton
+                                Classes="CommandButton"
+                                Content="{StaticResource ShortcutsButtonGlyph}"
+                                Margin="0,0,0,0"
+                                x:Name="shortcutFlyoutPopupButton">
+                                <Interaction.Behaviors>
+                                    <EventTriggerBehavior EventName="Click">
+                                        <ChangePropertyAction
+                                            PropertyName="IsOpen"
+                                            TargetObject="{Binding #shortcutFlyoutPopup, Mode=OneWay}"
+                                            Value="{Binding !#shortcutFlyoutPopup.IsOpen, Mode=OneWay}" />
+                                    </EventTriggerBehavior>
+                                </Interaction.Behaviors>
+                            </myControls:FontIconButton>
+
+                            <Popup
+                                IsLightDismissEnabled="True"
+                                IsOpen="False"
+                                Margin="{StaticResource PopupContentPadding}"
+                                MaxHeight="500"
+                                MaxWidth="600"
+                                Placement="TopEdgeAlignedRight"
+                                PlacementTarget="{Binding #shortcutFlyoutPopupButton}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                x:Name="shortcutFlyoutPopup">
+
+                                <Viewbox
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0"
+                                    MaxHeight="500"
+                                    Stretch="{Binding ElementName=PART_RootGrid, Path=Bounds.Width, Mode=OneWay, Converter={x:Static dailyTracker:StaticHelpers.ShouldTitlebarViewboxStretchForWidth}}">
+                                    <Border
+                                        Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                        BorderBrush="{DynamicResource PopupDefaultBorderBrush}"
+                                        BorderThickness="{DynamicResource PopupBorderThemeThickness}"
+                                        CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                        HorizontalAlignment="Stretch"
+                                        MaxHeight="500"
+                                        Padding="{StaticResource PopupContentPadding}"
+                                        VerticalAlignment="Stretch"
+                                        Width="600">
+                                        <views:ShortcutsFlyoutContent
+                                            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                            x:Name="mainContent" />
                                     </Border>
                                 </Viewbox>
                             </Popup>
@@ -389,7 +447,7 @@
 
                         <Ellipse
                             Fill="Gray"
-                            Grid.Column="7"
+                            Grid.Column="8"
                             Height="45"
                             HorizontalAlignment="Right"
                             IsHitTestVisible="True"

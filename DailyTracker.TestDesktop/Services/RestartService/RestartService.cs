@@ -2,7 +2,7 @@
 using System.Reflection;
 using System.Threading.Tasks;
 using DailyTracker.Application.Common.Helpers;
-using DailyTracker.Application.Common.Services.Activation;
+using DailyTracker.Application.Services.Activation;
 using DailyTracker.Base.Domain.Helpers.ResultRecords;
 
 namespace DailyTracker.Application.Services;

@@ -3,14 +3,14 @@
       MinWidth="450"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.BackupRestoreOptionsDialog"
-    x:DataType="viewModel:NotificationFlyoutViewModel"
+    x:DataType="flyout1:NotificationFlyoutViewModel"
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:viewModel="clr-namespace:DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;assembly=DailyTracker.MVVM"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:views="clr-namespace:DailyTracker.Views">
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="clr-namespace:DailyTracker.Views"
+      xmlns:flyout1="clr-namespace:DailyTracker.MVVM.Notifications.ViewModels.Flyout;assembly=DailyTracker.MVVM">
 
     <ComboBox ItemsSource="{Binding #root.Options}"
               DisplayMemberBinding="{Binding Name}"

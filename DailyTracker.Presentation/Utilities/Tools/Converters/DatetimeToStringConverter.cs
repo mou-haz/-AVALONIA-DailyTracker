@@ -1,5 +1,4 @@
-﻿using DailyTracker.Application.Common.Services.TimeConverterService;
-using DailyTracker.Base.Application.Charting.ChartingView.ChartDataPoint;
+﻿using DailyTracker.Base.Application.Charting.ChartingView.Point;
 
 namespace DailyTracker;
 
@@ -10,7 +9,7 @@ public sealed class DatetimeToStringConverter : IValueConverter
     {
         if (value is ChartDataPoint point)
         {
-            return $"{point.Name}: {TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(point.Value))}";
+            return $"{point.Name}: {TimeConverterService.Instance.GetStringFromTimeSpan(TimeSpan.FromMinutes(point.Value))}";
         }
         
         if (double.TryParse(value?.ToString() ?? "", out var minutes))
@@ -20,7 +19,7 @@ public sealed class DatetimeToStringConverter : IValueConverter
                 minutes = 0;
             }
 
-            return TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(minutes));
+            return TimeConverterService.Instance.GetStringFromTimeSpan(TimeSpan.FromMinutes(minutes));
         }
         else
         {

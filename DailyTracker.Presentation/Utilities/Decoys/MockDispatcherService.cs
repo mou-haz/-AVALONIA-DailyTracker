@@ -1,6 +1,5 @@
-using DailyTracker.Base.Application.Services.DispatcherService;
 using Action = System.Action;
-using DispatcherPriority = DailyTracker.Base.Application.Services.DispatcherService.DispatcherPriority;
+using DispatcherPriority = DailyTracker.Base.Application.Services.Dispatcher.DispatcherPriority;
 
 namespace DailyTracker.Presentation.Utilities.Decoys;
 

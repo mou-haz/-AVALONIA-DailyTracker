@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using DailyTracker.Application.Common.Services.TimeConverterService;
-using DailyTracker.Base.Application.Charting.ChartingView.ChartDataPoint;
-using DailyTracker.Base.Application.Charting.ChartingView.ChartLineSeries;
+using DailyTracker.Application.Services.TimeConverter;
+using DailyTracker.Base.Application.Charting.ChartingView.Point;
+using DailyTracker.Base.Application.Charting.ChartingView.Series;
 using DailyTracker.Presentation.Utilities.Extensions;
 using LiveChartsCore;
 using LiveChartsCore.Drawing;
@@ -71,7 +71,7 @@ public sealed partial class ChartingExample : UserControl
             {
                 return chartPoint.Name + ": { " + GetAngleAsPiePercent(point.Visual.SweepAngle) + " }" +
                        Environment.NewLine +
-                       TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(point.Model));
+                       TimeConverterService.Instance.GetStringFromTimeSpan(TimeSpan.FromMinutes(point.Model));
             }
         };
 
@@ -285,7 +285,7 @@ public sealed partial class ChartingExample : UserControl
             
             GeometryFill = fillPaint,
             
-            YToolTipLabelFormatter = point => TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(point.Model.Value)),
+            YToolTipLabelFormatter = point => TimeConverterService.Instance.GetStringFromTimeSpan(TimeSpan.FromMinutes(point.Model.Value)),
         };
     }
     

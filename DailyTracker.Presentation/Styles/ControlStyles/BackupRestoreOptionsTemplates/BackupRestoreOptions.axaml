@@ -1,10 +1,10 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:databaseRelatedSettingsViewModels="clr-namespace:DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;assembly=DailyTracker.MVVM"
                     xmlns:local="clr-namespace:DailyTracker"
-                    xmlns:views="clr-namespace:DailyTracker.Views">
+                    xmlns:views="clr-namespace:DailyTracker.Views"
+                    xmlns:handlers="clr-namespace:DailyTracker.MVVM.Settings.ViewModels.Backup.Handlers;assembly=DailyTracker.MVVM">
 
     <DataTemplate x:Key="SqLiteHandlerTemplate"
-                  DataType="databaseRelatedSettingsViewModels:ObservableSqLiteBackupRestoreHandler">
+                  DataType="handlers:ObservableSqLiteBackupRestoreHandler">
         <StackPanel Spacing="3">
             <DockPanel>
                 <Button
@@ -72,7 +72,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="SqlServerHandlerTemplate"
-                  DataType="databaseRelatedSettingsViewModels:ObservableSqlServerBackupRestoreHandler">
+                  DataType="handlers:ObservableSqlServerBackupRestoreHandler">
         <StackPanel Spacing="3">
             <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
                 <TextBlock Text="SQL Server Connection String" VerticalAlignment="Center"
@@ -83,7 +83,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="MySqlHandlerTemplate"
-                  DataType="databaseRelatedSettingsViewModels:ObservableMySqlBackupRestoreHandler">
+                  DataType="handlers:ObservableMySqlBackupRestoreHandler">
         <StackPanel Spacing="3">
             <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">
                 <TextBlock Text="MySQL Connection String" VerticalAlignment="Center" HorizontalAlignment="Left"
@@ -94,7 +94,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="CloudHandlerTemplate"
-                  DataType="databaseRelatedSettingsViewModels:ObservableCloudBackupRestoreHandler">
+                  DataType="handlers:ObservableCloudBackupRestoreHandler">
         <StackPanel Spacing="3">
 
             <Grid ColumnDefinitions="3*,7*" Margin="5,2,10,2">

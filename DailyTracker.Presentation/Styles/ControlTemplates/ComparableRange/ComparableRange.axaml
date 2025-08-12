@@ -2,8 +2,8 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:collections="clr-namespace:System.Collections;assembly=System.Runtime"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:todoTimelines="clr-namespace:DailyTracker.Application.Todos.Models.TodoTimelines;assembly=DailyTracker.MVVM"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:todoTimelines1="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoTimelines;assembly=DailyTracker.MVVM">
 
     <ControlTheme TargetType="myControls:ComparableRange" x:Key="{x:Type myControls:ComparableRange}">
 
@@ -26,7 +26,7 @@
         <ListBox ItemTemplate="{StaticResource PointTemplate}" ItemsSource="{Binding}" />
     </DataTemplate>
 
-    <DataTemplate x:DataType="todoTimelines:SimplePoint" x:Key="PointTemplate">
+    <DataTemplate x:DataType="todoTimelines1:SimplePoint" x:Key="PointTemplate">
         <TextBlock
             Foreground="{Binding Foreground, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
             Padding="0,0,0,15"

@@ -1,7 +1,8 @@
 using System;
 using System.Drawing;
 using System.Threading.Tasks;
-using DailyTracker.Base.Application.Services.NotificationService;
+using DailyTracker.Base.Application.Services.Notification;
+using DailyTracker.Base.Application.Services.Notification.BadgeNotification;
 
 namespace DailyTracker.TestDesktop;
 

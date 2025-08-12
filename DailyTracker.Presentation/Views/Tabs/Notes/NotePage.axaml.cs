@@ -1,8 +1,5 @@
-﻿using DailyTracker.Application.Notes.ViewModels.HomeViewModel;
-using DailyTracker.Base.Application.Extensions.Commands;
-using DailyTracker.Base.Domain.Common.EventListener;
-using LiveChartsCore.SkiaSharpView;
-using LiveChartsCore.VisualElements;
+﻿using DailyTracker.MVVM.Notes.ViewModels.Home;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 

@@ -1,6 +1,9 @@
 using Avalonia;
-using DailyTracker.Base.Application.Services.NotificationService;
-using DailyTracker.Base.Application.Services.NotificationService.PushNotificationHelpers;
+using DailyTracker.Base.Application.Services.Dispatcher;
+using DailyTracker.Base.Application.Services.Notification;
+using DailyTracker.Base.Application.Services.Notification.ActionNotifications;
+using DailyTracker.Base.Application.Services.Notification.BadgeNotification;
+using DailyTracker.Base.Application.Services.Notification.PushNotifications;
 using DailyTracker.Controls;
 
 namespace DailyTracker.Services.NotificationService;

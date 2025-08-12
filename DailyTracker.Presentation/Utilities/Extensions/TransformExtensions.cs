@@ -1,6 +1,5 @@
-using Avalonia.Data;
-using Avalonia.Markup.Xaml.Templates;
 using Avalonia.Media.Transformation;
+using Visual = Avalonia.Visual;
 
 namespace DailyTracker;
 

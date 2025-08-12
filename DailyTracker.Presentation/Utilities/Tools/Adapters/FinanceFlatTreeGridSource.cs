@@ -1,8 +1,5 @@
-using Avalonia.Controls.Models.TreeDataGrid;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Application.Finances.Models.FinanceModels;
-using DailyTracker.Base.Domain.Enums.FinanceType;
-using DailyTracker.Domain.Entities.FinanceEntities;
+using DailyTracker.Base.Domain.Enums.Finance;
+using DailyTracker.MVVM.Finances.Models.FinanceModels;
 
 namespace DailyTracker;
 
@@ -58,14 +55,14 @@ public sealed class FinanceFlatTreeGridSource : FlatTreeDataGridSourceWithEnumer
             RegisterColumn(
                 new TextColumn<FinanceModel, double>(
                     LocalizationManager.Instance["Due"],
-                    model => Math.Round(model.Due, 2),
+                    model => (double)Math.Round(model.Due, 2),
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<FinanceModel>(new GridLength(150))),
                 [nameof(FinanceEntity.Due)]),
 
             RegisterColumn(
                 new TextColumn<FinanceModel, double>(
                     LocalizationManager.Instance["Paid"],
-                    model => Math.Round(model.Paid, 2),
+                    model => (double)Math.Round(model.Paid, 2),
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<FinanceModel>(new GridLength(150))),
                 [nameof(FinanceEntity.Paid)]),
 

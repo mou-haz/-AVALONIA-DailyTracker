@@ -2,8 +2,9 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.MVVM"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:summaryItems="clr-namespace:DailyTracker.MVVM.Base.SummaryItems;assembly=BuildBase.MVVM"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime">
 
     <Design.PreviewWith>
         <TextBlock Text="Testing Auxillary Panel ???" />
@@ -26,13 +27,14 @@
                                 <ControlTheme
                                     BasedOn="{StaticResource {x:Type TreeViewItem}}"
                                     TargetType="TreeViewItem"
-                                    x:DataType="stringDecoy:NodeStringDecoy">
-                                    <Setter Property="(dailyTracker:ControlExtensions.DoubleTappedCommand)" Value="{Binding ClickCommand, Mode=OneWay}" />
+                                    x:DataType="summaryItems:ISummaryItem">
+                                    <Setter Property="(dailyTracker:ControlExtensions.DoubleTappedCommand)"
+                                            Value="{Binding ClickCommand, Mode=OneWay}" />
                                 </ControlTheme>
                             </TreeView.ItemContainerTheme>
 
                             <TreeView.ItemTemplate>
-                                <TreeDataTemplate ItemsSource="{Binding Children, Mode=OneWay}" x:DataType="stringDecoy:NodeStringDecoy">
+                                <TreeDataTemplate ItemsSource="{Binding SubItems, Mode=OneWay}" x:DataType="summaryItems:ITreeSummaryItem">
                                     <TextBlock
                                         HorizontalAlignment="Stretch"
                                         Padding="0,3"

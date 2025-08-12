@@ -7,11 +7,11 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Todos.ViewModels.HomeViewModel;assembly=DailyTracker.MVVM"
     xmlns:local="using:DailyTracker"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:stringDecoy="clr-namespace:DailyTracker.Base.Application.Utilities.StringDecoy;assembly=BuildBase.MVVM"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:homeViewModel="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Home;assembly=DailyTracker.MVVM"
+    xmlns:summaryItems="clr-namespace:DailyTracker.MVVM.Base.SummaryItems;assembly=BuildBase.MVVM">
 
     <Border
         HorizontalAlignment="Stretch"
@@ -98,13 +98,13 @@
                                         <ControlTheme
                                             BasedOn="{StaticResource {x:Type ListBoxItem}}"
                                             TargetType="ListBoxItem"
-                                            x:DataType="stringDecoy:NodeStringDecoy">
+                                            x:DataType="summaryItems:ISummaryItem">
                                             <Setter Property="(local:ControlExtensions.DoubleTappedCommand)" Value="{Binding ElementName=root, Path=((homeViewModel:TodoViewModel)DataContext).NodeIdTappedCommand, Mode=OneWay}" />
                                         </ControlTheme>
                                     </ListBox.ItemContainerTheme>
 
                                     <ListBox.ItemTemplate>
-                                        <DataTemplate x:DataType="stringDecoy:NodeStringDecoy">
+                                        <DataTemplate x:DataType="summaryItems:ISummaryItem">
                                             <TextBlock
                                                 HorizontalAlignment="Stretch"
                                                 Padding="3,5"
@@ -127,7 +127,7 @@
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch"
                         x:Name="auxRegion">
-                        <myControls:AuxillaryPanel ViewModel="{Binding AuxillaryViewModel}" />
+                        <myControls:AuxillaryPanel ViewModel="{Binding QuickInfoViewModel}" />
                     </Border>
 
                     <myControls:OperationBusyContentSwitcher

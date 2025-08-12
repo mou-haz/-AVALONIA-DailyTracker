@@ -1,5 +1,4 @@
-﻿using DailyTracker.Base.Application.Services.NotificationService;
-using static DailyTracker.Controls.NotificationControl;
+﻿using static DailyTracker.Controls.NotificationControl;
 
 namespace DailyTracker.Controls;
 

@@ -1,23 +1,23 @@
 ﻿<views:DetailsPageWithAuxillarySupport
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.FinanceView"
-    x:DataType="detailsViewModel:FinanceDetailsViewModel"
+    x:DataType="details:FinanceDetailsViewModel"
     x:Name="root"
-    x:TypeArguments="financeModels:FinanceModel, financeEntities:FinanceEntity"
+    x:TypeArguments="financeModels1:FinanceModel, financeEntities:FinanceEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Finances.ViewModels.DetailsViewModel;assembly=DailyTracker.MVVM"
     xmlns:financeEntities="clr-namespace:DailyTracker.Domain.Entities.FinanceEntities;assembly=DailyTracker.Domain"
-    xmlns:financeModels="clr-namespace:DailyTracker.Application.Finances.Models.FinanceModels;assembly=DailyTracker.MVVM"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="clr-namespace:DailyTracker.Controls"
-    xmlns:productModels="clr-namespace:DailyTracker.Application.Finances.Models.ProductModels;assembly=DailyTracker.MVVM"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:details="clr-namespace:DailyTracker.MVVM.Finances.ViewModels.Details;assembly=DailyTracker.MVVM"
+    xmlns:financeModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.FinanceModels;assembly=DailyTracker.MVVM"
+    xmlns:productModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.ProductModels;assembly=DailyTracker.MVVM">
 
     <views:DetailsPageWithAuxillarySupport.Resources>
-        <DataTemplate x:DataType="productModels:ProductModelWrapper" x:Key="{x:Static views:FinanceView.productNameColumnTemplateResourceKey}">
+        <DataTemplate x:DataType="productModels1:ProductModelWrapper" x:Key="{x:Static views:FinanceView.productNameColumnTemplateResourceKey}">
             <myControls:CustomAutoCompleteBox
                 HorizontalAlignment="Stretch"
                 Text="{Binding Name, Mode=TwoWay}"
@@ -25,14 +25,14 @@
 
                 <Interaction.Behaviors>
                     <styles:AutoSuggestBoxIsTextFromSuggestionsBehavior SetIsTextFromSuggestionCommand="{Binding SetNameHasHistoryCommand, Mode=OneWay}" />
-                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource BoundPropertyName="Name" SuggestionSource="{Binding ElementName=root, Path=((detailsViewModel:FinanceDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}" />
+                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource BoundPropertyName="Name" SuggestionSource="{Binding ElementName=root, Path=((details:FinanceDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}" />
                 </Interaction.Behaviors>
             </myControls:CustomAutoCompleteBox>
         </DataTemplate>
     </views:DetailsPageWithAuxillarySupport.Resources>
 
     <views:GenericDetailsPage.DetailsTemplate>
-        <DataTemplate x:DataType="detailsViewModel:FinanceDetailsViewModel">
+        <DataTemplate x:DataType="details:FinanceDetailsViewModel">
             <views:FinanceDetailsTemplateControl DataContext="{Binding}" ShowAuxillaryCommand="{Binding #root.ShowAuxillaryCommand, Mode=OneWay}" />
         </DataTemplate>
     </views:GenericDetailsPage.DetailsTemplate>

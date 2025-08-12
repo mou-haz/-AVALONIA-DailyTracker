@@ -1,11 +1,5 @@
-﻿using Avalonia.Layout;
-using DailyTracker.Application.Common.Services.TimeConverterService;
-using DailyTracker.Application.Todos.ViewModels.HomeViewModel;
-using DailyTracker.Base.Application.Extensions.Commands;
-using DailyTracker.Base.Domain.Common.EventListener;
-using LiveChartsCore.Drawing;
-using LiveChartsCore.SkiaSharpView;
-using LiveChartsCore.VisualElements;
+﻿using DailyTracker.MVVM.Todos.ViewModels.Home;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 
@@ -66,7 +60,7 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
             var monthSpan = TimeSpan.FromDays(3.5);
 
             Axis newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Duration"].ToString(),
-                value => TimeConverterService.Default.GetStringFromTimeSpan(TimeSpan.FromMinutes(value)));
+                value => TimeConverterService.Instance.GetStringFromTimeSpan(TimeSpan.FromMinutes(value)));
 
             newValue.LabelsAlignment = Align.Start;
             newValue.MinStep = monthSpan.TotalMinutes;

@@ -1,6 +1,8 @@
 using Avalonia.Controls.ApplicationLifetimes;
-using DailyTracker.Base.Application.Services.DialogService.DialogMessages;
+using DailyTracker.Base.Application.Services.Dialog;
+using DailyTracker.Base.Application.Services.Dialog.DialogMessages;
 using DailyTracker.Base.Domain.Helpers.ResultRecords;
+using DailyTracker.MVVM.Finances.ViewModels.Flyout;
 
 namespace DailyTracker.Presentation.Utilities.Decoys;
 
@@ -17,24 +19,26 @@ public sealed class DecoyDialogService : IDialogService
     {
     }
 
-    public ValueTask<Result<bool>> ShowAsync(DialogMessage message) => ValueTask.FromResult(Result<bool>.Ok(default));
+    public ValueTask<Result<bool>> ShowMessageAsync(DialogMessage message) => ValueTask.FromResult(Result<bool>.Ok(default));
 
-    public ValueTask<Result<string>> GetTextDialogAsync(TextInputDialogMessage message) =>
+    public ValueTask<Result<string>> PromptTextAsync(TextInputDialogMessage message) =>
         ValueTask.FromResult(Result<string>.Ok(default));
 
-    public ValueTask<Result<double>> InputDigitDialogAsync(NumericInputDialogMessage message) =>
+    public ValueTask<Result<double>> PromptNumberAsync(NumericInputDialogMessage message) =>
         ValueTask.FromResult(Result<double>.Ok(default));
 
-    public ValueTask<Result<double>> GetWalletProfitDialogAsync(WalletProfitDialogMessage message)
+    public ValueTask<Result<double>> SendDialogForInput(WalletProfitDialogMessage message)
     {
         throw new NotImplementedException();
     }
 
-    public ValueTask<Result<DateTime?>> InputDateTimeDialogAsync(DatetimeInputDialogMessage message) =>
+    public ValueTask<Result<DateTime?>> PromptDateTimeAsync(DatetimeInputDialogMessage message) =>
         ValueTask.FromResult(Result<DateTime?>.Ok(DateTime.Now));
 
-    public ValueTask<Result<T>>
-        InputClosedMultipleChoiceDialogAsync<T>(ClosedEnumerationInputDialogMessage<T> message) =>
+    public ValueTask<Result<T>> PromptChoiceAsync<T>(ClosedEnumerationInputDialogMessage<T> message) =>
+        ValueTask.FromResult(Result<T>.Ok(default));
+
+    public ValueTask<Result<T>> PromptAsync<T>(InputDialogMessage<T> message) =>
         ValueTask.FromResult(Result<T>.Ok(default));
 
     public ValueTask<Result<T>> SendDialogWithReturn<T>(InputDialogMessage<T> message) =>

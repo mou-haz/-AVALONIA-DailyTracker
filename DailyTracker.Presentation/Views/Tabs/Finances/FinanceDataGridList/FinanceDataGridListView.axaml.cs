@@ -1,7 +1,8 @@
 ﻿using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using DailyTracker.Application.Finances.ViewModels.ListViewModels;
-using DailyTracker.Application.Wallet.WalletModels;
+using DailyTracker.MVVM.Finances.ViewModels.List;
+using DailyTracker.MVVM.Wallet.Models;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 

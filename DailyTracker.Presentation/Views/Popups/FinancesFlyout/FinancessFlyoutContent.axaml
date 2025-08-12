@@ -1,0 +1,278 @@
+﻿<Grid x:Class="DailyTracker.Views.FinancesFlyoutContent"
+      xmlns="https://github.com/avaloniaui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:behaviours="using:DailyTracker.Behaviours"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:myControls="using:DailyTracker.Controls"
+      xmlns:styles="using:DailyTracker.Styles"
+      xmlns:local="using:DailyTracker"
+      xmlns:views="using:DailyTracker.Views"
+      x:DataType="flyout1:FinanceFlyoutViewModel"
+      xmlns:summaryItems="using:DailyTracker.MVVM.Base.SummaryItems"
+      xmlns:flyout1="using:DailyTracker.MVVM.Finances.ViewModels.Flyout"
+      xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+      xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
+      MaxWidth="480"
+      MaxHeight="350"
+      d:DesignHeight="400"
+      x:Name="root"
+      mc:Ignorable="d">
+
+    <Grid.Resources>
+
+        <Style x:Key="TestKey" Selector="myControls|FontIconButton">
+            <Setter Property="MinWidth" Value="50" />
+            <Setter Property="Margin" Value="5,2" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Width" Value="NaN" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="styles:AttachedBehaviorsEx.AttachedBehaviors">
+                <Setter.Value>
+                    <BehaviorCollectionTemplate>
+                        <BehaviorCollection>
+                            <behaviours:ControlIsEnabledChangedBehaviours />
+                        </BehaviorCollection>
+                    </BehaviorCollectionTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Grid.Resources>
+
+    <TabControl x:Name="mainPivot"
+                Grid.Row="1"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                MaxWidth="480"
+                MaxHeight="350"
+                Margin="0"
+                Padding="0">
+
+        <TabControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <UniformGrid HorizontalAlignment="Stretch" Rows="1" />
+            </ItemsPanelTemplate>
+        </TabControl.ItemsPanel>
+
+        <TabControl.Items>
+            <TabItem x:Name="financesPivotItem"
+                     Margin="0">
+                <TabItem.Header>
+                    <StackPanel Margin="10,0"
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="10">
+                        <TextBlock Text="&#xE9D9;"
+                                   FontSize="{StaticResource BodyStrongTextBlockFontSize}"
+                                   FontFamily="{StaticResource SymbolThemeFontFamily}" />
+                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}"
+                                   Text="{Binding RequiredFinancesNode.Text, Mode=OneWay}" />
+                    </StackPanel>
+                </TabItem.Header>
+
+                <Grid>
+                    <TextBlock HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="10,15,10,0"
+                               MinHeight="40"
+                               Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding !FinanceNodes.HasItems, Mode=OneWay}" />
+
+                    <Grid RowSpacing="7"
+                          ColumnSpacing="5"
+                          IsVisible="{Binding FinanceNodes.HasItems, Mode=OneWay}" ColumnDefinitions="2*,*,*"
+                          RowDefinitions="*,Auto">
+
+                        <myControls:NotificationTreeControl x:Name="financesTreeView"
+                                                            Grid.ColumnSpan="3"
+                                                            HeaderCommand="{Binding LoadRequiredFinancesCommand}"
+                                                            PredictedCount="{Binding RequiredFinancesCount, Mode=OneWay}"
+                                                            RefreshOperation="{Binding RefreshFinancesOperation}"
+                                                            Root="{Binding RequiredFinancesNode}"
+                                                            SelectionChangedCommand="{Binding SelectedFinancesChangedCommand}"
+                                                            SelectionMode="Multiple" />
+
+                        <myControls:FontIconButton x:Name="deleteFinancesButton"
+                                                   Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   Command="{Binding DeleteFinanceCommand}"
+                                                   CommandParameter="{Binding #financesTreeView.SelectedItems, Mode=OneWay}"
+                                                   Classes="DefaultButton"
+                                                   HorizontalAlignment="Stretch"
+                                                   Content="&#xE107;"
+                                                   Foreground="Red" />
+
+                        <myControls:FontIconButton x:Name="finalizeFinancesButton"
+                                                   Grid.Column="2"
+                                                   Grid.Row="1"
+                                                   Command="{Binding MarkFinanceAsDoneCommand}"
+                                                   CommandParameter="{Binding #financesTreeView.SelectedItems, Mode=OneWay}"
+                                                   Classes="DefaultButton"
+                                                   HorizontalAlignment="Stretch"
+                                                   Content="&#xE10B;"
+                                                   Foreground="Green" />
+
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="walletsPivotItem"
+                     Margin="0">
+                <TabItem.Header>
+                    <StackPanel Margin="10,0"
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="10">
+                        <TextBlock Text="&#xE825;"
+                                   FontSize="{StaticResource BodyStrongTextBlockFontSize}"
+                                   FontFamily="{StaticResource SymbolThemeFontFamily}" />
+                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}"
+                                   Text="{Binding RequiredWalletsNode.Text, Mode=OneWay}" />
+                    </StackPanel>
+                </TabItem.Header>
+
+                <Grid>
+
+                    <Grid.Resources>
+
+                        <input:XamlUICommand x:Key="snoozeCommand"
+                                             Command="{Binding SnoozeWalletCommand, Mode=OneWay}" />
+
+                        <input:XamlUICommand x:Key="markCommand"
+                                             Command="{Binding MarkWalletAsDoneCommand, Mode=OneWay}" />
+
+                    </Grid.Resources>
+
+                    <TextBlock HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="10,15,10,0"
+                               MinHeight="40"
+                               Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding WalletsNodes.HasItems, Mode=OneWay, Converter={StaticResource NegativeConverter}}" />
+
+                    <myControls:NotificationTreeControl x:Name="walletsTreeView"
+                                                        HeaderCommand="{Binding LoadRequiredWalletsCommand}"
+                                                        PredictedCount="{Binding RequiredWalletsCount, Mode=OneWay}"
+                                                        RefreshOperation="{Binding RefreshWalletsOperation}"
+                                                        Root="{Binding RequiredWalletsNode}"
+                                                        SelectionMode="Single"
+                                                        IsVisible="{Binding WalletsNodes.HasItems, Mode=OneWay}">
+
+                        <myControls:NotificationTreeControl.ItemTemplate>
+
+                            <TreeDataTemplate x:DataType="summaryItems:ISummaryItem">
+
+                                <RelativePanel x:Name="rootPanel">
+
+                                    <RelativePanel.Resources>
+                                        <views:DaysToTimeSpanHelper x:Key="timeSpanHelper"
+                                                                    Days="{Binding #timeSpanBox.Value, Mode=OneWay}" />
+                                    </RelativePanel.Resources>
+
+                                    <TextBlock RelativePanel.AlignLeftWithPanel="True"
+                                               Padding="3"
+                                               FontFamily="El Messiri"
+                                               FontSize="16"
+                                               HorizontalAlignment="Stretch"
+                                               TextAlignment="Start"
+                                               Text="{Binding Text, Mode=OneWay}"
+                                               x:Name="Label" />
+
+                                    <myControls:FontIconButton DockPanel.Dock="Right"
+                                                               RelativePanel.AlignRightWithPanel="True"
+                                                               Margin="0,5,5,0"
+                                                               Foreground="Green"
+                                                               FontSize="25"
+                                                               Padding="0"
+                                                               HorizontalAlignment="Right"
+                                                               IsVisible="{Binding RelativeSource={RelativeSource AncestorType=TreeViewItem},Path=IsPointerOver, Mode=OneWay}"
+                                                               Content="&#xE87F;"
+                                                               CommandParameter="{Binding }"
+                                                               Command="{StaticResource markCommand}"
+                                                               x:Name="MarkButton" />
+
+                                    <StackPanel RelativePanel.Below="Label"
+                                                HorizontalAlignment="Right"
+                                                RelativePanel.AlignRightWithPanel="True"
+                                                Orientation="Horizontal"
+                                                DockPanel.Dock="Bottom"
+                                                Spacing="5"
+                                                x:Name="HoverPanel">
+
+                                        <StackPanel.IsVisible>
+                                            <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                                                <Binding RelativeSource="{RelativeSource AncestorType=TreeViewItem}" Path="IsPointerOver"/>
+                                                <Binding ElementName="timeSpanBox" Path="IsKeyboardFocusWithin" Mode="OneWay"/>
+                                            </MultiBinding>
+                                        </StackPanel.IsVisible>
+                                        
+                                        <StackPanel.Resources>
+                                            <views:WalletSnoozeHelperWrapper x:Key="SnoozeHelperWrapper"
+                                                                             Id="{Binding (summaryItems:SummaryItemWithId).Tag, Converter={StaticResource TargetTypeAsserterConverter}}"
+                                                                             Snooze="{Binding Source={StaticResource timeSpanHelper},Path=Value, Mode=OneWay}" />
+                                        </StackPanel.Resources>
+                                        <TextBlock VerticalAlignment="Center"
+                                                   TextAlignment="Center">
+                                            <Run Text="~ " />
+                                            <Run
+                                                Text="{Binding Source={StaticResource timeSpanHelper},Path=Expected, Mode=OneWay}" />
+                                        </TextBlock>
+
+                                        <Button Margin="5,0"
+                                                Padding="0"
+                                                FontSize="{DynamicResource ToolTipContentThemeFontSize}"
+                                                Command="{StaticResource snoozeCommand}"
+                                                CommandParameter="{Binding Source={StaticResource SnoozeHelperWrapper}, Path=Value, Mode=OneWay}"
+                                                HorizontalAlignment="Right"
+                                                Background="Orange"
+                                                x:Name="SnoozeButton">
+
+                                            <DockPanel>
+                                                <DockPanel.Resources>
+                                                    <Thickness
+                                                        x:Key="TextControlBorderThemeThicknessFocused">
+                                                        0
+                                                    </Thickness>
+                                                    <Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
+                                                </DockPanel.Resources>
+
+                                                <TextBlock Text="&#xE7AD;"
+                                                           FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                                           DockPanel.Dock="Right"
+                                                           TextAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           Margin="5,0" />
+
+                                                <controls:NumberBox Minimum="0"
+                                                                    x:Name="timeSpanBox"
+                                                                    SmallChange="30"
+                                                                    LargeChange="30"
+                                                                    Value="1"
+                                                                    Margin="0"
+                                                                    Classes="NoClearButton"
+                                                                    ZIndex="9999"
+                                                                    IsHitTestVisible="True"
+                                                                    ToolTip.Tip="{Binding Source={StaticResource timeSpanHelper},Path=Description, Mode=OneWay}"
+                                                                    CornerRadius="3,0,0,3" />
+                                            </DockPanel>
+
+                                        </Button>
+                                    </StackPanel>
+
+                                </RelativePanel>
+
+                            </TreeDataTemplate>
+
+                        </myControls:NotificationTreeControl.ItemTemplate>
+                    </myControls:NotificationTreeControl>
+                </Grid>
+
+            </TabItem>
+
+        </TabControl.Items>
+    </TabControl>
+</Grid>

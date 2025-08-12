@@ -1,6 +1,3 @@
-using Avalonia.Controls.Selection;
-using DailyTracker.Base.Domain.Common.EventListener;
-
 namespace DailyTracker;
 
 public static class TreeDataGridSelectionChangedWeakListener

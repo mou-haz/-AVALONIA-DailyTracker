@@ -1,6 +1,3 @@
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Controls.Selection;
-
 namespace DailyTracker.Controls;
 
 public class TreeDataGridDateTimeCell : TreeDataGridWrapperForCellWithPropertyPath<DateTimeCell, DateTime?>

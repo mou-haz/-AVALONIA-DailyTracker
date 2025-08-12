@@ -1,10 +1,7 @@
 using System.Runtime.InteropServices;
-using Avalonia.Controls.Models.TreeDataGrid;
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.ListViewModelHelpers.ListItemsSource;
-using DailyTracker.Base.Application.DerivedModels.ViewWrapper;
-using DailyTracker.Base.Application.Utilities.ListViewModelHelpers;
 using DailyTracker.Base.Domain.Common.Extensions.Expressions;
-using DailyTracker.Base.Domain.Entities.BaseEntity;
+using DailyTracker.MVVM.Base.DerivedModels.ViewWrapper;
+using DailyTracker.MVVM.Base.ViewModels.List.Helpers;
 
 namespace DailyTracker;
 
@@ -21,11 +18,11 @@ public abstract class FlatTreeDataGridSourceWithEnumeration<TModel, TEntity> :
     protected FlatTreeDataGridSourceWithEnumeration(SourceWithIndexMonitor<TModel, TEntity> items) : base(items)
     {
         _itemsSource = items;
-        
-        if (RowSelection != null)
+
+        Dispatcher.UIThread.Invoke(() =>
         {
-            RowSelection.SingleSelect = false;
-        }
+            RowSelection?.SingleSelect = false;
+        });
     }
 
     public IColumn<TModel> RegisterColumn(IColumn<TModel> column, string[] propertyName)

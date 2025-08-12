@@ -1,4 +1,5 @@
-﻿using DailyTracker.Application.Todos.ViewModels.TrackingViewModel;
+﻿using DailyTracker.MVVM.Todos.ViewModels.Tracking;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 

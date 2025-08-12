@@ -3,16 +3,16 @@
     d:DesignWidth="350"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.DatabaseSettingsPage"
-    x:DataType="databaseRelatedSettingsViewModels:DatabaseSettingsViewModel"
+    x:DataType="database:DatabaseSettingsViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:databaseRelatedSettingsViewModels="clr-namespace:DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;assembly=DailyTracker.MVVM"
     xmlns:enums="clr-namespace:DailyTracker.Base.Domain.Enums;assembly=BuildBase.Domain"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:database="clr-namespace:DailyTracker.MVVM.Settings.ViewModels.Database;assembly=DailyTracker.MVVM">
 
     <ScrollViewer>
         <Grid>

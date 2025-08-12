@@ -5,15 +5,15 @@
     d:DesignWidth="500"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.MinimalWelcome"
-    x:DataType="welcome:MinimalSettingsViewModel"
+    x:DataType="welcome1:MinimalSettingsViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:welcome="clr-namespace:DailyTracker.Application.Welcome;assembly=DailyTracker.MVVM"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:welcome1="clr-namespace:DailyTracker.MVVM.Welcome;assembly=DailyTracker.MVVM">
 
     <UserControl.Resources>
         <x:Double x:Key="SettingsCardWrapThreshold">0</x:Double>

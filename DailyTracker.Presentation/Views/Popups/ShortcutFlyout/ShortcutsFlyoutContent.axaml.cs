@@ -1,6 +1,5 @@
-﻿using DailyTracker.Application.Shortcut.Models.ShortcutModels;
-using DailyTracker.Application.Shortcut.ViewModels.FlyoutViewModel;
-using DailyTracker.Base.Application.Extensions.Commands;
+﻿using DailyTracker.MVVM.Shortcut.Models.ShortcutModels;
+using DailyTracker.MVVM.Shortcut.ViewModels.Flyout;
 
 namespace DailyTracker.Views;
 

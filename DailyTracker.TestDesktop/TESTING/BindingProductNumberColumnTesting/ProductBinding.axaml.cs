@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 using DailyTracker.Application.Finances.Models.ProductModels;
 using DailyTracker.Base.Application.Extensions;
 using DailyTracker.Base.Domain.Common.Extensions.Expressions;
+using DailyTracker.MVVM.Finances.Models.ProductModels;
 
 namespace DailyTracker.Infrastructure.TESTING;
 

@@ -1,9 +1,9 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:notificationService="clr-namespace:DailyTracker.Base.Application.Services.NotificationService;assembly=BuildBase.Application"
     xmlns:tools="using:DailyTracker"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:actionNotifications="clr-namespace:DailyTracker.Base.Application.Services.Notification.ActionNotifications;assembly=BuildBase.Application">
 
     <Design.PreviewWith>
         <Border Padding="20">
@@ -25,7 +25,7 @@
 
                 <myControls:NotificationControl>
                     <myControls:NotificationControl.NotificationItem>
-                        <notificationService:ActionNotification Content="Some Test Content" NotificationSeverity="Success" />
+                        <actionNotifications:ActionNotification Content="Some Test Content" NotificationSeverity="Success" />
                     </myControls:NotificationControl.NotificationItem>
                 </myControls:NotificationControl>
             </StackPanel>
@@ -48,7 +48,7 @@
 
                             <Grid.Resources>
 
-                                <DataTemplate x:DataType="notificationService:ButtonSettings" x:Key="ButtonSettingsTemplate">
+                                <DataTemplate x:DataType="actionNotifications:ButtonSettings" x:Key="ButtonSettingsTemplate">
 
                                     <Button
                                         Background="{Binding Background, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}}"
@@ -71,7 +71,7 @@
 
                                 </DataTemplate>
 
-                                <DataTemplate x:DataType="notificationService:ActionNotification" x:Key="actionNotificationTemplate">
+                                <DataTemplate x:DataType="actionNotifications:ActionNotification" x:Key="actionNotificationTemplate">
                                     <Border
                                         CornerRadius="8"
                                         HorizontalAlignment="Stretch"

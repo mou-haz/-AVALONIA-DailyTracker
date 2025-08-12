@@ -1,20 +1,20 @@
 ﻿<views:DetailsPageWithAuxillarySupport
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.TodoView"
-    x:DataType="detailsViewModel:TodoDetailsViewModel"
+    x:DataType="details:TodoDetailsViewModel"
     x:Name="root"
-    x:TypeArguments="todoModels:TodoModel, todoEntities:TodoEntity"
+    x:TypeArguments="todoModels1:TodoModel, todoEntities:TodoEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Todos.ViewModels.DetailsViewModel;assembly=DailyTracker.MVVM"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:todoEntities="clr-namespace:DailyTracker.Domain.Entities.TodoEntities;assembly=DailyTracker.Domain"
-    xmlns:todoModels="clr-namespace:DailyTracker.Application.Todos.Models.TodoModels;assembly=DailyTracker.MVVM"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:details="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Details;assembly=DailyTracker.MVVM"
+    xmlns:todoModels1="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM">
 
     <views:GenericDetailsPage.DetailsTemplate>
-        <DataTemplate x:DataType="detailsViewModel:TodoDetailsViewModel">
+        <DataTemplate x:DataType="details:TodoDetailsViewModel">
             <views:TodoDetailsTemplateControl DataContext="{Binding}" ShowAuxillaryCommand="{Binding #root.ShowAuxillaryCommand, Mode=OneWay}" />
         </DataTemplate>
     </views:GenericDetailsPage.DetailsTemplate>

@@ -1,5 +1,4 @@
 ﻿using Avalonia.Controls.Metadata;
-using DailyTracker.Base.Application.Services.NotificationService;
 
 namespace DailyTracker.Controls;
 

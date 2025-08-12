@@ -2,14 +2,15 @@
 using Avalonia;
 using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
-using DailyTracker.Application.Common.Services.Activation;
-using DailyTracker.Application.Common.Services.SettingService;
+using DailyTracker.Application.Services.Activation;
+using DailyTracker.Application.Services.SettingService;
 using DailyTracker.Base.Application.Services.CloudBackup;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
 using DailyTracker.Core.Services.LogService;
 using DailyTracker.IocModules;
+using DailyTracker.MVVM.IocHelpers;
 using DryIoc;
 using DryIoc.Microsoft.DependencyInjection;
 using LiveChartsCore;
@@ -72,22 +73,20 @@ public partial class App : Avalonia.Application, IStartupControl
 
     private static void PrepareAppHost(string serilogIOutputTemplate)
     {
+        var container =
+            new Container(DryIocAdapter.MicrosoftDependencyInjectionRules
+                    .WithoutThrowIfDependencyHasShorterReuseLifespan())
+                .SetupDailyTrackerCoreModuleWithMediator(Reuse.Transient)
+                .SetupDailyTrackerMvvmModule()
+                .SetupAvaloniaHead();
+
+        SetupContainer?.Invoke(container);
+        
         _host = new HostBuilder()
             .UseContentRoot(AppContext.BaseDirectory)
-            .UseServiceProviderFactory(new DryIocServiceProviderFactory())
-            .ConfigureContainer<Container>(container =>
-            {
-                container
-                    .SetupDailyTrackerMvvmModule()
-                    .SetupAvaloniaHead();
-                
-                SetupContainer?.Invoke(container);
-            })
+            .UseServiceProviderFactory(new DryIocServiceProviderFactory(container))
             .ConfigureAppConfiguration((_, configurationBuilder) =>
                 configurationBuilder.AddJsonFile("appsettings.json", optional: true))
-            .ConfigureServices((_, services) => services.AddMinimalMediator(
-                _ => true, true, ServiceLifetime.Transient,
-                [ExternalAssemblies.CoreModule, ExternalAssemblies.ApplicationLayer]))
             .UseSerilog( (_, loggerConfiguration) =>
             {
                 var logDbPath =
@@ -169,11 +168,12 @@ public partial class App : Avalonia.Application, IStartupControl
             : ValueTask.FromResult<object>(_result);
     }
 
-    ValueTask IStartupControl.Activate() => ValueTask.CompletedTask;
-    /*{
-        var cloudService = Ioc.Default.GetService<ICloudBackupService>();
-        await cloudService.RestoreAsync("bkup.db", System.IO.Path.GetTempFileName(), CancellationToken.None);
-    }*/
+    ValueTask IStartupControl.Activate()
+    => ValueTask.CompletedTask;
+    // {
+    //     var cloudService = Ioc.Default.GetService<ICloudBackupService>();
+    //     return cloudService.RestoreAsync("bkup2.db", System.IO.Path.GetTempFileName(), null, CancellationToken.None);
+    // }
 
     private MainView? GetMainView() => ApplicationLifetime switch
     {

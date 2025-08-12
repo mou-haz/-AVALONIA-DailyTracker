@@ -3,6 +3,7 @@ using DailyTracker.Base.Application.Services.CloudBackup;
 using System.Threading.Tasks;
 using System;
 using System.Threading;
+using DailyTracker.Base.Application.Services.Credentials;
 
 namespace DailyTracker.Services.CredentialManager;
 internal sealed class CredentialService : ICredentialService

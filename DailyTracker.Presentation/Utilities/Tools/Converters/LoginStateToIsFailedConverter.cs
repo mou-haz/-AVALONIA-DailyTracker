@@ -1,4 +1,4 @@
-using DailyTracker.Application.Login;
+using DailyTracker.MVVM.Login;
 
 namespace DailyTracker;
 

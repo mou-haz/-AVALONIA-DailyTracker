@@ -1,16 +1,16 @@
 <UserControl
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.LoginSettingsPage"
-    x:DataType="loginSettings:LoginSettingsViewModel"
+    x:DataType="login:LoginSettingsViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:local="using:DailyTracker"
-    xmlns:loginSettings="clr-namespace:DailyTracker.Application.Settings.ViewModels.LoginSettings;assembly=DailyTracker.MVVM"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:views="clr-namespace:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:login="clr-namespace:DailyTracker.MVVM.Settings.ViewModels.Login;assembly=DailyTracker.MVVM">
 
     <ScrollViewer>
         <Grid>
@@ -27,7 +27,7 @@
                     ItemContainerStyleSelector="{x:Null}"
                     ItemsSource="{Binding LoginHandlerDecoys}">
                     <myControls:SettingsExpander.ItemTemplate>
-                        <DataTemplate x:DataType="loginSettings:ILoginHandlerDecoy">
+                        <DataTemplate x:DataType="login:ILoginHandlerDecoy">
                             <myControls:SettingsCard ContentAlignment="Right" Header="{Binding FriendlyName}">
                                 <myControls:SettingsCard.HeaderIcon>
                                     <fluControls:FontIcon Glyph="&#xE1F6;" />

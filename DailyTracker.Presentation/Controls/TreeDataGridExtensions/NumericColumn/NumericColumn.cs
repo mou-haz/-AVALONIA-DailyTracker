@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Base.Domain.Common.Extensions.Expressions;
 
 namespace DailyTracker.Controls;
@@ -57,7 +56,16 @@ public class NumericColumn<TModel> : BaseColumnWithPropertyPath<TModel, double?>
     {
     }
 
-    public override ICell CreateCell(IRow<TModel> row) => !string.IsNullOrWhiteSpace(PropertyPath)
-        ? new NumericCell(PropertyPath, DisplayFormat, IsReadOnly, AllowNullInput)
-        : new NumericCell(CreateBindingExpression(row.Model), IsReadOnly, false, DisplayFormat);
+    public override ICell CreateCell(IRow<TModel> row)
+    {
+        var bindingExpression = CreateBindingExpression(row.Model);
+        
+        return !string.IsNullOrWhiteSpace(PropertyPath)
+            ? new NumericCell(PropertyPath, DisplayFormat, IsReadOnly, AllowNullInput)
+            : new NumericCell(
+                bindingExpression,
+                IsReadOnly,
+                false,
+                DisplayFormat);
+    }
 }

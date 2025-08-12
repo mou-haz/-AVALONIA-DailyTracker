@@ -1,5 +1,4 @@
-﻿using DailyTracker.Application.Shortcut.Models.ShortcutModels;
-using DailyTracker.Domain.Entities.ShortcutEntities;
+﻿using DailyTracker.MVVM.Shortcut.Models.ShortcutModels;
 
 namespace DailyTracker.Views;
 

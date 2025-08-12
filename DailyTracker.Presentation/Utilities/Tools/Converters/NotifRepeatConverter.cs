@@ -1,4 +1,4 @@
-﻿using DailyTracker.Base.Domain.Enums.NotificationRepeat;
+﻿using DailyTracker.Base.Domain.Enums.Notification.Repeat;
 
 namespace DailyTracker;
 
@@ -20,7 +20,7 @@ public sealed class NotifRepeatConverter : IValueConverter
         {
             return notRepeat switch
             {
-                var e when e.Equals(BaseNotificationRepeat.Continous) => PermColor,
+                var e when e.Equals(BaseNotificationRepeat.Continuous) => PermColor,
                 _/*var e when e.Equals(NotificationRepeat.)*/ => LimitColor,
                 //_ => OtherColor
             };

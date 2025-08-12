@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Android.Content;
 using Android.Security.Keystore;
 using DailyTracker.Base.Application.Services.CloudBackup;
+using DailyTracker.Base.Application.Services.Credentials;
 using Java.Security;
 using Javax.Crypto;
 using Javax.Crypto.Spec;

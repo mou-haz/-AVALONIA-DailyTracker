@@ -1,5 +1,5 @@
 ﻿using Avalonia.Metadata;
-using DailyTracker.Base.Application.Utilities.Operation;
+using DailyTracker.MVVM.Base.Operation;
 
 namespace DailyTracker.Controls;
 

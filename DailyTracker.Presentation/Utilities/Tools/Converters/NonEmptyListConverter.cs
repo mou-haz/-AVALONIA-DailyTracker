@@ -2,23 +2,23 @@
 
 public sealed class NonEmptyListConverter : IValueConverter
 {
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         try
         {
-            if (value is null)
+            if (value is null || string.IsNullOrWhiteSpace(value.ToString()))
             {
                 return false;
             }
 
-            if (value is ICollection _collection)
+            if (value is ICollection collection)
             {
-                return _collection.Count > 0;
+                return collection.Count > 0;
             }
 
-            if (value is IEnumerable _enumerable)
+            if (value is IEnumerable enumerable)
             {
-                return _enumerable.Cast<object>().Any();
+                return enumerable.Cast<object>().Any();
             }
 
             if (double.TryParse(value.ToString(), out var result))
@@ -34,5 +34,7 @@ public sealed class NonEmptyListConverter : IValueConverter
             return false;
         }
     }
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotImplementedException();
 }

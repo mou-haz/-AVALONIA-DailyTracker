@@ -1,6 +1,6 @@
-using DailyTracker.Base.Application.Extensions.Commands;
 using DailyTracker.Base.Application.Suggestions;
-using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
+using DailyTracker.Base.Domain.Common.Collections.Observable;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Styles;
 
@@ -68,7 +68,8 @@ public sealed class CustomAutoCompleteBoxWithSelectionCommandSuggestionSource : 
     private async Task<IEnumerable<object>> Populator(string? text, CancellationToken ct) =>
         SuggestionSource is not null
             ? await SuggestionSource.GetSuggestionsStream(BoundPropertyName, text)
-                .OrderBy(_ => _)
+                .OrderBy(o => o is string strValue ? strValue.Length : 0)
+                .ThenBy(o => o)
                 .ToArrayAsync(ct)
             : null;
 
@@ -87,7 +88,8 @@ public sealed class CustomAutoCompleteBoxWithSelectionCommandSuggestionSource : 
 
         var _newSource = SuggestionSource is not null && !string.IsNullOrWhiteSpace(BoundPropertyName)
             ? await SuggestionSource.GetSuggestionsStream(BoundPropertyName, AssociatedObject.Text ?? string.Empty)
-                .OrderBy(o => o)
+                .OrderBy(o => o is string strValue ? strValue.Length : 0)
+                .ThenBy(o => o)
                 .ToArrayAsync()
                 .ConfigureAwait(false)
             : Enumerable.Empty<object>();

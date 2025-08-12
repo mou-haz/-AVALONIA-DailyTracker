@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿using System;
+using System.Diagnostics;
+using System.Linq;
 using System.Threading.Tasks;
 using Android.App;
 using Android.Content;
@@ -6,8 +8,10 @@ using Android.Content.PM;
 using Avalonia;
 using Avalonia.Android;
 using Avalonia.Labs.Notifications;
+using DailyTracker.Android.Services;
 using DailyTracker.Application.TitleBar;
 using DailyTracker.Infrastructure;
+using DailyTracker.MVVM.TitleBar;
 using DailyTracker.Services.CredentialManager;
 using DryIoc;
 using NotificationChannel = Avalonia.Labs.Notifications.NotificationChannel;
@@ -20,19 +24,33 @@ namespace DailyTracker.Android;
     Icon = "@drawable/icon",
     Exported = true,
     MainLauncher = true,
-    LaunchMode = LaunchMode.SingleTop,
+    LaunchMode = LaunchMode.SingleTask,
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation)]
-[IntentFilter(new[] { Intent.ActionView },
+[IntentFilter([Intent.ActionView],
     Categories = new[] { Intent.CategoryDefault, Intent.CategoryBrowsable },
-    DataSchemes = new[] { "dailytracker" },
-    DataHosts = new[] { "auth" })]
+    DataScheme = "dailytracker",
+    DataHost = "auth")]
 public class MainActivity : AvaloniaMainActivity<App>
 {
+    protected override void OnCreate(global::Android.OS.Bundle? savedInstanceState)
+    {
+        base.OnCreate(savedInstanceState);
+    }
+
+    protected override void OnNewIntent(Intent? intent)
+    {
+        base.OnNewIntent(intent);
+
+        Debug.WriteLine("DailyTracker", $"OnNewIntent called with URI: {intent?.DataString}, Cat: {intent?.Categories}, Action: {intent?.Action}, Flags: {intent?.Flags}");
+        Console.WriteLine("DailyTracker", $"OnNewIntent called with URI: {intent?.DataString}, Cat: {intent?.Categories}, Action: {intent?.Action}, Flags: {intent?.Flags}");
+    }
+
     protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
     {
         App.SetupContainer = container =>
         {
             container.RegisterMany<CredentialService>(reuse: Reuse.Singleton, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
+            container.RegisterMany<UriLauncher>(reuse: Reuse.Transient, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
             container.RegisterInstanceMany(this, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
 
         };
@@ -52,7 +70,7 @@ public class MainActivity : AvaloniaMainActivity<App>
                                 TitlebarViewModel.AlertsNotificationsKey),
                         ]
                     },
-                    new NotificationChannel("custom", "Send Notification with Custom Actions",
+                    new NotificationChannel("1001", "Send Notification with Custom Actions",
                         Avalonia.Labs.Notifications.NotificationPriority.High),
                     new NotificationChannel("reply", "Send Notification with Reply Action",
                         Avalonia.Labs.Notifications.NotificationPriority.High)
@@ -62,7 +80,7 @@ public class MainActivity : AvaloniaMainActivity<App>
                 ]
             });
 
-        Services.NotificationService.NotificationService.UpdatePushNotifier(pushNotification =>
+        DailyTracker.Services.NotificationService.NotificationService.UpdatePushNotifier(pushNotification =>
         {
             var notification = NativeNotificationManager.Current?.CreateNotification(pushNotification.Title);
 

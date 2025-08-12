@@ -1,15 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using Avalonia.Controls.Models.TreeDataGrid;
-using DailyTracker.Application.Notes.Models;
 using DailyTracker.Domain.Entities.NoteEntities;
-using DailyTracker.Presentation.Utilities.Extensions;
-using LiveChartsCore;
-using LiveChartsCore.Kernel;
-using LiveChartsCore.Kernel.Sketches;
-using LiveChartsCore.SkiaSharpView;
-using LiveChartsCore.SkiaSharpView.Painting;
-using LiveChartsCore.VisualElements;
-using SkiaSharp;
+using DailyTracker.MVVM.Notes.Models;
 
 namespace DailyTracker.Views;
 

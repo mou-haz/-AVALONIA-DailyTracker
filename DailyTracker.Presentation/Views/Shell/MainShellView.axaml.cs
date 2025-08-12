@@ -1,5 +1,6 @@
-﻿using DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;
-using DailyTracker.Base.Application.Utilities.Navigation;
+﻿using DailyTracker.Base.Application.Navigation;
+using DailyTracker.MVVM.ViewHolders.Shell.MainShellViewModel;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 
@@ -28,7 +29,7 @@ public sealed partial class MainShellView : UserControl, IPageWithViewModel<Main
 
     private void OnNavigationItemSelected(object? sender, SelectionChangedEventArgs e)
     {
-        if (PageViewModelImpl is not null && tabsSearchBox.SelectedItem is NavigationItem navItem)
+        if (PageViewModelImpl is not null && tabsSearchBox.SelectedItem is INavigationItem navItem)
         {
             PageViewModelImpl.SelectedItem = navItem;
         }

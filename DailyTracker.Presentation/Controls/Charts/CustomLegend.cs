@@ -1,14 +1,6 @@
-﻿using LiveChartsCore;
-using LiveChartsCore.Drawing;
-using LiveChartsCore.Kernel.Events;
-using LiveChartsCore.Kernel.Sketches;
-using LiveChartsCore.Measure;
-using LiveChartsCore.SkiaSharpView;
+﻿using LiveChartsCore.Kernel.Events;
 using LiveChartsCore.SkiaSharpView.Drawing.Geometries;
-using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.VisualElements;
-using LiveChartsCore.VisualElements;
-using SkiaSharp;
 using RectangleGeometry = LiveChartsCore.SkiaSharpView.Drawing.Geometries.RectangleGeometry;
 
 namespace DailyTracker.Controls;

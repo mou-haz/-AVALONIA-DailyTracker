@@ -1,5 +1,3 @@
-using DailyTracker.Base.Application.Extensions.Commands;
-
 namespace DailyTracker;
 
 public static class ControlExtensions

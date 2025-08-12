@@ -4,19 +4,19 @@
     ItemTemplate="{StaticResource TodoItemTemplate}"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.TodoListView"
-    x:DataType="listViewModels:TodoGridListViewModel"
-    x:TypeArguments="todoModels:TodoModel, todoEntities:TodoEntity"
+    x:DataType="list:TodoGridListViewModel"
+    x:TypeArguments="todoModels1:TodoModel, todoEntities:TodoEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
-    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Todos.ViewModels.ListViewModels;assembly=DailyTracker.MVVM"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:todoEntities="clr-namespace:DailyTracker.Domain.Entities.TodoEntities;assembly=DailyTracker.Domain"
-    xmlns:todoModels="clr-namespace:DailyTracker.Application.Todos.Models.TodoModels;assembly=DailyTracker.MVVM"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:list="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.List;assembly=DailyTracker.MVVM"
+    xmlns:todoModels1="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM">
 
     <UserControl.Resources>
         <input:XamlUICommand
@@ -38,7 +38,7 @@
 
         <CornerRadius x:Key="ItemCornerRadius">20</CornerRadius>
 
-        <DataTemplate x:DataType="todoModels:TodoModel" x:Key="TodoItemTemplate">
+        <DataTemplate x:DataType="todoModels1:TodoModel" x:Key="TodoItemTemplate">
             <Border
                 BorderBrush="{Binding CompletionState, Mode=OneWay, Converter={StaticResource CompletionStateToBrushConverter}}"
                 BorderThickness="2"

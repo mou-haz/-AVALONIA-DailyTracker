@@ -6,10 +6,10 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:mainShellViewModel="clr-namespace:DailyTracker.Application.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.MVVM"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.MVVM"
-    x:DataType="mainShellViewModel:MainShellViewModel"
+    xmlns:mainShellViewModel1="clr-namespace:DailyTracker.MVVM.ViewHolders.Shell.MainShellViewModel;assembly=DailyTracker.MVVM"
+    xmlns:navigation1="clr-namespace:DailyTracker.Base.Application.Navigation;assembly=BuildBase.Application"
+    x:DataType="mainShellViewModel1:MainShellViewModel"
     mc:Ignorable="d">
 
     <Grid>
@@ -52,8 +52,8 @@
                     Watermark="{dailyTracker:Localize Key=Search}">
 
                     <AutoCompleteBox.ItemTemplate>
-                        <DataTemplate x:DataType="navigation:NavigationItem">
-                            <TextBlock Text="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}" />
+                        <DataTemplate x:DataType="navigation1:INavigationItem">
+                            <TextBlock Text="{Binding Label, Mode=OneWay}" />
                         </DataTemplate>
                     </AutoCompleteBox.ItemTemplate>
 

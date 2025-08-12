@@ -1,6 +1,7 @@
-using DailyTracker.Application.Common.CommonViewModels.ListViewModels.GenericGridListViewModel;
-using DailyTracker.Base.Application.DerivedModels.ViewWrapper;
 using DailyTracker.Base.Domain.Entities.BaseAuditableEntity;
+using DailyTracker.MVVM.Base.DerivedModels.ViewWrapper;
+using DailyTracker.MVVM.Base.ViewModels.List.GridList;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 

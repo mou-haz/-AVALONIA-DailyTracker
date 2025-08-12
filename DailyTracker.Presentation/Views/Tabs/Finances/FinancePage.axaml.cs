@@ -1,11 +1,5 @@
-﻿using Avalonia.Layout;
-using DailyTracker.Application.Finances.ViewModels.HomeViewModel;
-using DailyTracker.Base.Application.Extensions.Commands;
-using DailyTracker.Base.Domain.Common.EventListener;
-using LiveChartsCore;
-using LiveChartsCore.Drawing;
-using LiveChartsCore.SkiaSharpView;
-using LiveChartsCore.VisualElements;
+﻿using DailyTracker.MVVM.Finances.ViewModels.Home;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 

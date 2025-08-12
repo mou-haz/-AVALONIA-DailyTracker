@@ -1,5 +1,4 @@
-﻿using LiveChartsCore;
-using LiveChartsCore.Themes;
+﻿using LiveChartsCore.Themes;
 
 namespace DailyTracker;
 

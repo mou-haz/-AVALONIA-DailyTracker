@@ -1,4 +1,4 @@
-﻿using DailyTracker.Base.Domain.Enums.NotificationFrequency;
+﻿using DailyTracker.Base.Domain.Enums.Notification.Frequency;
 
 namespace DailyTracker;
 

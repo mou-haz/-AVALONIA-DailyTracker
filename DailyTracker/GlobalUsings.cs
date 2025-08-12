@@ -7,10 +7,6 @@ global using DailyTracker.Views;
 
 global using DailyTracker.Application.Services;
 global using DailyTracker.Infrastructure.Services;
-global using DailyTracker.Base.Application.Services.DialogService;
-global using DailyTracker.Base.Application.Services.DispatcherService;
-global using DailyTracker.Base.Application.Services.NavigationService;
-global using DailyTracker.Base.Application.ViewModels.Interfaces;
 global using DailyTracker.Base.Application.Services.Activation;
 
 global using System;

@@ -1,13 +1,6 @@
-﻿using System.Collections.Specialized;
-using Avalonia.Controls.Templates;
-using DailyTracker.Base.Domain.Common.ObservableRangedCollection;
-using LiveChartsCore;
-using LiveChartsCore.Drawing;
-using LiveChartsCore.Kernel.Sketches;
-using LiveChartsCore.Measure;
+﻿using DailyTracker.Base.Domain.Common.Collections.Observable;
 using LiveChartsCore.Painting;
 using LiveChartsCore.SkiaSharpView.Avalonia;
-using LiveChartsCore.VisualElements;
 
 namespace DailyTracker.Controls;
 

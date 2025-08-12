@@ -1,7 +1,9 @@
 ﻿using Avalonia.Threading;
-using DailyTracker.Base.Application.Utilities.Navigation.NavigableInterfaces;
-using DailyTracker.Base.Application.ViewModels.Base.ShellViewModel;
+using DailyTracker.Base.Application.Services.Navigation;
 using DailyTracker.Base.Domain.Common.Extensions;
+using DailyTracker.MVVM.Base.Navigation.NavigableInterfaces;
+using DailyTracker.MVVM.Base.ViewModels.Base.Shell;
+using DailyTracker.MVVM.Base.ViewModels.Interfaces;
 using DailyTracker.Presentation.Extensions;
 using FluentAvalonia.UI.Controls;
 using FluentAvalonia.UI.Media.Animation;
@@ -34,23 +36,45 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
     public bool CanGoForward => Frame?.CanGoForward ?? false;
     public bool CanNavigate => Frame is not null;
 
-    public Task GoBack()
-    {
-        Frame?.GoBack();
-        var content = Content;
-        GetContentViewModelType = content is null ? null : pageService.GetViewModelType(content.GetType());
+    public Task GoBack() => WrapNavigation(Frame,
+        null,
+        async frame =>
+        {
+            var content = await Dispatcher.UIThread.InvokeAsync(() =>
+            {
+                frame.GoBack();
+                return frame.Content;
+            });
 
-        return NavigatedToPreparationFunction(content);
-    }
+            GetContentViewModelType = content is null ? null : pageService.GetViewModelType(content.GetType());
+            return true;
+        },
+        async content =>
+        {
+            var setViewModelTask = DefaultSetViewModel(GetContentViewModelType);
+            await setViewModelTask(content).ConfigureAwait(false);
+            await NavigatedToPreparationFunction(content).ConfigureAwait(false);
+        });
 
-    public Task GoForward()
-    {
-        Frame?.GoForward();
-        var content = Content;
-        GetContentViewModelType = content is null ? null : pageService.GetViewModelType(content.GetType());
+    public Task GoForward() => WrapNavigation(Frame,
+        null,
+        async frame =>
+        {
+            var content = await Dispatcher.UIThread.InvokeAsync(() =>
+            {
+                frame.GoForward();
+                return frame.Content;
+            });
 
-        return NavigatedToPreparationFunction(content);
-    }
+            GetContentViewModelType = content is null ? null : pageService.GetViewModelType(content.GetType());
+            return true;
+        },
+        async content =>
+        {
+            var setViewModelTask = DefaultSetViewModel(GetContentViewModelType);
+            await setViewModelTask(content).ConfigureAwait(false);
+            await NavigatedToPreparationFunction(content).ConfigureAwait(false);
+        });
 
     public void Initialize(object frame, bool ClearHistory = false)
     {
@@ -105,127 +129,140 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
 
     public async Task UpdateUiLanguage()
     {
-        await Frame.ClearHistory(HandleContentFunc).ConfigureAwait(false);
+        await Frame.ClearHistory(HandleContentFunc);
 
-        Task<bool> HandleContentFunc(object _content) => Navigate(pageService.GetViewModelType(
-                _content.GetType())!,
-            _content is IPageWithViewModel viewModelPage
-                ? viewModelPage.PageViewModel is IPageViewModel _viewModelBase
-                    ? _viewModelBase.GetNavigationArgs()
+        Task<bool> HandleContentFunc(object content)
+        {
+            if (content is not UserControl currentPage)
+            {
+                return Task.FromResult(true);
+            }
+
+            var navArg = currentPage is IPageWithViewModel viewModelPage
+                ? viewModelPage.PageViewModel is IPageViewModel viewModelBase
+                    ? viewModelBase.GetNavigationArgs()
                     : null
-                : null);
+                : null;
+
+            return Navigate(pageService.GetViewModelType(currentPage.GetType())!, navArg);
+        }
     }
 
     public Task<bool> Navigate<TViewModel>() => Navigate<object>(typeof(TViewModel));
 
-    public Task<bool> Navigate<TViewModel, T>(T? parameter = default, object? TransitionInfo = null)
+    public Task<bool> Navigate<TViewModel, T>(T? parameter = default, object? transitionInfo = null)
     {
-        return NavigateInternal(ContentHandleFunc, typeof(TViewModel), parameter, TransitionInfo);
+        return NavigateInternal(ContentHandleFunc, typeof(TViewModel), parameter, transitionInfo);
 
-        Task ContentHandleFunc(object content) => content is IPageWithViewModel<TViewModel> _iPage
-            ? TestHandleIPageWithViewModel(_iPage, parameter)
+        Task ContentHandleFunc(object content) => content is IPageWithViewModel<TViewModel> iPage
+            ? TestHandleIPageWithViewModel(iPage)
             : Task.CompletedTask;
     }
 
-    public Task<bool> Navigate<T>(Type viewModelType, T? parameter = default, object? TransitionInfo = null)
-    {
-        return NavigateInternal(ContentHandleFunc, viewModelType, parameter, TransitionInfo);
+    public Task<bool> Navigate<T>(Type viewModelType, T? parameter = default, object? transitionInfo = null) =>
+        NavigateInternal(DefaultSetViewModel(viewModelType), viewModelType, parameter, transitionInfo);
 
-        Task ContentHandleFunc(object? content) => content is IPageWithViewModel _iPage
-            ? TestHandleIPageWithViewModel(_iPage, viewModelType, parameter)
-            : Task.CompletedTask;
-    }
+    Func<object?, Task> DefaultSetViewModel(Type viewModelType) => content => content is IPageWithViewModel _iPage
+        ? TestHandleIPageWithViewModel(_iPage, viewModelType)
+        : Task.CompletedTask;
 
     private Task<bool> NavigateInternal<T>(Func<object, Task> contentHandleTask, Type viewModelType,
-        T? parameter = default, object? TransitionInfo = null) =>
-        NavigateForFrame(Frame, contentHandleTask, viewModelType, parameter, TransitionInfo);
-
-    private async Task<bool> NavigateForFrame<T>(Frame frame, Func<object, Task> setViewModelTask, Type viewModelType,
-        T? parameter = default, object? TransitionInfo = null)
-    {
-        try
+        T? parameter = default, object? transitionInfo = null) =>
+        NavigateForFrame(Frame, contentHandleTask, viewModelType, parameter, transitionInfo);
+    
+    private Task<bool> NavigateForFrame<T>(Frame frame, Func<object, Task> setViewModelTask, Type viewModelType,
+        T? parameter = default, object? transitionInfo = null) => WrapNavigation(frame,
+        parameter,
+        async navFrame =>
         {
-            var stopwatch = Stopwatch.StartNew();
-            Debug.WriteLine($"begin Navigate To {viewModelType.Name} {stopwatch.ElapsedMilliseconds} ms");
-
-            var navigationTransitionInfo = TransitionInfo as NavigationTransitionInfo ??
-                                           DefaultNavigationTransitionInfo;
-
-            var content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content);
-            await CheckAndHandleINavigatedFrom(content).ConfigureAwait(false);
-
-            Debug.WriteLine(
-                $"Navigate To {viewModelType.Name}: CheckAndHandleINavigatedFrom done {stopwatch.ElapsedMilliseconds} ms");
-
-            if (frame == null)
-            {
-                throw new InvalidOperationException("Navigation frame not initialized.");
-            }
-
-            var result = frame.Navigate(pageService.GetPageType(viewModelType), parameter, navigationTransitionInfo);
+            var result = await Dispatcher.UIThread.InvokeAsync(() =>
+                navFrame.Navigate(pageService.GetPageType(viewModelType), parameter,
+                    transitionInfo as NavigationTransitionInfo));
 
             GetContentViewModelType = viewModelType;
-
-            Debug.WriteLine(
-                $"Navigate To {viewModelType.Name}: frame.Navigate done {stopwatch.ElapsedMilliseconds} ms");
-
-            content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content, DispatcherPriority.Send);
-
-            await setViewModelTask(content).ConfigureAwait(false);
-
-            await NavigatedToPreparationFunction(content).ConfigureAwait(false);
-
-            Debug.WriteLine(
-                $"Navigate To {viewModelType.Name}: setViewModelTask done {stopwatch.ElapsedMilliseconds} ms");
-
-            await CheckAndHandleINavigatedTo(content, parameter).ConfigureAwait(false);
-
-            Debug.WriteLine(
-                $"Navigate To {viewModelType.Name}: NavigatedToPreparationFunction done {stopwatch.ElapsedMilliseconds} ms");
-
-            stopwatch.Stop();
-            Debug.WriteLine(
-                $"Navigate To {viewModelType.Name}: CheckAndHandleINavigatedTo done {stopwatch.ElapsedMilliseconds} ms");
-
             return result;
-        }
-        catch (Exception ex)
+        },
+        async content =>
         {
-            Debug.WriteLine(
-                $"Navigate To {viewModelType.Name}: Ex: {ex.GetExceptionDescription()}");
-            return false;
-        }
-    }
+            await setViewModelTask(content).ConfigureAwait(false);
+            await NavigatedToPreparationFunction(content).ConfigureAwait(false);
+        });
 
-    private Task TestHandleIPageWithViewModel<T>(IPageWithViewModel page, Type viewModelType, T parameter)
+    private async Task<bool> WrapNavigation(Frame frame,
+        object? parameter,
+        Func<Frame, Task<bool>> navigateTask,
+        Func<object, Task> navigatedToPreparationFunction)
     {
-        if (page.PageViewModel is not null)
+        var content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content);
+        await CheckAndHandleINavigatedFrom(content).ConfigureAwait(false);
+
+        if (frame is null)
         {
-            return Task.CompletedTask;
+            throw new InvalidOperationException("Navigation frame not initialized.");
         }
 
-        var _viewModel = Ioc.Default.GetRequiredService(viewModelType);
-        return page.SetViewModel(_viewModel);
+        var result = await navigateTask(frame).ConfigureAwait(false);
+
+        content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content);
+        await navigatedToPreparationFunction(content).ConfigureAwait(false);
+        await CheckAndHandleINavigatedTo(content, parameter).ConfigureAwait(false);
+        return result;
     }
 
-    private static async Task TestHandleIPageWithViewModel<TViewModel, T>(IPageWithViewModel<TViewModel> _iPage,
-        T parameter)
+    private async Task TestHandleIPageWithViewModel(IPageWithViewModel page, Type viewModelType)
     {
-        var _viewModel = Ioc.Default.GetRequiredService<TViewModel>();
+        var viewModel = await Dispatcher.UIThread.InvokeAsync(() => page.PageViewModel);
+        if (viewModel is not null)
+        {
+            return;
+        }
 
-        //viewModel is set as quickly as possible so in case the viewModel OnNavigated will do anything related to navigation and need its navService setup.
-        await _iPage.SetViewModelImpl(_viewModel).ConfigureAwait(false);
+        var newViewModel = Ioc.Default.GetRequiredService(viewModelType);
+        await page.SetViewModel(newViewModel).ConfigureAwait(false);
     }
 
-    private Task CheckAndHandleINavigatedFrom(object content) =>
-        content is IPageWithViewModel { PageViewModel: INavigatedFrom navigatedFrom }
-            ? navigatedFrom.OnNavigatedFrom()
-            : Task.CompletedTask;
+    private async Task TestHandleIPageWithViewModel<TViewModel>(IPageWithViewModel<TViewModel> page)
+    {
+        var viewModel = await Dispatcher.UIThread.InvokeAsync(() => page.PageViewModel);
+        if (viewModel is not null)
+        {
+            return;
+        }
 
-    private Task CheckAndHandleINavigatedTo<T>(object content, T param) =>
-        content is IPageWithViewModel { PageViewModel: INavigatedToBase navigatedTo }
-            ? navigatedTo.OnNavigatedTo(param)
-            : Task.CompletedTask;
+        var newViewModel = Ioc.Default.GetRequiredService<TViewModel>();
+        await page.SetViewModelImpl(newViewModel).ConfigureAwait(false);
+    }
+
+    private async Task CheckAndHandleINavigatedFrom(object content)
+    {
+        if (Frame is null)
+        {
+            return;
+        }
+
+        var viewModel = await Dispatcher.UIThread.InvokeAsync(() =>
+            content is IPageWithViewModel { PageViewModel: INavigatedFrom navigatedFrom } ? navigatedFrom : null);
+
+        if (viewModel is not null)
+        {
+            await viewModel.OnNavigatedFrom().ConfigureAwait(false);
+        }
+    }
+    private async Task CheckAndHandleINavigatedTo<T>(object content, T param)
+    {
+        if (Frame is null)
+        {
+            return;
+        }
+
+        var viewModel = await Dispatcher.UIThread.InvokeAsync(() =>
+            content is IPageWithViewModel { PageViewModel: INavigatedToBase navigatedTo } ? navigatedTo : null);
+
+        if (viewModel is not null)
+        {
+            await viewModel.OnNavigatedTo(param).ConfigureAwait(false);
+        }
+    }
 
     public Task<int> CreateNewViewAsync<TViewModel, T>(T? parameter = default) =>
         CreateNewViewAsync(typeof(TViewModel), parameter);

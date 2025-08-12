@@ -1,7 +1,6 @@
-﻿using DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;
-using DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;
-using DailyTracker.Base.Application.Services.BackupRestoreService;
-using MinimalMediator.Abstractions.Mediator;
+﻿using DailyTracker.Base.Application.Services.BackupRestore;
+using DailyTracker.MVVM.Settings.ViewModels.Backup.Handlers;
+using DailyTracker.MVVM.Settings.ViewModels.Backup.Options;
 
 namespace DailyTracker.Views;
 
@@ -16,7 +15,7 @@ public sealed partial class BackupRestoreOptionsDialog : Grid
         InitializeComponent();
     }
 
-    public IBackupRestoreHandler? GetHandler() =>
+    public IBackupRestoreHandler? GetDialogResult() =>
         ContentPresenter.Content is ObservableBackupRestoreHandlerBase observableHandler
             ? observableHandler.Source
             : null;

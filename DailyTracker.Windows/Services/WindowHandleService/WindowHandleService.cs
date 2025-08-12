@@ -1,5 +1,5 @@
 ﻿using System;
-using DailyTracker.Application.Common.Services.WindowHandleService;
+using DailyTracker.Application.Services.WindowHandle;
 
 namespace DailyTracker.Infrastructure.Services.WindowHandleService;
 

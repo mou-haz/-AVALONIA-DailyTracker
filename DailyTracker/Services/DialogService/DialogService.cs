@@ -1,10 +1,19 @@
 ﻿using Avalonia.Data;
 using Avalonia.Threading;
-using DailyTracker.Application.Settings.ViewModels.DatabaseRelatedSettingsViewModels;
-using DailyTracker.Base.Application.Services.BackupRestoreService;
-using DailyTracker.Base.Application.Services.DialogService.DialogMessages;
+using DailyTracker.Application.Shortcut.ExtractShortcuts;
+using DailyTracker.Application.Wallets.UpdateWalletProfit;
+using DailyTracker.Base.Application.Services.BackupRestore;
+using DailyTracker.Base.Application.Services.Dialog;
+using DailyTracker.Base.Application.Services.Dialog.DialogMessages;
+using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Base.Domain.Helpers.ResultRecords;
 using DailyTracker.Controls;
+using DailyTracker.MVVM.Finances.Messages;
+using DailyTracker.MVVM.Finances.ViewModels.Flyout;
+using DailyTracker.MVVM.Settings.ViewModels.Backup;
+using DailyTracker.MVVM.TitleBar.QuickReminders;
+using DailyTracker.MVVM.Wallet.Models;
+using DailyTracker.SharedUI.Strings;
 using FluentAvalonia.UI.Controls;
 
 namespace DailyTracker.Application.Services;
@@ -18,18 +27,17 @@ public sealed class DialogService : IDialogService
         _topLevelFactory = senderFunc as Func<TopLevel> ?? App.GetTopLevel;
     }
 
-    public async ValueTask<Result<bool>> ShowAsync(DialogMessage message)
+    public async ValueTask<Result<bool>> ShowMessageAsync(DialogMessage message)
     {
         var result = await CommonShowAsync(message, _message => _message.Content).ConfigureAwait(false);
         return result.Item1 is ContentDialogResult.Primary;
     }
 
-    public async ValueTask<Result<string>> GetTextDialogAsync(TextInputDialogMessage message)
+    public async ValueTask<Result<string>> PromptTextAsync(TextInputDialogMessage message)
     {
         var result = await CommonShowAsync(message, _message => new TextBox
         {
             AcceptsReturn = false,
-            Height = 32,
             Watermark = _message.PlaceholderText,
             Text = _message.DefaultValue,
             SelectionStart = _message.DefaultValue.Length
@@ -40,11 +48,10 @@ public sealed class DialogService : IDialogService
             : Result<string>.Error("Error : operation cancelled by user");
     }
 
-    public async ValueTask<Result<double>> InputDigitDialogAsync(NumericInputDialogMessage message)
+    public async ValueTask<Result<double>> PromptNumberAsync(NumericInputDialogMessage message)
     {
         var result = await CommonShowAsync(message, _message => new NumberBox
         {
-            Height = 32,
             PlaceholderText = _message.PlaceholderText,
             Value = _message.DefaultValue,
             Minimum = _message.Minimum,
@@ -60,24 +67,11 @@ public sealed class DialogService : IDialogService
             : Result<double>.Error("Error : operation cancelled by user");
     }
 
-    public async ValueTask<Result<double>> GetWalletProfitDialogAsync(WalletProfitDialogMessage message)
-    {
-        var result = await CommonShowAsync(message, _message => new WalletProfitPopup
-        {
-            DataContext = _message.Context
-        }).ConfigureAwait(false);
-
-        return result.Item1 is ContentDialogResult.Primary
-            ? Result<double>.Ok(await Dispatcher.UIThread.InvokeAsync(() => (double)result.Item2.GetProfit()))
-            : Result<double>.Error("Error : operation cancelled by user");
-    }
-
-    public async ValueTask<Result<DateTime?>> InputDateTimeDialogAsync(DatetimeInputDialogMessage message)
+    public async ValueTask<Result<DateTime?>> PromptDateTimeAsync(DatetimeInputDialogMessage message)
     {
         var result = await CommonShowAsync(message, _message =>
             new DateTimePicker
             {
-                Height = 32,
                 AllowNullInput = _message.AllowNullInput,
                 SelectedValue = _message.DefaultValue,
                 EmptyPlaceholder = _message.PlaceholderText,
@@ -90,13 +84,11 @@ public sealed class DialogService : IDialogService
             : Result<DateTime?>.Error("Error : operation cancelled by user");
     }
 
-    public async ValueTask<Result<T>> InputClosedMultipleChoiceDialogAsync<T>(
-        ClosedEnumerationInputDialogMessage<T> message)
+    public async ValueTask<Result<T>> PromptChoiceAsync<T>(ClosedEnumerationInputDialogMessage<T> message)
     {
         var result = await CommonShowAsync(message, _message =>
             new ComboBox
             {
-                Height = 45,
                 PlaceholderText = _message.PlaceholderText,
                 //Header = _message.PlaceholderText,
                 ItemsSource = _message.ItemSource,
@@ -109,25 +101,97 @@ public sealed class DialogService : IDialogService
             : Result<T>.Error("Error : operation cancelled by user");
     }
 
-    public async ValueTask<Result<T>> SendDialogWithReturn<T>(InputDialogMessage<T> message)
+    public async ValueTask<Result<T>> PromptAsync<T>(InputDialogMessage<T> message)
     {
-        if (message is BackupRestoreHandlerMessage actualMessage)
+        object? result = message switch
         {
-            return (T)(await HandleBackupRestoreHandlerMessage(actualMessage).ConfigureAwait(false)).Value;
-        }
+            BackupRestoreHandlerMessage actualMessage => await HandleBackupRestoreHandlerMessage(actualMessage)
+                .ConfigureAwait(false),
+            WalletProfitDialogMessage walletProfitMessage => await HandleWalletProfitDialogMessage(walletProfitMessage)
+                .ConfigureAwait(false),
+            QuickReminderMessage reminderMessage => await HandleQuickReminderMessage(reminderMessage)
+                .ConfigureAwait(false),
+            FinanceMarkingMessage financeMarkingMessage => await HandleFinanceMarkingMessage(financeMarkingMessage)
+                .ConfigureAwait(false),
+            ExtractShortcutsMessage extractShortcutsMessage => await Handle(extractShortcutsMessage)
+                .ConfigureAwait(false),
+            _ => throw new NotImplementedException("[DialogService] Unknown Prompt")
+        };
+        
+        return result?.TryGetAsType<Result<T>>(out var castedResult) is true ? castedResult! : default;
+    }
 
-        return message.DefaultValue;
+    private async ValueTask<Result<FinanceMarking>> HandleFinanceMarkingMessage(
+        FinanceMarkingMessage actualMessage)
+    {
+        var result = await CommonShowAsync(actualMessage, message => new FinanceMarkingDialog()
+        {
+            Data = message.DefaultValue
+        }).ConfigureAwait(false);
+
+        return result.Item1 == ContentDialogResult.Primary
+            ? Result<FinanceMarking>.Ok(await Dispatcher.UIThread.InvokeAsync(() => result.Item2.Data))
+            : Result<FinanceMarking>.Error("Error : operation cancelled by user");
+    }
+
+    private async ValueTask<Result<QuickReminderData>> HandleQuickReminderMessage(
+        QuickReminderMessage actualMessage)
+    {
+        var result = await CommonShowAsync(actualMessage, message => new QuickReminderDialog()
+        {
+            Data = message.DefaultValue
+        }).ConfigureAwait(false);
+
+        return result.Item1 == ContentDialogResult.Primary
+            ? Result<QuickReminderData>.Ok(await Dispatcher.UIThread.InvokeAsync(() => result.Item2.Data))
+            : Result<QuickReminderData>.Error("Error : operation cancelled by user");
     }
 
     private async ValueTask<Result<IBackupRestoreHandler>> HandleBackupRestoreHandlerMessage(
         BackupRestoreHandlerMessage actualMessage)
     {
-        var result = await CommonShowAsync(actualMessage, _message =>
-            new BackupRestoreOptionsDialog(_message.Options)).ConfigureAwait(false);
+        var result = await CommonShowAsync(actualMessage, message =>
+            new BackupRestoreOptionsDialog(message.Options)).ConfigureAwait(false);
 
         return result.Item1 is ContentDialogResult.Primary
-            ? Result<IBackupRestoreHandler>.Ok(await Dispatcher.UIThread.InvokeAsync(() => result.Item2.GetHandler()))
+            ? Result<IBackupRestoreHandler>.Ok(await Dispatcher.UIThread.InvokeAsync(result.Item2.GetDialogResult))
             : Result<IBackupRestoreHandler>.Error("Error : operation cancelled by user");
+    }
+
+    private async ValueTask<Result<WalletProfitUpdateData>> HandleWalletProfitDialogMessage(
+        WalletProfitDialogMessage actualMessage)
+    {
+        var result = await CommonShowAsync(actualMessage, message => new WalletProfitPopup
+        {
+            DataContext = (WalletModel?)message.Context
+        }).ConfigureAwait(false);
+
+        return result.Item1 == ContentDialogResult.Primary
+            ? Result<WalletProfitUpdateData>.Ok(await Dispatcher.UIThread.InvokeAsync(result.Item2.GetProfitUpdateData))
+            : Result<WalletProfitUpdateData>.Error("Error : operation cancelled by user");
+    }
+
+    private async ValueTask<Result<ExtractShortcutsRequestDetails>> Handle(
+        ExtractShortcutsMessage actualMessage)
+    {
+        var result = await CommonShowAsync(actualMessage, message => new ExtractShortcutsOptionsDialog()
+        {
+            Data = message.DefaultValue
+        }).ConfigureAwait(false);
+
+        if (result.Item1 != ContentDialogResult.Primary)
+        {
+            return Result<ExtractShortcutsRequestDetails>.Error("Error : operation cancelled by user");
+        }
+
+        var response = await Dispatcher.UIThread.InvokeAsync(() => result.Item2.Data);
+
+        if (string.IsNullOrWhiteSpace(response.ToExtractPath) || response.Depth <= 0)
+        {
+            return Result<ExtractShortcutsRequestDetails>.Error(Resources.IncorrectFilling);
+        }
+
+        return Result<ExtractShortcutsRequestDetails>.Ok(response);
     }
 
     private Task<(ContentDialogResult, TContent)> CommonShowAsync<T, TContent>(T message,

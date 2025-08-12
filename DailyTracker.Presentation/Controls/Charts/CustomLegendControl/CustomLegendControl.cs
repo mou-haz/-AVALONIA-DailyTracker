@@ -1,9 +1,4 @@
-﻿using DailyTracker.Presentation.Utilities.Extensions;
-using LiveChartsCore;
-using LiveChartsCore.Drawing;
-using LiveChartsCore.Kernel.Sketches;
-using LiveChartsCore.Painting;
-using LiveChartsCore.SkiaSharpView.Painting;
+﻿using Extensions = DailyTracker.Base.Domain.Common.Extensions.Extensions;
 
 namespace DailyTracker.Controls;
 

@@ -1,4 +1,4 @@
-﻿using DailyTracker.Base.Application.Services.LoginService.LoginArguments;
+﻿using DailyTracker.Base.Application.Services.Login.LoginArguments;
 
 namespace DailyTracker;
 

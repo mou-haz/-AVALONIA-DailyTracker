@@ -5,11 +5,9 @@
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.MVVM"
     xmlns:styles="using:DailyTracker.Styles"
-    xmlns:ui="using:FluentAvalonia.UI.Controls"
-    xmlns:uip="clr-namespace:FluentAvalonia.UI.Controls.Primitives;assembly=FluentAvalonia"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:navigation1="clr-namespace:DailyTracker.Base.Application.Navigation;assembly=BuildBase.Application">
 
     <styles:NavigationItemTemplateSelector
         NavigationItemSeparatorTemplate="{StaticResource NavigationItemSeparatorTemplate}"
@@ -20,7 +18,7 @@
         <fluControls:NavigationViewItemSeparator />
     </DataTemplate>
 
-    <DataTemplate x:DataType="navigation:NavigationItem" x:Key="NavigationItemTemplate">
+    <DataTemplate x:DataType="navigation1:INavigationItemWithBadge" x:Key="NavigationItemTemplate">
         <fluControls:NavigationViewItem
             Content="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
             IconSource="{Binding IconSource, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}"
@@ -37,7 +35,7 @@
 
     </DataTemplate>
 
-    <DataTemplate x:DataType="navigation:NavigationItem" x:Key="HomeNavigationItemTemplate">
+    <DataTemplate x:DataType="navigation1:INavigationItem" x:Key="HomeNavigationItemTemplate">
         <DockPanel
             HorizontalAlignment="Stretch"
             LastChildFill="True"

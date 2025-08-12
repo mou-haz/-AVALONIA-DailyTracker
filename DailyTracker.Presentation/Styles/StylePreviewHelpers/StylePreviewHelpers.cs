@@ -1,10 +1,7 @@
-﻿using DailyTracker.Application.Common.Helpers;
-using DailyTracker.Application.Common.Helpers.StreamResolver;
-using DailyTracker.Application.Common.Helpers.SuggestionsHelpers;
+﻿using DailyTracker.Application.Suggestions.StreamResolver;
 using DailyTracker.Base.Application.Filtering;
 using DailyTracker.Base.Application.Filtering.PropertyExtensions;
 using DailyTracker.Base.Application.Filtering.PropertyFilters;
-using DailyTracker.Domain.Entities.TodoEntities;
 using MinimalMediator.Abstractions.Messages.Streams;
 
 namespace DailyTracker.Styles.StylePreviewHelpers;

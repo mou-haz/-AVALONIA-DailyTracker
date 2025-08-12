@@ -1,5 +1,5 @@
 ﻿using DailyTracker.Base.Domain.Common.Extensions.ObjectExtensions;
-using DailyTracker.Base.Domain.Enums.FinanceType;
+using DailyTracker.Base.Domain.Enums.Finance;
 
 namespace DailyTracker;
 

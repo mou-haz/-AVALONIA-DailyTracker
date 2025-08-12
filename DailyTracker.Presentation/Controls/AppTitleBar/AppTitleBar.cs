@@ -1,12 +1,14 @@
 using System.Numerics;
 using Avalonia.Labs.Notifications;
-using DailyTracker.Application.TitleBar;
+using DailyTracker.MVVM.TitleBar;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Controls;
 
 public class AppTitleBar : TemplatedControl
 {
     private Popup? notificationsFlyoutPopup;
+    private Popup? financesFlyoutPopup;
 
     public AppTitleBar()
     {
@@ -17,6 +19,7 @@ public class AppTitleBar : TemplatedControl
     {
         base.OnApplyTemplate(e);
         notificationsFlyoutPopup = e.NameScope.Find<Popup>("PART_NotificationsFlyoutPopup")!;
+        financesFlyoutPopup = e.NameScope.Find<Popup>("PART_FinancesFlyoutPopup")!;
     }
 
     private void InitializeNotificationManager()
@@ -38,7 +41,13 @@ public class AppTitleBar : TemplatedControl
                     Dispatcher.UIThread.InvokeAsync(() => { notificationsFlyoutPopup.IsOpen = true; },
                         DispatcherPriority.Send);
                 }
-
+                break;
+            case TitlebarViewModel.FinanceAlertsKey:
+                if (financesFlyoutPopup is not null)
+                {
+                    Dispatcher.UIThread.InvokeAsync(() => { financesFlyoutPopup.IsOpen = true; },
+                        DispatcherPriority.Send);
+                }
                 break;
         }
     }

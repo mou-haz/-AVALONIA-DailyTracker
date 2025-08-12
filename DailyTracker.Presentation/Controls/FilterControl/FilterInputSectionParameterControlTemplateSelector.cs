@@ -1,6 +1,4 @@
-﻿using Avalonia.Controls.Templates;
-using Avalonia.Markup.Xaml.Templates;
-using DailyTracker.Base.Application.Filtering.PropertyFilters;
+﻿using DailyTracker.MVVM.Base.Filtering.PropertyFilters;
 
 namespace DailyTracker.Controls;
 

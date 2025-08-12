@@ -1,5 +1,3 @@
-using DailyTracker.Base.Application.Enums;
-
 namespace DailyTracker;
 
 internal sealed class MessageTypeToBackColorConverter : IValueConverter

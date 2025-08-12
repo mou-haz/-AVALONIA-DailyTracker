@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using Avalonia.Controls.Models.TreeDataGrid;
 using DailyTracker.Base.Domain.Common.Extensions.Expressions;
 
 namespace DailyTracker.Controls;
@@ -70,7 +69,12 @@ public sealed class DatetimeColumn<TModel> : BaseColumnWithPropertyPath<TModel, 
 
     public override ICell CreateCell(IRow<TModel> row) => !string.IsNullOrWhiteSpace(PropertyPath)
         ? new DateTimeCell(PropertyPath, DisplayFormat, NullText, IsReadOnly , AllowNullInput)
-        : new DateTimeCell(CreateBindingExpression(row.Model), NullText, IsReadOnly, false, DisplayFormat);
+        : new DateTimeCell(
+            CreateBindingExpression(row.Model),
+            NullText,
+            IsReadOnly, 
+            false, 
+            DisplayFormat);
 }
 
 /*

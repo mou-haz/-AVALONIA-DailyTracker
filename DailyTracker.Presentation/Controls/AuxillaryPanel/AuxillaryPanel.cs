@@ -1,6 +1,5 @@
-using DailyTracker.Application.Common.CommonViewModels.GenericAuxillaryViewModels;
-using DailyTracker.Base.Application.Extensions.Commands;
-using DailyTracker.Base.Domain.Common.EventListener;
+using System.Diagnostics.CodeAnalysis;
+using DailyTracker.MVVM.Base.ViewModels.QuickInfo;
 
 namespace DailyTracker.Controls;
 
@@ -17,9 +16,8 @@ public sealed class AuxillaryPanel : TemplatedControl
         Loaded -= WeakLoadedListener.OnEvent;
     }
 
-    private WeakEventListener<AuxillaryPanel, object?, RoutedEventArgs>? _weakLoadedListener;
-
-    private WeakEventListener<AuxillaryPanel, object?, RoutedEventArgs> WeakLoadedListener => _weakLoadedListener ??=
+    [field: AllowNull, MaybeNull]
+    private WeakEventListener<AuxillaryPanel, object?, RoutedEventArgs> WeakLoadedListener => field ??=
         new(this)
         {
             OnEventAction = async void (instance, _, _) =>
@@ -36,14 +34,14 @@ public sealed class AuxillaryPanel : TemplatedControl
 
     #region ViewModel
 
-    public BaseAuxillaryViewModel? ViewModel
+    public BaseQuickInfoViewModel? ViewModel
     {
         get => GetValue(ViewModelProperty);
         set => SetValue(ViewModelProperty, value);
     }
 
-    public static readonly StyledProperty<BaseAuxillaryViewModel?> ViewModelProperty = AvaloniaProperty.Register
-        <AuxillaryPanel, BaseAuxillaryViewModel?>(nameof(ViewModel));
+    public static readonly StyledProperty<BaseQuickInfoViewModel?> ViewModelProperty = AvaloniaProperty.Register
+        <AuxillaryPanel, BaseQuickInfoViewModel?>(nameof(ViewModel));
 
     #endregion
 }

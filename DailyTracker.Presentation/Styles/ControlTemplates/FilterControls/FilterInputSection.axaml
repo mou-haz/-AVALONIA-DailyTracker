@@ -3,19 +3,17 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
-    xmlns:domainEntityFilter="clr-namespace:DailyTracker.Base.Application.Filtering;assembly=BuildBase.MVVM"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:ref="using:System.Reflection"
-    xmlns:specificPropertyFilters="clr-namespace:DailyTracker.Base.Application.Filtering.PropertyFilters;assembly=BuildBase.MVVM"
     xmlns:stylePreviewHelpers="clr-namespace:DailyTracker.Styles.StylePreviewHelpers"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:propertyFilters="clr-namespace:DailyTracker.Base.Application.Filtering.PropertyFilters;assembly=BuildBase.MVVM"
     xmlns:filterCriteriaItems="clr-namespace:DailyTracker.Base.Application.Filtering.FilterCriteriaItems;assembly=BuildBase.Application"
     xmlns:membersWithDisplayName="clr-namespace:DailyTracker.Base.Application.Filtering.Wrappers.MembersWithDisplayName;assembly=BuildBase.Application"
-    xmlns:filtering="clr-namespace:DailyTracker.Base.Application.Filtering;assembly=BuildBase.Application">
+    xmlns:filtering="clr-namespace:DailyTracker.Base.Application.Filtering;assembly=BuildBase.Application"
+    xmlns:specificPropertyFilters1="clr-namespace:DailyTracker.MVVM.Base.Filtering.PropertyFilters;assembly=BuildBase.MVVM">
 
     <Design.PreviewWith>
         <Border Padding="20" Width="550">
@@ -51,7 +49,7 @@
                                     </myControls:FilterInputSectionParameterControlTemplateSelector.EmptyDataTemplate>
 
                                     <myControls:FilterInputSectionParameterControlTemplateSelector.TextDataTemplate>
-                                        <DataTemplate x:DataType="specificPropertyFilters:StringFilter">
+                                        <DataTemplate x:DataType="specificPropertyFilters1:StringFilter">
                                             <myControls:CustomAutoCompleteBox Text="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" Watermark="parameter for method">
                                                 <Interaction.Behaviors>
                                                     <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource BoundPropertyName="{Binding PropertyName, Mode=OneWay}" SuggestionSource="{Binding SuggestionsGetter, Mode=OneWay}" />
@@ -61,7 +59,7 @@
                                     </myControls:FilterInputSectionParameterControlTemplateSelector.TextDataTemplate>
 
                                     <myControls:FilterInputSectionParameterControlTemplateSelector.PropertiesSuggestionDataTemplate>
-                                        <DataTemplate x:DataType="propertyFilters:CompareToSelfPropertyFilter">
+                                        <DataTemplate x:DataType="specificPropertyFilters1:CompareToSelfPropertyFilter">
                                             <ComboBox
                                                 HorizontalAlignment="Stretch"
                                                 HorizontalContentAlignment="Center"
@@ -78,7 +76,7 @@
                                     </myControls:FilterInputSectionParameterControlTemplateSelector.PropertiesSuggestionDataTemplate>
 
                                     <myControls:FilterInputSectionParameterControlTemplateSelector.ClosedEnumerationDataTemplate>
-                                        <DataTemplate x:DataType="propertyFilters:BaseFilter">
+                                        <DataTemplate x:DataType="specificPropertyFilters1:BaseFilter">
                                             <ComboBox
                                                 HorizontalAlignment="Stretch"
                                                 HorizontalContentAlignment="Center"
@@ -89,13 +87,13 @@
                                     </myControls:FilterInputSectionParameterControlTemplateSelector.ClosedEnumerationDataTemplate>
 
                                     <myControls:FilterInputSectionParameterControlTemplateSelector.DatetimeDataTemplate>
-                                        <DataTemplate x:DataType="propertyFilters:DatetimeFilter">
+                                        <DataTemplate x:DataType="specificPropertyFilters1:DatetimeFilter">
                                             <myControls:DateTimePicker HorizontalAlignment="Stretch" SelectedValue="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
                                         </DataTemplate>
                                     </myControls:FilterInputSectionParameterControlTemplateSelector.DatetimeDataTemplate>
 
                                     <myControls:FilterInputSectionParameterControlTemplateSelector.NumericDataTemplate>
-                                        <DataTemplate x:DataType="propertyFilters:DoubleFilter">
+                                        <DataTemplate x:DataType="specificPropertyFilters1:DoubleFilter">
                                             <fluControls:NumberBox
                                                 HorizontalAlignment="Stretch"
                                                 PlaceholderText="parameter for method"

@@ -1,0 +1,24 @@
+﻿<StackPanel mc:Ignorable="d"
+            xmlns="https://github.com/avaloniaui"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:local="using:DailyTracker"
+            xmlns:controls="using:DailyTracker.Controls"
+            HorizontalAlignment="Stretch"
+            xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+            MinWidth="400"
+            x:Class="DailyTracker.Views.FinanceMarkingDialog"
+            x:Name="root"
+            Spacing="10">
+
+    <controls1:NumberBox x:Name="paidBox" Header="{local:Localize Key=Paid}"
+                         HorizontalAlignment="Stretch"
+                         PlaceholderText="{local:Localize Key=Paid}"
+                         ValueChanged="OnPaidChanged"
+                         Classes="NoClearButton" />
+
+    <controls:DateTimePicker Header="{local:Localize Key=Donedate}"
+                             EmptyPlaceholder="{local:Localize Key=Donedate}"
+                             SelectedValue="{Binding #root.Data.DoneDate, Mode=TwoWay}" />
+</StackPanel>

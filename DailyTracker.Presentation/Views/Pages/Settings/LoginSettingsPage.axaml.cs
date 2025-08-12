@@ -1,5 +1,5 @@
-using DailyTracker.Application.Settings.ViewModels.LoginSettings;
-using DailyTracker.Base.Application.Services.NotificationService;
+using DailyTracker.MVVM.Settings.ViewModels.Login;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 

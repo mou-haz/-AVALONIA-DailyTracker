@@ -6,21 +6,20 @@
     RowDefinitions="Auto,Auto,*"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.ShortcutsFlyoutContent"
-    x:DataType="viewModel:ShortcutFlyoutViewModel"
+    x:DataType="flyout:ShortcutFlyoutViewModel"
     x:Name="mainRoot"
     xmlns="https://github.com/avaloniaui"
     xmlns:behaviours="using:DailyTracker.Behaviours"
-    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:shortcutModels="using:DailyTracker.Application.Shortcut.Models.ShortcutModels"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
-    xmlns:viewModel="clr-namespace:DailyTracker.Application.Shortcut.ViewModels.FlyoutViewModel;assembly=DailyTracker.MVVM"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:flyout="clr-namespace:DailyTracker.MVVM.Shortcut.ViewModels.Flyout;assembly=DailyTracker.MVVM"
+    xmlns:shortcutModels1="clr-namespace:DailyTracker.MVVM.Shortcut.Models.ShortcutModels;assembly=DailyTracker.MVVM">
 
     <Grid.Resources>
 
@@ -144,7 +143,7 @@
                         </Interaction.Behaviors>
 
                         <TreeView.Styles>
-                            <Style Selector="TreeViewItem" x:DataType="shortcutModels:ShortcutModel">
+                            <Style Selector="TreeViewItem" x:DataType="shortcutModels1:ShortcutModel">
                                 <Setter Property="ToolTip.Tip" Value="{Binding Info, Mode=OneWay}" />
                                 <Setter Property="IsVisible">
                                     <Setter.Value>
@@ -160,7 +159,7 @@
                         </TreeView.Styles>
 
                         <TreeView.ItemTemplate>
-                            <TreeDataTemplate ItemsSource="{Binding Shortcuts, Mode=OneWay}" x:DataType="shortcutModels:ShortcutModel">
+                            <TreeDataTemplate ItemsSource="{Binding Shortcuts, Mode=OneWay}" x:DataType="shortcutModels1:ShortcutModel">
 
                                 <StackPanel
                                     HorizontalAlignment="Stretch"
@@ -169,7 +168,7 @@
 
                                     <Interaction.Behaviors>
                                         <EventTriggerBehavior EventName="DoubleTapped">
-                                            <InvokeCommandAction Command="{Binding #mainRoot.((viewModel:ShortcutFlyoutViewModel)DataContext).OpenShortcutCommand, Mode=OneWay}" CommandParameter="{Binding ., Mode=OneWay}" />
+                                            <InvokeCommandAction Command="{Binding #mainRoot.((flyout:ShortcutFlyoutViewModel)DataContext).OpenShortcutCommand, Mode=OneWay}" CommandParameter="{Binding ., Mode=OneWay}" />
                                         </EventTriggerBehavior>
                                     </Interaction.Behaviors>
 
@@ -243,7 +242,7 @@
                         </Interaction.Behaviors>
 
                         <myControls:CustomTreeView.Styles>
-                            <Style Selector="TreeViewItem" x:DataType="shortcutModels:ShortcutModel">
+                            <Style Selector="TreeViewItem" x:DataType="shortcutModels1:ShortcutModel">
                                 <Setter Property="ToolTip.Tip" Value="{Binding Info, Mode=OneWay}" />
                                 <Setter Property="IsVisible">
                                     <Setter.Value>
@@ -257,14 +256,14 @@
                                 </Setter>
                             </Style>
 
-                            <Style Selector="TreeViewItem:empty /template/ ToggleButton#PART_ExpandCollapseChevron" x:DataType="shortcutModels:ShortcutModel">
+                            <Style Selector="TreeViewItem:empty /template/ ToggleButton#PART_ExpandCollapseChevron" x:DataType="shortcutModels1:ShortcutModel">
                                 <Setter Property="IsVisible" Value="{Binding HasChildren, Mode=OneWay}" />
                             </Style>
                         </myControls:CustomTreeView.Styles>
 
                         <myControls:CustomTreeView.ItemTemplate>
 
-                            <TreeDataTemplate ItemsSource="{Binding Shortcuts, Mode=OneWay}" x:DataType="shortcutModels:ShortcutModel">
+                            <TreeDataTemplate ItemsSource="{Binding Shortcuts, Mode=OneWay}" x:DataType="shortcutModels1:ShortcutModel">
                                 <TextBlock
                                     FontFamily="{StaticResource ElMessiriFont}"
                                     FontSize="15"

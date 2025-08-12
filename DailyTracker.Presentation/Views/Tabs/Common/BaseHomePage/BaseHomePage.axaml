@@ -1,15 +1,15 @@
 ﻿<UserControl
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.BaseHomePage"
-    x:DataType="listViewModels:GenericModelHomeViewModel"
+    x:DataType="home:GenericModelHomeViewModel"
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Common.CommonViewModels.GenericModelHomeViewModels;assembly=DailyTracker.MVVM"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:home="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Home;assembly=BuildBase.MVVM">
 
     <ListBox
         HorizontalAlignment="Stretch"
@@ -27,7 +27,7 @@
         <ListBox.ItemTemplate>
             <DataTemplate>
                 <controls:HeaderTile
-                    Command="{Binding ElementName=root, Path=((listViewModels:GenericModelHomeViewModel)DataContext).NavigationItemClickCommand, Mode=OneWay}"
+                    Command="{Binding ElementName=root, Path=((home:GenericModelHomeViewModel)DataContext).NavigationItemClickCommand, Mode=OneWay}"
                     CommandParameter="{Binding Mode=OneWay}"
                     Description="{Binding Description, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
                     Title="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}">

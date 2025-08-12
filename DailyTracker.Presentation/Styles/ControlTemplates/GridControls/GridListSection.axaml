@@ -6,9 +6,8 @@
     xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:system="clr-namespace:System;assembly=System.Runtime"
-    xmlns:todoModel="clr-namespace:DailyTracker.Application.Todos.Models.TodoModels;assembly=DailyTracker.MVVM"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:todoModels="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM">
 
     <Design.PreviewWith>
         <Border Padding="20">
@@ -22,7 +21,7 @@
                 <controls:GridListSection ItemCornerRadius="{StaticResource ItemCornerRadius}" ViewModel="{x:Static decoys:Decoys.DecoyGridListViewModel}">
                     <controls:GridListSection.ItemTemplate>
 
-                        <DataTemplate x:DataType="todoModel:TodoModel" x:Key="TodoItemTemplate">
+                        <DataTemplate x:DataType="todoModels:TodoModel" x:Key="TodoItemTemplate">
                             <Border
                                 BorderBrush="{Binding CompletionState, Mode=OneWay, Converter={StaticResource CompletionStateToBrushConverter}}"
                                 BorderThickness="2"
@@ -247,7 +246,7 @@
                                 CornerRadius="9"
                                 DockPanel.Dock="Right"
                                 Foreground="OrangeRed"
-                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ViewModel.EnableNavigateToItem, Mode=OneWay}"
                                 Margin="5,0,0,0">
                                 <StackPanel Orientation="Horizontal" Spacing="5">
                                     <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Add}" />

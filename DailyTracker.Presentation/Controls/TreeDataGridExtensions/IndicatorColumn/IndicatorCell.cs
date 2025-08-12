@@ -1,14 +1,15 @@
 using System.Reactive.Subjects;
 using Avalonia.Controls.Models;
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Data;
-using DailyTracker.Base.Application.BaseModels;
+using DailyTracker.MVVM.Base.BaseModels;
 
 namespace DailyTracker.Controls;
 
+#pragma warning disable TDG001
 public class IndicatorCell : NotifyingBase, ICell, IDisposable
+#pragma warning restore TDG001
 {
-    private readonly ISubject<BindingValue<BaseModel?>>? _binding;
+    private readonly IObservable<BindingValue<BaseModel?>>? _binding;
+    private readonly IObserver<BindingValue<BaseModel?>> _observer;
     private readonly IDisposable? _subscription;
     private BaseModel? _value;
 
@@ -17,10 +18,11 @@ public class IndicatorCell : NotifyingBase, ICell, IDisposable
         _value = value;
     }
 
-    public IndicatorCell(ISubject<BindingValue<BaseModel?>> binding)
+    public IndicatorCell(IObservable<BindingValue<BaseModel?>> binding,IObserver<BindingValue<BaseModel?>> observer)
     {
         _binding = binding;
-        
+        _observer = observer;
+
         _subscription = binding.Subscribe(x =>
         {
             if (x.HasValue)
@@ -38,7 +40,7 @@ public class IndicatorCell : NotifyingBase, ICell, IDisposable
         set
         {
             if (RaiseAndSetIfChanged(ref _value, value))
-                _binding!.OnNext(value);
+                _observer.OnNext(value);
         }
     }
 

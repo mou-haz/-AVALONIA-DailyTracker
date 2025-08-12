@@ -2,25 +2,27 @@
     DetailsTemplate="{StaticResource DetailsTemplate}"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.WalletView"
-    x:DataType="detailsViewModel:WalletDetailsViewModel"
+    x:DataType="details:WalletDetailsViewModel"
     x:TypeArguments="walletModels:WalletModel,walletEntities:WalletEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:controls1="clr-namespace:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:detailsViewModel="clr-namespace:DailyTracker.Application.Wallet.ViewModels.DetailsViewModel;assembly=DailyTracker.MVVM"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
     xmlns:walletEntities="clr-namespace:DailyTracker.Domain.Entities.WalletEntities;assembly=DailyTracker.Domain"
-    xmlns:walletModels="clr-namespace:DailyTracker.Application.Wallet.WalletModels;assembly=DailyTracker.MVVM"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:walletTypes="clr-namespace:DailyTracker.Base.Domain.Enums.WalletTypes;assembly=BuildBase.Domain">
+    xmlns:details="clr-namespace:DailyTracker.MVVM.Wallet.ViewModels.Details;assembly=DailyTracker.MVVM"
+    xmlns:wallet="clr-namespace:DailyTracker.Base.Domain.Enums.Wallet;assembly=BuildBase.Domain"
+    xmlns:walletTypes="clr-namespace:DailyTracker.Base.Domain.Enums.Wallet.PayoutFrequencies;assembly=BuildBase.Domain"
+    xmlns:profitBases="clr-namespace:DailyTracker.Base.Domain.Enums.Wallet.ProfitBases;assembly=BuildBase.Domain"
+    xmlns:walletModels="clr-namespace:DailyTracker.MVVM.Wallet.Models;assembly=DailyTracker.MVVM">
 
     <views:DetailsPageWithAuxillarySupport.Resources>
 
-        <DataTemplate x:DataType="detailsViewModel:WalletDetailsViewModel" x:Key="DetailsTemplate">
+        <DataTemplate x:DataType="details:WalletDetailsViewModel" x:Key="DetailsTemplate">
             <Grid ColumnDefinitions="*,10,42">
 
                 <Border
@@ -62,7 +64,7 @@
                             <ComboBox
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Center"
-                                ItemsSource="{local:EnumValues Type=walletTypes:WalletType}"
+                                ItemsSource="{local:EnumValues Type=wallet:WalletType}"
                                 PlaceholderText="{local:Localize Key=WalletType}"
                                 SelectedItem="{Binding EditableItem.Type, Mode=TwoWay}"
                                 x:Name="walletTypeBox">
@@ -96,7 +98,7 @@
                                 <ComboBox
                                     HorizontalAlignment="Stretch"
                                     HorizontalContentAlignment="Center"
-                                    ItemsSource="{x:Static walletTypes:ProfitBase.List}"
+                                    ItemsSource="{x:Static profitBases:ProfitBase.List}"
                                     PlaceholderText="{local:Localize Key=WalletProfitBase}"
                                     SelectedItem="{Binding EditableItem.ProfitBase, Mode=TwoWay}">
                                     <ComboBox.ItemTemplate>
@@ -136,7 +138,7 @@
                                 <ComboBox
                                     HorizontalAlignment="Stretch"
                                     HorizontalContentAlignment="Center"
-                                    ItemsSource="{local:EnumValues Type=walletTypes:ProfitType}"
+                                    ItemsSource="{local:EnumValues Type=wallet:ProfitType}"
                                     PlaceholderText="{local:Localize Key=WalletProfitType}"
                                     SelectedItem="{Binding EditableItem.ProfitType, Mode=TwoWay}">
                                     <ComboBox.ItemTemplate>

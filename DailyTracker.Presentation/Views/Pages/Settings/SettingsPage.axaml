@@ -1,17 +1,17 @@
 ﻿<UserControl
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.SettingsPage"
-    x:DataType="homeViewModel:SettingsViewModel"
+    x:DataType="homeViewModel1:SettingsViewModel"
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:homeViewModel="clr-namespace:DailyTracker.Application.Settings.ViewModels.HomeViewModel;assembly=DailyTracker.MVVM"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:navigation="clr-namespace:DailyTracker.Base.Application.Utilities.Navigation;assembly=BuildBase.MVVM"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:homeViewModel1="clr-namespace:DailyTracker.MVVM.Settings.ViewModels.HomeViewModel;assembly=DailyTracker.MVVM"
+    xmlns:navigation1="clr-namespace:DailyTracker.Base.Application.Navigation;assembly=BuildBase.Application">
 
     <fluControls:NavigationView
         FlowDirection="RightToLeft"
@@ -42,8 +42,8 @@
                 Watermark="{local:Localize Key=Search}"
                 x:Name="tabsSearchBox">
                 <AutoCompleteBox.ItemTemplate>
-                    <DataTemplate x:DataType="navigation:NavigationItem">
-                        <TextBlock Text="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}" />
+                    <DataTemplate x:DataType="navigation1:INavigationItem">
+                        <TextBlock Text="{Binding Label, Mode=OneWay}" />
                     </DataTemplate>
                 </AutoCompleteBox.ItemTemplate>
                 <AutoCompleteBox.InnerRightContent>

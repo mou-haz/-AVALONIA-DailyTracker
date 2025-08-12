@@ -1,11 +1,11 @@
 ﻿<Grid
     Loaded="OnLoading"
     MaxHeight="600"
-    MaxWidth="635"
+    MaxWidth="650"
     RowDefinitions="Auto,*"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.NotificationsFlyoutContent"
-    x:DataType="viewModel:NotificationFlyoutViewModel"
+    x:DataType="flyout1:NotificationFlyoutViewModel"
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
@@ -13,9 +13,10 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
-    xmlns:viewModel="clr-namespace:DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;assembly=DailyTracker.MVVM"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:flyout1="clr-namespace:DailyTracker.MVVM.Notifications.ViewModels.Flyout;assembly=DailyTracker.MVVM"
+    xmlns:dailyTracker="clr-namespace:DailyTracker">
 
     <Grid.Styles>
         <Style Selector="myControls|FontIconButton">
@@ -49,103 +50,161 @@
         </ColumnDefinition>
     </Grid.ColumnDefinitions>
 
-    <myControls:FontIconButton
-        Classes="DefaultButton"
-        Command="{Binding DeleteSelectionCommand}"
-        Content="&#xE107;"
-        Foreground="Red"
-        Grid.Column="0"
-        Grid.Row="0"
-        Margin="7.5,0"
-        x:Name="deleteSelectionButton">
-
-        <Button.IsVisible>
-            <MultiBinding Converter="{x:Static views:NotificationsFlyoutContent.GetDeleteSelectionButtonVisibility}">
-                <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
-                <Binding Mode="OneWay" Path="#requiredNotificationsTabItem" />
-                <Binding Mode="OneWay" Path="#upcomingNotificationsTabItem" />
-            </MultiBinding>
-        </Button.IsVisible>
-
-        <Button.CommandParameter>
-            <MultiBinding Converter="{x:Static views:NotificationsFlyoutContent.GetDeleteSelectionButtonParameter}">
-                <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
-                <Binding Mode="OneWay" Path="#requiredNotificationsTabItem" />
-                <Binding Mode="OneWay" Path="#requiredTreeView.SelectedItems" />
-                <Binding Mode="OneWay" Path="#upcomingNotificationsTabItem" />
-                <Binding Mode="OneWay" Path="#upcomingTreeView.SelectedItems" />
-            </MultiBinding>
-        </Button.CommandParameter>
-    </myControls:FontIconButton>
-
-    <myControls:FontIconButton
-        Classes="DefaultButton"
-        Command="{Binding MarkSelectionDoneCommand}"
-        CommandParameter="{Binding #requiredTreeView.SelectedItems, Mode=OneWay}"
-        Content="&#xE10B;"
-        Foreground="Green"
-        Grid.Column="1"
-        Grid.Row="0"
-        Margin="0,0,7.5,0"
-        x:Name="markSelectionButton">
-
-        <Button.IsVisible>
-            <MultiBinding Converter="{x:Static views:NotificationsFlyoutContent.GetMarkSelectionButtonVisibility}">
-                <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
-                <Binding Mode="OneWay" Path="#requiredNotificationsTabItem" />
-            </MultiBinding>
-        </Button.IsVisible>
-
-    </myControls:FontIconButton>
-
-    <myControls:FontIconButton
-        Classes="DefaultButton"
-        Command="{Binding UpdateWalletCommand}"
-        CommandParameter="{Binding #requiredWalletsTreeView.SelectedItem, Mode=OneWay}"
-        Content="&#xE107;"
-        Foreground="Green"
-        Grid.Column="0"
-        Grid.ColumnSpan="2"
-        Grid.Row="0"
-        Margin="7.5,0"
-        x:Name="updateWalletButton">
-
-        <Button.IsVisible>
-            <MultiBinding Converter="{x:Static views:NotificationsFlyoutContent.GetUpdateWalletButtonVisibility}">
-                <Binding Mode="OneWay" Path="#mainPivot.SelectedItem" />
-                <Binding Mode="OneWay" Path="#alertsTabItem" />
-            </MultiBinding>
-        </Button.IsVisible>
-
-    </myControls:FontIconButton>
-
     <TabControl
         Grid.Column="0"
         Grid.ColumnSpan="2"
         Grid.Row="1"
         MaxHeight="500"
-        MaxWidth="600"
-        x:Name="mainPivot">
+        MaxWidth="650"
+        x:Name="mainPivot"
+        HorizontalAlignment="Stretch"
+        Margin="0"
+        Padding="0">
+
+        <TabControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <UniformGrid HorizontalAlignment="Stretch" Rows="1"/>
+            </ItemsPanelTemplate>
+        </TabControl.ItemsPanel>
 
         <TabControl.Items>
-            <TabItem IsSelected="True" x:Name="requiredNotificationsTabItem">
+            <TabItem IsSelected="True" x:Name="requiredNotificationsTabItem"
+                     Padding="5,0">
                 <TabItem.Header>
-                    <TextBlock Text="{Binding RequiredNotificationsNode.Text, Mode=OneWay}" Theme="{StaticResource BodyStrongTextBlockStyle}" />
+                    <Border HorizontalAlignment="Center"
+                            Padding="3,0">
+                        <StackPanel
+                            Orientation="Horizontal"
+                            Spacing="5">
+                            <TextBlock Text="&#xE8C9;"
+                                       FontSize="{StaticResource BodyStrongTextBlockFontSize}"
+                                       FontFamily="{StaticResource SymbolThemeFontFamily}" />
+                            <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}"
+                                       Text="{Binding RequiredNotificationsNode.Text, Mode=OneWay}" />
+                        </StackPanel>
+                    </Border>
                 </TabItem.Header>
 
-                <myControls:NotificationTreeControl
-                    HeaderCommand="{Binding LoadRequiredNotificationsCommand}"
-                    PredictedCount="{Binding RequiredNotificationsCount, Mode=OneWay}"
-                    RefreshOperation="{Binding RefreshRequiredNotificationsOperation}"
-                    Root="{Binding RequiredNotificationsNode}"
-                    SelectionChangedCommand="{Binding SelectionChangedCommand}"
-                    x:Name="requiredTreeView" />
+                <Grid>
+                    <TextBlock HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="10,15,10,0"
+                               MinHeight="40"
+                               Text="{dailyTracker:Localize Key=NotEnoughtDataTextBlock.Text}"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding RequiredNotificationsNode.HasSubItems, Converter={StaticResource NegativeConverter}, Mode=OneWay}" />
+
+                    <Grid RowSpacing="7"
+                          ColumnSpacing="5"
+                          IsVisible="{Binding RequiredNotificationsNode.HasSubItems, Mode=OneWay}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <myControls:NotificationTreeControl x:Name="requiredNotificationsTreeView"
+                                                            HeaderCommand="{Binding LoadRequiredNotificationsCommand}"
+                                                            PredictedCount="{Binding RequiredNotificationsCount, Mode=OneWay}"
+                                                            RefreshOperation="{Binding RefreshRequiredNotificationsOperation}"
+                                                            Root="{Binding RequiredNotificationsNode}"
+                                                            SelectionChangedCommand="{Binding SelectedNotificationsChangedCommand}"
+                                                            SelectionMode="Multiple"
+                                                            Grid.ColumnSpan="3" />
+
+                        <myControls:FontIconButton Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   Command="{Binding DeleteNotificationsCommand}"
+                                                   CommandParameter="{Binding #requiredNotificationsTreeView.SelectedItems, Mode=OneWay}"
+                                                   Classes="DefaultButton"
+                                                   HorizontalAlignment="Stretch"
+                                                   Content="&#xE107;"
+                                                   Foreground="Red" />
+
+                        <myControls:FontIconButton Grid.Column="2"
+                                                   Grid.Row="1"
+                                                   Command="{Binding MarkNotificationsDoneCommand}"
+                                                   CommandParameter="{Binding #requiredNotificationsTreeView.SelectedItems, Mode=OneWay}"
+                                                   Classes="DefaultButton"
+                                                   HorizontalAlignment="Stretch"
+                                                   Content="&#xE10B;"
+                                                   Foreground="Green" />
+                    </Grid>
+                </Grid>
 
             </TabItem>
 
-            <TabItem x:Name="upcomingNotificationsTabItem">
+            <TabItem x:Name="todosPivotItem"
+                     Padding="5,0">
                 <TabItem.Header>
-                    <TextBlock Text="{Binding UpcomingNotificationsNode.Text, Mode=OneWay}" Theme="{StaticResource BodyStrongTextBlockStyle}" />
+                    <Border HorizontalAlignment="Center"
+                            Padding="3,0">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="10">
+                            <TextBlock Text="&#xE8C9;"
+                                       FontSize="{StaticResource BodyStrongTextBlockFontSize}"
+                                       FontFamily="{StaticResource SymbolThemeFontFamily}" />
+                            <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}"
+                                       Text="{Binding RequiredTodosNode.Text, Mode=OneWay}" />
+                        </StackPanel>
+                    </Border>
+                </TabItem.Header>
+
+                <Grid>
+                    <TextBlock HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="10,15,10,0"
+                               MinHeight="40"
+                               Text="{dailyTracker:Localize Key=NotEnoughtDataTextBlock.Text}"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding TodoNodes.HasItems, Converter={StaticResource NegativeConverter}, Mode=OneWay}" />
+
+                    <Grid RowSpacing="7"
+                          ColumnSpacing="5"
+                          IsVisible="{Binding TodoNodes.HasItems, Mode=OneWay}" ColumnDefinitions="2*,*,*"
+                          RowDefinitions="*,Auto">
+
+                        <myControls:NotificationTreeControl x:Name="todosTreeView"
+                                                            HeaderCommand="{Binding LoadRequiredTodosCommand}"
+                                                            PredictedCount="{Binding RequiredTodosCount, Mode=OneWay}"
+                                                            RefreshOperation="{Binding RefreshTodosOperation}"
+                                                            Root="{Binding RequiredTodosNode}"
+                                                            SelectionChangedCommand="{Binding SelectedTodosChangedCommand}"
+                                                            SelectionMode="Multiple"
+                                                            Grid.ColumnSpan="3" />
+                        
+                        <myControls:FontIconButton Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   Command="{Binding DeleteTodoCommand}"
+                                                   CommandParameter="{Binding #todosTreeView.SelectedItems, Mode=OneWay}"
+                                                   Classes="DefaultButton"
+                                                   HorizontalAlignment="Stretch"
+                                                   Content="&#xE107;"
+                                                   Foreground="Red" />
+
+                        <myControls:FontIconButton Grid.Column="2"
+                                                   Grid.Row="1"
+                                                   Command="{Binding MarkTodoAsDoneCommand}"
+                                                   CommandParameter="{Binding #todosTreeView.SelectedItems, Mode=OneWay}"
+                                                   Classes="DefaultButton"
+                                                   HorizontalAlignment="Stretch"
+                                                   Content="&#xE10B;"
+                                                   Foreground="Green" />
+                    </Grid>
+                </Grid>
+
+            </TabItem>
+
+            <TabItem x:Name="upcomingNotificationsTabItem"
+                     Padding="5,0">
+                <TabItem.Header>
+                    <TextBlock Padding="3,0" Text="{Binding UpcomingNotificationsNode.Text, Mode=OneWay}"
+                               Theme="{StaticResource BodyStrongTextBlockStyle}" />
                 </TabItem.Header>
 
                 <myControls:NotificationTreeControl
@@ -153,33 +212,8 @@
                     PredictedCount="{Binding UpcomingNotificationsCount, Mode=OneWay}"
                     RefreshOperation="{Binding RefreshUpcomingNotificationsOperation}"
                     Root="{Binding UpcomingNotificationsNode}"
-                    SelectionChangedCommand="{Binding SelectionChangedCommand}"
                     x:Name="upcomingTreeView" />
 
-            </TabItem>
-
-            <TabItem x:Name="alertsTabItem">
-                <TabItem.Header>
-                    <TextBlock Text="{Binding AlertsNotificationsNode.Text, Mode=OneWay}" Theme="{StaticResource BodyStrongTextBlockStyle}" />
-                </TabItem.Header>
-
-                <DockPanel>
-                    <myControls:NotificationTreeControl
-                        IsExpandedAtStart="True"
-                        Focusable="False"
-                        Root="{Binding AlertsNotificationsNode}"
-                        x:Name="alertsTreeView"
-                        DockPanel.Dock="Top"/>
-                    
-                    <myControls:NotificationTreeControl
-                        HeaderCommand="{Binding LoadRequiredWalletsCommand}"
-                        PredictedCount="{Binding RequiredWalletsCount, Mode=OneWay}"
-                        RefreshOperation="{Binding RefreshRequiredWalletsOperation}"
-                        Root="{Binding RequiredWalletsNode}"
-                        SelectionChangedCommand="{Binding SelectionChangedCommand}"
-                        SelectionMode="Single"
-                        x:Name="requiredWalletsTreeView" />
-                </DockPanel>
             </TabItem>
 
         </TabControl.Items>

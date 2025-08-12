@@ -4,11 +4,10 @@
     xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
-    xmlns:listViewModels="clr-namespace:DailyTracker.Application.Common.CommonViewModels.ListViewModels;assembly=DailyTracker.MVVM"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="clr-namespace:DailyTracker.MVVM.Base.ViewModels.List.Common;assembly=BuildBase.MVVM">
 
     <ControlTheme TargetType="myControls:DataGridListControl" x:Key="{x:Type myControls:DataGridListControl}">
         <Setter Property="Template">
@@ -48,7 +47,7 @@
                                         DockPanel.Dock="Left"
                                         Foreground="OrangeRed"
                                         IsEnabled="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.SelectedItem, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
-                                        IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}"
+                                        IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.EnableNavigateToItem, Mode=OneWay}"
                                         Margin="5,0,0,0">
                                         <DropDownButton.Content>
                                             <TextBlock
@@ -59,7 +58,7 @@
 
                                         <DropDownButton.Flyout>
 
-                                            <MenuFlyout Placement="Bottom" x:DataType="listViewModels:ListViewModelBase">
+                                            <MenuFlyout Placement="Bottom" x:DataType="common:ListViewModelBase">
                                                 <MenuItem
                                                     Command="{Binding NavigateToItemCommand, Mode=OneWay}"
                                                     CommandParameter="{Binding SelectedItem, Mode=OneWay}"
@@ -111,7 +110,7 @@
                                         CornerRadius="9"
                                         DockPanel.Dock="Right"
                                         Foreground="OrangeRed"
-                                        IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.CanNavigateToItem, Mode=OneWay}"
+                                        IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.EnableNavigateToItem, Mode=OneWay}"
                                         Margin="5,0,0,0">
                                         <StackPanel Orientation="Horizontal" Spacing="5">
                                             <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Add}" />

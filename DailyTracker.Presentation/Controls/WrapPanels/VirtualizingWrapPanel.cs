@@ -1,7 +1,6 @@
-using System.Collections.Specialized;
-using Avalonia.Layout;
 using Avalonia.Utilities;
 using Avalonia.VisualTree;
+using Visual = Avalonia.Visual;
 
 namespace DailyTracker.Controls;
 

@@ -1,5 +1,4 @@
-using Avalonia.Controls.Models.TreeDataGrid;
-using DailyTracker.Base.Application.BaseModels;
+using DailyTracker.MVVM.Base.BaseModels;
 
 namespace DailyTracker.Controls;
 
@@ -12,5 +11,9 @@ public class IndicatorColumn<TModel>(
         options ?? new())
     where TModel : class
 {
-    public override ICell CreateCell(IRow<TModel> row) => new IndicatorCell(CreateBindingExpression(row.Model));
+    public override ICell CreateCell(IRow<TModel> row)
+    {
+        var bindingExpression = CreateBindingExpression(row.Model);
+        return new IndicatorCell(bindingExpression, bindingExpression);
+    }
 }

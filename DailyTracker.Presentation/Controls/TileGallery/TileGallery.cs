@@ -1,6 +1,3 @@
-using Avalonia.Controls.Templates;
-using Avalonia.Layout;
-
 namespace DailyTracker.Controls;
 
 public sealed partial class TileGallery : TemplatedControl

@@ -4,8 +4,9 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Threading;
+using DailyTracker.Base.Application.Services.Dialog;
+using DailyTracker.Base.Application.Services.Dialog.DialogMessages;
 using DailyTracker.Base.Application.Services.DialogService;
-using DailyTracker.Base.Application.Services.DialogService.DialogMessages;
 using DailyTracker.Base.Domain.Helpers.ResultRecords;
 using DailyTracker.Controls;
 using DailyTracker.TestDesktop;
@@ -22,13 +23,13 @@ public sealed class DialogService : IDialogService
         _topLevelFactory = App.GetTopLevel;
     }
 
-    public async ValueTask<Result<bool>> ShowAsync(DialogMessage message)
+    public async ValueTask<Result<bool>> ShowMessageAsync(DialogMessage message)
     {
         var result = await CommonShowAsync(message, _message => _message.Content).ConfigureAwait(false);
         return result.Item1 == ContentDialogResult.Primary;
     }
 
-    public async ValueTask<Result<string>> GetTextDialogAsync(TextInputDialogMessage message)
+    public async ValueTask<Result<string>> PromptTextAsync(TextInputDialogMessage message)
     {
         var result = await CommonShowAsync(message, _message => new TextBox
         {
@@ -44,7 +45,7 @@ public sealed class DialogService : IDialogService
             : Result<string>.Error("Error : operation cancelled by user");
     }
 
-    public async ValueTask<Result<double>> InputDigitDialogAsync(NumericInputDialogMessage message)
+    public async ValueTask<Result<double>> PromptNumberAsync(NumericInputDialogMessage message)
     {
         var result = await CommonShowAsync(message, _message => new NumberBox
         {
@@ -63,7 +64,7 @@ public sealed class DialogService : IDialogService
             : Result<double>.Error("Error : operation cancelled by user");
     }
 
-    public async ValueTask<Result<DateTime?>> InputDateTimeDialogAsync(DatetimeInputDialogMessage message)
+    public async ValueTask<Result<DateTime?>> PromptDateTimeAsync(DatetimeInputDialogMessage message)
     {
         var result = await CommonShowAsync(message, _message =>
             new DateTimePicker
@@ -81,8 +82,7 @@ public sealed class DialogService : IDialogService
             : Result<DateTime?>.Error("Error : operation cancelled by user");
     }
 
-    public async ValueTask<Result<T>> InputClosedMultipleChoiceDialogAsync<T>(
-        ClosedEnumerationInputDialogMessage<T> message)
+    public async ValueTask<Result<T>> PromptChoiceAsync<T>(ClosedEnumerationInputDialogMessage<T> message)
     {
         var result = await CommonShowAsync(message, _message =>
             new ComboBox

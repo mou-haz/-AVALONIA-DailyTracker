@@ -1,10 +1,7 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:collections="clr-namespace:Avalonia.Collections;assembly=Avalonia.Base"
-    xmlns:dailyTracker="clr-namespace:DailyTracker"
     xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:operation="clr-namespace:DailyTracker.Base.Application.Utilities.Operation;assembly=BuildBase.Application"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.PreviewWith>

@@ -1,6 +1,4 @@
-﻿using DailyTracker.Base.Application.Services.NotificationService;
-
-namespace DailyTracker.Controls;
+﻿namespace DailyTracker.Controls;
 
 public sealed partial class NotificationControl
 {

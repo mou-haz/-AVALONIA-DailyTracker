@@ -1,4 +1,4 @@
-﻿using DailyTracker.Application.Notifications.ViewModel.FlyoutViewModel;
+﻿using DailyTracker.MVVM.Notifications.ViewModels.Flyout;
 
 namespace DailyTracker.Views;
 

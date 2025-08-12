@@ -1,7 +1,7 @@
 ﻿<UserControl
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.TodoTimelineSchedulerPage"
-    x:DataType="viewModels:TodoSchedulerViewModel"
+    x:DataType="scheduler:TodoSchedulerViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:calendar="clr-namespace:SatialInterfaces.Controls.Calendar;assembly=CalendarControl"
     xmlns:controls="using:DailyTracker.Controls"
@@ -9,9 +9,9 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:viewModels="clr-namespace:DailyTracker.Application.Todos.ViewModels.SchedulerViewModel;assembly=DailyTracker.MVVM"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:appointment="clr-namespace:DailyTracker.Base.Application.Appointments;assembly=BuildBase.Application">
+    xmlns:appointment="clr-namespace:DailyTracker.Base.Application.Appointments;assembly=BuildBase.Application"
+    xmlns:scheduler="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Scheduler;assembly=DailyTracker.MVVM">
 
     <!--  Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"  -->
 

@@ -1,4 +1,4 @@
-﻿using DailyTracker.Application.Common.Services.LocalizationService;
+﻿using DailyTracker.Application.Services.Localization;
 using DailyTracker.Base.Application.Services.SettingService;
 
 namespace DailyTracker.Application.Services;

@@ -2,14 +2,13 @@
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:domainEntityFilter="clr-namespace:DailyTracker.Base.Application.Filtering;assembly=BuildBase.MVVM"
     xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:propertyExtensions="clr-namespace:DailyTracker.Base.Application.Filtering.PropertyExtensions;assembly=BuildBase.MVVM"
     xmlns:stylePreviewHelpers="clr-namespace:DailyTracker.Styles.StylePreviewHelpers"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:filterCriteriaItem="clr-namespace:DailyTracker.Base.Application.Filtering.FilterCriteriaItems;assembly=BuildBase.Application">
+    xmlns:filterCriteriaItem="clr-namespace:DailyTracker.Base.Application.Filtering.FilterCriteriaItems;assembly=BuildBase.Application"
+    xmlns:propertyExtensions1="clr-namespace:DailyTracker.MVVM.Base.Filtering.PropertyExtensions;assembly=BuildBase.MVVM">
 
     <Design.PreviewWith>
         <Border Padding="20" Width="550">
@@ -90,7 +89,7 @@
                             </TreeView.ItemContainerTheme>
 
                             <TreeView.ItemTemplate>
-                                <TreeDataTemplate ItemsSource="{Binding SubExtension, Mode=OneWay, Converter={StaticResource ObjectToEnumerableObjectConverter}}" x:DataType="propertyExtensions:PropertyExtension">
+                                <TreeDataTemplate ItemsSource="{Binding SubExtension, Mode=OneWay, Converter={StaticResource ObjectToEnumerableObjectConverter}}" x:DataType="propertyExtensions1:PropertyExtension">
                                     <DockPanel
                                         HorizontalAlignment="Stretch"
                                         LastChildFill="True"

@@ -1,5 +1,5 @@
-using DailyTracker.Base.Application.Services.NotificationService;
-using DailyTracker.Base.Application.Services.NotificationService.PushNotificationHelpers;
+using DailyTracker.Base.Application.Services.Notification.BadgeNotification;
+using DailyTracker.Base.Application.Services.Notification.PushNotifications;
 
 namespace DailyTracker.Presentation.Utilities.Decoys;
 

@@ -1,4 +1,5 @@
-﻿using DailyTracker.Application.Wallet.ViewModels.ListViewModels;
+﻿using DailyTracker.MVVM.Wallet.ViewModels.List;
+using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 
