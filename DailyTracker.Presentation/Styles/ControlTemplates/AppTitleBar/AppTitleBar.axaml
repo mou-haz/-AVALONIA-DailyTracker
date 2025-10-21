@@ -14,10 +14,10 @@
 
     <Design.PreviewWith>
         <Border Padding="20" Width="500">
-            <StackPanel Spacing="20">
-                <TextBlock Text="Some Text" />
+            <StackPanel Spacing="20" Background="Red">
+                <TextBlock Text="Some 2 Text" />
 
-                <myControls:AppTitleBar AppTitleText="Title" />
+                <myControls:AppTitleBar AppTitleText="Title" IsInitialized="True" Background="Red"/>
 
                 <Button Content="Click Me!" />
                 <Button Classes="accent" Content="Click Me!" />
@@ -267,9 +267,20 @@
                             IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.IsInitialized, Mode=OneWay}"
                             Margin="2.5,5"
                             x:Name="financesButtonRegion">
-                            <myControls:FontIconButton
+
+							<TextBlock Margin="0,3,0,0"
+									   Padding="0"
+									   HorizontalAlignment="Right"
+									   VerticalAlignment="Top"
+									   FontSize="14"
+									   FontWeight="Bold"
+									   Foreground="White"
+									   Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.FinanceAlertsCount, Mode=OneWay}" />
+
+							<myControls:FontIconButton
                                 Classes="CommandButton"
                                 Content="&#xE8EF;"
+                                CornerRadius="99"
                                 Margin="0,0,0,0"
                                 x:Name="financesFlyoutPopupButton">
                                 <Interaction.Behaviors>
@@ -288,7 +299,7 @@
                                 Margin="{StaticResource PopupContentPadding}"
                                 MaxHeight="350"
                                 Placement="BottomEdgeAlignedRight"
-                                PlacementTarget="{Binding #shortcutFlyoutPopupButton}"
+                                PlacementTarget="{Binding #financesFlyoutPopupButton}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
                                 x:Name="PART_FinancesFlyoutPopup">
