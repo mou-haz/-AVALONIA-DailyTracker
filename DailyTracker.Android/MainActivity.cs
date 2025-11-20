@@ -9,7 +9,6 @@ using Avalonia;
 using Avalonia.Android;
 using Avalonia.Labs.Notifications;
 using DailyTracker.Android.Services;
-using DailyTracker.Application.TitleBar;
 using DailyTracker.Infrastructure;
 using DailyTracker.MVVM.TitleBar;
 using DailyTracker.Services.CredentialManager;

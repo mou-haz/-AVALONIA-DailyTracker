@@ -1,4 +1,6 @@
-﻿using DailyTracker.MVVM.Shortcut.Models.ShortcutModels;
+﻿using System.Buffers;
+using DailyTracker.MVVM.Base.SummaryItems;
+using DailyTracker.MVVM.Shortcut.Models.ShortcutModels;
 using DailyTracker.MVVM.Shortcut.ViewModels.Flyout;
 
 namespace DailyTracker.Views;
@@ -16,7 +18,7 @@ public sealed partial class ShortcutsFlyoutContent : Grid
     private void OnLoading(object sender, RoutedEventArgs args)
     {
         Loaded -= OnLoading;
-        Unloaded += OnUnloaded;
+        //Unloaded += OnUnloaded;
 
         if (DataContext is ShortcutFlyoutViewModel ViewModel)
         {
@@ -35,25 +37,42 @@ public sealed partial class ShortcutsFlyoutContent : Grid
         {
             var argArray = args.AsArray();
 
-            if (argArray.Length < 4 || argArray[0] is not string searchText || argArray[1] is not bool ignoreCase ||
-                argArray[2] is not string shortcutModelName || argArray[3] is not IEnumerable<ShortcutModel> children)
+            if (argArray.Length < 3 || argArray[0] is not string searchText || argArray[1] is not bool ignoreCase ||
+                argArray[2] is not ITreeSummaryItem treeItem)
             {
                 return true;
             }
 
             return string.IsNullOrWhiteSpace(searchText) ||
-                   ShouldShortcutItemBeVisible(shortcutModelName, children, searchText, ignoreCase);
+                   ShouldShortcutItemBeVisible(treeItem, searchText, ignoreCase);
         });
 
-    private static bool ShouldShortcutItemBeVisible(string name, IEnumerable<ShortcutModel> shortcuts,
-        string highlightText, bool ignoreCase) => name.Contains(highlightText,
-                                                      ignoreCase
-                                                          ? StringComparison.OrdinalIgnoreCase
-                                                          : StringComparison.Ordinal) ||
-                                                  shortcuts.Any(childShortcut =>
-                                                      ShouldShortcutItemBeVisible(childShortcut.Name,
-                                                          childShortcut.Shortcuts, highlightText, ignoreCase));
+    private static bool ShouldShortcutItemBeVisible(ITreeSummaryItem root,
+        string highlightText, bool ignoreCase)
+    {
+        var searchValue = SearchValues.Create([highlightText], ignoreCase
+            ? StringComparison.OrdinalIgnoreCase
+            : StringComparison.Ordinal);
 
+        return GetRecursiveSummaryItemText(root).Any(name => name.ContainsAny(searchValue));
+    }
+
+    private static IEnumerable<string> GetRecursiveSummaryItemText(ITreeSummaryItem item)
+    {
+        yield return item.Text;
+        var subItems = item.SubItems?.OfType<ITreeSummaryItem>().SelectMany(GetRecursiveSummaryItemText);
+
+        if (subItems is null)
+        {
+            yield break;
+        }
+        
+        foreach (var subItem in subItems)
+        {
+            yield return subItem;
+        }
+    }
+    
     public static FuncMultiValueConverter<object, IList<object>> GetButtonParameter = new(
         parameters =>
         {

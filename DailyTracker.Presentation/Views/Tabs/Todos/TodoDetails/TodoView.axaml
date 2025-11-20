@@ -3,15 +3,16 @@
     x:Class="DailyTracker.Views.TodoView"
     x:DataType="details:TodoDetailsViewModel"
     x:Name="root"
-    x:TypeArguments="todoModels1:TodoModel, todoEntities:TodoEntity"
+    x:TypeArguments="todos:TodoModel, todoEntities:TodoEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:todoEntities="clr-namespace:DailyTracker.Domain.Entities.TodoEntities;assembly=DailyTracker.Domain"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:details="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Details;assembly=DailyTracker.MVVM"
-    xmlns:todoModels1="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM">
+    xmlns:todoModels1="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM"
+    xmlns:todoEntities="clr-namespace:DailyTracker.Domain.Entities.Todos;assembly=DailyTracker.Domain"
+    xmlns:todos="clr-namespace:DailyTracker.MVVM.Todos.Models.Todos;assembly=DailyTracker.MVVM">
 
     <views:GenericDetailsPage.DetailsTemplate>
         <DataTemplate x:DataType="details:TodoDetailsViewModel">

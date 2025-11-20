@@ -8,7 +8,7 @@ public sealed class PropertyToDisplayNameConverter : IValueConverter
     {
         if (value is MemberInfo member)
         {
-            return member.GetPropertyDisplayName();
+            return member.GetMemberDisplayName();
         }
         return value;
     } 

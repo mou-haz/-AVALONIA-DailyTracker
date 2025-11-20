@@ -1,4 +1,5 @@
-﻿using DailyTracker.MVVM.Finances.Models.FinanceModels;
+﻿using DailyTracker.Domain.Entities.Finances;
+using DailyTracker.MVVM.Finances.Models.FinanceModels;
 using DailyTracker.MVVM.Finances.Models.ProductModels;
 using DailyTracker.MVVM.Finances.ViewModels.Details;
 
@@ -35,10 +36,10 @@ public sealed partial class FinanceView : DetailsPageWithAuxillarySupport<Financ
 
                 new NumericColumn<ProductModel>(
                     LocalizationManager.Instance["Quantity"],
-                    model => model.Quantity,
+                    model => (double)model.Quantity,
                     nameof(ProductModel.Quantity),
                     width: GridLength.Star,
-                    displayFormat: "N0"),
+                    displayFormat: "0.##"),
 
                 new TemplateColumn<ProductModel>(
                     LocalizationManager.Instance["Name"],
@@ -51,21 +52,21 @@ public sealed partial class FinanceView : DetailsPageWithAuxillarySupport<Financ
                     model => (double)model.ProductDue,
                     nameof(ProductModel.ProductDue),
                     width: GridLength.Star,
-                    displayFormat: "N2"),
+                    displayFormat: "0.##"),
 
                 new NumericColumn<ProductModel>(
                     LocalizationManager.Instance["ProductPaid"],
                     model =>(double) model.ProductPaid,
                     nameof(ProductModel.ProductPaid),
                     width: GridLength.Star,
-                    displayFormat: "N2"),
+                    displayFormat: "0.##"),
 
                 new NumericColumn<ProductModel>(
                     LocalizationManager.Instance["FinalPrice"],
                     model =>(double) model.FinalPrice,
                     nameof(ProductModel.FinalPrice),
                     width: GridLength.Star,
-                    displayFormat: "N2"),
+                    displayFormat: "0.##"),
             ]);
 
             return result;

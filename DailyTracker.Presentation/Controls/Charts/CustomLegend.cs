@@ -14,7 +14,7 @@ public class CustomLegend : IChartLegend
     //private readonly StackPanel<RoundedRectangleGeometry, SkiaSharpDrawingContext> _stackPanel = new();
     private readonly SolidColorPaint _fontPaint = new( /*new SKColor(30, 20, 30)*/SKColors.Beige)
     {
-        SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold),
+        //SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold),
         ZIndex = s_zIndex + 1
     };
 

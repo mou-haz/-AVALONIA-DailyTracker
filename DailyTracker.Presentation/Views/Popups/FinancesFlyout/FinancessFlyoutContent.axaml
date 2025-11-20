@@ -88,9 +88,8 @@
 
                         <myControls:NotificationTreeControl x:Name="financesTreeView"
                                                             Grid.ColumnSpan="3"
-                                                            HeaderCommand="{Binding LoadRequiredFinancesCommand}"
                                                             PredictedCount="{Binding RequiredFinancesCount, Mode=OneWay}"
-                                                            RefreshOperation="{Binding RefreshFinancesOperation}"
+                                                            RefreshOperation="{Binding FinanceNodes.LoadOperation}"
                                                             Root="{Binding RequiredFinancesNode}"
                                                             SelectionChangedCommand="{Binding SelectedFinancesChangedCommand}"
                                                             SelectionMode="Multiple" />
@@ -155,9 +154,8 @@
                                IsVisible="{Binding WalletsNodes.HasItems, Mode=OneWay, Converter={StaticResource NegativeConverter}}" />
 
                     <myControls:NotificationTreeControl x:Name="walletsTreeView"
-                                                        HeaderCommand="{Binding LoadRequiredWalletsCommand}"
                                                         PredictedCount="{Binding RequiredWalletsCount, Mode=OneWay}"
-                                                        RefreshOperation="{Binding RefreshWalletsOperation}"
+                                                        RefreshOperation="{Binding WalletsNodes.LoadOperation}"
                                                         Root="{Binding RequiredWalletsNode}"
                                                         SelectionMode="Single"
                                                         IsVisible="{Binding WalletsNodes.HasItems, Mode=OneWay}">
@@ -177,6 +175,7 @@
                                                Padding="3"
                                                FontFamily="El Messiri"
                                                FontSize="16"
+                                               Foreground="{DynamicResource TextControlForeground}"
                                                HorizontalAlignment="Stretch"
                                                TextAlignment="Start"
                                                Text="{Binding Text, Mode=OneWay}"

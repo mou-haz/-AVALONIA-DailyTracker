@@ -4,15 +4,16 @@
     xmlns:local="using:DailyTracker"
     xmlns:notificationTest1="clr-namespace:DailyTracker.Aval.TESTING.NotificationTest"
     xmlns:testing="using:DailyTracker.Infrastructure.TESTING"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:virtualization="clr-namespace:DailyTracker.Fiddle.TESTING.Virtualization">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
 
-            <testing:LoadingControlTest
-                DockPanel.Dock="Top"
+            <virtualization:VirtulaizationTest
+                MinHeight="800"
                 HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Stretch"
-                MinHeight="500" />
+                VerticalAlignment="Stretch" 
+                DockPanel.Dock="Top"/>
 
             <!--
         <testing:LoadingControlTest

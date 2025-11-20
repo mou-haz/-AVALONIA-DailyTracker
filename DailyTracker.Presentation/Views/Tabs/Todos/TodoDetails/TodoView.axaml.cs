@@ -1,4 +1,7 @@
-﻿namespace DailyTracker.Views;
+﻿using DailyTracker.Domain.Entities.Todos;
+using DailyTracker.MVVM.Todos.Models.Todos;
+
+namespace DailyTracker.Views;
 
 public sealed partial class TodoView : DetailsPageWithAuxillarySupport<TodoModel, TodoEntity>
 {

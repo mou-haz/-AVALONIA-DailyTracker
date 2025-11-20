@@ -1,3 +1,4 @@
+using System.Buffers;
 using DailyTracker.Base.Application.Suggestions;
 using DailyTracker.Base.Domain.Common.Collections.Observable;
 using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
@@ -58,7 +59,17 @@ public sealed class CustomAutoCompleteBoxWithSelectionCommandSuggestionSource : 
             return;
         }
 
-        AssociatedObject.FilterMode = AutoCompleteFilterMode.Contains;
+        //Populator already did it.
+        AssociatedObject.ItemFilter = static (value, item) => true;
+        //{
+        //    return string.IsNullOrWhiteSpace(value)
+        //        ? string.IsNullOrWhiteSpace(item as string)
+        //        : (item as string)?.ContainsAny(SearchValues.Create(
+        //                [value, .. value.ToLower().GetKeyboardLayouts()],
+        //                StringComparison.OrdinalIgnoreCase)) is true;
+        //};
+        AssociatedObject.FilterMode = AutoCompleteFilterMode.Custom;
+
         AssociatedObject.AsyncPopulator = Populator;
         AssociatedObject.MinimumPopulateDelay = TimeSpan.FromSeconds(.15);
 
@@ -68,7 +79,7 @@ public sealed class CustomAutoCompleteBoxWithSelectionCommandSuggestionSource : 
     private async Task<IEnumerable<object>> Populator(string? text, CancellationToken ct) =>
         SuggestionSource is not null
             ? await SuggestionSource.GetSuggestionsStream(BoundPropertyName, text)
-                .OrderBy(o => o is string strValue ? strValue.Length : 0)
+                .OrderByDescending(o => o is string strValue ? strValue.Length : 0)
                 .ThenBy(o => o)
                 .ToArrayAsync(ct)
             : null;

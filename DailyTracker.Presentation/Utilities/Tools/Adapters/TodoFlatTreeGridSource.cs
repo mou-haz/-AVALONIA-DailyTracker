@@ -1,3 +1,7 @@
+using DailyTracker.Domain.Entities.Todos;
+using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource.SourcesWithIndexMonitor;
+using DailyTracker.MVVM.Todos.Models.Todos;
+
 namespace DailyTracker;
 
 public sealed class TodoFlatTreeGridSource : FlatTreeDataGridSourceWithEnumeration<TodoModel, TodoEntity>

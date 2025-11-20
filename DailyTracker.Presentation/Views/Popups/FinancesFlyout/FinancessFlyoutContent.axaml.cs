@@ -14,7 +14,7 @@ public sealed partial class FinancesFlyoutContent : Grid
 
     private void OnLoading(object? sender, object args)
     {
-        Unloaded += OnUnloaded;
+        //Unloaded += OnUnloaded;
         Loaded -= OnLoading;
 
         ViewModel?.Setup();

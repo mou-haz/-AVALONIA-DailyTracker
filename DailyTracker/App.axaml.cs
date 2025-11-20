@@ -6,6 +6,7 @@ using DailyTracker.Application.Services.Activation;
 using DailyTracker.Application.Services.SettingService;
 using DailyTracker.Base.Application.Services.CloudBackup;
 using DailyTracker.Base.Domain.Common.Extensions;
+using DailyTracker.Core.CQRS.Decorators.AtomicDecorator;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
 using DailyTracker.Core.Services.LogService;
@@ -81,13 +82,11 @@ public partial class App : Avalonia.Application, IStartupControl
                 .SetupAvaloniaHead();
 
         SetupContainer?.Invoke(container);
-        
+
         _host = new HostBuilder()
             .UseContentRoot(AppContext.BaseDirectory)
             .UseServiceProviderFactory(new DryIocServiceProviderFactory(container))
-            .ConfigureAppConfiguration((_, configurationBuilder) =>
-                configurationBuilder.AddJsonFile("appsettings.json", optional: true))
-            .UseSerilog( (_, loggerConfiguration) =>
+            .UseSerilog((_, loggerConfiguration) =>
             {
                 var logDbPath =
                     DefaultLocalSettingsService.GetFullPathForFileInDataFolder("LoggingDb.db");
@@ -115,7 +114,7 @@ public partial class App : Avalonia.Application, IStartupControl
                     .WriteTo.Debug(
                         restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Information,
                         outputTemplate: serilogIOutputTemplate);
-                
+
                 if (Design.IsDesignMode || OperatingSystem.IsBrowser())
                 {
                     return;
@@ -129,9 +128,17 @@ public partial class App : Avalonia.Application, IStartupControl
                         outputTemplate: serilogIOutputTemplate,
                         maxDatabaseSizeInBytes: 15 * 1024 * 1024);
             })
+            .ConfigureAppConfiguration(configurationBuilder => configurationBuilder
+                .AddUserSecrets<App>()
+                .AddUserSecrets(ExternalAssemblies.CoreModule)
+                .AddJsonFile("appsettings.json", optional: true))
             .Build();
-
+        
         Ioc.Default.ConfigureServices(_host.Services);
+
+        var config = Ioc.Default.GetService<IConfiguration>();
+        var t = config.GetSection("googleDrive")["clientId"];
+
     }
 
     public static TopLevel? GetTopLevel() => Current?.ApplicationLifetime switch

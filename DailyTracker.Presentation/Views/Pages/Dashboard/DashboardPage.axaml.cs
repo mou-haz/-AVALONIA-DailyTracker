@@ -30,7 +30,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
 
     private void OnGridSizeChanged(object? sender, SizeChangedEventArgs e)
     {
-        /*if (!e.WidthChanged)
+        if (!e.WidthChanged)
         {
             return;
         }
@@ -43,31 +43,46 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
 
         isMini = newMini;
 
-        todoDashboard.IsMini = isMini;
-        financeDashboard.IsMini = isMini;
-
         if (isMini)
         {
             Classes.Add("IsMini");
             mainGrid.ColumnDefinitions = [];
-            mainGrid.RowDefinitions = RowDefinitions.Parse("7*,10,7*,10,3*");
+            mainGrid.RowDefinitions = RowDefinitions.Parse("Auto,10,Auto,10,2*,10,3*,10,3*,10,Auto,10,2*,10,3*,10,3*");
 
             scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
 
-            Grid.SetRow(financeDashboard, 2);
-            Grid.SetRow(newThisMonthSection, 4);
+            Grid.SetRow(TodoLabels, 4);
+            Grid.SetRow(TodoDurationChart, 6);
+            TodoDurationChart.MinHeight = 400;
+            Grid.SetRow(TodoCategoaryChart, 8);
+            TodoCategoaryChart.MinHeight = 400;
+            Grid.SetRow(SecondSeparator, 10);
+            Grid.SetRow(FinanceLabels, 12);
+            Grid.SetRow(FinanceTypesChart, 14);
+            FinanceTypesChart.MinHeight = 400;
+            Grid.SetRow(PortfolioChart, 16);
+            PortfolioChart.MinHeight = 400;
         }
         else
         {
             Classes.Remove("IsMini");
-            mainGrid.ColumnDefinitions = ColumnDefinitions.Parse("*,10,*");
-            mainGrid.RowDefinitions = RowDefinitions.Parse("7*,10,3*");
+            mainGrid.ColumnDefinitions = ColumnDefinitions.Parse("3*,10,4*,10,4*");
+            mainGrid.RowDefinitions = RowDefinitions.Parse("Auto,10,Auto,10,*,10,Auto,10,*");
 
             scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
 
-            Grid.SetRow(financeDashboard, 0);
-            Grid.SetRow(newThisMonthSection, 2);
-        }*/
+            Grid.SetRow(TodoLabels, 4);
+            Grid.SetRow(TodoDurationChart, 4);
+            TodoDurationChart.MinHeight = 0;
+            Grid.SetRow(TodoCategoaryChart, 4);
+            TodoCategoaryChart.MinHeight = 0;
+            Grid.SetRow(SecondSeparator, 6);
+            Grid.SetRow(FinanceLabels, 8);
+            Grid.SetRow(FinanceTypesChart, 8);
+            FinanceTypesChart.MinHeight = 0;
+            Grid.SetRow(PortfolioChart, 8);
+            PortfolioChart.MinHeight = 0;
+        }
     }
 
     public Func<object, ISeries[]> TodoSeriesGetter => series => series is ChartLineSeries chart
@@ -146,7 +161,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
         Text = LocalizationManager.Instance["DurationByCategoryLabel"].ToString(),
         Paint = new SolidColorPaint()
         {
-            SKTypeface = SKTypeface.FromFamilyName("Noto", SKTypefaceStyle.Bold),
+            //SKTypeface = SKTypeface.FromFamilyName("Noto", SKTypefaceStyle.Bold),
             Color = SKColors.White,
         }
     };
@@ -158,7 +173,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
         Text = LocalizationManager.Instance["FinancesPerMonth"].ToString(),
         Paint = new SolidColorPaint()
         {
-            SKTypeface = SKTypeface.FromFamilyName("Noto", SKTypefaceStyle.Bold),
+            //SKTypeface = SKTypeface.FromFamilyName("Noto", SKTypefaceStyle.Bold),
             Color = SKColors.White,
         }
     };
@@ -199,8 +214,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
                 Labelers.FormatCurrency(Math.Round(value, 2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol),
             LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8)
             {
-                SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
-                    SKFontStyleSlant.Upright)
+                //SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
             },
             Name = LocalizationManager.Instance["Sum"].ToString(),
             CrosshairLabelsBackground = SKColors.DarkOrange.AsLvcColor(),
@@ -222,8 +236,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
                 : financeXAxesLabelsList[(int)index],
             LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8)
             {
-                SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
-                    SKFontStyleSlant.Upright)
+               // SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
             },
             Name = LocalizationManager.Instance["DatetimeRange"].ToString(),
             LabelsAlignment = Align.Middle,
@@ -242,8 +255,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
             Labeler = index => index >= todoXAxesLabelsList.Count || index < 0 ? string.Empty : todoXAxesLabelsList[(int)index],
             LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8)
             {
-                SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
-                    SKFontStyleSlant.Upright)
+                //SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
             },
             Name = LocalizationManager.Instance["DatetimeRange"].ToString(),
             LabelsAlignment = Align.Middle,

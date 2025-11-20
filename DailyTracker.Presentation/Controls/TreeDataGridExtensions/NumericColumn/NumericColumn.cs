@@ -45,7 +45,7 @@ public class NumericColumn<TModel> : BaseColumnWithPropertyPath<TModel, double?>
     }
 
     public NumericColumn(object? header,
-        Func<TModel, double?> getter,
+        Expression<Func<TModel, double?>> getter,
         string propertyPath,
         [StringSyntax("NumericFormat")] string displayFormat,
         bool allowNullInput = false,

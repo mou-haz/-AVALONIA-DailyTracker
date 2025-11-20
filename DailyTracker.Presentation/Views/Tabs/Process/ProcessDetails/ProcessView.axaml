@@ -9,13 +9,13 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:processEntities="clr-namespace:DailyTracker.Domain.Entities.ProcessEntities;assembly=DailyTracker.Domain"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:processModels="clr-namespace:DailyTracker.MVVM.Process.ProcessModels;assembly=DailyTracker.MVVM"
     xmlns:processOutputs="clr-namespace:DailyTracker.Base.Domain.Enums.Process;assembly=BuildBase.Domain"
-    xmlns:detailsViewModel="clr-namespace:DailyTracker.MVVM.Process.ViewModels.Details;assembly=DailyTracker.MVVM">
+    xmlns:detailsViewModel="clr-namespace:DailyTracker.MVVM.Process.ViewModels.Details;assembly=DailyTracker.MVVM"
+    xmlns:processEntities="clr-namespace:DailyTracker.Domain.Entities.Process;assembly=DailyTracker.Domain">
 
     <views:DetailsPageWithAuxillarySupport.Resources>
 

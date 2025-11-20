@@ -1,4 +1,4 @@
-using DailyTracker.MVVM.Todos.Models.CheckpointModels;
+using DailyTracker.MVVM.Todos.Models.Checkpoints;
 using DailyTracker.MVVM.Todos.ViewModels.Details;
 
 namespace DailyTracker.Views;

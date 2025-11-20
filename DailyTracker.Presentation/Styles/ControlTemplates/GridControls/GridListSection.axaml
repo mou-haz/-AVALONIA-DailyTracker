@@ -7,7 +7,8 @@
     xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:todoModels="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM">
+    xmlns:todoModels="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM"
+    xmlns:todos="clr-namespace:DailyTracker.MVVM.Todos.Models.Todos;assembly=DailyTracker.MVVM">
 
     <Design.PreviewWith>
         <Border Padding="20">
@@ -21,7 +22,7 @@
                 <controls:GridListSection ItemCornerRadius="{StaticResource ItemCornerRadius}" ViewModel="{x:Static decoys:Decoys.DecoyGridListViewModel}">
                     <controls:GridListSection.ItemTemplate>
 
-                        <DataTemplate x:DataType="todoModels:TodoModel" x:Key="TodoItemTemplate">
+                        <DataTemplate x:DataType="todos:TodoModel" x:Key="TodoItemTemplate">
                             <Border
                                 BorderBrush="{Binding CompletionState, Mode=OneWay, Converter={StaticResource CompletionStateToBrushConverter}}"
                                 BorderThickness="2"

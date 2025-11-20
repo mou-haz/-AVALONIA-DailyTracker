@@ -11,7 +11,8 @@
     xmlns:view="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:list="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.List;assembly=DailyTracker.MVVM"
-    xmlns:todoModels1="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM">
+    xmlns:todoModels1="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM"
+    xmlns:todos="clr-namespace:DailyTracker.MVVM.Todos.Models.Todos;assembly=DailyTracker.MVVM">
 
     <controls:DataGridListControl CountLabel="{local:Localize Key=TodosCount}" ViewModel="{Binding Mode=OneWay}">
         <controls:DataGridListControl.HeaderFoot>
@@ -82,7 +83,7 @@
 
         <controls:DataGridListControl.Styles>
             <Style Selector="TreeDataGridRow">
-                <Setter Property="Background" x:DataType="todoModels1:TodoModel">
+                <Setter Property="Background" x:DataType="todos:TodoModel">
                     <Setter.Value>
                         <MultiBinding Converter="{x:Static view:TodoDataGridListView.TodoModelToBackgroundBrushConverter}">
                             <Binding Mode="OneWay" Path="Done" />
@@ -93,7 +94,7 @@
                     </Setter.Value>
                 </Setter>
 
-                <Setter Property="Foreground" x:DataType="todoModels1:TodoModel">
+                <Setter Property="Foreground" x:DataType="todos:TodoModel">
                     <Setter.Value>
                         <MultiBinding Converter="{x:Static view:TodoDataGridListView.TodoModelToForegroundBrushConverter}">
                             <Binding Mode="OneWay" Path="Done" />

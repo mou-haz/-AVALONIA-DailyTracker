@@ -12,7 +12,8 @@
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:tracking="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Tracking;assembly=DailyTracker.MVVM"
-    xmlns:trackWrapper="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels.TrackWrapper;assembly=DailyTracker.MVVM">
+    xmlns:trackWrapper="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels.TrackWrapper;assembly=DailyTracker.MVVM"
+    xmlns:trackWrapper1="clr-namespace:DailyTracker.MVVM.Todos.Models.Todos.TrackWrapper;assembly=DailyTracker.MVVM">
 
     <UserControl.Resources>
         <x:Double x:Key="TrackingMainButtonFontSize">50</x:Double>
@@ -90,7 +91,7 @@
                 </ListBox.Styles>
 
                 <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="trackWrapper:TodoTrackWrapper">
+                    <DataTemplate x:DataType="trackWrapper1:TodoTrackWrapper">
 
                         <Border
                             Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"

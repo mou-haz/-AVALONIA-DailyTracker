@@ -1,5 +1,6 @@
 ﻿using DailyTracker.MVVM.Base.DerivedModels.ViewWrapper;
 using DailyTracker.MVVM.Base.ViewModels.List.Helpers;
+using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource.SourcesWithIndexMonitor;
 
 namespace DailyTracker;
 
@@ -14,8 +15,9 @@ public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSour
     private readonly WeakEventListener<VirtualizingSource<TModel, TEntity>, object, NotifyCollectionChangedEventArgs>
         _weakListener;
 
-    public VirtualizingSource(IDispatcherService dispatcherService, ModelItemsSource<TModel, TEntity> itemsLoader)
-        : base(itemsLoader)
+    public VirtualizingSource(IDispatcherService dispatcherService, IMessenger messenger,
+        ModelItemsSource<TModel, TEntity> itemsLoader)
+        : base(itemsLoader, messenger, 30)
     {
         _dispatcherService = dispatcherService;
         _itemsImpl = new SourceWithIndexMonitor<TModel, TEntity>(itemsLoader);
@@ -47,10 +49,18 @@ public abstract class VirtualizingSource<TModel, TEntity> : AsyncIncrementalSour
     public override Task LoadPageAsync(int page = 15, CancellationToken cancellationToken = default) =>
         _itemsImpl.LoadPageAsync(page, cancellationToken);
 
-    protected override async void ClearItems()
+    protected override void ClearItems()
     {
         _itemsImpl.Clear();
     }
+
+    protected override TModel GetAt(Index index) => _itemsImpl[index];
+
+    protected override void Update(int index, TModel newItem) => _itemsImpl[index] = newItem;
+
+    protected override void AddNewItems(IEnumerable<TModel> enumerable) => _itemsImpl.AddRange(enumerable);
+
+    protected override void Insert(int index, TModel newItem) => _itemsImpl.Insert(index, newItem);
 
     public override void Remove(Predicate<TModel> filter)
     {

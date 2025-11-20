@@ -10,7 +10,6 @@ using Android.Widget;
 using AndroidX.Core.App;
 using Avalonia.Controls;
 using Avalonia.Labs.Notifications;
-using DailyTracker.Application.TitleBar;
 using DailyTracker.MVVM.TitleBar;
 using Uri = Android.Net.Uri;
 

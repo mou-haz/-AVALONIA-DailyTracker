@@ -1,4 +1,4 @@
-﻿using DailyTracker.Domain.Entities.ProcessEntities;
+﻿using DailyTracker.Domain.Entities.Process;
 using DailyTracker.MVVM.Process.ProcessModels;
 
 namespace DailyTracker.Views;

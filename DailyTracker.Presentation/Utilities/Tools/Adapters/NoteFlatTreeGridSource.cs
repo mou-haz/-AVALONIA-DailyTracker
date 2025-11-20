@@ -1,4 +1,5 @@
-using DailyTracker.Domain.Entities.NoteEntities;
+using DailyTracker.Domain.Entities.Notes;
+using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource.SourcesWithIndexMonitor;
 using DailyTracker.MVVM.Notes.Models;
 
 namespace DailyTracker;

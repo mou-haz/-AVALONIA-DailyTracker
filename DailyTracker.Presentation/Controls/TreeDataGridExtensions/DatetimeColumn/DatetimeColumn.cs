@@ -52,7 +52,7 @@ public sealed class DatetimeColumn<TModel> : BaseColumnWithPropertyPath<TModel, 
     }
 
     public DatetimeColumn(object? header,
-        Func<TModel, DateTime?> getter,
+        Expression<Func<TModel, DateTime?>> getter,
         string propertyPath,
         [StringSyntax("DateTimeFormat")] string displayFormat= "yyyy-MM-dd hh:mm tt",
         string nullText = "",

@@ -34,12 +34,21 @@
             </ComboBox>
         </HeaderedContentControl>
 
-        <HeaderedContentControl Header="{local:Localize Key=WalletProfitPercent}">
-            <NumericUpDown Margin="2,3"
+        <HeaderedContentControl Header="{local:Localize Key=WalletProfitPercent}"
+                                Margin="2,3,2,0">
+            <NumericUpDown
                            ValueChanged="OnProfitPercentageChanged"
                            x:Name="profitPercentNumberBox"
                            FormatString="P" />
         </HeaderedContentControl>
+
+        <TextBlock HorizontalAlignment="Center"
+                   TextAlignment="Center"
+                   Margin="2,0,2,3"
+                   x:Name="APR_Block" >
+            <Run Text="APR: "/>
+            <Run x:Name="APR_Value" Text="0%"/>
+        </TextBlock>
 
         <HeaderedContentControl Header="{local:Localize Key=WalletProfit}">
             <NumericUpDown Margin="2,3"

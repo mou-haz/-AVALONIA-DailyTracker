@@ -13,10 +13,10 @@
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:walletEntities="clr-namespace:DailyTracker.Domain.Entities.WalletEntities;assembly=DailyTracker.Domain"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:list="clr-namespace:DailyTracker.MVVM.Wallet.ViewModels.List;assembly=DailyTracker.MVVM"
-    xmlns:walletModels="clr-namespace:DailyTracker.MVVM.Wallet.Models;assembly=DailyTracker.MVVM">
+    xmlns:walletModels="clr-namespace:DailyTracker.MVVM.Wallet.Models;assembly=DailyTracker.MVVM"
+    xmlns:walletEntities="clr-namespace:DailyTracker.Domain.Entities.Wallet;assembly=DailyTracker.Domain">
 
     <UserControl.Resources>
 

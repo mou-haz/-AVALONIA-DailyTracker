@@ -4,12 +4,12 @@ public abstract class BaseColumnWithPropertyPath<TModel, TReturn> : ColumnBase<T
     where TModel : class
 {
     protected BaseColumnWithPropertyPath(object? header,
-        Func<TModel, TReturn?> getter,
+        Expression<Func<TModel, TReturn?>> getter,
         string propertyPath,
         string displayFormat,
         bool allowNullInput = false,
         GridLength? width = null,
-        TextColumnOptions<TModel>? options = null) : base(header, getter, null, width, options ?? new())
+        TextColumnOptions<TModel>? options = null) : base(header, getter, setter: null, width, options ?? new())
     {
         IsReadOnly = false;
         PropertyPath = propertyPath;

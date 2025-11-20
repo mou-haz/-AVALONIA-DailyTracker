@@ -1,4 +1,6 @@
 using DailyTracker.Base.Domain.Enums.Wallet.PayoutFrequencies;
+using DailyTracker.Domain.Entities.Wallet;
+using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource.SourcesWithIndexMonitor;
 using DailyTracker.MVVM.Wallet.Models;
 
 namespace DailyTracker;

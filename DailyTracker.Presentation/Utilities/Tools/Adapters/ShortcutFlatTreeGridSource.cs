@@ -1,3 +1,5 @@
+using DailyTracker.Domain.Entities.Shortcuts;
+using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource.SourcesWithIndexMonitor;
 using DailyTracker.MVVM.Shortcut.Models.ShortcutModels;
 
 namespace DailyTracker;

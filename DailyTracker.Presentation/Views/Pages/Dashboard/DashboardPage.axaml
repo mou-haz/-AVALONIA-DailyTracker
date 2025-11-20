@@ -72,12 +72,12 @@
                     <Button Grid.Row="0"
                             Grid.Column="1"
                             Margin="0,5,5,0"
-                            Background="{DynamicResource SystemFillColorNeutralBrush}"
+                            Background="{DynamicResource SystemFillColorSolidNeutralBrush}"
                             Command="{Binding ActionCommand.ActionCommand, Mode=OneWay}"
                             IsVisible="{Binding ActionCommand, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Top"
-                            Theme="{StaticResource TransparentButton}">
+                            Classes="Transparent">
                         <controls1:IconSourceElement
                             IconSource="{Binding ActionCommand.Icon, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}" />
                     </Button>
@@ -114,7 +114,7 @@
             <Border
                 CornerRadius="9"
                 Grid.Column="0"
-                Grid.ColumnSpan="5"
+                Grid.ColumnSpan="{Binding #mainGrid.ColumnDefinitions.Count, Mode=OneWay}"
                 Background="DimGray">
                 <Grid>
                     <TextBlock HorizontalAlignment="Center"
@@ -155,17 +155,19 @@
                 </Grid>
 
             </Border>
+            
             <controls1:NavigationViewItemSeparator Grid.Row="2"
                                                    HorizontalAlignment="Stretch"
                                                    VerticalAlignment="Bottom"
                                                    Grid.Column="0"
-                                                   Grid.ColumnSpan="5" />
+                                                   Grid.ColumnSpan="{Binding #mainGrid.ColumnDefinitions.Count, Mode=OneWay}" />
 
             <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                           ClipToBounds="True"
                           Grid.Column="0"
                           Padding="0,0,10,0"
-                          Grid.Row="4">
+                          Grid.Row="4"
+                          x:Name="TodoLabels">
                 <ItemsRepeater HorizontalAlignment="Stretch"
                                ItemTemplate="{StaticResource DashboardLabelTemplate}"
                                ItemsSource="{Binding TodoLabels, Mode=OneWay}"
@@ -180,7 +182,8 @@
                                                      HorizontalAlignment="Stretch"
                                                      VerticalAlignment="Stretch"
                                                      Background="DimGray"
-                                                     CornerRadius="8">
+                                                     CornerRadius="8"
+                                                     x:Name="TodoDurationChart">
 
                 <myControls:OperationBusyContentSwitcher.LoadingControl>
 
@@ -206,7 +209,7 @@
                         FontFamily="{StaticResource ElMessiriFont}"
                         IsVisible="{Binding LoadTopRecentTodosOperation.HaveSeries, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
-                        SeriesGetter="{Binding #root.TodoSeriesGetter}"
+                        SeriesGetter="{x:Static local:DefaultLiveChart.DefaultLineSeriesGetter}"
                         Source="{Binding LoadTopRecentTodosOperation.Series, Mode=OneWay}">
 
                         <avalonia:CartesianChart
@@ -227,7 +230,8 @@
                                                      HorizontalAlignment="Stretch"
                                                      VerticalAlignment="Stretch"
                                                      Background="DimGray"
-                                                     CornerRadius="8">
+                                                     CornerRadius="8"
+                                                     x:Name="TodoCategoaryChart">
 
                 <myControls:OperationBusyContentSwitcher.LoadingControl>
 
@@ -268,12 +272,14 @@
                                                    HorizontalAlignment="Stretch"
                                                    VerticalAlignment="Bottom"
                                                    Grid.Column="0"
-                                                   Grid.ColumnSpan="5" />
+                                                   Grid.ColumnSpan="5"
+                                                   x:Name="SecondSeparator"/>
 
             <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                           Grid.Row="8"
                           Padding="0,0,10,0"
-                          Grid.Column="0">
+                          Grid.Column="0"
+                          x:Name="FinanceLabels">
                 <ItemsRepeater HorizontalAlignment="Stretch"
                                ItemTemplate="{StaticResource DashboardLabelTemplate}"
                                ItemsSource="{Binding FinanceLabels, Mode=OneWay}"
@@ -288,7 +294,8 @@
                                                      HorizontalAlignment="Stretch"
                                                      VerticalAlignment="Stretch"
                                                      Background="DimGray"
-                                                     CornerRadius="8">
+                                                     CornerRadius="8"
+                                                     x:Name="FinanceTypesChart">
 
                 <myControls:OperationBusyContentSwitcher.LoadingControl>
 
@@ -335,7 +342,8 @@
                                                      HorizontalAlignment="Stretch"
                                                      VerticalAlignment="Stretch"
                                                      Background="DimGray"
-                                                     CornerRadius="8">
+                                                     CornerRadius="8"
+                                                     x:Name="PortfolioChart">
 
                 <myControls:OperationBusyContentSwitcher.LoadingControl>
 

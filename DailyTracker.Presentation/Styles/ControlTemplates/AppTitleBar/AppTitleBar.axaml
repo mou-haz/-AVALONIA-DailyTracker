@@ -268,7 +268,7 @@
                             Margin="2.5,5"
                             x:Name="financesButtonRegion">
 
-							<TextBlock Margin="0,3,0,0"
+							<TextBlock Margin="0"
 									   Padding="0"
 									   HorizontalAlignment="Right"
 									   VerticalAlignment="Top"
@@ -276,11 +276,11 @@
 									   FontWeight="Bold"
 									   Foreground="White"
 									   Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.FinanceAlertsCount, Mode=OneWay}" />
-
+                            
 							<myControls:FontIconButton
-                                Classes="CommandButton"
                                 Content="&#xE8EF;"
                                 CornerRadius="99"
+                                FontSize="18"
                                 Margin="0,0,0,0"
                                 x:Name="financesFlyoutPopupButton">
                                 <Interaction.Behaviors>

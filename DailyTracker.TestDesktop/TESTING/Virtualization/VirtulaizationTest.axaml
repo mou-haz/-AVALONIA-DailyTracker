@@ -1,0 +1,175 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    x:Class="DailyTracker.Fiddle.TESTING.Virtualization.VirtulaizationTest"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    x:Name="root">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel
+            Grid.Row="0"
+            Grid.Column="0"
+            Orientation="Vertical">
+            <TreeView
+                HorizontalAlignment="Stretch"
+                ItemsSource="{Binding #root.List1, Mode=OneWay}"
+                MaxHeight="250"
+                ScrollViewer.VerticalScrollBarVisibility="Visible" />
+            <Button x:Name="Add1" Click="AddList1"
+                    Content="Add"
+                    HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="0"
+            Orientation="Vertical"
+            Grid.Column="1">
+            <TreeView
+                HorizontalAlignment="Stretch"
+                ItemsSource="{Binding #root.List2, Mode=OneWay}"
+                MaxHeight="250"
+                ScrollViewer.VerticalScrollBarVisibility="Visible">
+                <TreeView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel Orientation="Vertical" />
+                    </ItemsPanelTemplate>
+                </TreeView.ItemsPanel>
+            </TreeView>
+            <Button x:Name="Add2" Click="AddList2"
+                    Content="Add"
+                    HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <!--
+        <StackPanel
+            Grid.Row="1"
+            Orientation="Vertical"
+            Grid.Column="0">
+            <ListView Header="Wallet Combobox"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      ItemsSource="{Binding #root.List3, Mode=OneWay}"
+                      MaxHeight="250"
+                      DataFetchSize="7"
+                      IncrementalLoadingThreshold="7"
+                      IncrementalLoadingTrigger="Edge"
+                      ScrollViewer.VerticalScrollMode="Enabled"
+                      ScrollViewer.VerticalScrollBarVisibility="Visible" />
+            <Button x:Name="Add3" Content="Add"
+                    HorizontalAlignment="Center"
+                    Click="AddList3" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="1"
+            Orientation="Vertical"
+            Grid.Column="1">
+            <ListView Header="Wallet Combobox"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      ItemsSource="{Binding #root.List4, Mode=OneWay}"
+                      DataFetchSize="7"
+                      IncrementalLoadingThreshold="7"
+                      IncrementalLoadingTrigger="Edge"
+                      MaxHeight="250"
+                      ScrollViewer.VerticalScrollMode="Enabled"
+                      ScrollViewer.VerticalScrollBarVisibility="Visible">
+                <ListView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel Orientation="Vertical" />
+                    </ItemsPanelTemplate>
+                </ListView.ItemsPanel>
+            </ListView>
+            <Button x:Name="Add4" Content="Add"
+                    HorizontalAlignment="Center"
+                    Click="AddList4" />
+        </StackPanel>
+        -->
+
+        <StackPanel
+            Grid.Row="2"
+            Orientation="Vertical"
+            Grid.Column="0">
+            <ItemsControl HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding #root.List5, Mode=OneWay}" MaxHeight="250"
+                          ScrollViewer.VerticalScrollBarVisibility="Visible" />
+            <Button x:Name="Add5" Content="Add"
+                    HorizontalAlignment="Center"
+                    Click="AddList5" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="2"
+            Orientation="Vertical"
+            Grid.Column="1">
+            <ListBox HorizontalAlignment="Stretch"
+                     ItemsSource="{Binding #root.List6, Mode=OneWay}"
+                     MaxHeight="250"
+                     ScrollViewer.VerticalScrollBarVisibility="Visible" />
+            <Button x:Name="Add6" Content="Add"
+                    HorizontalAlignment="Center"
+                    Click="AddList6" />
+        </StackPanel>
+
+        <!--
+        <StackPanel
+            Grid.Row="3"
+            Orientation="Vertical"
+            Grid.Column="0">
+            <GridView Header="Wallet Combobox"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      DataFetchSize="15"
+                      IncrementalLoadingThreshold="15"
+                      IncrementalLoadingTrigger="Edge"
+                      ItemsSource="{Binding #root.List7, Mode=OneWay}"
+                      MaxHeight="250"
+                      ScrollViewer.VerticalScrollMode="Enabled"
+                      ScrollViewer.VerticalScrollBarVisibility="Visible" />
+            <Button x:Name="Add7" Content="Add"
+                    HorizontalAlignment="Center"
+                    Click="AddList7" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="3"
+            Orientation="Vertical"
+            Grid.Column="1">
+            <GridView Header="Wallet Combobox"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      DataFetchSize="15"
+                      IncrementalLoadingThreshold="15"
+                      IncrementalLoadingTrigger="Edge"
+                      ItemsSource="{Binding #root.List8, Mode=OneWay}"
+                      MaxHeight="250"
+                      ScrollViewer.VerticalScrollMode="Enabled"
+                      ScrollViewer.VerticalScrollBarVisibility="Visible">
+                <GridView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel Orientation="Vertical" />
+                    </ItemsPanelTemplate>
+                </GridView.ItemsPanel>
+            </GridView>
+            <Button x:Name="Add8" Content="Add"
+                    HorizontalAlignment="Center"
+                    Click="AddList8" />
+        </StackPanel>
+        -->
+
+    </Grid>
+</UserControl>

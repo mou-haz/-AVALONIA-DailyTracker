@@ -125,7 +125,7 @@
                                 DisplayMemberBinding="{Binding Name}"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Center"
-                                ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
+                                ItemsSource="{Binding SuggestedTransferWallets, Mode=OneWay}"
                                 PlaceholderText="{local:Localize Key=TransferWallet}"
                                 SelectedValue="{Binding EditableItem.TransferWalletId, Mode=TwoWay}"
                                 SelectedValueBinding="{Binding Id}"

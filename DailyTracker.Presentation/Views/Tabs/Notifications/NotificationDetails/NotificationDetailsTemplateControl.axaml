@@ -14,9 +14,9 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:detailsViewModel="clr-namespace:DailyTracker.MVVM.Notifications.ViewModel.Details;assembly=DailyTracker.MVVM"
     xmlns:notificationFrequency="clr-namespace:DailyTracker.Base.Domain.Enums.Notification.Frequency;assembly=BuildBase.Domain"
-    xmlns:notificationRepeat="clr-namespace:DailyTracker.Base.Domain.Enums.Notification.Repeat;assembly=BuildBase.Domain">
+    xmlns:notificationRepeat="clr-namespace:DailyTracker.Base.Domain.Enums.Notification.Repeat;assembly=BuildBase.Domain"
+    xmlns:detailsViewModel="clr-namespace:DailyTracker.MVVM.Notifications.ViewModels.Details;assembly=DailyTracker.MVVM">
 
     <Grid ColumnDefinitions="*,10,45">
         <ScrollViewer x:Name="scroller">

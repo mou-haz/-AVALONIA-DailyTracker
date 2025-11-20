@@ -15,6 +15,7 @@ using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
 using DailyTracker.Core.Services.LogService;
 using DailyTracker.IocModules;
+using DailyTracker.MVVM.IocHelpers;
 using DailyTracker.Views;
 using DryIoc;
 using DryIoc.Microsoft.DependencyInjection;
@@ -92,10 +93,17 @@ public partial class App : Avalonia.Application, IStartupControl
 
     private static void PrepareAppHost(string serilogIOutputTemplate)
     {
+        
+        var container =
+            new Container(DryIocAdapter.MicrosoftDependencyInjectionRules
+                    .WithoutThrowIfDependencyHasShorterReuseLifespan())
+                .SetupDailyTrackerCoreModuleWithMediator(Reuse.Transient)
+                .SetupDailyTrackerMvvmModule()
+                .SetupAvaloniaHead();
+
         _host = new HostBuilder()
             .UseContentRoot(AppContext.BaseDirectory)
-            .UseServiceProviderFactory(new DryIocServiceProviderFactory())
-            .ConfigureContainer<Container>(container => container.SetupDailyTrackerCoreModule().SetupAvaloniaHead())
+            .UseServiceProviderFactory(new DryIocServiceProviderFactory(container))
             .UseSerilog((_, loggerConfiguration) =>
             {
                 loggerConfiguration

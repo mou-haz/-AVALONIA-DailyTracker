@@ -106,7 +106,7 @@ public class YPlot : Control
         {
             MaxHeight = Source?.Count > 0 ? double.PositiveInfinity : 0;
         }
-        
+
         base.OnPropertyChanged(change);
     }
 
@@ -126,46 +126,82 @@ public class YPlot : Control
         var min = values.Min();
         var max = values.Max();
         var range = max - min == 0 ? 1 : max - min;
+        
+        var typeface = new Typeface("Segoe UI");
 
-        var margin = new Thickness(10); // Custom margin
-        var chartWidth = width - margin.Left - margin.Right;
+        var margin = Margin;
+
+        var offset = new Vector(0, 0);
+        
         var chartHeight = height - margin.Top - margin.Bottom;
-        var xStep = chartWidth / (values.Length - 1);
+        
+        // Draw average line and label
+        if (Average is { } avg)
+        {
+            var avgText = new FormattedText(
+                avg.ToString("0.##"),
+                CultureInfo.InvariantCulture,
+                FlowDirection.LeftToRight,
+                typeface,
+                12,
+                AverageLineStroke);
 
+            offset = new(avgText.Width + 3, 0);
+            
+            var avgY = margin.Top + (max - avg) / range * chartHeight;
+            var start = new Point(margin.Left + offset.X, avgY);
+            var end = new Point(width - margin.Right, avgY);
+            var avgPen = new Pen(AverageLineStroke, AverageLineStrokeThickness)
+            {
+                DashStyle = DashStyle.Dash
+            };
+            context.DrawLine(avgPen, start, end);
+
+            context.DrawText(avgText, new Point(0, avgY - avgText.Height * 2 / 3));
+        }
+        
+        var chartWidth = width - offset.X - margin.Left - margin.Right;
+        var xStep = chartWidth / (values.Length - 1);
+        
+        var textBrush = LineStrokeBrush;
+
+        // Compute points
+        // Draw ellipses and labels
         var points = values.Select((val, i) =>
         {
-            var x = margin.Left + i * xStep;
+            var x = margin.Left + offset.X + i * xStep;
             var y = margin.Top + (max - val) / range * chartHeight;
-            return new Point(x, y);
+            var pt =  new Point(x, y);
+            
+            context.DrawEllipse(EllipseFill,
+                new Pen(EllipseStrokeBrush, EllipseStrokeThickness),
+                pt,
+                EllipseRadius,
+                EllipseRadius);
+
+            var formatted = new FormattedText(
+                val.ToString("0.##"),
+                CultureInfo.InvariantCulture,
+                FlowDirection.LeftToRight,
+                typeface,
+                12,
+                textBrush);
+
+            var textY = pt.Y - formatted.Height - 2;
+            if (textY < 0) textY = pt.Y + 6;
+            context.DrawText(formatted, new Point(pt.X - formatted.Width / 2, textY));
+            return pt;
         }).ToList();
 
-        // Draw line path
+        // Draw connecting line
         var geometry = new StreamGeometry();
-        using (var ctx = geometry.Open())
+        using var ctx = geometry.Open();
+        ctx.BeginFigure(points[0], false);
+        for (var i = 1; i < points.Count; i++)
         {
-            ctx.BeginFigure(points[0], false);
-            for (var i = 1; i < points.Count; i++)
-            {
-                ctx.LineTo(points[i]);
-            }
+            ctx.LineTo(points[i]);
         }
 
         context.DrawGeometry(null, new Pen(LineStrokeBrush, LineStrokeThickness), geometry);
-
-        // Draw ellipses
-        foreach (var pt in points)
-        {
-            context.DrawEllipse(EllipseFill, new Pen(EllipseStrokeBrush, EllipseStrokeThickness), pt, EllipseRadius,
-                EllipseRadius);
-        }
-
-        // Draw average line
-        if (Average is { } avg)
-        {
-            var avgY = margin.Top + (max - avg) / range * chartHeight;
-            var start = new Point(margin.Left, avgY);
-            var end = new Point(width - margin.Right, avgY);
-            context.DrawLine(new Pen(AverageLineStroke, AverageLineStrokeThickness, DashStyle.Dash), start, end);
-        }
     }
 }

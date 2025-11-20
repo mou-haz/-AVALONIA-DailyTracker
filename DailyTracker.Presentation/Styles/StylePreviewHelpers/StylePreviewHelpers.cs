@@ -2,6 +2,7 @@
 using DailyTracker.Base.Application.Filtering;
 using DailyTracker.Base.Application.Filtering.PropertyExtensions;
 using DailyTracker.Base.Application.Filtering.PropertyFilters;
+using DailyTracker.Domain.Entities.Todos;
 using MinimalMediator.Abstractions.Messages.Streams;
 
 namespace DailyTracker.Styles.StylePreviewHelpers;

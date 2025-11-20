@@ -13,6 +13,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="fluentavaloniaui" />
     <PackageReference Include="Microsoft.Extensions.Hosting" />
     <PackageReference Include="Serilog.Extensions.Hosting" />
     <PackageReference Include="Serilog.Sinks.File" />
@@ -39,6 +40,9 @@
       <DependentUpon>LoadingControlTest.axaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Remove="TESTING\BindingProductNumberColumnTesting\**" />
+    <Compile Remove="TESTING\ChartingEx\**" />
+    <Compile Remove="TESTING\Tests\**" />
   </ItemGroup>
   
   <ItemGroup>
@@ -56,6 +60,9 @@
     <AvaloniaResource Include="Assets\Fonts\ElMessiri\ArbFONTS-ElMessiri-Regular.ttf" />
     <AvaloniaResource Include="Assets\Fonts\ElMessiri\ArbFONTS-ElMessiri-SemiBold-2.ttf" />
     <AvaloniaResource Include="Assets\Fonts\SegoeIcons.ttf" />
+    <AvaloniaResource Remove="TESTING\BindingProductNumberColumnTesting\**" />
+    <AvaloniaResource Remove="TESTING\ChartingEx\**" />
+    <AvaloniaResource Remove="TESTING\Tests\**" />
   </ItemGroup>
   
   <ItemGroup>
@@ -67,9 +74,30 @@
     <AdditionalFiles Include="TESTING\Tests\SettingsExpanderItemsSourceSample.axaml" />
     <AdditionalFiles Include="TESTING\Tests\SettingsExpanderSample.axaml" />
     <AdditionalFiles Include="TESTING\Tests\SettingsPageExample.axaml" />
+    <AdditionalFiles Remove="TESTING\BindingProductNumberColumnTesting\**" />
+    <AdditionalFiles Remove="TESTING\ChartingEx\**" />
+    <AdditionalFiles Remove="TESTING\Tests\**" />
   </ItemGroup>
   
   <ItemGroup>
     <Folder Include="TESTING\TestingShimmer\" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <AvaloniaXaml Remove="TESTING\BindingProductNumberColumnTesting\**" />
+    <AvaloniaXaml Remove="TESTING\ChartingEx\**" />
+    <AvaloniaXaml Remove="TESTING\Tests\**" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <EmbeddedResource Remove="TESTING\BindingProductNumberColumnTesting\**" />
+    <EmbeddedResource Remove="TESTING\ChartingEx\**" />
+    <EmbeddedResource Remove="TESTING\Tests\**" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <None Remove="TESTING\BindingProductNumberColumnTesting\**" />
+    <None Remove="TESTING\ChartingEx\**" />
+    <None Remove="TESTING\Tests\**" />
   </ItemGroup>
 </Project>

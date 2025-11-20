@@ -16,7 +16,7 @@ public static class DefaultLiveChart
 
     public static SolidColorPaint LabelPaint => _labelPaint ??= new SolidColorPaint(SKColors.Black)
     {
-        SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Normal),
+        //SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Normal),
         StrokeThickness = 3
     };
 
@@ -25,7 +25,7 @@ public static class DefaultLiveChart
     public static SolidColorPaint LabelBackgroundPaint => _labelBackgroundPaint ??=
         new SolidColorPaint(SKColors.LightGreen)
         {
-            SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold),
+            //SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold),
 
         };
 
@@ -33,7 +33,7 @@ public static class DefaultLiveChart
 
     public static SolidColorPaint DefaultSeriesColorPaint => _seriesColorPaint ??= new SolidColorPaint()
     {
-        SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyle.Bold),
+        //SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyle.Bold),
         Color = new SKColor(Colors.Red.R, Colors.Red.G, Colors.Red.B)
     };
 
@@ -41,7 +41,7 @@ public static class DefaultLiveChart
 
     public static SolidColorPaint DefaultTitleColorPaint => _titleColorPaint ??= new SolidColorPaint()
     {
-        SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyle.Bold),
+        //SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyle.Bold),
         Color = SKColors.White,
     };
 
@@ -56,8 +56,8 @@ public static class DefaultLiveChart
 
     private static SolidColorPaint DefaultAxisPaint => _axisColorPaint ??= new(SKColors.Wheat, 8)
     {
-        SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
-            SKFontStyleSlant.Upright)
+        //SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
+        //    SKFontStyleSlant.Upright)
     };
 
     public static Axis GetStringAxis(string title, Padding? padding = null, Padding? namePadding = null) => new Axis
@@ -250,7 +250,7 @@ public static class DefaultLiveChart
         //var pieFillColor = DefaultColors[index];
         var pieFillPaint = new SolidColorPaint(pieFillColor.AsSKColor())
         {
-            SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold)
+            //SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold)
         };
 
         var tipFormatter = LabelFormatter(point);

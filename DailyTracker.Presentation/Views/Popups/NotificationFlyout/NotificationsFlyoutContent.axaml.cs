@@ -12,7 +12,7 @@ public sealed partial class NotificationsFlyoutContent : Grid
 
     private void OnLoading(object sender, RoutedEventArgs args)
     {
-        Unloaded += OnUnloaded;
+        //Unloaded += OnUnloaded;
         Loaded -= OnLoading;
 
         if (DataContext is NotificationFlyoutViewModel viewModel)

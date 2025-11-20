@@ -6,7 +6,6 @@
     x:TypeArguments="financeModels1:FinanceModel, financeEntities:FinanceEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:financeEntities="clr-namespace:DailyTracker.Domain.Entities.FinanceEntities;assembly=DailyTracker.Domain"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="clr-namespace:DailyTracker.Controls"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
@@ -14,7 +13,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:details="clr-namespace:DailyTracker.MVVM.Finances.ViewModels.Details;assembly=DailyTracker.MVVM"
     xmlns:financeModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.FinanceModels;assembly=DailyTracker.MVVM"
-    xmlns:productModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.ProductModels;assembly=DailyTracker.MVVM">
+    xmlns:productModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.ProductModels;assembly=DailyTracker.MVVM"
+    xmlns:financeEntities="clr-namespace:DailyTracker.Domain.Entities.Finances;assembly=DailyTracker.Domain">
 
     <views:DetailsPageWithAuxillarySupport.Resources>
         <DataTemplate x:DataType="productModels1:ProductModelWrapper" x:Key="{x:Static views:FinanceView.productNameColumnTemplateResourceKey}">

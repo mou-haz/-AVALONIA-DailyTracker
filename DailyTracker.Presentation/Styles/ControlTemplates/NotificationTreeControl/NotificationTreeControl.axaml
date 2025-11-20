@@ -17,8 +17,7 @@
                     HeaderCommand="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=LoadRequiredNotificationsCommand}"
                     PredictedCount="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=RequiredNotificationsCount, Mode=OneWay}"
                     RefreshOperation="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=RefreshRequiredNotificationsOperation}"
-                    Root="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=RequiredNotificationsNode}"
-                    SelectionChangedCommand="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=SelectionChangedCommand}" />
+                    Root="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=RequiredNotificationsNode}" />
 
                 <TextBlock Text="Some Test" />
             </StackPanel>
@@ -164,6 +163,12 @@
                                 SelectionMode="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path= SelectionMode, Mode=OneWay}"
                                 x:Name="treeView">
 
+                                <TreeView.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <VirtualizingStackPanel/>
+                                    </ItemsPanelTemplate>
+                                </TreeView.ItemsPanel>
+                                
                                 <TreeView.ItemContainerTheme>
                                     <ControlTheme BasedOn="{StaticResource {x:Type TreeViewItem}}" TargetType="TreeViewItem">
                                         <Setter Property="IsExpanded" Value="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=IsExpandedAtStart, Mode=OneWay}" />

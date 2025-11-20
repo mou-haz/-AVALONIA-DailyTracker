@@ -1,10 +1,11 @@
-﻿using CommunityToolkit.Mvvm.Messaging;
-using DailyTracker.Base.Application.Charting.ChartingView.Point;
+﻿using DailyTracker.Base.Application.Charting.ChartingView.Point;
 using DailyTracker.Base.Application.Charting.ChartingView.Series;
 using DailyTracker.Base.Application.Services.Common;
 using DailyTracker.Base.Application.Services.Dialog;
 using DailyTracker.Base.Application.Services.SettingService;
 using DailyTracker.Base.Domain.Common.Collections.Observable;
+using DailyTracker.Domain.Entities.Finances;
+using DailyTracker.Domain.Entities.Todos;
 using DailyTracker.MVVM.Base.Operation;
 using DailyTracker.MVVM.Base.ViewModels.Details.ConstructorArgs;
 using DailyTracker.MVVM.Base.ViewModels.List.ConstructorArgs;
@@ -14,6 +15,7 @@ using DailyTracker.MVVM.Finances.ViewModels.Details;
 using DailyTracker.MVVM.Finances.ViewModels.Details.Args;
 using DailyTracker.MVVM.Notifications.ViewModels.Flyout;
 using DailyTracker.MVVM.TitleBar;
+using DailyTracker.MVVM.Todos.Models.Todos;
 using DailyTracker.MVVM.Todos.ViewModels.Details;
 using DailyTracker.MVVM.Todos.ViewModels.List;
 using MinimalMediator.Abstractions.Mediator;
@@ -58,7 +60,7 @@ internal static class Decoys
         DecoyCommonServices);
 
     public static NotificationFlyoutViewModel DecoyNotificationFlyoutViewModel = new NotificationFlyoutViewModel(
-        DecoyCommonServices, new DecoyNotificationsMonitor());
+        DecoyCommonServices, new DecoyNotificationsMonitor(), null);
 
     internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new(new FinanceDetailsViewModelArgs(
         new DetailsViewModelConstructorArg<FinanceEntity>(DecoyCommonServices, null),
@@ -101,7 +103,7 @@ internal static class Decoys
         new CommonListViewModelArgs<TodoModel, TodoEntity>(
             DecoyCommonServices,
             null,
-            new DefaultAsyncIncrementalSource<TodoModel, TodoEntity>(new TodoModelsItemsSource(DecoyMediator)),
+            new DefaultAsyncIncrementalSource<TodoModel, TodoEntity>(new TodoModelsItemsSource(DecoyMediator), null),
             new DomainEntityFilter<TodoEntity>(null)));
 }
 

@@ -27,7 +27,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
                 return [DefaultLiveChart.GetStringAxis(string.Empty)];
             }
 
-            var axisName = axisProperty.SelectedProperty.GetPropertyDisplayName();
+            var axisName = axisProperty.SelectedProperty.GetMemberDisplayName();
             var padding = new Padding(5, 0);
 
             var axisPropertyType = axisProperty.SelectedProperty.PropertyType;

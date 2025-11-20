@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using DailyTracker.Base.Domain.Common.Extensions.Expressions;
 using DailyTracker.MVVM.Base.DerivedModels.ViewWrapper;
 using DailyTracker.MVVM.Base.ViewModels.List.Helpers;
+using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource.SourcesWithIndexMonitor;
 
 namespace DailyTracker;
 

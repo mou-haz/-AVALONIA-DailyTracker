@@ -9,7 +9,6 @@ using Avalonia.Logging;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using DailyTracker.Benchmark.ClassesToBeBenched;
 using DailyTracker.Services.NotificationService;
-using DailyTracker.TestDesktop.Benchmarks;
 using Serilog;
 
 namespace DailyTracker.TestDesktop;

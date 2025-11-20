@@ -10,6 +10,13 @@ public sealed partial class WalletProfitPopup : UserControl
     }
 
     private WalletModel Wallet => DataContext as WalletModel;
+
+    protected override void OnDataContextChanged(EventArgs e)
+    {
+        APR_Block.IsVisible = Wallet is { } wallet && wallet.ProfitWalletId == wallet.Id;
+        base.OnDataContextChanged(e);
+    }
+
     private void OnProfitChanged(object? sender, NumericUpDownValueChangedEventArgs e)
     {
         UpdateProfitPercentFromValue();
@@ -40,6 +47,7 @@ public sealed partial class WalletProfitPopup : UserControl
         }
 
         profitNumberBox.Value = wallet.GetProfit(profitPercent);
+        APR_Value.Text = wallet.Frequency?.GetApr((double)profitPercent, wallet.PayoutIntervalInDays).ToString("P") ?? "0%";
     }
 
     private void OnProfitModeChanged(object? sender, SelectionChangedEventArgs e)

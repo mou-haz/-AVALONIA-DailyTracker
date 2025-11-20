@@ -9,12 +9,12 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:shortcutEntities="clr-namespace:DailyTracker.Domain.Entities.ShortcutEntities;assembly=DailyTracker.Domain"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:details="clr-namespace:DailyTracker.MVVM.Shortcut.ViewModels.Details;assembly=DailyTracker.MVVM"
-    xmlns:shortcutModels1="clr-namespace:DailyTracker.MVVM.Shortcut.Models.ShortcutModels;assembly=DailyTracker.MVVM">
+    xmlns:shortcutModels1="clr-namespace:DailyTracker.MVVM.Shortcut.Models.ShortcutModels;assembly=DailyTracker.MVVM"
+    xmlns:shortcutEntities="clr-namespace:DailyTracker.Domain.Entities.Shortcuts;assembly=DailyTracker.Domain">
 
     <views:DetailsPageWithAuxillarySupport.Resources>
 

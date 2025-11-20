@@ -12,13 +12,13 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
-    xmlns:walletEntities="clr-namespace:DailyTracker.Domain.Entities.WalletEntities;assembly=DailyTracker.Domain"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:details="clr-namespace:DailyTracker.MVVM.Wallet.ViewModels.Details;assembly=DailyTracker.MVVM"
     xmlns:wallet="clr-namespace:DailyTracker.Base.Domain.Enums.Wallet;assembly=BuildBase.Domain"
     xmlns:walletTypes="clr-namespace:DailyTracker.Base.Domain.Enums.Wallet.PayoutFrequencies;assembly=BuildBase.Domain"
     xmlns:profitBases="clr-namespace:DailyTracker.Base.Domain.Enums.Wallet.ProfitBases;assembly=BuildBase.Domain"
-    xmlns:walletModels="clr-namespace:DailyTracker.MVVM.Wallet.Models;assembly=DailyTracker.MVVM">
+    xmlns:walletModels="clr-namespace:DailyTracker.MVVM.Wallet.Models;assembly=DailyTracker.MVVM"
+    xmlns:walletEntities="clr-namespace:DailyTracker.Domain.Entities.Wallet;assembly=DailyTracker.Domain">
 
     <views:DetailsPageWithAuxillarySupport.Resources>
 

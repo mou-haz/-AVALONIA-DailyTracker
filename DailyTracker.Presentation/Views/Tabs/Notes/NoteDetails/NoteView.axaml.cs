@@ -1,5 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using DailyTracker.Domain.Entities.NoteEntities;
+using DailyTracker.Domain.Entities.Notes;
 using DailyTracker.MVVM.Notes.Models;
 
 namespace DailyTracker.Views;

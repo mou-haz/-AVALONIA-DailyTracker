@@ -3,14 +3,13 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Data;
+using Avalonia.Labs.Controls;
 using Avalonia.Threading;
 using DailyTracker.Base.Application.Services.Dialog;
 using DailyTracker.Base.Application.Services.Dialog.DialogMessages;
-using DailyTracker.Base.Application.Services.DialogService;
 using DailyTracker.Base.Domain.Helpers.ResultRecords;
 using DailyTracker.Controls;
 using DailyTracker.TestDesktop;
-using FluentAvalonia.UI.Controls;
 
 namespace DailyTracker.Application.Services;
 
@@ -27,6 +26,11 @@ public sealed class DialogService : IDialogService
     {
         var result = await CommonShowAsync(message, _message => _message.Content).ConfigureAwait(false);
         return result.Item1 == ContentDialogResult.Primary;
+    }
+
+    public ValueTask<Result<T>> PromptAsync<T>(InputDialogMessage<T> message)
+    {
+        throw new NotImplementedException();
     }
 
     public async ValueTask<Result<string>> PromptTextAsync(TextInputDialogMessage message)
@@ -47,7 +51,8 @@ public sealed class DialogService : IDialogService
 
     public async ValueTask<Result<double>> PromptNumberAsync(NumericInputDialogMessage message)
     {
-        var result = await CommonShowAsync(message, _message => new NumberBox
+        return default;
+        /*var result = await CommonShowAsync(message, _message => new NumberBox
         {
             Height = 32,
             PlaceholderText = _message.PlaceholderText,
@@ -61,7 +66,7 @@ public sealed class DialogService : IDialogService
 
         return result.Item1 == ContentDialogResult.Primary
             ? Result<double>.Ok(await Dispatcher.UIThread.InvokeAsync(() => result.Item2.Value))
-            : Result<double>.Error("Error : operation cancelled by user");
+            : Result<double>.Error("Error : operation cancelled by user");*/
     }
 
     public async ValueTask<Result<DateTime?>> PromptDateTimeAsync(DatetimeInputDialogMessage message)
@@ -133,7 +138,7 @@ public sealed class DialogService : IDialogService
                 SecondaryButtonCommand = _message.CancelButtonCommand,
             };
 
-            return (await dialog.ShowAsync(topLevel), content);
+            return (await dialog.ShowAsync(topLevel as Window), content);
         }
     }
 }

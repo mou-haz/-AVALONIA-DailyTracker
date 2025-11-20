@@ -1,5 +1,6 @@
 using System.Numerics;
 using Avalonia.Labs.Notifications;
+using DailyTracker.Base.Application.Services.Launcher;
 using DailyTracker.MVVM.TitleBar;
 using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
@@ -31,11 +32,13 @@ public class AppTitleBar : TemplatedControl
         }
     }
 
-    private void OnNotificationInvoked(object? sender, NativeNotificationCompletedEventArgs e)
+    private async void OnNotificationInvoked(object? sender, NativeNotificationCompletedEventArgs e)
     {
         switch (e.ActionTag)
         {
             case TitlebarViewModel.AlertsNotificationsKey:
+                var uriService = Ioc.Default.GetRequiredService<IUriLauncher>();
+                await uriService.BringSelfToFront(CancellationToken.None).ConfigureAwait(false);
                 if (notificationsFlyoutPopup is not null)
                 {
                     Dispatcher.UIThread.InvokeAsync(() => { notificationsFlyoutPopup.IsOpen = true; },

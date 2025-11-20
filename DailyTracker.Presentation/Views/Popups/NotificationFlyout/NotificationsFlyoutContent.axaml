@@ -109,9 +109,8 @@
                         </Grid.RowDefinitions>
 
                         <myControls:NotificationTreeControl x:Name="requiredNotificationsTreeView"
-                                                            HeaderCommand="{Binding LoadRequiredNotificationsCommand}"
                                                             PredictedCount="{Binding RequiredNotificationsCount, Mode=OneWay}"
-                                                            RefreshOperation="{Binding RefreshRequiredNotificationsOperation}"
+                                                            RefreshOperation="{Binding RequiredNotificationsNodeChildren.LoadOperation}"
                                                             Root="{Binding RequiredNotificationsNode}"
                                                             SelectionChangedCommand="{Binding SelectedNotificationsChangedCommand}"
                                                             SelectionMode="Multiple"
@@ -170,9 +169,8 @@
                           RowDefinitions="*,Auto">
 
                         <myControls:NotificationTreeControl x:Name="todosTreeView"
-                                                            HeaderCommand="{Binding LoadRequiredTodosCommand}"
                                                             PredictedCount="{Binding RequiredTodosCount, Mode=OneWay}"
-                                                            RefreshOperation="{Binding RefreshTodosOperation}"
+                                                            RefreshOperation="{Binding TodoNodes.LoadOperation}"
                                                             Root="{Binding RequiredTodosNode}"
                                                             SelectionChangedCommand="{Binding SelectedTodosChangedCommand}"
                                                             SelectionMode="Multiple"
@@ -208,9 +206,8 @@
                 </TabItem.Header>
 
                 <myControls:NotificationTreeControl
-                    HeaderCommand="{Binding LoadUpcomingNotificationsCommand}"
                     PredictedCount="{Binding UpcomingNotificationsCount, Mode=OneWay}"
-                    RefreshOperation="{Binding RefreshUpcomingNotificationsOperation}"
+                    RefreshOperation="{Binding UpcomingNotificationsNodeChildren.LoadOperation}"
                     Root="{Binding UpcomingNotificationsNode}"
                     x:Name="upcomingTreeView" />
 
