@@ -2,6 +2,12 @@ namespace DailyTracker;
 
 public static class StaticHelpers
 {
+    public static readonly FuncMultiValueConverter<object, object> IfReturnElseConverter = new(value =>
+    {
+        var valueArray = value.AsArray();
+        return valueArray.Length < 3 ? value : valueArray[0] is true ? valueArray[1] : valueArray[2];
+    });
+
     public static readonly FuncValueConverter<object, object> DebugConverter = new(value =>
     {
         return value;

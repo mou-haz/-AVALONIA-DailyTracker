@@ -109,6 +109,7 @@
 
                                 <myControls:FontIconButton
                                     Command="{Binding #trackedListView.((tracking:TrackingViewModel)DataContext).SaveCommand, Mode=OneWay}"
+                                    CommandParameter="{Binding}"
                                     Content="&#xE73E;"
                                     FontSize="22"
                                     Foreground="Green"
@@ -167,6 +168,7 @@
 
                                         <myControls:FontIconButton
                                             Command="{Binding #trackedListView.((tracking:TrackingViewModel)DataContext).SaveCommand, Mode=OneWay}"
+                                            CommandParameter="{Binding}"
                                             Content="&#xE73E;"
                                             FontFamily="{StaticResource SymbolThemeFontFamily}"
                                             FontSize="{StaticResource TrackingMainButtonFontSize}"

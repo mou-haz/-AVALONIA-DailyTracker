@@ -63,7 +63,7 @@
 
         <TabControl.ItemsPanel>
             <ItemsPanelTemplate>
-                <UniformGrid HorizontalAlignment="Stretch" Rows="1"/>
+                <UniformGrid HorizontalAlignment="Stretch" Rows="1" />
             </ItemsPanelTemplate>
         </TabControl.ItemsPanel>
 
@@ -175,7 +175,7 @@
                                                             SelectionChangedCommand="{Binding SelectedTodosChangedCommand}"
                                                             SelectionMode="Multiple"
                                                             Grid.ColumnSpan="3" />
-                        
+
                         <myControls:FontIconButton Grid.Row="1"
                                                    Grid.Column="1"
                                                    Command="{Binding DeleteTodoCommand}"
@@ -205,12 +205,22 @@
                                Theme="{StaticResource BodyStrongTextBlockStyle}" />
                 </TabItem.Header>
 
-                <myControls:NotificationTreeControl
-                    PredictedCount="{Binding UpcomingNotificationsCount, Mode=OneWay}"
-                    RefreshOperation="{Binding UpcomingNotificationsNodeChildren.LoadOperation}"
-                    Root="{Binding UpcomingNotificationsNode}"
-                    x:Name="upcomingTreeView" />
+                <Grid>
+                    <TextBlock HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="10,15,10,0"
+                               MinHeight="40"
+                               Text="{dailyTracker:Localize Key=NotEnoughtDataTextBlock.Text}"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding !UpcomingNotificationsNode.HasSubItems, Mode=OneWay}" />
 
+                    <myControls:NotificationTreeControl
+                        PredictedCount="{Binding UpcomingNotificationsCount, Mode=OneWay}"
+                        RefreshOperation="{Binding UpcomingNotificationsNodeChildren.LoadOperation}"
+                        Root="{Binding UpcomingNotificationsNode}"
+                        x:Name="upcomingTreeView" />
+                </Grid>
+                
             </TabItem>
 
         </TabControl.Items>

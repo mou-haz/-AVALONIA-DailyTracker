@@ -175,10 +175,17 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
         parameter,
         async navFrame =>
         {
-            var result = await Dispatcher.UIThread.InvokeAsync(() =>
-                navFrame.Navigate(pageService.GetPageType(viewModelType), parameter,
-                    transitionInfo as NavigationTransitionInfo));
+            var target = pageService.GetPageType(viewModelType);
 
+            if (await Dispatcher.UIThread.InvokeAsync(() => Content?.GetType()) == target)
+            {
+                return target is not null;
+            }
+
+            var result = await Dispatcher.UIThread.InvokeAsync(() =>
+                navFrame.Navigate(target, parameter,
+                    transitionInfo as NavigationTransitionInfo));
+            
             GetContentViewModelType = viewModelType;
             return result;
         },

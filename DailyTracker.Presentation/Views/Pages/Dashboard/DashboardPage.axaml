@@ -28,8 +28,9 @@
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Top"
                 Background="DimGray">
-                <Grid ColumnSpacing="5" ColumnDefinitions="*,Auto" RowDefinitions="Auto,*">
+                <Grid ColumnSpacing="5" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,*">
 
+                    <!--
                     <TextBlock HorizontalAlignment="Stretch"
                                TextAlignment="Start"
                                Margin="10,5,5,5"
@@ -67,8 +68,61 @@
                                    VerticalAlignment="Top"
                                    shimmer:ShimmerExtensions.IsActive="{Binding IsLoading, Mode=OneWay}" />
 
-                    </StackPanel>
+                    </StackPanel>-->
 
+                <TextBlock HorizontalAlignment="Stretch"
+                           Margin="10,5,5,0"
+                           VerticalAlignment="Center"
+                           FontSize="22"
+                           Text="{Binding DashboardLabel.Title.Value, Mode=OneWay}" />
+
+                <Grid Grid.Row="1"
+                      Margin="10,0,5,5"
+                      ColumnSpacing="4"
+                      Grid.ColumnSpan="2"
+                      Grid.Column="0"
+                      MinHeight="40">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition MinWidth="40"
+                                          Width="Auto" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                               FontSize="33"
+                               shimmer:ShimmerExtensions.IsActive="{Binding IsLoading, Mode=OneWay}"
+                               shimmer:ShimmerExtensions.UseTextAsMask="False"
+                               shimmer:ShimmerExtensions.Color="#7f7f7f7f"
+                               HorizontalAlignment="Stretch"
+                               VerticalAlignment="Center" >
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static local:StaticHelpers.IfReturnElseConverter}">
+                                <Binding Path="IsLoading" Mode="OneWay"/>
+                                <Binding/>
+                                <Binding Path="DashboardLabel.Value.Value" Mode="OneWay"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+
+                    <TextBlock Grid.Column="1"
+                               FontSize="22"
+                               shimmer:ShimmerExtensions.IsActive="{Binding IsLoading, Mode=OneWay}"
+                               shimmer:ShimmerExtensions.UseTextAsMask="False"
+                               shimmer:ShimmerExtensions.Color="#7f7f7f7f"
+                               HorizontalAlignment="Stretch"
+                               VerticalAlignment="Center"
+                               Foreground="{Binding DashboardLabel.Description.Brush, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}, Mode=OneWay}" >
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static local:StaticHelpers.IfReturnElseConverter}">
+                                <Binding Path="IsLoading" Mode="OneWay"/>
+                                <Binding/>
+                                <Binding Path="DashboardLabel.Description.Value" Mode="OneWay"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+
+                </Grid>
+                
                     <Button Grid.Row="0"
                             Grid.Column="1"
                             Margin="0,5,5,0"
@@ -89,7 +143,7 @@
                         HorizontalAlignment="Stretch"
                         Height="45"
                         Margin="10,7"
-                        Grid.Row="1" 
+                        Grid.Row="2" 
                         Grid.Column="0" 
                         Grid.ColumnSpan="2" />
                 </Grid>
