@@ -1,12 +1,9 @@
-﻿using System.Threading;
-using Avalonia;
+﻿using Avalonia;
 using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Services.Activation;
 using DailyTracker.Application.Services.SettingService;
-using DailyTracker.Base.Application.Services.CloudBackup;
 using DailyTracker.Base.Domain.Common.Extensions;
-using DailyTracker.Core.CQRS.Decorators.AtomicDecorator;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
 using DailyTracker.Core.Services.LogService;
@@ -17,9 +14,7 @@ using DryIoc.Microsoft.DependencyInjection;
 using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using MinimalMediator.Helpers;
 using Serilog;
 using SkiaSharp;
 
@@ -27,6 +22,8 @@ namespace DailyTracker;
 
 public partial class App : Avalonia.Application, IStartupControl
 {
+    public static Action<App>? AfterSetup { get; set; }
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -35,11 +32,10 @@ public partial class App : Avalonia.Application, IStartupControl
             config
                 .AddDarkTheme()
                 .HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))
-                .UseRightToLeftSettings()
-        );
+                .UseRightToLeftSettings());
     }
 
-    const string serilogIOutputTemplate =
+    private const string SerilogIOutputTemplate =
         "[{Timestamp:HH:mm:ss} {Level:u3}] [{Context}] {Message:lj}{NewLine}{Exception}";
 
     public async override void OnFrameworkInitializationCompleted()
@@ -48,7 +44,7 @@ public partial class App : Avalonia.Application, IStartupControl
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);
 
-        PrepareAppHost(serilogIOutputTemplate);
+        PrepareAppHost(SerilogIOutputTemplate);
 
         try
         {
@@ -72,7 +68,7 @@ public partial class App : Avalonia.Application, IStartupControl
 
     public static Action<IContainer>? SetupContainer { get; set; }
 
-    private static void PrepareAppHost(string serilogIOutputTemplate)
+    private void PrepareAppHost(string serilogIOutputTemplate)
     {
         var container =
             new Container(DryIocAdapter.MicrosoftDependencyInjectionRules
@@ -133,12 +129,11 @@ public partial class App : Avalonia.Application, IStartupControl
                 .AddUserSecrets(ExternalAssemblies.CoreModule)
                 .AddJsonFile("appsettings.json", optional: true))
             .Build();
-        
+
         Ioc.Default.ConfigureServices(_host.Services);
 
         var config = Ioc.Default.GetService<IConfiguration>();
         var t = config.GetSection("googleDrive")["clientId"];
-
     }
 
     public static TopLevel? GetTopLevel() => Current?.ApplicationLifetime switch
@@ -154,9 +149,9 @@ public partial class App : Avalonia.Application, IStartupControl
         {
             case IClassicDesktopStyleApplicationLifetime desktop:
                 desktop.MainWindow = new MainWindow();
-                #if DEBUG
+#if DEBUG
                 desktop.MainWindow.AttachDevTools();
-                #endif
+#endif
                 break;
             case ISingleViewApplicationLifetime singleViewPlatform:
                 singleViewPlatform.MainView = new MainView();
@@ -166,21 +161,15 @@ public partial class App : Avalonia.Application, IStartupControl
         return ValueTask.CompletedTask;
     }
 
-    ValueTask<object> IStartupControl.GetMainNavigationFrame()
-    {
-        var _result = GetMainView()?.GetMainFrame;
-
-        return _result is null
-            ? throw new NotImplementedException("app can't start if no frame can be obtained")
-            : ValueTask.FromResult<object>(_result);
-    }
+    ValueTask<object> IStartupControl.GetMainNavigationFrame() => GetMainView()?.GetMainFrame is { } frame
+        ? ValueTask.FromResult<object>(frame)
+        : throw new NotImplementedException("app can't start if no frame can be obtained");
 
     ValueTask IStartupControl.Activate()
-    => ValueTask.CompletedTask;
-    // {
-    //     var cloudService = Ioc.Default.GetService<ICloudBackupService>();
-    //     return cloudService.RestoreAsync("bkup2.db", System.IO.Path.GetTempFileName(), null, CancellationToken.None);
-    // }
+    {
+        AfterSetup?.Invoke(this);
+        return ValueTask.CompletedTask;
+    }
 
     private MainView? GetMainView() => ApplicationLifetime switch
     {

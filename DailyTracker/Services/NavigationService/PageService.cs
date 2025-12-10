@@ -4,11 +4,9 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.MVVM.Base.Navigation.NavigableInterfaces;
 
-//using DailyTracker.Presentation.Views;
-
 namespace DailyTracker.Infrastructure.Services;
 
-public sealed class PageService : IPageService, IDataTemplate
+public sealed class PageService : WeakInstance<PageService>, IPageService, IDataTemplate
 {
     private sealed record ViewModelResolveDetails(Type PageType, bool ResolveForDerived);
 

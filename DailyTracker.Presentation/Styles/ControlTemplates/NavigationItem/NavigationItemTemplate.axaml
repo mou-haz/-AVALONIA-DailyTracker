@@ -9,7 +9,23 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:navigation1="clr-namespace:DailyTracker.Base.Application.Navigation;assembly=BuildBase.Application">
 
+    <DataTemplate x:Key="NavigationItemWithBadgeTemplate"
+                  x:DataType="navigation1:INavigationItemWithBadge">
+        <fluControls:NavigationViewItem Content="{Binding Label, Mode=OneWay}"
+                                        MenuItemsSource="{Binding NavigationItems, Mode=OneWay}"
+                                        IconSource="{Binding IconSource, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}">
+
+            <fluControls:NavigationViewItem.InfoBadge>
+                <fluControls:InfoBadge
+                    Classes="Critical"
+                    IsVisible="{Binding HasBadge, Mode=OneWay}"
+                    Value="{Binding Badge, Mode=OneWay}"/>
+            </fluControls:NavigationViewItem.InfoBadge>
+        </fluControls:NavigationViewItem>
+    </DataTemplate>
+
     <styles:NavigationItemTemplateSelector
+        NavigationItemWithBadgeTemplate="{StaticResource NavigationItemWithBadgeTemplate}"
         NavigationItemSeparatorTemplate="{StaticResource NavigationItemSeparatorTemplate}"
         NavigationItemTemplate="{StaticResource NavigationItemTemplate}"
         x:Key="NavigationItemTemplateSelector" />
@@ -18,21 +34,12 @@
         <fluControls:NavigationViewItemSeparator />
     </DataTemplate>
 
-    <DataTemplate x:DataType="navigation1:INavigationItemWithBadge" x:Key="NavigationItemTemplate">
+    <DataTemplate x:DataType="navigation1:INavigationItem" x:Key="NavigationItemTemplate">
         <fluControls:NavigationViewItem
-            Content="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
+            Content="{Binding Label, Mode=OneWay}"
             IconSource="{Binding IconSource, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}"
             MenuItemsSource="{Binding NavigationItems, Mode=OneWay}"
-            dailyTracker:NVIExtensions.PositionAfterTemplating="True">
-
-            <fluControls:NavigationViewItem.InfoBadge>
-                <fluControls:InfoBadge
-                    IsVisible="{Binding HasBadge, Mode=OneWay}"
-                    Theme="{StaticResource CriticalValueInfoBadgeStyle}"
-                    Value="{Binding Badge, Mode=OneWay}" />
-            </fluControls:NavigationViewItem.InfoBadge>
-        </fluControls:NavigationViewItem>
-
+            dailyTracker:NVIExtensions.PositionAfterTemplating="True"/>
     </DataTemplate>
 
     <DataTemplate x:DataType="navigation1:INavigationItem" x:Key="HomeNavigationItemTemplate">

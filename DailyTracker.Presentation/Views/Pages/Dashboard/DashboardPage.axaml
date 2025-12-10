@@ -30,46 +30,6 @@
                 Background="DimGray">
                 <Grid ColumnSpacing="5" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,*">
 
-                    <!--
-                    <TextBlock HorizontalAlignment="Stretch"
-                               TextAlignment="Start"
-                               Margin="10,5,5,5"
-                               VerticalAlignment="Center"
-                               FontSize="22">
-                        <Run Text="{Binding DashboardLabel.Title.Value, Mode=OneWay}" />
-                        <LineBreak />
-                        <Run Text="{Binding DashboardLabel.Value.Value, Mode=OneWay}"
-                             FontSize="33"/>
-                        <Run Text=" " />
-                        <Run Text="{Binding DashboardLabel.Description.Value, Mode=OneWay}"
-                             Foreground="{Binding DashboardLabel.Description.Brush, Mode=OneWay, Converter={StaticResource ColorToBrushConverter}, Mode=OneWay}" />
-                    </TextBlock>
-
-                    <StackPanel Grid.Row="0"
-                                HorizontalAlignment="Stretch"
-                                Margin="10,27,10,5"
-                                Orientation="Vertical"
-                                Spacing="4"
-                                IsVisible="{Binding IsLoading, Mode=OneWay}">
-
-                        <Rectangle MinHeight="40"
-                                   HorizontalAlignment="Stretch"
-                                   Fill="#7f7f7f7f"
-                                   RadiusX="4"
-                                   RadiusY="4"
-                                   VerticalAlignment="Top"
-                                   shimmer:ShimmerExtensions.IsActive="{Binding IsLoading, Mode=OneWay}" />
-
-                        <Rectangle MinHeight="30"
-                                   HorizontalAlignment="Stretch"
-                                   Fill="#7f7f7f7f"
-                                   RadiusX="4"
-                                   RadiusY="4"
-                                   VerticalAlignment="Top"
-                                   shimmer:ShimmerExtensions.IsActive="{Binding IsLoading, Mode=OneWay}" />
-
-                    </StackPanel>-->
-
                 <TextBlock HorizontalAlignment="Stretch"
                            Margin="10,5,5,0"
                            VerticalAlignment="Center"
@@ -137,6 +97,8 @@
                     </Button>
                     
                     <controls:YPlot
+                        shimmer:ShimmerExtensions.IsActive="{Binding IsLoading, Mode=OneWay}"
+                        shimmer:ShimmerExtensions.Color="#7f7f7f7f"
                         Average="{Binding DashboardLabel.Trend.Average, Mode=OneWay}"
                         Source="{Binding DashboardLabel.Trend.Points, Mode=OneWay}"
                         IsVisible="{Binding  DashboardLabel.Trend.Points.HasItems, Mode=OneWay, FallbackValue=False}"
@@ -260,7 +222,6 @@
                                x:Name="todoLineChartLabel" />
 
                     <myControls:LiveChartWrapper
-                        FontFamily="{StaticResource ElMessiriFont}"
                         IsVisible="{Binding LoadTopRecentTodosOperation.HaveSeries, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
                         SeriesGetter="{x:Static local:DefaultLiveChart.DefaultLineSeriesGetter}"
@@ -307,7 +268,6 @@
                                x:Name="CircularChartLabel" />
 
                     <controls:LiveChartWrapper
-                        FontFamily="{StaticResource ElMessiriFont}"
                         FontSize="10"
                         IsVisible="{Binding LoadTodoCategoriesPieOperation.HavePoints, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
@@ -372,7 +332,6 @@
                                x:Name="financesLineChartLabel" />
 
                     <myControls:LiveChartWrapper
-                        FontFamily="{StaticResource ElMessiriFont}"
                         IsVisible="{Binding LoadFinanceTypesSeriesOperation.HaveSeries, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
                         SeriesGetter="{Binding #root.FinanceSeriesGetter}"

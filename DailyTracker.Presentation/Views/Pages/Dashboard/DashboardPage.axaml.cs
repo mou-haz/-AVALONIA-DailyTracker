@@ -1,6 +1,7 @@
 ﻿using DailyTracker.Base.Application.Charting.ChartingView.Point;
 using DailyTracker.Base.Application.Charting.ChartingView.Series;
 using DailyTracker.MVVM.Dashboard;
+using DailyTracker.MVVM.TitleBar;
 using LiveChartsCore.SkiaSharpView.VisualElements;
 using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
@@ -108,7 +109,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
 
     public Func<object, ISeries[]> FinanceSeriesGetter => FinanceColumnSeriesGetter;
 
-    public static ColumnSeries<ChartDataPoint>[] FinanceColumnSeriesGetter(object obj)
+    public static StackedColumnSeries<ChartDataPoint>[] FinanceColumnSeriesGetter(object obj)
     {
         if (obj is not ChartLineSeries chartSeries)
         {
@@ -120,7 +121,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
 
         return
         [
-            new ColumnSeries<ChartDataPoint>
+            new StackedColumnSeries<ChartDataPoint>
             {
                 Stroke = new SolidColorPaint(SKColors.White, 7),
 

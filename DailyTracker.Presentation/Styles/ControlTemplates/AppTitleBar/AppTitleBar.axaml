@@ -320,6 +320,8 @@
                                         VerticalAlignment="Stretch"
                                         Width="480">
                                         <views:FinancesFlyoutContent
+                                            MaxWidth="480"
+                                            MaxHeight="350"
                                             Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
                                     </Border>
                                 </Viewbox>

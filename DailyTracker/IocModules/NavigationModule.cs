@@ -19,17 +19,20 @@ using DailyTracker.MVVM.Base.ViewModels.Details;
 using DailyTracker.MVVM.Base.ViewModels.List.DataGrid;
 using DailyTracker.MVVM.Base.ViewModels.List.GridList;
 using DailyTracker.MVVM.Base.ViewModels.Tabs;
+using DailyTracker.MVVM.Finances.ViewModels.Flyout;
 using DailyTracker.MVVM.Finances.ViewModels.Home;
 using DailyTracker.MVVM.Notes.ViewModels.Home;
 using DailyTracker.MVVM.Notes.ViewModels.List;
 using DailyTracker.MVVM.Notifications.Models.NotificationModels;
 using DailyTracker.MVVM.Notifications.ViewModel.Home;
 using DailyTracker.MVVM.Notifications.ViewModels.Details;
+using DailyTracker.MVVM.Notifications.ViewModels.Flyout;
 using DailyTracker.MVVM.Process.ProcessModels;
 using DailyTracker.MVVM.Process.ViewModels.Details;
 using DailyTracker.MVVM.Process.ViewModels.Home;
 using DailyTracker.MVVM.Process.ViewModels.List;
 using DailyTracker.MVVM.Settings.ViewModels.General;
+using DailyTracker.MVVM.Shortcut.ViewModels.Flyout;
 using DailyTracker.MVVM.Shortcut.ViewModels.Home;
 using DailyTracker.MVVM.Shortcut.ViewModels.List;
 using DailyTracker.MVVM.Todos.ViewModels.Chart;
@@ -126,10 +129,9 @@ internal sealed class NavigationModule : IModule
         PageService.Configure<GenericDataGridViewModel<FinanceModel, FinanceEntity>, FinanceDataGridListView>();
         PageService.Configure<GenericListViewModel<FinanceModel, FinanceEntity>, FinanceListView>();
         PageService
-            .Configure<GenericDetailsViewModel<FinanceModel
-                , FinanceEntity>, FinanceView>();
-
-
+            .Configure<GenericDetailsViewModel<FinanceModel, FinanceEntity>, FinanceView>();
+        PageService.Configure<FinanceFlyoutViewModel, FinancesFlyoutContent>();
+        
         PageService.Configure<TodoViewModel, TodoPage>();
         PageService.Configure<TodoDetailsViewModel, TodoView>();
         PageService.Configure<TodoDataGridListViewModel, TodoDataGridListView>();
@@ -160,6 +162,7 @@ internal sealed class NavigationModule : IModule
         PageService
             .Configure<GenericDetailsViewModel<
                 ShortcutModel, ShortcutEntity>, ShortcutView>();
+        PageService.Configure<ShortcutFlyoutViewModel, ShortcutsFlyoutContent>();
 
         PageService.Configure<NotificationViewModel, NotificationPage>();
         PageService.Configure<NotificationDetailsViewModel, NotificationView>();
@@ -171,6 +174,7 @@ internal sealed class NavigationModule : IModule
         PageService
             .Configure<GenericDetailsViewModel<
                 NotificationModel, NotificationEntity>, NotificationView>();
+        PageService.Configure<NotificationFlyoutViewModel, NotificationsFlyoutContent>();
 
         PageService.Configure<WalletViewModel, WalletPage>();
         PageService.Configure<WalletDetailsViewModel, WalletView>();

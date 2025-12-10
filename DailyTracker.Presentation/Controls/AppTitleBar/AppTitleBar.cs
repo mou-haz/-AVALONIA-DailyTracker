@@ -25,11 +25,11 @@ public class AppTitleBar : TemplatedControl
 
     private void InitializeNotificationManager()
     {  
-        var manager = NativeNotificationManager.Current;
-        if (manager != null)
-        {
-            manager.NotificationCompleted += OnNotificationInvoked;
-        }
+        //var manager = NativeNotificationManager.Current;
+        //if (manager != null)
+        //{
+        //    manager.NotificationCompleted += OnNotificationInvoked;
+        //}
     }
 
     private async void OnNotificationInvoked(object? sender, NativeNotificationCompletedEventArgs e)

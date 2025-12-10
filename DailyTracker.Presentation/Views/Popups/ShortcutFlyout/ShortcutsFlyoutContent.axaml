@@ -132,7 +132,7 @@
                         HorizontalAlignment="Stretch"
                         ItemsSource="{Binding MostAccessedShortcuts, Mode=OneWay}"
                         SelectionMode="Single"
-                        VerticalAlignment="Center"
+                        VerticalAlignment="Stretch"
                         x:Name="mostAccessedTreeview">
 
                         <Interaction.Behaviors>
@@ -240,6 +240,7 @@
                         PopulationMode="OnDemand"
                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                         SelectionMode="Multiple"
+                        VerticalAlignment="Stretch"
                         x:Name="treeView">
 
                         <myControls:CustomTreeView.ItemsPanel>

@@ -26,7 +26,7 @@ public static class NVIExtensions
             return;
         }
         
-        MethodInfo methodInfo = typeof(NavigationViewItem).GetMethod("OnNavigationViewItemBasePositionChanged", 
+        var methodInfo = typeof(NavigationViewItem).GetMethod("OnNavigationViewItemBasePositionChanged", 
             BindingFlags.NonPublic | BindingFlags.Instance);
         methodInfo.Invoke(item, null);
     }

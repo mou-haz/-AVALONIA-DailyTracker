@@ -13,8 +13,6 @@
       xmlns:flyout1="using:DailyTracker.MVVM.Finances.ViewModels.Flyout"
       xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
       xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
-      MaxWidth="480"
-      MaxHeight="350"
       d:DesignHeight="400"
       x:Name="root"
       mc:Ignorable="d">
@@ -45,8 +43,6 @@
                 Grid.Row="1"
                 Grid.Column="0"
                 Grid.ColumnSpan="2"
-                MaxWidth="480"
-                MaxHeight="350"
                 Margin="0"
                 Padding="0">
 

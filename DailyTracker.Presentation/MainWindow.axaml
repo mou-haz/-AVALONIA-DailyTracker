@@ -50,7 +50,7 @@
                 <controls:SymbolIcon Symbol="Remove" />
             </Button>
             <Button
-                Click="OnMinimize"
+                Click="OnUnMaximize"
                 IsVisible="{Binding #mainWindow.WindowState, Mode=OneWay, Converter={x:Static views:MainWindow.ShouldEnableMinimizeConverter}}"
                 Theme="{StaticResource TitlebarButtonTheme}">
                 <controls:SymbolIcon Symbol="Restore" />

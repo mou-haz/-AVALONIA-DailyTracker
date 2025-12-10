@@ -1,4 +1,4 @@
-using DailyTracker.Base.Application.Charting.ChartingView.Point;
+﻿using DailyTracker.Base.Application.Charting.ChartingView.Point;
 using DailyTracker.Base.Application.Charting.ChartingView.Series;
 using LiveChartsCore.SkiaSharpView.Drawing.Geometries;
 using LiveChartsCore.SkiaSharpView.VisualElements;
@@ -56,6 +56,7 @@ public static class DefaultLiveChart
 
     private static SolidColorPaint DefaultAxisPaint => _axisColorPaint ??= new(SKColors.Wheat, 8)
     {
+        SKTypeface = SKFontManager.Default.MatchCharacter('أ')
         //SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
         //    SKFontStyleSlant.Upright)
     };
@@ -276,7 +277,7 @@ public static class DefaultLiveChart
         {
             return chartPoint => point.ValueString +
                                  Environment.NewLine +
-                                 GetAngleAsPiePercent(chartPoint.Visual.SweepAngle);
+                                 GetAngleAsPiePercent(chartPoint.Visual?.SweepAngle ?? 0);
             /*return chartPoint =>
                 point.Name + ": { " +
                 DefaultLiveChart.LRM + GetAngleAsPiePercent(chartPoint.Visual.SweepAngle) + DefaultLiveChart.LRM +

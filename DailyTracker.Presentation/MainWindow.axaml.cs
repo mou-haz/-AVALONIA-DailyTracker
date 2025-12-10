@@ -7,18 +7,18 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        var _titleBar = mainView.titleBar;
-        _titleBar.Margin = new(_titleBar.Margin.Left, _titleBar.Margin.Top, 147, _titleBar.Margin.Bottom);
+        var titleBar = mainView.titleBar;
+        titleBar.Margin = new(titleBar.Margin.Left, titleBar.Margin.Top, 147, titleBar.Margin.Bottom);
     }
 
     public static FuncValueConverter<WindowState, bool> ShouldEnableMaximizeConverter { get; } =
-        new FuncValueConverter<WindowState, bool>(result => result is WindowState.Normal);
+        new(result => result is WindowState.Normal);
 
     public static FuncValueConverter<WindowState, bool> ShouldEnableMinimizeConverter { get; } =
-        new FuncValueConverter<WindowState, bool>(result => result is WindowState.Maximized);
+        new(result => result is WindowState.Maximized);
 
-    public static FuncValueConverter<WindowState, Thickness> WindowStateToMarginConverter { get; } = new(
-        state => state switch
+    public static FuncValueConverter<WindowState, Thickness> WindowStateToMarginConverter { get; } = new(state =>
+        state switch
         {
             WindowState.Maximized => new Thickness(8),
             _ => new Thickness(0)
@@ -31,7 +31,7 @@ public partial class MainWindow : Window
         WindowState = WindowState.Minimized;
     }
 
-    private void OnMinimize(object? sender, RoutedEventArgs e)
+    private void OnUnMaximize(object? sender, RoutedEventArgs e)
     {
         WindowState = WindowState.Normal;
     }

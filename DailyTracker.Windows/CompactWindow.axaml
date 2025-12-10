@@ -1,0 +1,34 @@
+﻿<Window
+    x:Class="DailyTracker.CompactWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    xmlns:compactView="clr-namespace:DailyTracker.MVVM.ViewHolders.CompactView;assembly=DailyTracker.MVVM"
+    CanResize="False"
+    MaxHeight="{Binding Path=#rootWindow.WindowHeight}"
+    MaxWidth="{Binding Path=#rootWindow.WindowWidth}"
+    x:Name="rootWindow"
+    ExtendClientAreaToDecorationsHint="True"
+    SystemDecorations="None"
+    ClosingBehavior="OwnerAndChildWindows"
+    ShowInTaskbar="False"
+    WindowStartupLocation="Manual"
+    Padding="3"
+    mc:Ignorable="d">
+
+    <controls:NavigationView x:DataType="compactView:CompactViewModel"
+                             Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"
+                             MenuItemsSource="{Binding Items, Mode=OneWay}"
+                             MenuItemTemplateSelector="{StaticResource NavigationItemTemplateSelector}"
+                             IsBackButtonVisible="False"
+                             IsPaneToggleButtonVisible="False"
+                             IsPaneOpen="False"
+                             x:Name="NavView"
+                             IsSettingsVisible="False"
+                             SelectionChanged="OnSelectionChanged">
+        <controls:Frame x:Name="Frame" />
+    </controls:NavigationView>
+
+</Window>

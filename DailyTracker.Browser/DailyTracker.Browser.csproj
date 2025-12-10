@@ -13,7 +13,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\DailyTracker.Presentation\DailyTracker.Presentation.csproj" />
     <ProjectReference Include="..\DailyTracker\DailyTracker.csproj" />
   </ItemGroup>
 
