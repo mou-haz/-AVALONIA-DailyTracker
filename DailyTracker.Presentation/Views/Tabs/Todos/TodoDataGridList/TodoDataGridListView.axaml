@@ -48,10 +48,10 @@
                     <TextBlock
                         Theme="{StaticResource CaptionTextBlockStyle}"
                         simpleShimmer:ShimmerExtensions.Color="DimGray"
-                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.BusyState.IsBusy, Mode=OneWay}">
                         <TextBlock.Text>
                             <MultiBinding Converter="{x:Static view:TodoDataGridListView.DurationConverter}">
-                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.BusyState.IsBusy" />
                                 <Binding Mode="OneWay" Path="AverageDuration" />
                             </MultiBinding>
                         </TextBlock.Text>
@@ -69,10 +69,10 @@
                     <TextBlock
                         Theme="{StaticResource CaptionTextBlockStyle}"
                         simpleShimmer:ShimmerExtensions.Color="DimGray"
-                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.BusyState.IsBusy, Mode=OneWay}">
                         <TextBlock.Text>
                             <MultiBinding Converter="{x:Static view:TodoDataGridListView.DurationConverter}">
-                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.BusyState.IsBusy" />
                                 <Binding Mode="OneWay" Path="TotalDuration" />
                             </MultiBinding>
                         </TextBlock.Text>

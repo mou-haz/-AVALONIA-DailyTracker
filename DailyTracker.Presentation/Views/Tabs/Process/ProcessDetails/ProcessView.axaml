@@ -12,10 +12,10 @@
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:processModels="clr-namespace:DailyTracker.MVVM.Process.ProcessModels;assembly=DailyTracker.MVVM"
     xmlns:processOutputs="clr-namespace:DailyTracker.Base.Domain.Enums.Process;assembly=BuildBase.Domain"
     xmlns:detailsViewModel="clr-namespace:DailyTracker.MVVM.Process.ViewModels.Details;assembly=DailyTracker.MVVM"
-    xmlns:processEntities="clr-namespace:DailyTracker.Domain.Entities.Process;assembly=DailyTracker.Domain">
+    xmlns:processEntities="clr-namespace:DailyTracker.Domain.Entities.Process;assembly=DailyTracker.Domain"
+    xmlns:processModels="clr-namespace:DailyTracker.MVVM.Process.Models;assembly=DailyTracker.MVVM">
 
     <views:DetailsPageWithAuxillarySupport.Resources>
 

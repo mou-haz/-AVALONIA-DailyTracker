@@ -191,7 +191,7 @@
                                     <myControls:OperationBusyContentSwitcher.LoadingControl>
                                         <myControls:Loading
                                             BlurAmount="4"
-                                            IsLoading="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.RefreshItemsOperation.InProgress, Mode=OneWay}"
+                                            IsLoading="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.RefreshItemsOperation.BusyState.IsBusy, Mode=OneWay}"
                                             TintColor="#575757"
                                             TintOpacity="0.25" />
                                     </myControls:OperationBusyContentSwitcher.LoadingControl>

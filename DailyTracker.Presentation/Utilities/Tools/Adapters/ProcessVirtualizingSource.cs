@@ -1,6 +1,6 @@
 using DailyTracker.Domain.Entities.Process;
 using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource.SourcesWithIndexMonitor;
-using DailyTracker.MVVM.Process.ProcessModels;
+using DailyTracker.MVVM.Process.Models;
 
 namespace DailyTracker;
 

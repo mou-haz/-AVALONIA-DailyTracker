@@ -16,7 +16,7 @@ public static class DefaultLiveChart
 
     public static SolidColorPaint LabelPaint => _labelPaint ??= new SolidColorPaint(SKColors.Black)
     {
-        //SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Normal),
+        //SKTypeface = SKTypeface.FromFamilyName("Cairo", SKFontStyle.Normal),
         StrokeThickness = 3
     };
 
@@ -25,7 +25,7 @@ public static class DefaultLiveChart
     public static SolidColorPaint LabelBackgroundPaint => _labelBackgroundPaint ??=
         new SolidColorPaint(SKColors.LightGreen)
         {
-            //SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyle.Bold),
+            //SKTypeface = SKTypeface.FromFamilyName("Cairo", SKFontStyle.Bold),
 
         };
 
@@ -33,7 +33,7 @@ public static class DefaultLiveChart
 
     public static SolidColorPaint DefaultSeriesColorPaint => _seriesColorPaint ??= new SolidColorPaint()
     {
-        //SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyle.Bold),
+        //SKTypeface = SKTypeface.FromFamilyName("Cairo", SKFontStyle.Bold),
         Color = new SKColor(Colors.Red.R, Colors.Red.G, Colors.Red.B)
     };
 
@@ -56,7 +56,7 @@ public static class DefaultLiveChart
 
     private static SolidColorPaint DefaultAxisPaint => _axisColorPaint ??= new(SKColors.Wheat, 8)
     {
-        SKTypeface = SKFontManager.Default.MatchCharacter('أ')
+        //SKTypeface = SKFontManager.Default.MatchCharacter('أ')
         //SKTypeface = SKTypeface.FromFamilyName("El Messiri", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal,
         //    SKFontStyleSlant.Upright)
     };

@@ -146,7 +146,7 @@
                             <myControls:OperationBusyContentSwitcher.LoadingControl>
                                 <myControls:Shimmer
                                     Count="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=PredictedCount, Mode=OneWay}"
-                                    IsLoading="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=RefreshOperation.InProgress, Mode=OneWay}"
+                                    IsLoading="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=RefreshOperation.BusyState.IsBusy, Mode=OneWay}"
                                     ItemTemplate="{StaticResource NotificationDecoyShimmer}"
                                     Padding="5,0" />
                             </myControls:OperationBusyContentSwitcher.LoadingControl>

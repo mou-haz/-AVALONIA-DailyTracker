@@ -315,13 +315,13 @@
                                         BorderThickness="{DynamicResource PopupBorderThemeThickness}"
                                         CornerRadius="{DynamicResource OverlayCornerRadius}"
                                         HorizontalAlignment="Stretch"
-                                        MaxHeight="500"
+                                        MaxHeight="350"
                                         Padding="{StaticResource PopupContentPadding}"
                                         VerticalAlignment="Stretch"
                                         Width="480">
                                         <views:FinancesFlyoutContent
                                             MaxWidth="480"
-                                            MaxHeight="350"
+                                            MaxHeight="340"
                                             Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
                                     </Border>
                                 </Viewbox>

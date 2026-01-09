@@ -104,10 +104,10 @@
                     <TextBlock
                         Theme="{StaticResource CaptionTextBlockStyle}"
                         simpleShimmer:ShimmerExtensions.Color="DimGray"
-                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.BusyState.IsBusy, Mode=OneWay}">
                         <TextBlock.Text>
                             <MultiBinding Converter="{x:Static view:FinanceDataGridListView.DoubleValueConverter}">
-                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.BusyState.IsBusy" />
                                 <Binding Mode="OneWay" Path="AverageDue" />
                             </MultiBinding>
                         </TextBlock.Text>
@@ -125,10 +125,10 @@
                     <TextBlock
                         Theme="{StaticResource CaptionTextBlockStyle}"
                         simpleShimmer:ShimmerExtensions.Color="DimGray"
-                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.BusyState.IsBusy, Mode=OneWay}">
                         <TextBlock.Text>
                             <MultiBinding Converter="{x:Static view:FinanceDataGridListView.DoubleValueConverter}">
-                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.BusyState.IsBusy" />
                                 <Binding Mode="OneWay" Path="TotalDue" />
                             </MultiBinding>
                         </TextBlock.Text>
@@ -146,10 +146,10 @@
                     <TextBlock
                         Theme="{StaticResource CaptionTextBlockStyle}"
                         simpleShimmer:ShimmerExtensions.Color="DimGray"
-                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.BusyState.IsBusy, Mode=OneWay}">
                         <TextBlock.Text>
                             <MultiBinding Converter="{x:Static view:FinanceDataGridListView.DoubleValueConverter}">
-                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.BusyState.IsBusy" />
                                 <Binding Mode="OneWay" Path="AveragePaid" />
                             </MultiBinding>
                         </TextBlock.Text>
@@ -167,10 +167,10 @@
                     <TextBlock
                         Theme="{StaticResource CaptionTextBlockStyle}"
                         simpleShimmer:ShimmerExtensions.Color="DimGray"
-                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.InProgress, Mode=OneWay}">
+                        simpleShimmer:ShimmerExtensions.IsActive="{Binding RefreshSummariesOperation.BusyState.IsBusy, Mode=OneWay}">
                         <TextBlock.Text>
                             <MultiBinding Converter="{x:Static view:FinanceDataGridListView.DoubleValueConverter}">
-                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.InProgress" />
+                                <Binding Mode="OneWay" Path="RefreshSummariesOperation.BusyState.IsBusy" />
                                 <Binding Mode="OneWay" Path="TotalPaid" />
                             </MultiBinding>
                         </TextBlock.Text>

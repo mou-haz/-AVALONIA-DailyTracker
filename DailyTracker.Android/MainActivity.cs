@@ -31,11 +31,6 @@ namespace DailyTracker.Android;
     DataHost = "auth")]
 public class MainActivity : AvaloniaMainActivity<App>
 {
-    protected override void OnCreate(global::Android.OS.Bundle? savedInstanceState)
-    {
-        base.OnCreate(savedInstanceState);
-    }
-
     protected override void OnNewIntent(Intent? intent)
     {
         base.OnNewIntent(intent);
@@ -56,7 +51,11 @@ public class MainActivity : AvaloniaMainActivity<App>
 
         var _builder = base.CustomizeAppBuilder(builder)
             .WithInterFont()
-            .ConfigureFonts(fontManager => { fontManager.AddFontCollection(new SegoeFontCollection()); })
+            .ConfigureFonts(fontManager =>
+            {
+                fontManager.AddFontCollection(new SegoeFontCollection());
+                fontManager.AddFontCollection(new CairoFontCollection());
+            })
             .WithAppNotifications(this, new AppNotificationOptions()
             {
                 Channels =

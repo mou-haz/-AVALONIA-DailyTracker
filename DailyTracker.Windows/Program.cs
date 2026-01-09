@@ -90,6 +90,11 @@ class Program
                     MainWindow: { } mainWindow
                 })
             {
+                Win32Properties.AddWndProcHookCallback(mainWindow, (_, msg, param, _, ref _) =>
+                {
+                    WinApi.HandlePowerMsg(msg, param);
+                    return IntPtr.Zero;
+                });
                 mainWindow.Activated += OnMainWindowActivated;
                 mainWindow.PropertyChanged += OnMainWindowPropertyChanged;
             }
@@ -115,7 +120,7 @@ class Program
             window.Hide();
             TrayIcon ??= GetTrayIcon(window);
             TrayIcon.CreateTaskbarIcon();
-            TrayIcon.ModifyTaskbarIcon("Assets/avatar.ico", Resources.AppName);
+            TrayIcon.ModifyTaskbarIcon(WinApi.LoadHIconFromAsset("Assets/avatar.ico"), Resources.AppName);
         }
     }
 
@@ -123,7 +128,7 @@ class Program
 
     private static WindowsTrayIcon GetTrayIcon(Window window)
     {
-        var newTrayIcon = new WindowsTrayIcon("Assets/avatar.ico", Resources.AppName)
+        var newTrayIcon = new WindowsTrayIcon(WinApi.LoadHIconFromAsset("Assets/avatar.ico"), Resources.AppName)
         {
             RightClick = point =>
             {

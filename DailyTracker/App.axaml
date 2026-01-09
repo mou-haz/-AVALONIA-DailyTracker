@@ -13,7 +13,7 @@
         <FontFamily x:Key="IconsFont">avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons</FontFamily>
         <StaticResource ResourceKey="IconsFont" x:Key="SymbolThemeFontFamily" />
 
-        <FontFamily x:Key="CairoFontImpl">avares://DailyTracker/Assets/Fonts/Cairo#Cairo</FontFamily>
+        <FontFamily x:Key="CairoFontImpl">avares://DailyTracker/Assets/Fonts/Cairo.ttf#Cairo</FontFamily>
         <StaticResource ResourceKey="CairoFontImpl" x:Key="CairoFont" />
 
         <FontFamily x:Key="ElMessiriFontImpl">avares://DailyTracker/Assets/Fonts/ElMessiri#El Messiri</FontFamily>

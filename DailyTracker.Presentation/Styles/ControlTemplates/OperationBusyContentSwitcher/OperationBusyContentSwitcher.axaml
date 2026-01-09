@@ -55,7 +55,7 @@
                                             RelativeSource="{RelativeSource TemplatedParent}" />
                                         <Binding
                                             Mode="OneWay"
-                                            Path="BaseOperation.InProgress"
+                                            Path="BaseOperation.BusyState.IsBusy"
                                             RelativeSource="{RelativeSource TemplatedParent}" />
                                         <Binding
                                             Mode="OneWay"
@@ -70,7 +70,7 @@
                                 CornerRadius="9"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Stretch"
-                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=BaseOperation.InProgress, Mode=OneWay, FallbackValue=False}"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=BaseOperation.BusyState.IsBusy, Mode=OneWay, FallbackValue=False}"
                                 VerticalAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 x:Name="loadingControl" />

@@ -35,14 +35,14 @@ public sealed class NotificationTreeControl : TemplatedControl
         AvaloniaProperty.Register<NotificationTreeControl, ISummaryItem>(
             nameof(Root));
 
-    public IBaseOperation RefreshOperation
+    public IObservableOperation RefreshOperation
     {
         get => GetValue(RefreshOperationProperty);
         set => SetValue(RefreshOperationProperty, value);
     }
 
-    public static readonly StyledProperty<IBaseOperation> RefreshOperationProperty =
-        AvaloniaProperty.Register<NotificationTreeControl, IBaseOperation>(
+    public static readonly StyledProperty<IObservableOperation> RefreshOperationProperty =
+        AvaloniaProperty.Register<NotificationTreeControl, IObservableOperation>(
             nameof(RefreshOperation));
 
     public ICommand HeaderCommand

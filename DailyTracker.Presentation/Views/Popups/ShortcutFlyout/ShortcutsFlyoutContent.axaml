@@ -121,10 +121,10 @@
                     <myControls:OperationBusyContentSwitcher.LoadingControl>
 
                         <myControls:Loading
-                            Content="{Binding RefreshMostAccessedOperation.LoadingItem, Mode=OneWay}"
+                            Content="{Binding RefreshMostAccessedOperation.BusyState.LoadingItem, Mode=OneWay}"
                             ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
                             CornerRadius="9"
-                            IsLoading="{Binding RefreshMostAccessedOperation.InProgress, Mode=OneWay}" />
+                            IsLoading="{Binding RefreshMostAccessedOperation.BusyState.IsBusy, Mode=OneWay}" />
 
                     </myControls:OperationBusyContentSwitcher.LoadingControl>
 
@@ -222,10 +222,10 @@
                     <myControls:OperationBusyContentSwitcher.LoadingControl>
 
                         <myControls:Loading
-                            Content="{Binding ShortcutTreeNodes.LoadOperation.LoadingItem, Mode=OneWay}"
+                            Content="{Binding ShortcutTreeNodes.LoadOperation.BusyState.LoadingItem, Mode=OneWay}"
                             ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
                             CornerRadius="9"
-                            IsLoading="{Binding ShortcutTreeNodes.LoadOperation.InProgress, Mode=OneWay}" />
+                            IsLoading="{Binding ShortcutTreeNodes.LoadOperation.BusyState.IsBusy, Mode=OneWay}" />
 
                     </myControls:OperationBusyContentSwitcher.LoadingControl>
 

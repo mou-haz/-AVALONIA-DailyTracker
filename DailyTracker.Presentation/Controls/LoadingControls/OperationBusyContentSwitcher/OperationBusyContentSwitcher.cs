@@ -7,14 +7,14 @@ public sealed class OperationBusyContentSwitcher : TemplatedControl
 {
     #region BaseOperation
 
-    public IBaseOperation? BaseOperation
+    public IObservableOperation? BaseOperation
     {
         get => GetValue(BaseOperationProperty);
         set => SetValue(BaseOperationProperty, value);
     }
 
-    public static readonly StyledProperty<IBaseOperation?> BaseOperationProperty =
-        AvaloniaProperty.Register<OperationBusyContentSwitcher, IBaseOperation?>(nameof(BaseOperation));
+    public static readonly StyledProperty<IObservableOperation?> BaseOperationProperty =
+        AvaloniaProperty.Register<OperationBusyContentSwitcher, IObservableOperation?>(nameof(BaseOperation));
 
     #endregion
 

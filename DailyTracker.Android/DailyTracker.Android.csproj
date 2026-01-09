@@ -13,11 +13,18 @@
     <Platforms>AnyCPU;ARM64</Platforms>
     <UserSecretsId>4dbf4886-a38c-42c5-92cd-e65a38b77fd3</UserSecretsId>
   </PropertyGroup>
+  <ItemGroup>
+    <AndroidAsset Remove="Assets\Fonts\Cairo.ttf" />
+  </ItemGroup>
 
   <ItemGroup>
     <AndroidResource Include="Icon.png">
       <Link>Resources\drawable\Icon.png</Link>
     </AndroidResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\Fonts\Cairo.ttf" />
   </ItemGroup>
 
   <ItemGroup>

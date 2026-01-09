@@ -181,10 +181,10 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
             {
                 return target is not null;
             }
-
+            
             var result = await Dispatcher.UIThread.InvokeAsync(() =>
                 navFrame.Navigate(target, parameter,
-                    transitionInfo as NavigationTransitionInfo));
+                    transitionInfo as NavigationTransitionInfo ?? new SuppressNavigationTransitionInfo()));
             
             GetContentViewModelType = viewModelType;
             return result;
@@ -209,10 +209,9 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
         }
 
         var result = await navigateTask(frame).ConfigureAwait(false);
-
         content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content);
         await navigatedToPreparationFunction(content).ConfigureAwait(false);
-        await CheckAndHandleINavigatedTo(content, parameter).ConfigureAwait(false);
+        _ = CheckAndHandleINavigatedTo(content, parameter);
         return result;
     }
 

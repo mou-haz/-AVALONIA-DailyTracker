@@ -26,7 +26,7 @@ public sealed class NotifFrequencyConverter : IValueConverter
                 _ when value.Equals(BaseNotificationFrequency.Monthly) => MonthlyColor,
                 _ when value.Equals(BaseNotificationFrequency.Weekly) => WeeklyColor,
                 _ when value.Equals(BaseNotificationFrequency.Daily) => DailyColor,
-                _ when value.Equals(BaseNotificationFrequency.Other) => OtherColor,
+                _ when value.Equals(BaseNotificationFrequency.Hourly) => OtherColor,
                 _ => OtherColor
             };
         }

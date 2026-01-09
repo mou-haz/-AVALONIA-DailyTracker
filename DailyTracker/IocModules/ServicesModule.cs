@@ -24,7 +24,7 @@ using DailyTracker.MVVM.Applogs.Models;
 using DailyTracker.MVVM.Base.ViewModels.List.Helpers;
 using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource;
 using DailyTracker.MVVM.Notifications.Models.NotificationModels;
-using DailyTracker.MVVM.Process.ProcessModels;
+using DailyTracker.MVVM.Process.Models;
 using DailyTracker.MVVM.Wallet.Models;
 using DailyTracker.Services.NotificationService;
 using DryIoc;

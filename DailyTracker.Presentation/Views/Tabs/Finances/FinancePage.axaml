@@ -90,7 +90,7 @@
                                 <myControls:OperationBusyContentSwitcher.LoadingControl>
                                     <myControls:Shimmer
                                         Count="5"
-                                        IsLoading="{Binding LoadQuickSearchResultsOperation.InProgress, Mode=OneWay}"
+                                        IsLoading="{Binding LoadQuickSearchResultsOperation.BusyState.IsBusy, Mode=OneWay}"
                                         ItemTemplate="{StaticResource GenericLabelShimmer}"
                                         Padding="5,0" />
                                 </myControls:OperationBusyContentSwitcher.LoadingControl>
@@ -146,10 +146,10 @@
                         <myControls:OperationBusyContentSwitcher.LoadingControl>
 
                             <myControls:Loading
-                                Content="{Binding RefreshLineChartSeriesOperation.LoadingItem, Mode=OneWay}"
+                                Content="{Binding RefreshLineChartSeriesOperation.BusyState.LoadingItem, Mode=OneWay}"
                                 ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
                                 CornerRadius="9"
-                                IsLoading="{Binding RefreshLineChartSeriesOperation.InProgress, Mode=OneWay}" />
+                                IsLoading="{Binding RefreshLineChartSeriesOperation.BusyState.IsBusy, Mode=OneWay}" />
 
                         </myControls:OperationBusyContentSwitcher.LoadingControl>
 

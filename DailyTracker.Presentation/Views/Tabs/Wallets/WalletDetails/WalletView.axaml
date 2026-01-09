@@ -94,6 +94,17 @@
                                 </ComboBox>
                             </HeaderedContentControl>
                             
+                            <controls:NumberBox Header="{local:Localize Key=PayoutFrequency}"
+                                       HorizontalAlignment="Stretch"
+                                       LargeChange="0.25"
+                                       Minimum="0"
+                                       PlaceholderText="{local:Localize Key=PayoutFrequency}"
+                                       SimpleNumberFormat="0.##"
+                                       SmallChange="0.1"
+                                       SpinButtonPlacementMode="Inline"
+                                       Value="{Binding EditableItem.PayoutFrequencyValue, Mode=TwoWay}"
+                                       IsVisible="{Binding EditableItem.NeedFrequencyValue, Mode=OneWay}" />
+
                             <HeaderedContentControl Header="{local:Localize Key=WalletProfitBase}" Margin="0,0,0,5">
                                 <ComboBox
                                     HorizontalAlignment="Stretch"
@@ -108,6 +119,13 @@
                                     </ComboBox.ItemTemplate>
                                 </ComboBox>
                             </HeaderedContentControl>
+
+                            <controls1:DateTimePicker
+                                EmptyPlaceholder="{local:Localize Key=Startdate}"
+                                Header="{local:Localize Key=Startdate}"
+                                HorizontalAlignment="Stretch"
+                                SelectedValue="{Binding EditableItem.StartDate, Mode=TwoWay}"
+                                x:Name="startdateDateEdit" />
 
                             <controls1:DateTimePicker
                                 EmptyPlaceholder="{local:Localize Key=WalletFirstPayout}"

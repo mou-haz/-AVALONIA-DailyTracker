@@ -1,4 +1,4 @@
-﻿using DailyTracker.MVVM.Notifications.ViewModel.Home;
+﻿using DailyTracker.MVVM.Notifications.ViewModels.Home;
 
 namespace DailyTracker.Views;
 

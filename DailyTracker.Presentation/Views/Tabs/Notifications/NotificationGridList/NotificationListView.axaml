@@ -141,7 +141,7 @@
                         <controls:LabelValueItem
                             IsVisible="{Binding ManualFrequency, Mode=OneWay}"
                             Label="{local:Localize Key=NotificationFrequencyDetailed}"
-                            Value="{Binding FrequencyByDays, Mode=OneWay}" />
+                            Value="{Binding FrequencyValue, Mode=OneWay}" />
 
                         <controls:LabelValueItem Label="{local:Localize Key=LastModified}" Value="{Binding LastModified, Mode=OneWay}" />
 

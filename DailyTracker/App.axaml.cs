@@ -1,4 +1,6 @@
 ﻿using Avalonia;
+using Avalonia.Media;
+using Avalonia.Platform;
 using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Services.Activation;
@@ -15,6 +17,7 @@ using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
+using NetTopologySuite.Utilities;
 using Serilog;
 using SkiaSharp;
 
@@ -28,10 +31,13 @@ public partial class App : Avalonia.Application, IStartupControl
     {
         AvaloniaXamlLoader.Load(this);
 
+        //NEEDED FOR ANDROID (native typefaces are monolinguals?!), use it for all for consistency.
+        using var cairoFontData = SKData.Create(AssetLoader.Open(new Uri("avares://DailyTracker/Assets/Fonts/Cairo.ttf")));
+
         LiveCharts.Configure(config =>
             config
                 .AddDarkTheme()
-                .HasGlobalSKTypeface(SKFontManager.Default.MatchCharacter('أ'))
+                .HasGlobalSKTypeface(SKTypeface.FromData(cairoFontData))
                 .UseRightToLeftSettings());
     }
 
@@ -150,7 +156,7 @@ public partial class App : Avalonia.Application, IStartupControl
             case IClassicDesktopStyleApplicationLifetime desktop:
                 desktop.MainWindow = new MainWindow();
 #if DEBUG
-                desktop.MainWindow.AttachDevTools();
+                //desktop.MainWindow.AttachDevTools();
 #endif
                 break;
             case ISingleViewApplicationLifetime singleViewPlatform:

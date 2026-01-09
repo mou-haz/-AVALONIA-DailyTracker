@@ -18,7 +18,7 @@
     xmlns:details="clr-namespace:DailyTracker.MVVM.Finances.ViewModels.Details;assembly=DailyTracker.MVVM"
     xmlns:productModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.ProductModels;assembly=DailyTracker.MVVM"
     xmlns:financeType="clr-namespace:DailyTracker.Base.Domain.Enums.Finance;assembly=BuildBase.Domain"
-    xmlns:walletModel="clr-namespace:DailyTracker.Application.Wallets.Views;assembly=DailyTracker.Application">
+    xmlns:walletModel="clr-namespace:DailyTracker.MVVM.Wallet.Views;assembly=DailyTracker.MVVM">
 
     <Grid ColumnDefinitions="*,10,45">
         <ScrollViewer x:Name="scroller">

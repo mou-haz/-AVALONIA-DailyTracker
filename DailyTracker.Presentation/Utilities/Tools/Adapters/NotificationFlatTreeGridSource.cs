@@ -46,9 +46,9 @@ public sealed class
             RegisterColumn(
                 new TextColumn<NotificationModel, double>(
                     LocalizationManager.Instance["NotificationFrequencyDetailed"],
-                    model => model.FrequencyByDays,
+                    model => model.FrequencyValue,
                     options:TreeDataGridHelpers.GetDefaultTextColumnOptions<NotificationModel>(new GridLength(150))),
-                [nameof(NotificationEntity.FrequencyByDays)]),
+                [nameof(NotificationEntity.FrequencyValue)]),
 
             RegisterColumn(
                 new TextColumn<NotificationModel, BaseNotificationRepeat>(

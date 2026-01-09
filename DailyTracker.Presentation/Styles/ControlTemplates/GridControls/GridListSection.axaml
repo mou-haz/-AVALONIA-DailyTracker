@@ -7,7 +7,6 @@
     xmlns:decoys="clr-namespace:DailyTracker.Presentation.Utilities.Decoys"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:todoModels="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM"
     xmlns:todos="clr-namespace:DailyTracker.MVVM.Todos.Models.Todos;assembly=DailyTracker.MVVM">
 
     <Design.PreviewWith>
@@ -300,10 +299,10 @@
 
                                 <controls:Loading
                                     BlurAmount="8"
-                                    Content="{Binding RelativeSource={RelativeSource AncestorType=controls:GridListSection}, Path=ViewModel.RefreshItemsOperation.LoadingItem, Mode=OneWay}"
+                                    Content="{Binding RelativeSource={RelativeSource AncestorType=controls:GridListSection}, Path=ViewModel.RefreshItemsOperation.BusyState.LoadingItem, Mode=OneWay}"
                                     ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
                                     CornerRadius="9"
-                                    IsLoading="{Binding RelativeSource={RelativeSource AncestorType=controls:GridListSection}, Path=ViewModel.RefreshItemsOperation.InProgress, Mode=OneWay}"
+                                    IsLoading="{Binding RelativeSource={RelativeSource AncestorType=controls:GridListSection}, Path=ViewModel.RefreshItemsOperation.BusyState.IsBusy, Mode=OneWay}"
                                     TintColor="Black"
                                     TintOpacity="0.4" />
 

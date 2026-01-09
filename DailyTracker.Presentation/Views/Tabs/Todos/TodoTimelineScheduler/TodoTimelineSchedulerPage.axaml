@@ -54,7 +54,7 @@
 
                             <controls:OperationBusyContentSwitcher.LoadingControl>
                                 <controls:Shimmer
-                                    IsLoading="{Binding RefreshOperation.InProgress, Mode=OneWay}"
+                                    IsLoading="{Binding RefreshOperation.BusyState.IsBusy, Mode=OneWay}"
                                     ItemTemplate="{StaticResource GenericLabelShimmer}"
                                     Padding="5,0" />
                             </controls:OperationBusyContentSwitcher.LoadingControl>
@@ -102,10 +102,10 @@
 
                 <controls:Loading
                     BlurAmount="8"
-                    Content="{Binding RefreshOperation.LoadingItem, Mode=OneWay}"
+                    Content="{Binding RefreshOperation.BusyState.LoadingItem, Mode=OneWay}"
                     ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
                     CornerRadius="9"
-                    IsLoading="{Binding RefreshOperation.InProgress, Mode=OneWay}"
+                    IsLoading="{Binding RefreshOperation.BusyState.IsBusy, Mode=OneWay}"
                     TintColor="Black"
                     TintOpacity="0.4" />
 

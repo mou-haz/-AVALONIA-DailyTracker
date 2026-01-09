@@ -131,7 +131,7 @@
                                 SmallChange="0.001"
                                 SpinButtonPlacementMode="Inline"
                                 ValidationMode="InvalidInputOverwritten"
-                                Value="{Binding EditableItem.FrequencyByDays, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Value="{Binding EditableItem.FrequencyValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                 x:Name="freqDIntSpin" />
                         </HeaderedContentControl>
 

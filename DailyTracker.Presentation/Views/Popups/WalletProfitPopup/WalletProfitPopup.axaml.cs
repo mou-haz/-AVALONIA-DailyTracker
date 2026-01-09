@@ -47,7 +47,7 @@ public sealed partial class WalletProfitPopup : UserControl
         }
 
         profitNumberBox.Value = wallet.GetProfit(profitPercent);
-        APR_Value.Text = wallet.Frequency?.GetApr((double)profitPercent, wallet.PayoutIntervalInDays).ToString("P") ?? "0%";
+        APR_Value.Text = wallet.Frequency?.GetApr((double)profitPercent, wallet.PayoutFrequencyValue).ToString("P") ?? "0%";
     }
 
     private void OnProfitModeChanged(object? sender, SelectionChangedEventArgs e)
@@ -61,7 +61,7 @@ public sealed partial class WalletProfitPopup : UserControl
         {
             ProfitMode.Scheduled => 1,
             ProfitMode.AccumulatedSinceLast => Wallet.Frequency.GetPayoutsCountBetween(Wallet.CurrentPayout.Value,
-                DateTime.Now, Wallet.MaturityDate, Wallet.PayoutIntervalInDays),
+                DateTime.Now, Wallet.MaturityDate, Wallet.PayoutFrequencyValue),
             _ => 1
         };
 
