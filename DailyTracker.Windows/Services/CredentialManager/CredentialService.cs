@@ -6,6 +6,8 @@ using System.Threading;
 using DailyTracker.Base.Application.Services.Credentials;
 
 namespace DailyTracker.Services.CredentialManager;
+
+/*
 internal sealed class CredentialService : ICredentialService
 {
     private const string ResourceName = "DailyTrackerApp";
@@ -38,8 +40,8 @@ internal sealed class CredentialService : ICredentialService
             var existing = vault.Retrieve(ResourceName, key);
             vault.Remove(existing);
         }
-        catch { /* Ignore if not found */ }
+        catch { /* Ignore if not found #1# }
 
         vault.Add(new PasswordCredential(ResourceName, key, value));
     }, cancellationToken));
-}
+}*/

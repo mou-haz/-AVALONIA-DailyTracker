@@ -1,3 +1,5 @@
+using Avalonia.Controls.Presenters;
+using Avalonia.Diagnostics;
 using DailyTracker.MVVM.Base.ViewModels.Tabs;
 using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 

@@ -17,7 +17,7 @@
             <StackPanel Spacing="20" Background="Red">
                 <TextBlock Text="Some 2 Text" />
 
-                <myControls:AppTitleBar AppTitleText="Title" IsInitialized="True" Background="Red"/>
+                <myControls:AppTitleBar AppTitleText="Title" IsInitialized="True" Background="Red" />
 
                 <Button Content="Click Me!" />
                 <Button Classes="accent" Content="Click Me!" />
@@ -41,7 +41,7 @@
                     <Grid
                         Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Background, Mode=OneWay}"
                         ColumnDefinitions="0,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,0"
-                        Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BarHeight, Mode=OneWay}"
+                        MaxHeight="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=BarHeight, Mode=OneWay}"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Center"
                         x:Name="PART_RootGrid">
@@ -174,20 +174,24 @@
                             </myControls:FontIconButton>
 
                             <TextBlock
+                                Padding="3,-6,3,0"
+                                FontFamily="{StaticResource CairoFont}"
+                                HorizontalAlignment="Right"
                                 FontSize="14"
                                 FontWeight="Bold"
-                                HorizontalAlignment="Right"
-                                Margin="0,-3,0,0"
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.BackgroundTimers.Count, Mode=OneWay}"
                                 VerticalAlignment="Top" />
 
+                            <!--
                             <TextBlock
+                                Padding="3,0,3,0"
+                                FontFamily="Cairo"
+                                HorizontalAlignment="Right"
                                 FontSize="14"
                                 FontWeight="Bold"
-                                HorizontalAlignment="Right"
-                                Margin="0,-3,0,0"
                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.RunningTimers, Mode=OneWay}"
                                 VerticalAlignment="Bottom" />
+                                -->
 
                             <controls:ProgressRing
                                 HorizontalAlignment="Center"
@@ -268,16 +272,15 @@
                             Margin="2.5,5"
                             x:Name="financesButtonRegion">
 
-							<TextBlock Margin="0"
-									   Padding="0"
-									   HorizontalAlignment="Right"
-									   VerticalAlignment="Top"
-									   FontSize="14"
-									   FontWeight="Bold"
-									   Foreground="White"
-									   Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.FinanceAlertsCount, Mode=OneWay}" />
-                            
-							<myControls:FontIconButton
+                            <TextBlock Padding="3,-5,3,0"
+                                       FontFamily="{StaticResource CairoFont}"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Top"
+                                       FontSize="14"
+                                       FontWeight="Bold"
+                                       Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.FinanceAlertsCount, Mode=OneWay}" />
+
+                            <myControls:FontIconButton
                                 Content="&#xE8EF;"
                                 CornerRadius="99"
                                 FontSize="18"
@@ -334,6 +337,48 @@
                             Margin="2.5,5"
                             x:Name="notificationButtonRegion">
 
+                            <SplitButton
+                                x:Name="notificationFlyoutPopupButton"
+                                Height="35"
+                                MinHeight="35"
+                                MinWidth="65"
+								Padding="0"
+                                HorizontalContentAlignment="Center"
+                                Foreground="{DynamicResource TextFillColorInverseBrush}"
+                                Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TitlebarNotificationState, Mode=OneWay, Converter={x:Static myControls:AppTitleBar.NotificationStateToBackgroundConverter}}"
+                                Classes="CommandButton"
+                                Content="&#xE182;"
+                                FontFamily="{StaticResource SymbolThemeFontFamily}">
+
+                                <SplitButton.Resources>
+                                    <x:Double x:Key="SplitButtonSecondaryButtonSize">24</x:Double>
+                                </SplitButton.Resources>
+                                
+                                <Interaction.Behaviors>
+                                    <EventTriggerBehavior EventName="Click">
+                                        <ChangePropertyAction
+                                            PropertyName="IsOpen"
+                                            TargetObject="{Binding #PART_NotificationsFlyoutPopup, Mode=OneWay}"
+                                            Value="{Binding !#PART_NotificationsFlyoutPopup.IsOpen, Mode=OneWay}" />
+                                    </EventTriggerBehavior>
+                                </Interaction.Behaviors>
+
+                                <SplitButton.Flyout>
+                                    <MenuFlyout Placement="Bottom">
+                                        <MenuItem
+                                            Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.AddQuickReminderCommand, Mode=OneWay}"
+                                            Header="{dailyTracker:Localize Key=AddQuickReminder}"
+                                            Foreground="{DynamicResource TextBoxForegroundThemeBrush}"
+                                            HotKey="Ctrl+A">
+                                            <MenuItem.Icon>
+                                                <controls:FontIcon Glyph="&#xEA8F;" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                    </MenuFlyout>
+                                </SplitButton.Flyout>
+                            </SplitButton>
+
+                            <!--
                             <myControls:FontIconButton
                                 Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TitlebarNotificationState, Mode=OneWay, Converter={x:Static myControls:AppTitleBar.NotificationStateToBackgroundConverter}}"
                                 Classes="CommandButton"
@@ -349,24 +394,23 @@
                                     </EventTriggerBehavior>
                                 </Interaction.Behaviors>
                             </myControls:FontIconButton>
+                            -->
 
                             <TextBlock
+                                Padding="3,-5,3,0"
+                                FontFamily="{StaticResource CairoFont}"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
                                 FontSize="14"
                                 FontWeight="Bold"
-                                Foreground="White"
-                                HorizontalAlignment="Right"
-                                Margin="0,0,3,0"
-                                Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.RequiredCount, Mode=OneWay}"
-                                VerticalAlignment="Top" />
-
-                            <TextBlock
-                                FontSize="14"
-                                FontWeight="Bold"
-                                Foreground="White"
-                                HorizontalAlignment="Right"
-                                Margin="0,0,3,0"
-                                Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.AlertCount, Mode=OneWay}"
-                                VerticalAlignment="Bottom" />
+                                Foreground="{DynamicResource TextFillColorInverseBrush}">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource AddManyConverter}">
+                                        <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="ViewModel.RequiredCount" Mode="OneWay"/>
+                                        <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="ViewModel.AlertCount" Mode="OneWay"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
 
                             <Popup
                                 IsLightDismissEnabled="True"

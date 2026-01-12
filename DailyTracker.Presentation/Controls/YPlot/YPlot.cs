@@ -119,22 +119,19 @@ public class YPlot : Control
             return;
         }
 
-        var values = Source.ToArray();
+        var values = Source;
         var width = Bounds.Width;
         var height = Bounds.Height;
 
         var min = values.Min();
         var max = values.Max();
-        var range = max - min == 0 ? 1 : max - min;
+        var range = max - min is 0 ? 1 : max - min;
         
-        var typeface = new Typeface("Segoe UI");
-
         var margin = Margin;
-
         var offset = new Vector(0, 0);
-        
         var chartHeight = height - margin.Top - margin.Bottom;
-        
+
+        var typeface = new Typeface("Segoe UI");
         // Draw average line and label
         if (Average is { } avg)
         {
@@ -147,7 +144,7 @@ public class YPlot : Control
                 AverageLineStroke);
 
             offset = new(avgText.Width + 3, 0);
-            
+
             var avgY = margin.Top + (max - avg) / range * chartHeight;
             var start = new Point(margin.Left + offset.X, avgY);
             var end = new Point(width - margin.Right, avgY);
@@ -159,25 +156,39 @@ public class YPlot : Control
 
             context.DrawText(avgText, new Point(0, avgY - avgText.Height * 2 / 3));
         }
-        
+
         var chartWidth = width - offset.X - margin.Left - margin.Right;
-        var xStep = chartWidth / (values.Length - 1);
-        
+        var xStep = chartWidth / (values.Count - 1);
+
         var textBrush = LineStrokeBrush;
 
         // Compute points
         // Draw ellipses and labels
-        var points = values.Select((val, i) =>
+        // Draw connecting line
+
+        var ptPen = new Pen(EllipseStrokeBrush, EllipseStrokeThickness);
+        var pen = new Pen(LineStrokeBrush, LineStrokeThickness);
+        
+        Point? previousPt = null;
+        for (var index = 0; index < values.Count; index++)
         {
-            var x = margin.Left + offset.X + i * xStep;
+            var val = values[index];
+            var x = margin.Left + offset.X + index * xStep;
             var y = margin.Top + (max - val) / range * chartHeight;
-            var pt =  new Point(x, y);
-            
-            context.DrawEllipse(EllipseFill,
-                new Pen(EllipseStrokeBrush, EllipseStrokeThickness),
-                pt,
-                EllipseRadius,
-                EllipseRadius);
+            var pt = new Point(x, y);
+
+            if (previousPt is not null)
+            {
+                context.DrawLine(pen, previousPt.Value, pt);
+                
+                context.DrawEllipse(EllipseFill,
+                    ptPen,
+                    previousPt.Value,
+                    EllipseRadius,
+                    EllipseRadius);
+            }
+
+            previousPt = pt;
 
             var formatted = new FormattedText(
                 val.ToString("0.##"),
@@ -190,18 +201,12 @@ public class YPlot : Control
             var textY = pt.Y - formatted.Height - 2;
             if (textY < 0) textY = pt.Y + 6;
             context.DrawText(formatted, new Point(pt.X - formatted.Width / 2, textY));
-            return pt;
-        }).ToList();
-
-        // Draw connecting line
-        var geometry = new StreamGeometry();
-        using var ctx = geometry.Open();
-        ctx.BeginFigure(points[0], false);
-        for (var i = 1; i < points.Count; i++)
-        {
-            ctx.LineTo(points[i]);
         }
-
-        context.DrawGeometry(null, new Pen(LineStrokeBrush, LineStrokeThickness), geometry);
+        
+        context.DrawEllipse(EllipseFill,
+            ptPen,
+            previousPt!.Value,
+            EllipseRadius,
+            EllipseRadius);
     }
 }

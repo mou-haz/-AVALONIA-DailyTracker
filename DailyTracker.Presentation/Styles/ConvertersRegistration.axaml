@@ -51,6 +51,7 @@
             <local:EqualConverter x:Key="EqualConverter" />
             <local:SubtractConverter x:Key="SubtractConverter" />
             <local:AddConverter x:Key="AddConverter" />
+            <local:AddManyConverter x:Key="AddManyConverter" />
             <local:ListModelToObjectConverter x:Key="listToObjectConverter" />
             <local:PropertyToDisplayNameConverter x:Key="PropertyToDisplayName" />
             <local:MethodToDisplayNameConverter x:Key="MethodToDisplayNameConverter" />

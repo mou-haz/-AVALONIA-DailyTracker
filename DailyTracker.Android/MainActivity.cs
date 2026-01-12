@@ -9,6 +9,7 @@ using Avalonia;
 using Avalonia.Android;
 using Avalonia.Labs.Notifications;
 using DailyTracker.Android.Services;
+using DailyTracker.Core.Services.CloudBackup.DriveService;
 using DailyTracker.Infrastructure;
 using DailyTracker.MVVM.TitleBar;
 using DailyTracker.Services.CredentialManager;
@@ -44,9 +45,10 @@ public class MainActivity : AvaloniaMainActivity<App>
         App.SetupContainer = container =>
         {
             container.RegisterMany<CredentialService>(reuse: Reuse.Singleton, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
+            //container.RegisterMany<AndroidDriveAuthHelper>(reuse: Reuse.Transient, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
+            container.RegisterMany<GoogleDriveService>(reuse: Reuse.Transient, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
             container.RegisterMany<UriLauncher>(reuse: Reuse.Transient, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
             container.RegisterInstanceMany(this, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
-
         };
 
         var _builder = base.CustomizeAppBuilder(builder)

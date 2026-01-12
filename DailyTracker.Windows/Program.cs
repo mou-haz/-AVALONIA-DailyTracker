@@ -61,10 +61,6 @@ class Program
                 reuse: Reuse.Singleton,
                 ifAlreadyRegistered: IfAlreadyRegistered.Replace);
 
-            container.RegisterMany<CredentialService>(
-                reuse: Reuse.Singleton,
-                ifAlreadyRegistered: IfAlreadyRegistered.Replace);
-
             container.RegisterMany<WindowHandleService>(
                 reuse: Reuse.Singleton,
                 ifAlreadyRegistered: IfAlreadyRegistered.Replace);

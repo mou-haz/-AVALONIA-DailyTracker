@@ -76,10 +76,14 @@ public sealed partial class DateTimePicker
             switch (args.Key)
             {
                 case Key.Down:
+                    //compensate for inner handler
+                    textbox.SelectionStart -= 1;
                     UpdateSelectedValue(instance, -1);
                     args.Handled = true;
                     break;
                 case Key.Up:
+                    //compensate for inner handler
+                    textbox.SelectionStart += 1;
                     UpdateSelectedValue(instance, 1);
                     args.Handled = true;
                     break;

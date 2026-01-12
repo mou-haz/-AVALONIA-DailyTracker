@@ -1,4 +1,6 @@
-﻿using Avalonia.Threading;
+﻿using Avalonia.Controls.Presenters;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using DailyTracker.Base.Application.Services.Navigation;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.MVVM.Base.Navigation.NavigableInterfaces;
@@ -209,7 +211,16 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
         }
 
         var result = await navigateTask(frame).ConfigureAwait(false);
-        content = await Dispatcher.UIThread.InvokeAsync(() => frame.Content);
+        content = await Dispatcher.UIThread.InvokeAsync(() =>
+        {
+            foreach (var cp in frame.GetVisualChildren().OfType<ContentPresenter>()
+                         .Where(cp => cp.RenderTransform is not null))
+            {
+                cp.RenderTransform = null;
+            }
+            
+            return frame.Content;
+        });
         await navigatedToPreparationFunction(content).ConfigureAwait(false);
         _ = CheckAndHandleINavigatedTo(content, parameter);
         return result;

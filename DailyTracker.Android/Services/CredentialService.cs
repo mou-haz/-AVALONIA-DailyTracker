@@ -102,5 +102,23 @@ namespace DailyTracker.Services.CredentialManager
                 editor.Apply();
             }, cancellationToken));
         }
+
+        public async ValueTask DeleteCredentialAsync(string key, CancellationToken cancellationToken)
+        {
+            await Task.Run(() =>
+            {
+                var prefs = GetPreferences();
+                var combined = prefs.Edit();
+
+                try
+                {
+                    combined.Remove(key);
+                }
+                catch
+                {
+                    // failed to decrypt
+                }
+            }, cancellationToken);
+        }
     }
 }

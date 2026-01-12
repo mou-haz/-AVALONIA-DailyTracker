@@ -25,29 +25,77 @@ public sealed partial class DateTimePicker : TemplatedControl
     private bool shouldSkip;
 
     private IDisposable? listener;
-
+    private bool ignoreSelectionChange;
+    
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
         textbox = e.NameScope.Find<TextBox>(PART_TextBox);
 
         CheckTextboxText();
+    }
 
-        textbox.TextChanged += (_, _) =>
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+
+        if (textbox is null)
         {
-            textChanged = true;
-            shouldSkip = true;
-        };
+            return;
+        }
+        
+        textbox.TextChanged += OnTextChanged;
 
         textbox.GotFocus += HandleTextboxFocus;
         textbox.LostFocus += HandleTextboxLosingFocus;
 
-        textbox.KeyUp += KeydownWeakListener.OnEvent;
+        listener = textbox.GetPropertyChangedObservable(TextBox.SelectionStartProperty)
+            .Subscribe(_ =>
+            {
+                if (ignoreSelectionChange)
+                {
+                    return;
+                }
 
+                ignoreSelectionChange = true;
+                HandleSelectionChanging(textbox.SelectionStart, textbox.SelectionEnd);
+            });
+        
+        textbox.KeyUp += KeydownWeakListener.OnEvent; 
+        
         textbox.PointerReleased += HandlePointerPressed;
         textbox.PointerWheelChanged += WeakWheelListener.OnEvent;
 
         textbox.DoubleTapped += HandleDoubleTap;
+    }
+
+    private void OnTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        textChanged = true;
+        shouldSkip = true;
+    }
+
+    protected override void OnUnloaded(RoutedEventArgs e)
+    {
+        base.OnUnloaded(e);
+       
+        if (textbox is null)
+        {
+            return;
+        }
+
+        textbox.TextChanged -= OnTextChanged;
+
+        textbox.GotFocus -= HandleTextboxFocus;
+        textbox.LostFocus -= HandleTextboxLosingFocus;
+
+        listener.Dispose();
+        textbox.KeyUp -= KeydownWeakListener.OnEvent; 
+
+        textbox.PointerReleased -= HandlePointerPressed;
+        textbox.PointerWheelChanged -= WeakWheelListener.OnEvent;
+
+        textbox.DoubleTapped -= HandleDoubleTap;
     }
 
     private void CheckTextboxText()
