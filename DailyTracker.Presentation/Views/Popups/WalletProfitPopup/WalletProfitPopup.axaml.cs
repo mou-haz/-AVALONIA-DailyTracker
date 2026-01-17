@@ -34,7 +34,8 @@ public sealed partial class WalletProfitPopup : UserControl
 
     public WalletProfitUpdateData GetProfitUpdateData()
     {
-        return WalletProfitUpdateData.Create(Wallet.GetBaseEntity(), payoutsCount);
+        return WalletProfitUpdateData.Create(Wallet.GetBaseEntity(), Math.Round(profitNumberBox.Value!.Value, 4),
+            payoutsCount);
     }
     
     private int payoutsCount;

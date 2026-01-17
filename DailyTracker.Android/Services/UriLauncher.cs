@@ -13,7 +13,7 @@ using Avalonia.Labs.Notifications;
 using DailyTracker.MVVM.TitleBar;
 using Uri = Android.Net.Uri;
 
-namespace DailyTracker.Android.Services;
+namespace DailyTracker.Services;
 internal sealed class UriLauncher(Context context) : Infrastructure.IocModules.UriLauncher
 {
     public override ValueTask BringSelfToFront(CancellationToken cancellationToken)

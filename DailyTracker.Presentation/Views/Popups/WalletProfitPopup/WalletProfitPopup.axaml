@@ -54,7 +54,7 @@
             <NumericUpDown Margin="2,3"
                            ValueChanged="OnProfitChanged"
                            x:Name="profitNumberBox"
-                           FormatString="0.####" />
+                           FormatString="0.##" />
         </HeaderedContentControl>
 
     </StackPanel>

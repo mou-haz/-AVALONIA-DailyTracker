@@ -10,7 +10,7 @@
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
     <RunAOTCompilation>false</RunAOTCompilation>
-    <Platforms>AnyCPU;ARM64</Platforms>
+    <Platforms>AnyCPU;ARM64;x64</Platforms>
     <UserSecretsId>4dbf4886-a38c-42c5-92cd-e65a38b77fd3</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
