@@ -25,21 +25,24 @@ namespace DailyTracker.Presentation.Utilities.Decoys;
 internal static class Decoys
 {
     public static LoadingItem TestLoadingItemIntermediate = new("Intermediate Loading Item");
-    public static TitlebarViewModel DeocyTitlebarViewModel = new(DecoyCommonServices, new DecoyAlertsMonitor(), new DecoyNotificationsMonitor(), null);
 
-    public static BaseOperation TestOperationLoading = new(
-        new OperationInformation("Some Operation", false, 0, null, true),
+    public static TitlebarViewModel DeocyTitlebarViewModel = new(DecoyCommonServices, new DecoyAlertsMonitor(),
+        new DecoyNotificationsMonitor(), null,
+        null);
+
+    public static IObservableOperation<IOperationInfo> TestOperationLoading = new MinimalOperation(
         DecoyCommonServices.DispatcherService,
-        _ => Task.CompletedTask,
+        new MinimalBusyTrackable(),
+        "Some Operation",
         _ => Task.CompletedTask)
     {
-        LoadingItem = new LoadingItem("Some Loading Operation")
-        {
-            Message = "Some Messtaege",
-            Progress = 0,
-            Maximum = 0,
-            CancellationCommand = null
-        }
+        // LoadingItem = new LoadingItem("Some Loading Operation")
+        // {
+        //     Message = "Some Messtaege",
+        //     Progress = 0,
+        //     Maximum = 0,
+        //     CancellationCommand = null
+        // }
     };
 
     public static FuncValueConverter<object, object> Checker = new(obj =>
@@ -64,6 +67,7 @@ internal static class Decoys
 
     internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new(new FinanceDetailsViewModelArgs(
         new DetailsViewModelConstructorArg<FinanceEntity>(DecoyCommonServices, null),
+        null,
         null));
     internal static TodoDetailsViewModel DecoyTodoDetailsViewModel = new(new DetailsViewModelConstructorArg<TodoEntity>(DecoyCommonServices, null));
     internal static DecoyAuxillaryViewModel DecoyAuxillaryViewModel = new(DecoyCommonServices);

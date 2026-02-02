@@ -14,8 +14,8 @@ public sealed class ObservableBackupRestoreHandlerTemplate : IDataTemplate
     public Control? Build(object? param) => param switch
     {
         ObservableSqLiteBackupRestoreHandler => SQLiteTemplate.Build(param),
-        ObservableDbBackupRestoreHandlerBase<SqlServerProvider> => SQLServerTemplate.Build(param),
-        ObservableDbBackupRestoreHandlerBase<MySqlProvider> => MySQLTemplate.Build(param),
+        ObservableSqlServerBackupRestoreHandler => SQLServerTemplate.Build(param),
+        ObservableMySqlBackupRestoreHandler => MySQLTemplate.Build(param),
         ObservableCloudBackupRestoreHandler => CloudTemplate.Build(param),
         _ => throw new ArgumentOutOfRangeException(nameof(param), param, null)
     };

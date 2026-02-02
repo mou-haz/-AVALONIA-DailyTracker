@@ -139,8 +139,14 @@
                                MinHeight="40"
                                Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                                VerticalAlignment="Center"
-                               IsVisible="{Binding !#timelinePanel.IsVisible, Mode=OneWay}"
-                               x:Name="TimelineLabel" />
+                               x:Name="TimelineLabel" >
+                        <TextBlock.IsVisible>
+                            <MultiBinding Converter="{x:Static local:StaticHelpers.AllFalseConverter}">
+                                <Binding ElementName="timelinePanel" Path="IsVisible" Mode="OneWay"/>
+                                <Binding Path="LoadLast48TimelineOperation.BusyState.IsBusy" Mode="OneWay"/>
+                            </MultiBinding>
+                        </TextBlock.IsVisible>
+                    </TextBlock>
 
                     <StackPanel
                         Margin="0,0,0,5"
@@ -218,14 +224,20 @@
                                Margin="10,15,10,0"
                                Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                                VerticalAlignment="Center"
-                               IsVisible="{Binding TopRecentTodosOperation.HaveSeries, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
-                               x:Name="todoLineChartLabel" />
+                               x:Name="todoLineChartLabel"  >
+                        <TextBlock.IsVisible>
+                            <MultiBinding Converter="{x:Static local:StaticHelpers.AllFalseConverter}">
+                                <Binding Path="LoadTopRecentTodosOperation.OperationInformation.Series.HasItems" Mode="OneWay"/>
+                                <Binding Path="LoadTopRecentTodosOperation.BusyState.IsBusy" Mode="OneWay"/>
+                            </MultiBinding>
+                        </TextBlock.IsVisible>
+                    </TextBlock>
 
                     <myControls:LiveChartWrapper
-                        IsVisible="{Binding TopRecentTodosOperation.HaveSeries, Mode=OneWay}"
+                        IsVisible="{Binding LoadTopRecentTodosOperation.OperationInformation.Series.HasItems, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
                         SeriesGetter="{x:Static local:DefaultLiveChart.DefaultLineSeriesGetter}"
-                        Source="{Binding TopRecentTodosOperation.Series, Mode=OneWay}">
+                        Source="{Binding LoadTopRecentTodosOperation.OperationInformation.Series, Mode=OneWay}">
 
                         <avalonia:CartesianChart
                             LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
@@ -264,15 +276,21 @@
                                Margin="10,15,10,0"
                                Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                                VerticalAlignment="Center"
-                               IsVisible="{Binding TodoCategoriesPieOperation.HavePoints, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
-                               x:Name="CircularChartLabel" />
+                               x:Name="CircularChartLabel"  >
+                        <TextBlock.IsVisible>
+                            <MultiBinding Converter="{x:Static local:StaticHelpers.AllFalseConverter}">
+                                <Binding Path="LoadTodoCategoriesPieOperation.OperationInformation.Points.HasItems" Mode="OneWay"/>
+                                <Binding Path="LoadTodoCategoriesPieOperation.BusyState.IsBusy" Mode="OneWay"/>
+                            </MultiBinding>
+                        </TextBlock.IsVisible>
+                    </TextBlock>
 
                     <controls:LiveChartWrapper
                         FontSize="10"
-                        IsVisible="{Binding TodoCategoriesPieOperation.HavePoints, Mode=OneWay}"
+                        IsVisible="{Binding LoadTodoCategoriesPieOperation.OperationInformation.Points.HasItems, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
                         SeriesGetter="{x:Static local:DefaultLiveChart.DefaultPieSeriesGetter}"
-                        Source="{Binding TodoCategoriesPieOperation.Points, Mode=OneWay}"
+                        Source="{Binding LoadTodoCategoriesPieOperation.OperationInformation.Points, Mode=OneWay}"
                         x:Name="recentTodosChart">
 
                         <avalonia:PieChart Title="{local:Localize Key=DurationByCategoryLabel}" />
@@ -328,14 +346,20 @@
                                Margin="10,15,10,0"
                                Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                                VerticalAlignment="Center"
-                               IsVisible="{Binding FinancesByTypeChart.HaveSeries, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
-                               x:Name="financesLineChartLabel" />
+                               x:Name="financesLineChartLabel" >
+                        <TextBlock.IsVisible>
+                            <MultiBinding Converter="{x:Static local:StaticHelpers.AllFalseConverter}">
+                                <Binding Path="LoadFinanceTypesSeriesOperation.OperationInformation.Series.HasItems" Mode="OneWay"/>
+                                <Binding Path="LoadFinanceTypesSeriesOperation.BusyState.IsBusy" Mode="OneWay"/>
+                            </MultiBinding>
+                        </TextBlock.IsVisible>
+                    </TextBlock>
 
                     <myControls:LiveChartWrapper
-                        IsVisible="{Binding FinancesByTypeChart.HaveSeries, Mode=OneWay}"
+                        IsVisible="{Binding LoadFinanceTypesSeriesOperation.OperationInformation.Series.HasItems, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
                         SeriesGetter="{Binding #root.FinanceSeriesGetter}"
-                        Source="{Binding FinancesByTypeChart.Series, Mode=OneWay}">
+                        Source="{Binding LoadFinanceTypesSeriesOperation.OperationInformation.Series, Mode=OneWay}">
 
                         <avalonia:CartesianChart
                             LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
@@ -374,16 +398,22 @@
                                Margin="10,15,10,0"
                                Text="{local:Localize Key=NotEnoughtDataTextBlock.Text}"
                                VerticalAlignment="Center"
-                               IsVisible="{Binding WalletsPortfolioOperation.HavePoints, Mode=OneWay, Converter={StaticResource NegativeConverter}}"
-                               x:Name="walletChartLabel" />
+                               x:Name="walletChartLabel" >
+                        <TextBlock.IsVisible>
+                            <MultiBinding Converter="{x:Static local:StaticHelpers.AllFalseConverter}">
+                                <Binding Path="LoadWalletsPortfolioOperation.OperationInformation.Points.HasItems" Mode="OneWay"/>
+                                <Binding Path="LoadWalletsPortfolioOperation.BusyState.IsBusy" Mode="OneWay"/>
+                            </MultiBinding>
+                        </TextBlock.IsVisible>
+                    </TextBlock>
 
                     <controls:LiveChartWrapper
                         FontFamily="{StaticResource ElMessiriFont}"
                         FontSize="10"
-                        IsVisible="{Binding WalletsPortfolioOperation.HavePoints, Mode=OneWay}"
+                        IsVisible="{Binding LoadWalletsPortfolioOperation.OperationInformation.Points.HasItems, Mode=OneWay}"
                         LegendPositionAdjusted="Bottom"
                         SeriesGetter="{x:Static local:DefaultLiveChart.DefaultPieSeriesGetter}"
-                        Source="{Binding WalletsPortfolioOperation.Points, Mode=OneWay}"
+                        Source="{Binding LoadWalletsPortfolioOperation.OperationInformation.Points, Mode=OneWay}"
                         x:Name="portfolioChart">
 
                         <avalonia:PieChart />

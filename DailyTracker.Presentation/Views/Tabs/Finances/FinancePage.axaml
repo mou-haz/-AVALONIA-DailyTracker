@@ -155,7 +155,7 @@
 
                         <myControls:LiveChartWrapper
                             FontFamily="{StaticResource ElMessiriFont}"
-                            IsVisible="{Binding HaveLineChartSeries, Mode=OneWay}"
+                            IsVisible="{Binding LineChartSeries.HasItems, Mode=OneWay}"
                             LegendPositionAdjusted="Bottom"
                             Margin="0,10,15,0"
                             SeriesGetter="{x:Static local:DefaultLiveChart.DefaultColumnSeriesGetter}"

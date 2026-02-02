@@ -10,7 +10,8 @@
     xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:backgroundTimers="clr-namespace:DailyTracker.Base.Application.BackgroundTimers;assembly=BuildBase.Application"
-    xmlns:titleBar="clr-namespace:DailyTracker.MVVM.TitleBar;assembly=DailyTracker.MVVM">
+    xmlns:titleBar="clr-namespace:DailyTracker.MVVM.TitleBar;assembly=DailyTracker.MVVM"
+    xmlns:observableTimer="clr-namespace:DailyTracker.MVVM.TitleBar.ObservableTimer;assembly=DailyTracker.MVVM">
 
     <Design.PreviewWith>
         <Border Padding="20" Width="500">
@@ -249,7 +250,7 @@
                                                         </TextBlock>
                                                         <myControls:FontIconButton
                                                             Background="Red"
-                                                            Command="{Binding (titleBar:ObservableBackgroundTimerDecorator).CancelTimerCommand}"
+                                                            Command="{Binding (observableTimer:ObservableBackgroundTimerDecorator).CancelTimerCommand}"
                                                             Content="&#xE711;"
                                                             CornerRadius="99"
                                                             DockPanel.Dock="Right"

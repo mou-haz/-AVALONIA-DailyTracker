@@ -2,6 +2,9 @@ namespace DailyTracker;
 
 public static class StaticHelpers
 {
+    public static readonly FuncMultiValueConverter<bool, bool> AllFalseConverter =
+        new(value => !value.Any(boolVal => boolVal));
+
     public static readonly FuncMultiValueConverter<object, object> IfReturnElseConverter = new(value =>
     {
         var valueArray = value.AsArray();
