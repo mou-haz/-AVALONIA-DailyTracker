@@ -3,7 +3,6 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:ref="using:System.Reflection"
@@ -28,6 +27,72 @@
             </StackPanel>
         </Border>
     </Design.PreviewWith>
+    <myControls:FilterInputSectionParameterControlTemplateSelector x:Key="parameterTemplateSelector">
+        <myControls:FilterInputSectionParameterControlTemplateSelector.EmptyDataTemplate>
+            <DataTemplate>
+                <TextBlock HorizontalAlignment="Stretch" Text="No Param" />
+            </DataTemplate>
+        </myControls:FilterInputSectionParameterControlTemplateSelector.EmptyDataTemplate>
+
+        <myControls:FilterInputSectionParameterControlTemplateSelector.TextDataTemplate>
+            <DataTemplate x:DataType="specificPropertyFilters1:StringFilter">
+                <myControls:CustomAutoCompleteBox
+                    Text="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}"
+                    Watermark="parameter for method">
+                    <Interaction.Behaviors>
+                        <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                            BoundPropertyName="{Binding PropertyName, Mode=OneWay}"
+                            SuggestionSource="{Binding SuggestionsGetter, Mode=OneWay}" />
+                    </Interaction.Behaviors>
+                </myControls:CustomAutoCompleteBox>
+            </DataTemplate>
+        </myControls:FilterInputSectionParameterControlTemplateSelector.TextDataTemplate>
+
+        <myControls:FilterInputSectionParameterControlTemplateSelector.PropertiesSuggestionDataTemplate>
+            <DataTemplate x:DataType="specificPropertyFilters1:CompareToSelfPropertyFilter">
+                <ComboBox
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    ItemsSource="{Binding Suggestions, Mode=OneWay}"
+                    PlaceholderText="to compare property"
+                    SelectedItem="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="ref:PropertyInfo">
+                            <TextBlock Text="{Binding Converter={StaticResource PropertyToDisplayName}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </DataTemplate>
+        </myControls:FilterInputSectionParameterControlTemplateSelector.PropertiesSuggestionDataTemplate>
+
+        <myControls:FilterInputSectionParameterControlTemplateSelector.ClosedEnumerationDataTemplate>
+            <DataTemplate x:DataType="specificPropertyFilters1:BaseFilter">
+                <ComboBox
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    ItemsSource="{Binding Suggestions, Mode=OneWay}"
+                    PlaceholderText="parameter for method"
+                    SelectedItem="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
+            </DataTemplate>
+        </myControls:FilterInputSectionParameterControlTemplateSelector.ClosedEnumerationDataTemplate>
+
+        <myControls:FilterInputSectionParameterControlTemplateSelector.DatetimeDataTemplate>
+            <DataTemplate x:DataType="specificPropertyFilters1:DatetimeFilter">
+                <myControls:DateTimePicker HorizontalAlignment="Stretch"
+                                           SelectedValue="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
+            </DataTemplate>
+        </myControls:FilterInputSectionParameterControlTemplateSelector.DatetimeDataTemplate>
+
+        <myControls:FilterInputSectionParameterControlTemplateSelector.NumericDataTemplate>
+            <DataTemplate x:DataType="specificPropertyFilters1:DoubleFilter">
+                <NumericUpDown
+                    HorizontalAlignment="Stretch"
+                    PlaceholderText="parameter for method"
+                    Value="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
+            </DataTemplate>
+        </myControls:FilterInputSectionParameterControlTemplateSelector.NumericDataTemplate>
+
+    </myControls:FilterInputSectionParameterControlTemplateSelector>
 
     <ControlTheme TargetType="myControls:FilterInputSection" x:Key="{x:Type myControls:FilterInputSection}">
         <Setter Property="Template">
@@ -39,70 +104,6 @@
                             HorizontalAlignment="Stretch"
                             LastChildFill="True"
                             x:Name="topRoot">
-
-                            <DockPanel.Resources>
-                                <myControls:FilterInputSectionParameterControlTemplateSelector x:Key="parameterTemplateSelector">
-                                    <myControls:FilterInputSectionParameterControlTemplateSelector.EmptyDataTemplate>
-                                        <DataTemplate>
-                                            <TextBlock HorizontalAlignment="Stretch" Text="No Param" />
-                                        </DataTemplate>
-                                    </myControls:FilterInputSectionParameterControlTemplateSelector.EmptyDataTemplate>
-
-                                    <myControls:FilterInputSectionParameterControlTemplateSelector.TextDataTemplate>
-                                        <DataTemplate x:DataType="specificPropertyFilters1:StringFilter">
-                                            <myControls:CustomAutoCompleteBox Text="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" Watermark="parameter for method">
-                                                <Interaction.Behaviors>
-                                                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource BoundPropertyName="{Binding PropertyName, Mode=OneWay}" SuggestionSource="{Binding SuggestionsGetter, Mode=OneWay}" />
-                                                </Interaction.Behaviors>
-                                            </myControls:CustomAutoCompleteBox>
-                                        </DataTemplate>
-                                    </myControls:FilterInputSectionParameterControlTemplateSelector.TextDataTemplate>
-
-                                    <myControls:FilterInputSectionParameterControlTemplateSelector.PropertiesSuggestionDataTemplate>
-                                        <DataTemplate x:DataType="specificPropertyFilters1:CompareToSelfPropertyFilter">
-                                            <ComboBox
-                                                HorizontalAlignment="Stretch"
-                                                HorizontalContentAlignment="Center"
-                                                ItemsSource="{Binding Suggestions, Mode=OneWay}"
-                                                PlaceholderText="to compare property"
-                                                SelectedItem="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}">
-                                                <ComboBox.ItemTemplate>
-                                                    <DataTemplate x:DataType="ref:PropertyInfo">
-                                                        <TextBlock Text="{Binding Converter={StaticResource PropertyToDisplayName}}" />
-                                                    </DataTemplate>
-                                                </ComboBox.ItemTemplate>
-                                            </ComboBox>
-                                        </DataTemplate>
-                                    </myControls:FilterInputSectionParameterControlTemplateSelector.PropertiesSuggestionDataTemplate>
-
-                                    <myControls:FilterInputSectionParameterControlTemplateSelector.ClosedEnumerationDataTemplate>
-                                        <DataTemplate x:DataType="specificPropertyFilters1:BaseFilter">
-                                            <ComboBox
-                                                HorizontalAlignment="Stretch"
-                                                HorizontalContentAlignment="Center"
-                                                ItemsSource="{Binding Suggestions, Mode=OneWay}"
-                                                PlaceholderText="parameter for method"
-                                                SelectedItem="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
-                                        </DataTemplate>
-                                    </myControls:FilterInputSectionParameterControlTemplateSelector.ClosedEnumerationDataTemplate>
-
-                                    <myControls:FilterInputSectionParameterControlTemplateSelector.DatetimeDataTemplate>
-                                        <DataTemplate x:DataType="specificPropertyFilters1:DatetimeFilter">
-                                            <myControls:DateTimePicker HorizontalAlignment="Stretch" SelectedValue="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
-                                        </DataTemplate>
-                                    </myControls:FilterInputSectionParameterControlTemplateSelector.DatetimeDataTemplate>
-
-                                    <myControls:FilterInputSectionParameterControlTemplateSelector.NumericDataTemplate>
-                                        <DataTemplate x:DataType="specificPropertyFilters1:DoubleFilter">
-                                            <fluControls:NumberBox
-                                                HorizontalAlignment="Stretch"
-                                                PlaceholderText="parameter for method"
-                                                Value="{Binding Parameter, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
-                                        </DataTemplate>
-                                    </myControls:FilterInputSectionParameterControlTemplateSelector.NumericDataTemplate>
-
-                                </myControls:FilterInputSectionParameterControlTemplateSelector>
-                            </DockPanel.Resources>
 
                             <CheckBox
                                 Content="{dailyTracker:Localize Key=Invert}"
@@ -164,6 +165,92 @@
                                 HorizontalContentAlignment="Stretch"
                                 IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.NeedsParameter, Mode=OneWay}"
                                 Margin="10,0,5,0"
+                                VerticalContentAlignment="Center"
+                                x:Name="filterContentControl" />
+
+                        </DockPanel>
+                    </ScrollViewer>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme TargetType="myControls:FilterInputSection" x:Key="VerticalFilterSection"
+                  BasedOn="{StaticResource {x:Type myControls:FilterInputSection}}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:FilterInputSection">
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <DockPanel
+                            HorizontalAlignment="Stretch"
+                            LastChildFill="True"
+                            Margin="5,0"
+                            VerticalSpacing="5"
+                            x:Name="topRoot">
+
+                            <CheckBox
+                                Content="{dailyTracker:Localize Key=Invert}"
+                                DockPanel.Dock="Top"
+                                HorizontalAlignment="Stretch"
+                                IsChecked="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.Invert, Mode=TwoWay}"
+                                VerticalAlignment="Center" />
+
+                            <ComboBox
+                                DockPanel.Dock="Top"
+                                HorizontalAlignment="Stretch"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.CanSpecifyConcatenationMethod, Mode=OneWay}"
+                                ItemsSource="{dailyTracker:EnumValues Type=filterCriteriaItems:FilterItemsConcatenationMethod}"
+                                SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedConcatenationMethod, Mode=TwoWay}" />
+
+                            <ComboBox
+                                DockPanel.Dock="Top"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.ModelProperties}"
+                                SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.ToFilterProperty, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="ref:PropertyInfo">
+                                        <TextBlock Text="{Binding Converter={StaticResource PropertyToDisplayName}}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <ComboBox
+                                DockPanel.Dock="Top"
+                                HorizontalAlignment="Stretch"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.PropertyFilter.PropertyFilterFunctions, Converter={StaticResource NonEmptyListConverter}, FallbackValue=False}"
+                                ItemsSource="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.PropertyFilter.PropertyFilterFunctions}"
+                                SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedMethod, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="membersWithDisplayName:MemberWithDisplayName">
+                                        <TextBlock Text="{Binding DisplayName}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <ComboBox
+                                DockPanel.Dock="Top"
+                                HorizontalAlignment="Stretch"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.NeedsParameter, Mode=OneWay}"
+                                ItemsSource="{dailyTracker:EnumValues Type=filtering:ComparisonMode}"
+                                Margin="5,0"
+                                SelectedItem="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.SelectedComparisonMode, Mode=TwoWay}"
+                                VerticalAlignment="Center">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource EnumDisplayName}}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <!--  Datacontext needed for tempalted controls  -->
+                            <ContentControl
+                                HorizontalAlignment="Stretch"
+                                Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.PropertyFilter, Mode=OneWay}"
+                                ContentTemplate="{StaticResource parameterTemplateSelector}"
+                                DockPanel.Dock="Top"
+                                HorizontalContentAlignment="Stretch"
+                                IsVisible="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.NeedsParameter, Mode=OneWay}"
                                 VerticalContentAlignment="Center"
                                 x:Name="filterContentControl" />
 

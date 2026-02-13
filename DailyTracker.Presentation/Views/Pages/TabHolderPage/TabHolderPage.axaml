@@ -5,12 +5,15 @@
     x:DataType="tabHolders:MainTabsHolderViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
+    xmlns:fluControls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:tabs="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Tabs;assembly=BuildBase.MVVM"
-    xmlns:tabHolders="clr-namespace:DailyTracker.MVVM.ViewHolders.TabHolders;assembly=DailyTracker.MVVM">
+    xmlns:tabHolders="clr-namespace:DailyTracker.MVVM.ViewHolders.TabHolders;assembly=DailyTracker.MVVM"
+    xmlns:controls="clr-namespace:DailyTracker.Controls"
+    xmlns:local="clr-namespace:DailyTracker"
+    xmlns:utilities="clr-namespace:DailyTracker.Presentation.Utilities">
 
     <UserControl.Resources>
 
@@ -28,9 +31,21 @@
         </ControlTheme>
 
         <DataTemplate x:DataType="tabs:BaseTabViewModel" x:Key="TabTemplate">
-            <fluControls:TabViewItem Padding="0,5,0,0">
+            <fluControls:TabViewItem Padding="0,5,0,0" x:Name="tabItemRoot"
+                                     IsClosable="{Binding #TitleTextBlock.IsVisible, Mode=OneWay}">
+                
                 <fluControls:TabViewItem.Resources>
-                    <input:XamlUICommand Command="{Binding InitializeNavigationCommand}" x:Key="initializeNavigationCommand" />
+                    <utilities:BoolValueHolder x:Key="MiniStateHolder">
+                        <utilities:BoolValueHolder.Value>
+                            <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                                <Binding ElementName="tabItemRoot" Path="IsSelected" Mode="OneWay"/>
+                                <Binding Source="{StaticResource LayoutState}" Path="!(local:LayoutState).IsMini" Mode="OneWay"/>
+                            </MultiBinding>
+                        </utilities:BoolValueHolder.Value>
+                    </utilities:BoolValueHolder>
+                    
+                    <input:XamlUICommand Command="{Binding InitializeNavigationCommand}"
+                                         x:Key="initializeNavigationCommand" />
                 </fluControls:TabViewItem.Resources>
 
                 <fluControls:TabViewItem.Styles>
@@ -78,7 +93,7 @@
                 -->
 
                 <fluControls:TabViewItem.Header>
-                    <DockPanel>
+                    <DockPanel MinWidth="24">
                         <fluControls:IconSourceElement
                             DockPanel.Dock="Left"
                             Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
@@ -89,13 +104,15 @@
                             Command="{Binding GoForwardCommand, Mode=OneWay}"
                             Content="&#xE72A;"
                             DockPanel.Dock="Right"
-                            Theme="{StaticResource NavigationButtonTheme}" />
+                            Theme="{StaticResource NavigationButtonTheme}" 
+                            IsVisible="{Binding Source={StaticResource MiniStateHolder}, Path=Value, Mode=OneWay}"/>
 
                         <Button
                             Command="{Binding GoBackCommand, Mode=OneWay}"
                             Content="&#xE72B;"
                             DockPanel.Dock="Right"
-                            Theme="{StaticResource NavigationButtonTheme}" />
+                            Theme="{StaticResource NavigationButtonTheme}" 
+                            IsVisible="{Binding Source={StaticResource MiniStateHolder}, Path=Value, Mode=OneWay}"/>
 
                         <TextBlock
                             FontFamily="Cairo"
@@ -103,21 +120,29 @@
                             HorizontalAlignment="Center"
                             Margin="3,0"
                             MaxHeight="24"
+                            x:Name="TitleTextBlock"
                             Text="{Binding Title, Mode=OneWay}"
                             ToolTip.Tip="{Binding Title, Mode=OneWay}"
-                            VerticalAlignment="Center" />
+                            VerticalAlignment="Center" 
+                            IsVisible="{Binding Source={StaticResource MiniStateHolder}, Path=Value, Mode=OneWay}"/>
 
                     </DockPanel>
                 </fluControls:TabViewItem.Header>
 
                 <!--  using anything other than the defualt navigation entrance transition result in the problematic top padding ?!  -->
-                <fluControls:Frame Background="{DynamicResource SystemChromeMediumColor}" x:Name="mainFrame">
-                    <Interaction.Behaviors>
-                        <EventTriggerBehavior EventName="Loaded">
-                            <InvokeCommandAction Command="{StaticResource initializeNavigationCommand}" CommandParameter="{Binding #mainFrame, Mode=OneWay}" />
-                        </EventTriggerBehavior>
-                    </Interaction.Behaviors>
-                </fluControls:Frame>
+                <Grid>
+                    <fluControls:Frame Background="{DynamicResource SystemChromeMediumColor}" x:Name="mainFrame">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Loaded">
+                                <InvokeCommandAction Command="{StaticResource initializeNavigationCommand}"
+                                                     CommandParameter="{Binding #mainFrame, Mode=OneWay}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                    </fluControls:Frame>
+                    <controls:Loading IsLoading="{Binding IsBusy, Mode=OneWay}"
+                                      Content="{Binding LoadingItem, Mode=OneWay}"
+                                      ContentTemplate="{StaticResource ProgressBarProgressionTemplate}" />
+                </Grid>
 
             </fluControls:TabViewItem>
         </DataTemplate>
@@ -139,7 +164,8 @@
 
         <Interaction.Behaviors>
             <EventTriggerBehavior EventName="TabCloseRequested">
-                <InvokeCommandAction Command="{Binding CloseTabCommand}" InputConverter="{StaticResource TabCloseRequestedArgsConverter}" />
+                <InvokeCommandAction Command="{Binding CloseTabCommand}"
+                                     InputConverter="{StaticResource TabCloseRequestedArgsConverter}" />
             </EventTriggerBehavior>
         </Interaction.Behaviors>
     </fluControls:TabView>

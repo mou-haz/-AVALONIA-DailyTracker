@@ -3,12 +3,12 @@ using DailyTracker.Application.Services.FilePicker;
 
 namespace DailyTracker.Infrastructure.Services.FilePickerService;
 
-public sealed class FileFolderPickerService() : IFileFolderPickerService
+public sealed class FileFolderPickerService(IStartupControl startupControl) : IFileFolderPickerService
 {
     public async ValueTask<PickerResult> PickFileAsync(string buttonText = "Select", bool ThumbanailView = false,
         IList<string>? filterTypes = null)
     {
-        var topLevel = App.GetTopLevel();
+        var topLevel = await GetTopLevel().ConfigureAwait(false);
         var storageProvider = topLevel.StorageProvider;
 
         if (topLevel is null || !storageProvider.CanOpen)
@@ -36,11 +36,13 @@ public sealed class FileFolderPickerService() : IFileFolderPickerService
             : new PickerResult(result.Name, result.Name, result.Name.Split(".").Last(), result.Path.LocalPath, result);
     }
 
+    private async Task<TopLevel?> GetTopLevel() => TopLevel.GetTopLevel(await startupControl.GetMainNavigationFrame().ConfigureAwait(false) as Control);
+
     public async ValueTask<PickerResult> PickFolderAsync(string buttonText = "Select", bool ThumbanailView = false,
         IList<string> filterTypes = null)
     {
-        var topLevel = App.GetTopLevel();
-        var storageProvider = topLevel.StorageProvider;
+        var topLevel = await GetTopLevel().ConfigureAwait(false);
+        var storageProvider = topLevel?.StorageProvider;
 
         if (topLevel is null || !storageProvider.CanOpen)
         {

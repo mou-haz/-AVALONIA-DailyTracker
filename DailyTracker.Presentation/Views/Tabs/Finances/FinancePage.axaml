@@ -16,7 +16,6 @@
     <Border
         HorizontalAlignment="Stretch"
         Padding="5,3"
-        SizeChanged="OnRootSizeChanged"
         VerticalAlignment="Stretch">
 
         <Grid

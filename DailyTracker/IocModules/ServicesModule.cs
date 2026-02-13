@@ -23,27 +23,25 @@ using DailyTracker.Infrastructure.Services.FilePickerService;
 using DailyTracker.MVVM.Applogs.Models;
 using DailyTracker.MVVM.Base.ViewModels.List.Helpers;
 using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource;
-using DailyTracker.MVVM.Notifications.Models.NotificationModels;
+using DailyTracker.MVVM.Notifications.Models;
 using DailyTracker.MVVM.Process.Models;
 using DailyTracker.MVVM.Wallet.Models;
 using DailyTracker.Services.NotificationService;
 using DryIoc;
-using FinanceModel = DailyTracker.MVVM.Finances.Models.FinanceModels.FinanceModel;
+using FinanceModel = DailyTracker.MVVM.Finances.Models.Finance.FinanceModel;
 using NoteModel = DailyTracker.MVVM.Notes.Models.NoteModel;
-using ShortcutModel = DailyTracker.MVVM.Shortcut.Models.ShortcutModels.ShortcutModel;
+using ShortcutModel = DailyTracker.MVVM.Shortcut.Models.ShortcutModel;
 using TodoModel = DailyTracker.MVVM.Todos.Models.Todos.TodoModel;
 
 namespace DailyTracker.Infrastructure.IocModules;
 
-public class UriLauncher : IUriLauncher
+public class UriLauncher(IStartupControl startupControl) : IUriLauncher
 {
     public async ValueTask LaunchUriAsync(string uri, CancellationToken cancellationToken)
     {
-        Console.WriteLine(App.GetTopLevel()?.GetType().Name);
-        Console.WriteLine(App.GetTopLevel()?.Launcher.GetType().Name);
         Console.WriteLine(new Uri(uri));
 
-        var result = await App.GetTopLevel().Launcher.LaunchUriAsync(new Uri(uri)).ConfigureAwait(false);
+        var result = await TopLevel.GetTopLevel(await startupControl.GetMainNavigationFrame() as Control).Launcher.LaunchUriAsync(new Uri(uri)).ConfigureAwait(false);
         Console.WriteLine($"LaunchUriAsync: {result}");
     }
 

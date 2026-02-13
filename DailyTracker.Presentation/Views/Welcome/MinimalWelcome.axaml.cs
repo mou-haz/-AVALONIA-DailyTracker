@@ -1,4 +1,6 @@
-﻿using DailyTracker.MVVM.Welcome;
+﻿using DailyTracker.Base.Application.Services.Dialog;
+using DailyTracker.Base.Application.Services.Dialog.DialogMessages;
+using DailyTracker.MVVM.Welcome;
 using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;

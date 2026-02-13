@@ -184,11 +184,17 @@
                                                                FontSize="25"
                                                                Padding="0"
                                                                HorizontalAlignment="Right"
-                                                               IsVisible="{Binding RelativeSource={RelativeSource AncestorType=TreeViewItem},Path=IsPointerOver, Mode=OneWay}"
                                                                Content="&#xE87F;"
                                                                CommandParameter="{Binding }"
                                                                Command="{StaticResource markCommand}"
-                                                               x:Name="MarkButton" />
+                                                               x:Name="MarkButton" >
+                                        <myControls:FontIconButton.IsVisible>
+                                            <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                                                <Binding RelativeSource="{RelativeSource AncestorType=TreeViewItem}" Path="IsPointerOver" Mode="OneWay"/>
+                                                <Binding RelativeSource="{RelativeSource AncestorType=TreeViewItem}" Path="IsSelected" Mode="OneWay"/>
+                                            </MultiBinding>
+                                        </myControls:FontIconButton.IsVisible>
+                                    </myControls:FontIconButton>
 
                                     <StackPanel RelativePanel.Below="Label"
                                                 HorizontalAlignment="Right"
@@ -202,6 +208,7 @@
                                             <MultiBinding Converter="{x:Static BoolConverters.Or}">
                                                 <Binding RelativeSource="{RelativeSource AncestorType=TreeViewItem}" Path="IsPointerOver"/>
                                                 <Binding ElementName="timeSpanBox" Path="IsKeyboardFocusWithin" Mode="OneWay"/>
+                                                <Binding RelativeSource="{RelativeSource AncestorType=TreeViewItem}" Path="IsSelected" Mode="OneWay"/>
                                             </MultiBinding>
                                         </StackPanel.IsVisible>
                                         

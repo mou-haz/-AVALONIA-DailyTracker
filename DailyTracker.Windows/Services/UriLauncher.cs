@@ -2,10 +2,12 @@
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Controls.ApplicationLifetimes;
+using DailyTracker.Base.Application.Services.Activation;
 using WinRT.Interop;
 
 namespace DailyTracker.Android.Services;
-internal sealed class UriLauncher : Infrastructure.IocModules.UriLauncher
+internal sealed class UriLauncher(IStartupControl startupControl) : Infrastructure.IocModules.UriLauncher(startupControl)
 {
     [DllImport("user32.dll")]
     private static extern bool SetForegroundWindow(IntPtr hWnd);
@@ -17,7 +19,7 @@ internal sealed class UriLauncher : Infrastructure.IocModules.UriLauncher
 
     public override ValueTask BringSelfToFront(CancellationToken cancellationToken)
     {
-        var hWnd = WindowNative.GetWindowHandle(App.GetTopLevel()?.TryGetPlatformHandle()?.Handle);
+        var hWnd = WindowNative.GetWindowHandle((Avalonia.Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow?.TryGetPlatformHandle()?.Handle);
         //ShowWindow(hWnd, SW_RESTORE);       // Restore if minimized
         SetForegroundWindow(hWnd);
         return base.BringSelfToFront(cancellationToken);

@@ -3,7 +3,7 @@
     x:Class="DailyTracker.Views.FinanceView"
     x:DataType="details:FinanceDetailsViewModel"
     x:Name="root"
-    x:TypeArguments="financeModels1:FinanceModel, financeEntities:FinanceEntity"
+    x:TypeArguments="finance:FinanceModel, financeEntities:FinanceEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -14,10 +14,12 @@
     xmlns:details="clr-namespace:DailyTracker.MVVM.Finances.ViewModels.Details;assembly=DailyTracker.MVVM"
     xmlns:financeModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.FinanceModels;assembly=DailyTracker.MVVM"
     xmlns:productModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.ProductModels;assembly=DailyTracker.MVVM"
-    xmlns:financeEntities="clr-namespace:DailyTracker.Domain.Entities.Finances;assembly=DailyTracker.Domain">
+    xmlns:financeEntities="clr-namespace:DailyTracker.Domain.Entities.Finances;assembly=DailyTracker.Domain"
+    xmlns:product="clr-namespace:DailyTracker.MVVM.Finances.Models.Product;assembly=DailyTracker.MVVM"
+    xmlns:finance="clr-namespace:DailyTracker.MVVM.Finances.Models.Finance;assembly=DailyTracker.MVVM">
 
     <views:DetailsPageWithAuxillarySupport.Resources>
-        <DataTemplate x:DataType="productModels1:ProductModelWrapper" x:Key="{x:Static views:FinanceView.productNameColumnTemplateResourceKey}">
+        <DataTemplate x:DataType="product:ProductModelWrapper" x:Key="{x:Static views:FinanceView.productNameColumnTemplateResourceKey}">
             <myControls:CustomAutoCompleteBox
                 HorizontalAlignment="Stretch"
                 Text="{Binding Name, Mode=TwoWay}"

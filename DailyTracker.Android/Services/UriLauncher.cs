@@ -10,11 +10,12 @@ using Android.Widget;
 using AndroidX.Core.App;
 using Avalonia.Controls;
 using Avalonia.Labs.Notifications;
+using DailyTracker.Base.Application.Services.Activation;
 using DailyTracker.MVVM.TitleBar;
 using Uri = Android.Net.Uri;
 
 namespace DailyTracker.Services;
-internal sealed class UriLauncher(Context context) : Infrastructure.IocModules.UriLauncher
+internal sealed class UriLauncher(Context context, IStartupControl startupControl) : Infrastructure.IocModules.UriLauncher(startupControl)
 {
     public override ValueTask BringSelfToFront(CancellationToken cancellationToken)
     {

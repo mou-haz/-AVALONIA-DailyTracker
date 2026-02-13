@@ -4,7 +4,6 @@
     x:DataType="login:LoginSettingsViewModel"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
@@ -30,7 +29,7 @@
                         <DataTemplate x:DataType="login:ILoginHandlerDecoy">
                             <myControls:SettingsCard ContentAlignment="Right" Header="{Binding FriendlyName}">
                                 <myControls:SettingsCard.HeaderIcon>
-                                    <fluControls:FontIcon Glyph="&#xE1F6;" />
+                                    <TextBlock Classes="FontIcon" Text="&#xE1F6;" />
                                 </myControls:SettingsCard.HeaderIcon>
                                 <ToggleSwitch IsChecked="{Binding IsEnabled, Mode=TwoWay}" IsEnabled="{Binding IsOptional}" />
                             </myControls:SettingsCard>
@@ -72,8 +71,6 @@
                                     x:Name="oldPassword" />
 
                             </DockPanel>
-
-                            <fluControls:NavigationViewItemSeparator IsVisible="{Binding IncludeOldPasswordSupport, Mode=OneWay}" />
 
                             <TextBox
                                 BorderBrush="Gray"

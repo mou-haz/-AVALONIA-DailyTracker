@@ -9,9 +9,9 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:notificationModel="clr-namespace:DailyTracker.MVVM.Notifications.Models.NotificationModels;assembly=DailyTracker.MVVM"
     xmlns:notificationEntities="clr-namespace:DailyTracker.Domain.Entities.Notifications;assembly=DailyTracker.Domain"
-    xmlns:detailsViewModel="clr-namespace:DailyTracker.MVVM.Notifications.ViewModels.Details;assembly=DailyTracker.MVVM">
+    xmlns:detailsViewModel="clr-namespace:DailyTracker.MVVM.Notifications.ViewModels.Details;assembly=DailyTracker.MVVM"
+    xmlns:notificationModel="clr-namespace:DailyTracker.MVVM.Notifications.Models;assembly=DailyTracker.MVVM">
 
     <views:GenericDetailsPage.DetailsTemplate>
         <DataTemplate x:DataType="detailsViewModel:NotificationDetailsViewModel">

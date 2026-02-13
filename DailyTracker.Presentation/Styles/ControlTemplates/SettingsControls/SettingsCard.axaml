@@ -4,7 +4,6 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dailyTracker="clr-namespace:DailyTracker"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -17,7 +16,7 @@
                 Width="350">
 
                 <myControls:SettingsCard ContentAlignment="Right" Header="{dailyTracker:Localize Key=NotificationRefreshFrequencySettingsCard.Header}">
-                    <fluControls:NumberBox Minimum="1" Value="15" />
+                    <NumericUpDown Minimum="1" Value="15" />
                 </myControls:SettingsCard>
 
                 <myControls:SettingsCard
@@ -344,7 +343,7 @@
         </Style>
 
         <!--  NumberBox is not recognized?  -->
-        <Style Selector="^ /template/ fluControls|NumberBox">
+        <Style Selector="^ /template/ NumericUpDown">
             <Setter Property="MinWidth" Value="{DynamicResource SettingsCardContentMinWidth}" />
         </Style>
 

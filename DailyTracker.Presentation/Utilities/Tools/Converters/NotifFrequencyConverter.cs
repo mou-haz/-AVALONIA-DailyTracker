@@ -13,7 +13,7 @@ public sealed class NotifFrequencyConverter : IValueConverter
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
 
-        if (!(value is BaseNotificationFrequency))
+        if (!(value is NotificationFrequency))
         {
             return value;
         }
@@ -22,11 +22,11 @@ public sealed class NotifFrequencyConverter : IValueConverter
         {
             return value switch
             {
-                _ when value.Equals(BaseNotificationFrequency.Yearly) => YearlyColor,
-                _ when value.Equals(BaseNotificationFrequency.Monthly) => MonthlyColor,
-                _ when value.Equals(BaseNotificationFrequency.Weekly) => WeeklyColor,
-                _ when value.Equals(BaseNotificationFrequency.Daily) => DailyColor,
-                _ when value.Equals(BaseNotificationFrequency.Hourly) => OtherColor,
+                _ when value.Equals(NotificationFrequency.Yearly) => YearlyColor,
+                _ when value.Equals(NotificationFrequency.Monthly) => MonthlyColor,
+                _ when value.Equals(NotificationFrequency.Weekly) => WeeklyColor,
+                _ when value.Equals(NotificationFrequency.Daily) => DailyColor,
+                _ when value.Equals(NotificationFrequency.Hourly) => OtherColor,
                 _ => OtherColor
             };
         }

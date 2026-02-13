@@ -35,19 +35,14 @@ public static class TransformExtensions
             defaultBindingMode: BindingMode.OneWay);
 
     public static object? GetValue(Visual Visual) => Visual.GetValue(ValueProperty);
-    public static void SetValue(Visual Visual, DataTemplate value) => Visual.SetValue(ValueProperty, value);
+    public static void SetValue(Visual Visual, object value) => Visual.SetValue(ValueProperty, value);
 
     #endregion
 
     private static void HandleVisualRepeatedItems(Visual Visual, AvaloniaPropertyChangedEventArgs args)
     {
-        var value = GetValue(Visual);
+        var value = GetValue(Visual) ?? "0";
 
-        if (value is null)
-        {
-            return;
-        }
-        
         var transformFormat = GetTransformFormat(Visual);
 
         if (string.IsNullOrWhiteSpace(transformFormat))

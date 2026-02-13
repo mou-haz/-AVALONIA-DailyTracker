@@ -3,7 +3,7 @@ using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 
-public sealed partial class WalletPage : UserControl, IPageWithViewModel<WalletViewModel>
+public sealed partial class WalletPage : ResponsiveUserControl, IPageWithViewModel<WalletViewModel>
 {
     public WalletPage()
     {
@@ -41,9 +41,7 @@ public sealed partial class WalletPage : UserControl, IPageWithViewModel<WalletV
         return Task.CompletedTask;
     }
 
-    private VisualElement? titleElement;
-
-    public VisualElement TitleElement => titleElement ??=
+    public VisualElement TitleElement => field ??=
         DefaultLiveChart.GetTitleVisual(LocalizationManager.Instance["DurationPerMonthForWalletsGroups"].ToString());
 
     public Axis[] YAxis
@@ -57,7 +55,7 @@ public sealed partial class WalletPage : UserControl, IPageWithViewModel<WalletV
 
             var monthSpan = TimeSpan.FromDays(3.5);
 
-            Axis newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Value"].ToString(),
+            Axis newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Credit"].ToString(),
                 value => value.ToString("0.###"));
 
             newValue.LabelsAlignment = Align.Start;
@@ -90,23 +88,8 @@ public sealed partial class WalletPage : UserControl, IPageWithViewModel<WalletV
         }
     }
 
-    private bool isMini;
-
-    private void OnRootSizeChanged(object? sender, SizeChangedEventArgs e)
+    protected override void RespondImpl(bool isMini, Size newSize)
     {
-        if (!e.WidthChanged)
-        {
-            return;
-        }
-
-        var newMini = e.NewSize.Width < 1_000;
-        if (newMini == isMini)
-        {
-            return;
-        }
-
-        isMini = newMini;
-
         if (isMini)
         {
             navigationTiles.Orientation = Orientation.Vertical;
@@ -121,7 +104,7 @@ public sealed partial class WalletPage : UserControl, IPageWithViewModel<WalletV
 
             //contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
             contentScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
-            
+
             var regionMinHeight = 300;
 
             Grid.SetRow(chartRegion, 0);

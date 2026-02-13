@@ -4,7 +4,6 @@ namespace DailyTracker.Controls;
 
 public class TreeDataGridAutoCompleteCell : TreeDataGridTextCell
 {
-
     public static readonly DirectProperty<TreeDataGridAutoCompleteCell, string?> BoundPropertyNameProperty =
         AvaloniaProperty.RegisterDirect<TreeDataGridAutoCompleteCell, string?>(
             nameof(BoundPropertyName),

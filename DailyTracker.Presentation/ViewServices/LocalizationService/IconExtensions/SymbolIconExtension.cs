@@ -1,4 +1,7 @@
-﻿namespace DailyTracker;
+﻿using Avalonia.Metadata;
+using FluentAvalonia.UI.Controls;
+
+namespace DailyTracker;
 
 public sealed class SymbolIconExtension : MarkupExtension
 {

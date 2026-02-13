@@ -123,8 +123,13 @@ public class YPlot : Control
         var width = Bounds.Width;
         var height = Bounds.Height;
 
-        var min = values.Min();
-        var max = values.Max();
+        var average = Average;
+
+        var all = average.HasValue ? [..values, average.Value] : values;
+        
+        var max = all.Max();
+        var min = all.Min();
+
         var range = max - min is 0 ? 1 : max - min;
         
         var margin = Margin;

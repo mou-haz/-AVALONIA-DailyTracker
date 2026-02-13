@@ -1,8 +1,9 @@
 using DailyTracker.Base.Domain.Enums.Notification.Frequency;
+using DailyTracker.Base.Domain.Enums.Notification.NextDateBasis;
 using DailyTracker.Base.Domain.Enums.Notification.Repeat;
 using DailyTracker.Domain.Entities.Notifications;
 using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource.SourcesWithIndexMonitor;
-using DailyTracker.MVVM.Notifications.Models.NotificationModels;
+using DailyTracker.MVVM.Notifications.Models;
 
 namespace DailyTracker;
 
@@ -37,7 +38,7 @@ public sealed class
                 [nameof(NotificationEntity.NotificationFirstDueDate)]),
 
             RegisterColumn(
-                new TextColumn<NotificationModel, BaseNotificationFrequency>(
+                new TextColumn<NotificationModel, NotificationFrequency>(
                     LocalizationManager.Instance["NotificationFrequency"],
                     model => model.Frequency,
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<NotificationModel>(new GridLength(150))),
@@ -83,9 +84,9 @@ public sealed class
                 [nameof(NotificationEntity.NotificationLastDueDate)]),
 
             RegisterColumn(
-                new TextColumn<NotificationModel, string>(
+                new TextColumn<NotificationModel, NextDateBasis>(
                     LocalizationManager.Instance["NextDateBasis"],
-                    model => model.NextDateBasis.GetDisplayName(),
+                    model => model.NextDateBasis,
                     options:TreeDataGridHelpers.GetDefaultTextColumnOptions<NotificationModel>(new GridLength(75))),
                 [nameof(NotificationEntity.NextDateBasis)]),
 

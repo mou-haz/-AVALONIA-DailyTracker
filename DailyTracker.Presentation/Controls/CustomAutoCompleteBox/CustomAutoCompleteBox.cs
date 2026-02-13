@@ -55,7 +55,7 @@ public sealed class CustomAutoCompleteBox : AutoCompleteBox
                 var popup = argArr[0];
                 var completeBox = argArr[1];
 
-                var root = completeBox.GetVisualRoot() as Visual;
+                var root = completeBox?.GetPresentationSource()?.RootVisual as Visual;
 
                 var popupTranslatePoint = popup.TranslatePoint(new Point(0, 0), root);
                 var completeBoxTranslatePoint = popup.TranslatePoint(new Point(0, 0), root);

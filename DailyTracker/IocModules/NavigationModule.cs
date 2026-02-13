@@ -23,7 +23,7 @@ using DailyTracker.MVVM.Finances.ViewModels.Flyout;
 using DailyTracker.MVVM.Finances.ViewModels.Home;
 using DailyTracker.MVVM.Notes.ViewModels.Home;
 using DailyTracker.MVVM.Notes.ViewModels.List;
-using DailyTracker.MVVM.Notifications.Models.NotificationModels;
+using DailyTracker.MVVM.Notifications.Models;
 using DailyTracker.MVVM.Notifications.ViewModels.Details;
 using DailyTracker.MVVM.Notifications.ViewModels.Flyout;
 using DailyTracker.MVVM.Notifications.ViewModels.Home;
@@ -50,7 +50,7 @@ using DatabaseSettingsViewModel = DailyTracker.MVVM.Settings.ViewModels.Database
 using FinanceDataGridListViewModel = DailyTracker.MVVM.Finances.ViewModels.List.FinanceDataGridListViewModel;
 using FinanceDetailsViewModel = DailyTracker.MVVM.Finances.ViewModels.Details.FinanceDetailsViewModel;
 using FinanceGridListViewModel = DailyTracker.MVVM.Finances.ViewModels.List.FinanceGridListViewModel;
-using FinanceModel = DailyTracker.MVVM.Finances.Models.FinanceModels.FinanceModel;
+using FinanceModel = DailyTracker.MVVM.Finances.Models.Finance.FinanceModel;
 using LoginSettingsViewModel = DailyTracker.MVVM.Settings.ViewModels.Login.LoginSettingsViewModel;
 using LoginViewModel = DailyTracker.MVVM.Login.LoginViewModel;
 using MainShellViewModel = DailyTracker.MVVM.ViewHolders.Shell.MainShellViewModel.MainShellViewModel;
@@ -62,7 +62,7 @@ using NotificationGridListViewModel = DailyTracker.MVVM.Notifications.ViewModels
 using PersonalInformationSettingsViewModel = DailyTracker.MVVM.Welcome.PersonalInformationSettingsViewModel;
 using SettingsViewModel = DailyTracker.MVVM.Settings.ViewModels.HomeViewModel.SettingsViewModel;
 using ShortcutDetailsViewModel = DailyTracker.MVVM.Shortcut.ViewModels.Details.ShortcutDetailsViewModel;
-using ShortcutModel = DailyTracker.MVVM.Shortcut.Models.ShortcutModels.ShortcutModel;
+using ShortcutModel = DailyTracker.MVVM.Shortcut.Models.ShortcutModel;
 using TodoDataGridListViewModel = DailyTracker.MVVM.Todos.ViewModels.List.TodoDataGridListViewModel;
 using TodoDetailsViewModel = DailyTracker.MVVM.Todos.ViewModels.Details.TodoDetailsViewModel;
 using TodoGridListViewModel = DailyTracker.MVVM.Todos.ViewModels.List.TodoGridListViewModel;

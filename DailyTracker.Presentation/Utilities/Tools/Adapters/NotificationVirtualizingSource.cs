@@ -1,6 +1,6 @@
 using DailyTracker.Domain.Entities.Notifications;
 using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource.SourcesWithIndexMonitor;
-using DailyTracker.MVVM.Notifications.Models.NotificationModels;
+using DailyTracker.MVVM.Notifications.Models;
 
 namespace DailyTracker;
 

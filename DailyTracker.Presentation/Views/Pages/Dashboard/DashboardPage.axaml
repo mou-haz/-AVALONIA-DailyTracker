@@ -14,11 +14,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:dashboard1="clr-namespace:DailyTracker.MVVM.Dashboard;assembly=DailyTracker.MVVM"
     xmlns:labelsource="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Dashboard.LabelSource;assembly=BuildBase.MVVM"
-    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia">
+    xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+    xmlns:labels="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Dashboard.Labels;assembly=BuildBase.MVVM">
 
     <UserControl.Resources>
 
-        <DataTemplate x:DataType="labelsource:IDefaultDashboardLabelSource"
+        <DataTemplate x:DataType="labels:IDefaultDashboardLabelSource"
                       x:Key="DashboardLabelTemplate">
             <Border
                 BorderBrush="{Binding DashboardLabel.Description.Brush, Converter={StaticResource ColorToBrushConverter}, Mode=OneWay}"
@@ -123,7 +124,6 @@
             ColumnDefinitions="3*,10,4*,10,4*"
             HorizontalAlignment="Stretch"
             RowDefinitions="Auto,10,Auto,10,*,10,Auto,10,*"
-            SizeChanged="OnGridSizeChanged"
             VerticalAlignment="Stretch"
             x:Name="mainGrid">
 
@@ -164,7 +164,7 @@
 
                                 <myControls:Shimmer CornerRadius="9"
                                                     ItemTemplate="{StaticResource RectangleShimmerTemplate}"
-                                                    IsLoading="{Binding LoadFinanceTypesSeriesOperation.BusyState.IsBusy, Mode=OneWay}"
+                                                    IsLoading="{Binding LoadLast48TimelineOperation.BusyState.IsBusy, Mode=OneWay}"
                                                     Count="1" />
 
                             </myControls:OperationBusyContentSwitcher.LoadingControl>
@@ -364,9 +364,10 @@
                         <avalonia:CartesianChart
                             LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
                             Name="financesColumnChart"
+                            TooltipPosition="Center"
                             Title="{Binding #root.FinanceSeriesTitleElement}"
-                            XAxes="{Binding #root.FinanceXAxis}"
-                            YAxes="{Binding #root.FinanceYAxis}"
+                            XAxes="{Binding #root.FinanceYAxis}"
+                            YAxes="{Binding #root.FinanceXAxis}"
                             ZoomMode="None" />
                     </myControls:LiveChartWrapper>
                 </Grid>

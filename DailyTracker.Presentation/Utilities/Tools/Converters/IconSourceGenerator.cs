@@ -1,10 +1,15 @@
 ﻿using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using DailyTracker.Base.Application.Icons;
+using FluentAvalonia.UI.Controls;
 
 namespace DailyTracker;
 
 internal class IconSourceGenerator : IValueConverter
 {
+    private static readonly FontFamily IconsFont =
+        new("avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons");
+    
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         var result = GenerateIconFromSource(value);
@@ -29,7 +34,7 @@ internal class IconSourceGenerator : IValueConverter
         {
             Glyph = char.ConvertFromUtf32(fontIcon.Glyph),
             FontSize = fontIcon.FontSize,
-            FontFamily = new FontFamily("avares://DailyTracker/Assets/Fonts/SegoeIcons.ttf#Segoe Fluent Icons"),
+            FontFamily = IconsFont,
         };
 
         if (fontIcon.Foreground is { } color)
@@ -42,23 +47,26 @@ internal class IconSourceGenerator : IValueConverter
 
     private static IconSource HandleImageResourceIconVariant(ImageResourceIconVariant imageResource)
     {
-        if (Uri.TryCreate($@"avares:///{imageResource.UriPath.Replace('\\', '/')}", UriKind.RelativeOrAbsolute,
+        if (!Uri.TryCreate($@"avares:///{imageResource.UriPath.Replace('\\', '/')}", UriKind.RelativeOrAbsolute,
                 out var adjustedUri))
         {
-            return new BitmapIconSource { UriSource = adjustedUri };
+            return null;
         }
 
         try
         {
-            var image = ResourceFileLocator.GetResource(imageResource.UriPath.Replace('\\', '.'),
-                imageResource.ResourceAssembly);
-
-            var source = new ImageIconSource
+            var image =AssetLoader.Open(adjustedUri);
+            return new BitmapIconSource()
             {
-                Source = WriteableBitmap.Decode(image)
+                UriSource = adjustedUri
             };
-
-            return source;
+            
+            // var source = new Image
+            // {
+            //     Source = WriteableBitmap.Decode(image)
+            // };
+            //
+            // return source;
         }
         catch (Exception)
         {

@@ -31,11 +31,22 @@
                     HorizontalAlignment="Stretch"
                     Padding="25,5,25,10"
                     VerticalAlignment="Stretch">
-                    <StackPanel Orientation="Vertical">
+                    <DockPanel VerticalSpacing="5" LastChildFill="True">
 
-                        <HeaderedContentControl Header="{local:Localize Key=WalletName}">
+                        <HeaderedContentControl Header="{local:Localize Key=Active}"
+                                                DockPanel.Dock="Top">
 
-                            <controls1:CustomAutoCompleteBox Text="{Binding EditableItem.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=WalletName}">
+                            <ToggleSwitch DockPanel.Dock="Top"
+                                          IsChecked="{Binding EditableItem.IsActive, Mode=TwoWay}"
+                                          HorizontalAlignment="Stretch" />
+                        </HeaderedContentControl>
+
+                        <HeaderedContentControl Header="{local:Localize Key=WalletName}"
+                                                DockPanel.Dock="Top">
+
+                            <controls1:CustomAutoCompleteBox
+                                Text="{Binding EditableItem.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Watermark="{local:Localize Key=WalletName}">
                                 <Interaction.Behaviors>
                                     <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
                                         BoundPropertyName="Name"
@@ -45,7 +56,7 @@
                             </controls1:CustomAutoCompleteBox>
                         </HeaderedContentControl>
 
-                        <HeaderedContentControl Header="{local:Localize Key=WalletCredit}">
+                        <HeaderedContentControl Header="{local:Localize Key=WalletCredit}" DockPanel.Dock="Top">
                             <controls:NumberBox
                                 Header="{x:Null}"
                                 HorizontalAlignment="Stretch"
@@ -57,10 +68,10 @@
                                 SpinButtonPlacementMode="Inline"
                                 Value="{Binding EditableItem.Credit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         </HeaderedContentControl>
-                        
+
                         <HeaderedContentControl
                             Header="{local:Localize Key=WalletType}"
-                            Margin="0,0,0,5">
+                            DockPanel.Dock="Top" Margin="0,0,0,5">
                             <ComboBox
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Center"
@@ -76,125 +87,130 @@
                             </ComboBox>
                         </HeaderedContentControl>
 
-                        <StackPanel IsVisible="{Binding EditableItem.IsInvestment, Mode=OneWay}">
-                            <HeaderedContentControl
-                                Header="{local:Localize Key=WalletFrequency}"
-                                Margin="0,0,0,5">
-                                <ComboBox
+                        <ScrollViewer VerticalScrollBarVisibility="Visible">
+                            <DockPanel IsVisible="{Binding EditableItem.IsInvestment, Mode=OneWay}"
+                                       DockPanel.Dock="Top"
+                                       VerticalSpacing="5">
+                                <HeaderedContentControl
+                                    Header="{local:Localize Key=WalletFrequency}"
+                                    DockPanel.Dock="Top" Margin="0,0,0,5">
+                                    <ComboBox
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        ItemsSource="{x:Static walletTypes:PayoutFrequency.List}"
+                                        PlaceholderText="{local:Localize Key=WalletFrequency}"
+                                        SelectedItem="{Binding EditableItem.Frequency, Mode=TwoWay}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </HeaderedContentControl>
+
+                                <controls:NumberBox Header="{local:Localize Key=PayoutFrequency}"
+                                                    DockPanel.Dock="Top" HorizontalAlignment="Stretch"
+                                                    LargeChange="0.25"
+                                                    Minimum="0"
+                                                    PlaceholderText="{local:Localize Key=PayoutFrequency}"
+                                                    SimpleNumberFormat="0.##"
+                                                    SmallChange="0.1"
+                                                    SpinButtonPlacementMode="Inline"
+                                                    Value="{Binding EditableItem.PayoutFrequencyValue, Mode=TwoWay}"
+                                                    IsVisible="{Binding EditableItem.NeedFrequencyValue, Mode=OneWay}" />
+
+                                <HeaderedContentControl Header="{local:Localize Key=WalletProfitBase}"
+                                                        DockPanel.Dock="Top" Margin="0,0,0,5">
+                                    <ComboBox
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        ItemsSource="{x:Static profitBases:ProfitBase.List}"
+                                        PlaceholderText="{local:Localize Key=WalletProfitBase}"
+                                        SelectedItem="{Binding EditableItem.ProfitBase, Mode=TwoWay}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </HeaderedContentControl>
+
+                                <controls1:DateTimePicker
+                                    DockPanel.Dock="Top" EmptyPlaceholder="{local:Localize Key=Startdate}"
+                                    Header="{local:Localize Key=Startdate}"
                                     HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
-                                    ItemsSource="{x:Static walletTypes:PayoutFrequency.List}"
-                                    PlaceholderText="{local:Localize Key=WalletFrequency}"
-                                    SelectedItem="{Binding EditableItem.Frequency, Mode=TwoWay}">
-                                    <ComboBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding}" />
-                                        </DataTemplate>
-                                    </ComboBox.ItemTemplate>
-                                </ComboBox>
-                            </HeaderedContentControl>
-                            
-                            <controls:NumberBox Header="{local:Localize Key=PayoutFrequency}"
-                                       HorizontalAlignment="Stretch"
-                                       LargeChange="0.25"
-                                       Minimum="0"
-                                       PlaceholderText="{local:Localize Key=PayoutFrequency}"
-                                       SimpleNumberFormat="0.##"
-                                       SmallChange="0.1"
-                                       SpinButtonPlacementMode="Inline"
-                                       Value="{Binding EditableItem.PayoutFrequencyValue, Mode=TwoWay}"
-                                       IsVisible="{Binding EditableItem.NeedFrequencyValue, Mode=OneWay}" />
+                                    SelectedValue="{Binding EditableItem.StartDate, Mode=TwoWay}"
+                                    x:Name="startdateDateEdit" />
 
-                            <HeaderedContentControl Header="{local:Localize Key=WalletProfitBase}" Margin="0,0,0,5">
-                                <ComboBox
+                                <controls1:DateTimePicker
+                                    DockPanel.Dock="Top" EmptyPlaceholder="{local:Localize Key=WalletFirstPayout}"
+                                    Header="{local:Localize Key=WalletFirstPayout}"
                                     HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
-                                    ItemsSource="{x:Static profitBases:ProfitBase.List}"
-                                    PlaceholderText="{local:Localize Key=WalletProfitBase}"
-                                    SelectedItem="{Binding EditableItem.ProfitBase, Mode=TwoWay}">
-                                    <ComboBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding}" />
-                                        </DataTemplate>
-                                    </ComboBox.ItemTemplate>
-                                </ComboBox>
-                            </HeaderedContentControl>
+                                    SelectedValue="{Binding EditableItem.FirstPayout, Mode=TwoWay}"
+                                    VerticalAlignment="Stretch" />
 
-                            <controls1:DateTimePicker
-                                EmptyPlaceholder="{local:Localize Key=Startdate}"
-                                Header="{local:Localize Key=Startdate}"
-                                HorizontalAlignment="Stretch"
-                                SelectedValue="{Binding EditableItem.StartDate, Mode=TwoWay}"
-                                x:Name="startdateDateEdit" />
-
-                            <controls1:DateTimePicker
-                                EmptyPlaceholder="{local:Localize Key=WalletFirstPayout}"
-                                Header="{local:Localize Key=WalletFirstPayout}"
-                                HorizontalAlignment="Stretch"
-                                SelectedValue="{Binding EditableItem.FirstPayout, Mode=TwoWay}"
-                                VerticalAlignment="Stretch" />
-
-                            <controls1:DateTimePicker
-                                EmptyPlaceholder="{local:Localize Key=WalletNextPayout}"
-                                Header="{local:Localize Key=WalletNextPayout}"
-                                HorizontalAlignment="Stretch"
-                                SelectedValue="{Binding EditableItem.CurrentPayout, Mode=TwoWay}"
-                                VerticalAlignment="Stretch" 
-                                AllowNullInput="True"/>
-
-                            <controls1:DateTimePicker
-                                EmptyPlaceholder="{local:Localize Key=MaturityDate}"
-                                Header="{local:Localize Key=MaturityDate}"
-                                HorizontalAlignment="Stretch"
-                                SelectedValue="{Binding EditableItem.MaturityDate, Mode=TwoWay}"
-                                VerticalAlignment="Stretch"
-                                AllowNullInput="True"/>
-
-                            <HeaderedContentControl
-                                Header="{local:Localize Key=WalletProfitType}"
-                                Margin="0,0,0,5">
-                                <ComboBox
+                                <controls1:DateTimePicker
+                                    DockPanel.Dock="Top" EmptyPlaceholder="{local:Localize Key=WalletNextPayout}"
+                                    Header="{local:Localize Key=WalletNextPayout}"
                                     HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
-                                    ItemsSource="{local:EnumValues Type=wallet:ProfitType}"
-                                    PlaceholderText="{local:Localize Key=WalletProfitType}"
-                                    SelectedItem="{Binding EditableItem.ProfitType, Mode=TwoWay}">
-                                    <ComboBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding Converter={StaticResource EnumDisplayName}}" />
-                                        </DataTemplate>
-                                    </ComboBox.ItemTemplate>
-                                </ComboBox>
-                            </HeaderedContentControl>
+                                    SelectedValue="{Binding EditableItem.CurrentPayout, Mode=TwoWay}"
+                                    VerticalAlignment="Stretch"
+                                    AllowNullInput="True" />
 
-                            <controls:NumberBox
-                                DockPanel.Dock="Top"
-                                Header="{local:Localize Key=WalletProfitPercent}"
-                                HorizontalAlignment="Stretch"
-                                LargeChange="0.25"
-                                Minimum="0"
-                                PlaceholderText="1.00"
-                                SimpleNumberFormat="P"
-                                SmallChange="0.1"
-                                SpinButtonPlacementMode="Inline"
-                                Value="{Binding EditableItem.Profit, Mode=TwoWay}"
-                                IsVisible="{Binding EditableItem.IsProfitSpecified, Mode=OneWay}"/>
-                            
-                            <HeaderedContentControl
-                                Header="{local:Localize Key=ProfitWallet}"
-                                Margin="0,0,0,5">
-                                <ComboBox
-                                    DisplayMemberBinding="{Binding Name}"
+                                <controls1:DateTimePicker
+                                    DockPanel.Dock="Top" EmptyPlaceholder="{local:Localize Key=MaturityDate}"
+                                    Header="{local:Localize Key=MaturityDate}"
                                     HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
-                                    ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
-                                    PlaceholderText="{local:Localize Key=ProfitWallet}"
-                                    SelectedValue="{Binding EditableItem.ProfitWalletId, Mode=TwoWay, Converter={StaticResource NullableToNonnullableReplaceConverter}}"
-                                    SelectedValueBinding="{Binding Id}"/>
-                            </HeaderedContentControl>
+                                    SelectedValue="{Binding EditableItem.MaturityDate, Mode=TwoWay}"
+                                    VerticalAlignment="Stretch"
+                                    AllowNullInput="True" />
 
-                        </StackPanel>
-                    </StackPanel>
+                                <HeaderedContentControl
+                                    Header="{local:Localize Key=WalletProfitType}"
+                                    DockPanel.Dock="Top" Margin="0,0,0,5">
+                                    <ComboBox
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        ItemsSource="{local:EnumValues Type=wallet:ProfitType}"
+                                        PlaceholderText="{local:Localize Key=WalletProfitType}"
+                                        SelectedItem="{Binding EditableItem.ProfitType, Mode=TwoWay}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Converter={StaticResource EnumDisplayName}}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </HeaderedContentControl>
+
+                                <controls:NumberBox
+                                    DockPanel.Dock="Top"
+                                    Header="{local:Localize Key=WalletProfitPercent}"
+                                    HorizontalAlignment="Stretch"
+                                    LargeChange="0.25"
+                                    Minimum="0"
+                                    PlaceholderText="1.00"
+                                    SimpleNumberFormat="P"
+                                    SmallChange="0.1"
+                                    SpinButtonPlacementMode="Inline"
+                                    Value="{Binding EditableItem.Profit, Mode=TwoWay}"
+                                    IsVisible="{Binding EditableItem.IsProfitSpecified, Mode=OneWay}" />
+
+                                <HeaderedContentControl
+                                    DockPanel.Dock="Top" Header="{local:Localize Key=ProfitWallet}"
+                                    Margin="0,0,0,5">
+                                    <ComboBox
+                                        DisplayMemberBinding="{Binding Name}"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        ItemsSource="{Binding SuggestedWallets, Mode=OneWay}"
+                                        PlaceholderText="{local:Localize Key=ProfitWallet}"
+                                        SelectedValue="{Binding EditableItem.ProfitWalletId, Mode=TwoWay, Converter={StaticResource NullableToNonnullableReplaceConverter}}"
+                                        SelectedValueBinding="{Binding Id}" />
+                                </HeaderedContentControl>
+
+                            </DockPanel>
+                        </ScrollViewer>
+                    </DockPanel>
                 </Border>
 
                 <StackPanel

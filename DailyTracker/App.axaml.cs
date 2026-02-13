@@ -1,10 +1,15 @@
-﻿using Avalonia;
+﻿using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
+using Avalonia.Labs.Controls;
 using Avalonia.Media;
 using Avalonia.Platform;
+using Avalonia.VisualTree;
 using CommunityToolkit.Mvvm.Messaging;
 using DailyTracker.Application.Common.Helpers;
 using DailyTracker.Application.Services.Activation;
 using DailyTracker.Application.Services.SettingService;
+using DailyTracker.Base.Application.Services.Dialog;
+using DailyTracker.Base.Application.Services.Dialog.DialogMessages;
 using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Core.IocModules;
 using DailyTracker.Core.IocModules.Helpers;
@@ -26,18 +31,20 @@ namespace DailyTracker;
 public partial class App : Avalonia.Application, IStartupControl
 {
     public static Action<App>? AfterSetup { get; set; }
+    public static TopLevel? TopLevel { get; private set; }
 
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
 
         //NEEDED FOR ANDROID (native typefaces are monolinguals?!), use it for all for consistency.
-        using var cairoFontData = SKData.Create(AssetLoader.Open(new Uri("avares://DailyTracker/Assets/Fonts/Cairo.ttf")));
+        using var cairoFontData =
+            SKData.Create(AssetLoader.Open(new Uri("avares://DailyTracker/Assets/Fonts/Cairo.ttf")));
 
         LiveCharts.Configure(config =>
             config
                 .AddDarkTheme()
-                .HasGlobalSKTypeface(SKTypeface.FromData(cairoFontData))
+                .HasTextSettings(new TextSettings() { DefaultTypeface = SKTypeface.FromData(cairoFontData) })
                 .UseRightToLeftSettings());
     }
 
@@ -46,27 +53,7 @@ public partial class App : Avalonia.Application, IStartupControl
 
     public async override void OnFrameworkInitializationCompleted()
     {
-        // Line below is needed to remove Avalonia data validation.
-        // Without this line you will get duplicate validations from both Avalonia and CT
-        BindingPlugins.DataValidators.RemoveAt(0);
-
         PrepareAppHost(SerilogIOutputTemplate);
-
-        try
-        {
-            var _args = new DefaultActivationArguments(
-                ApplicationLifetime is IClassicDesktopStyleApplicationLifetime _desktop
-                    ? Json.ToObject<object>(_desktop.Args?.FirstOrDefault() ?? string.Empty)
-                    : null);
-
-            var activationService = Ioc.Default.GetRequiredService<IActivationService>();
-            await activationService.ActivateAsync(_args).ConfigureAwait(false);
-        }
-        catch (Exception e)
-        {
-            Debug.WriteLine($"[APP] :: {e.GetExceptionDescription()}");
-        }
-
         base.OnFrameworkInitializationCompleted();
     }
 
@@ -77,7 +64,7 @@ public partial class App : Avalonia.Application, IStartupControl
     private void PrepareAppHost(string serilogIOutputTemplate)
     {
         var container =
-            new Container(DryIocAdapter.MicrosoftDependencyInjectionRules
+            new Container(Rules.MicrosoftDependencyInjectionRules
                     .WithoutThrowIfDependencyHasShorterReuseLifespan())
                 .SetupDailyTrackerCoreModuleWithMediator(Reuse.Transient)
                 .SetupDailyTrackerMvvmModule()
@@ -138,49 +125,67 @@ public partial class App : Avalonia.Application, IStartupControl
 
         Ioc.Default.ConfigureServices(_host.Services);
 
-        var config = Ioc.Default.GetService<IConfiguration>();
-        var t = config.GetSection("googleDrive")["clientId"];
-    }
-
-    public static TopLevel? GetTopLevel() => Current?.ApplicationLifetime switch
-    {
-        IClassicDesktopStyleApplicationLifetime desktop => desktop.MainWindow!,
-        ISingleViewApplicationLifetime singleViewPlatform => TopLevel.GetTopLevel(singleViewPlatform.MainView),
-        _ => null
-    };
-
-    ValueTask IStartupControl.PrepareForDisplay()
-    {
         switch (ApplicationLifetime)
         {
             case IClassicDesktopStyleApplicationLifetime desktop:
-                desktop.MainWindow = new MainWindow();
-#if DEBUG
-                //desktop.MainWindow.AttachDevTools();
-#endif
+                var mainWindow = new MainWindow();
+                UpdateMainView(mainWindow.GetMainView());
+                desktop.MainWindow = mainWindow;
+                break;
+            case IActivityApplicationLifetime activityLifetime:
+                activityLifetime.MainViewFactory = CreateRootView;
                 break;
             case ISingleViewApplicationLifetime singleViewPlatform:
-                singleViewPlatform.MainView = new MainView();
+                singleViewPlatform.MainView = CreateRootView();
                 break;
         }
-
-        return ValueTask.CompletedTask;
     }
 
-    ValueTask<object> IStartupControl.GetMainNavigationFrame() => GetMainView()?.GetMainFrame is { } frame
-        ? ValueTask.FromResult<object>(frame)
-        : throw new NotImplementedException("app can't start if no frame can be obtained");
+    private Control CreateRootView() => UpdateMainView(new MainView());
+
+    ValueTask IStartupControl.PrepareForDisplay() => ValueTask.CompletedTask;
+
+    private MainView? _mainView;
+    private MainView UpdateMainView(MainView mainView)
+    {
+        _mainView?.Loaded -= OnMainViewLoaded;
+
+        _mainView = mainView;
+        _mainView.Loaded += OnMainViewLoaded;
+        return _mainView;
+    }
+
+    private async void OnMainViewLoaded(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            TopLevel = TopLevel.GetTopLevel(_mainView);
+
+            var _args = new DefaultActivationArguments(
+                ApplicationLifetime is IClassicDesktopStyleApplicationLifetime _desktop
+                    ? Json.ToObject<object>(_desktop.Args?.FirstOrDefault() ?? string.Empty)
+                    : null);
+
+            var activationService = Ioc.Default.GetRequiredService<IActivationService>();
+            await activationService.ActivateAsync(_args).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"[APP] :: {ex.GetExceptionDescription()}");
+        }
+        finally
+        {
+            _mainView?.Loaded -= OnMainViewLoaded;
+        }
+    }
+
+    ValueTask<object> IStartupControl.GetMainNavigationFrame() => _mainView?.GetMainFrame is { } frame
+            ? ValueTask.FromResult<object>(frame)
+            : throw new NotImplementedException("app can't start if no frame can be obtained");
 
     ValueTask IStartupControl.Activate()
     {
         AfterSetup?.Invoke(this);
         return ValueTask.CompletedTask;
     }
-
-    private MainView? GetMainView() => ApplicationLifetime switch
-    {
-        IClassicDesktopStyleApplicationLifetime { MainWindow: MainWindow mainWindow } => mainWindow.GetMainView(),
-        ISingleViewApplicationLifetime { MainView: MainView mainView } => mainView,
-        _ => null,
-    };
 }

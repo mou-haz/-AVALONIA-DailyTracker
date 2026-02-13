@@ -9,10 +9,12 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:applogs1="clr-namespace:DailyTracker.MVVM.Applogs;assembly=DailyTracker.MVVM"
-    xmlns:applogModel="clr-namespace:DailyTracker.MVVM.Applogs.Models;assembly=DailyTracker.MVVM">
+    xmlns:applogModel="clr-namespace:DailyTracker.MVVM.Applogs.Models;assembly=DailyTracker.MVVM"
+    Classes.IsMini="{Binding Source={StaticResource LayoutState}, Path=(dailyTracker:LayoutState).IsMini, Mode=OneWay}">
 
     <UserControl.Resources>
-        <DataTemplate x:DataType="applogModel:ApplogModel" x:Key="{x:Static dailyTracker:ApplogFlatTreeGridSource.applogTypeColumnTemplateResourceKey}">
+        <DataTemplate x:DataType="applogModel:ApplogModel"
+                      x:Key="{x:Static dailyTracker:ApplogFlatTreeGridSource.applogTypeColumnTemplateResourceKey}">
             <StackPanel
                 HorizontalAlignment="Center"
                 Orientation="Horizontal"
@@ -59,11 +61,12 @@
                     Command="{Binding FilterErrorsOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Errors}" />
-                        <TextBlock
+                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Errors}"
+                                   Classes="Label" />
+                        <ContentPresenter
                             Classes="FontIcon"
                             Foreground="{DynamicResource InfoBarErrorSeverityIconBackground}"
-                            Text="&#xE783;" />
+                            Content="&#xE783;" />
                     </StackPanel>
                 </Button>
 
@@ -72,11 +75,13 @@
                     Command="{Binding FilterWarningOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Warnings}" />
                         <TextBlock
+                            Classes="Label"
+                            FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Warnings}" />
+                        <ContentPresenter
                             Classes="FontIcon"
                             Foreground="{DynamicResource InfoBarWarningSeverityIconBackground}"
-                            Text="&#xE7BA;" />
+                            Content="&#xE7BA;" />
                     </StackPanel>
                 </Button>
 
@@ -85,11 +90,13 @@
                     Command="{Binding FilterInformationOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Infos}" />
                         <TextBlock
+                            Classes="Label"
+                            FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Infos}" />
+                        <ContentPresenter
                             Classes="FontIcon"
                             Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}"
-                            Text="&#xEA1F;" />
+                            Content="&#xEA1F;" />
                     </StackPanel>
                 </Button>
             </StackPanel>

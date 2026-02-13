@@ -1,4 +1,5 @@
 ﻿using DailyTracker.Base.Application.Services.Dialog;
+using DailyTracker.Base.Application.Services.Dialog.DialogMessages;
 
 namespace DailyTracker.Views;
 
@@ -8,44 +9,33 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         var titleBar = mainView.titleBar;
-        titleBar.Margin = new(titleBar.Margin.Left, titleBar.Margin.Top, 147, titleBar.Margin.Bottom);
+        titleBar.Margin = new(titleBar.Margin.Left, titleBar.Margin.Top, 177, titleBar.Margin.Bottom);
     }
-
-    public static FuncValueConverter<WindowState, bool> ShouldEnableMaximizeConverter { get; } =
-        new(result => result is WindowState.Normal);
-
-    public static FuncValueConverter<WindowState, bool> ShouldEnableMinimizeConverter { get; } =
-        new(result => result is WindowState.Maximized);
-
-    public static FuncValueConverter<WindowState, Thickness> WindowStateToMarginConverter { get; } = new(state =>
-        state switch
-        {
-            WindowState.Maximized => new Thickness(8),
-            _ => new Thickness(0)
-        });
 
     public MainView GetMainView() => mainView;
 
-    private void OnRestore(object? sender, RoutedEventArgs e)
-    {
-        WindowState = WindowState.Minimized;
-    }
+    private bool _closeConfirmed;
+    private bool _closingDialogShown;
 
-    private void OnUnMaximize(object? sender, RoutedEventArgs e)
+    protected override async void OnClosing(WindowClosingEventArgs e)
     {
-        WindowState = WindowState.Normal;
-    }
+        if (_closingDialogShown)
+        {
+            e.Cancel = true;
+            return;
+        }
 
-    private void OnMaximize(object? sender, RoutedEventArgs e)
-    {
-        WindowState = WindowState.Maximized;
-    }
+        if (_closeConfirmed)
+        {
+            base.OnClosing(e);
+            return;
+        }
 
-    private async void OnClose(object? sender, RoutedEventArgs e)
-    {
+        e.Cancel = true;
         try
         {
-            var response = await Ioc.Default.GetRequiredService<IDialogService>().ShowMessageAsync(new(
+            _closingDialogShown = true;
+            var response = await Ioc.Default.GetRequiredService<IDialogService>().ShowMessageAsync(new DialogMessage(
                 SharedUI.Strings.Resources.Warning,
                 SharedUI.Strings.Resources.AppWillExit,
                 SharedUI.Strings.Resources.Ok,
@@ -53,9 +43,13 @@ public partial class MainWindow : Window
                 SharedUI.Strings.Resources.Cancel,
                 null));
 
+            _closingDialogShown = false;
             if (response)
             {
+                _closeConfirmed = true;
                 Close();
+                e.Cancel = false;
+                base.OnClosing(e);
             }
         }
         catch (Exception ex)

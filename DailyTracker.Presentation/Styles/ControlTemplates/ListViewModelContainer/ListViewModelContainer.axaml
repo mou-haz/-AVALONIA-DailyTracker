@@ -27,6 +27,7 @@
                                         Spacing="4">
 
                                         <TextBlock
+                                            Classes="Label"
                                             FontSize="18"
                                             Text="{Binding RelativeSource={RelativeSource AncestorType=myControls:ListViewModelContainer}, Path=CountLabel, Mode=OneWay}"
                                             VerticalAlignment="Center" />

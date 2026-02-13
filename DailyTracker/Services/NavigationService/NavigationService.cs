@@ -286,7 +286,7 @@ public sealed class NavigationService(IPageService pageService) : INavigationSer
 
     public async Task<int> CreateNewViewAsync<T>(Type viewModelType, T? parameter = default)
     {
-        if (App.GetTopLevel() is not Window topLevel)
+        if (TopLevel.GetTopLevel(Frame) is not Window topLevel)
         {
             return 0;
         }

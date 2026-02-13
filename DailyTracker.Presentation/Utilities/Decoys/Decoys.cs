@@ -62,9 +62,6 @@ internal static class Decoys
     internal static DashboardViewModel DecoyDashboardViewModel => new DashboardViewModel(
         DecoyCommonServices);
 
-    public static NotificationFlyoutViewModel DecoyNotificationFlyoutViewModel = new NotificationFlyoutViewModel(
-        DecoyCommonServices, new DecoyNotificationsMonitor(), null);
-
     internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new(new FinanceDetailsViewModelArgs(
         new DetailsViewModelConstructorArg<FinanceEntity>(DecoyCommonServices, null),
         null,

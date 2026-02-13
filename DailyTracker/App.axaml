@@ -31,7 +31,6 @@
         <localStyles:TemplatesRegistration />
         <FluentTheme />
         <labs:ControlThemes />
-        <StyleInclude Source="avares://CalendarControl/Themes/Default.axaml" />
         <StyleInclude Source="avares://Avalonia.Controls.TreeDataGrid/Themes/Fluent.axaml" />
         <sty:FluentAvaloniaTheme TextVerticalAlignmentOverrideBehavior="AlwaysEnabled" />
         <localStyles:StylesRegistration />

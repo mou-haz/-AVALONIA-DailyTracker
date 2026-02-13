@@ -1,6 +1,6 @@
 ﻿using System.Buffers;
 using DailyTracker.MVVM.Base.SummaryItems;
-using DailyTracker.MVVM.Shortcut.Models.ShortcutModels;
+using DailyTracker.MVVM.Shortcut.Models;
 using DailyTracker.MVVM.Shortcut.ViewModels.Flyout;
 
 namespace DailyTracker.Views;

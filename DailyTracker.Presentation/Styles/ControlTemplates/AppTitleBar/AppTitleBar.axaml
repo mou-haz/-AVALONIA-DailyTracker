@@ -10,8 +10,7 @@
     xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:backgroundTimers="clr-namespace:DailyTracker.Base.Application.BackgroundTimers;assembly=BuildBase.Application"
-    xmlns:titleBar="clr-namespace:DailyTracker.MVVM.TitleBar;assembly=DailyTracker.MVVM"
-    xmlns:observableTimer="clr-namespace:DailyTracker.MVVM.TitleBar.ObservableTimer;assembly=DailyTracker.MVVM">
+    xmlns:timer="clr-namespace:DailyTracker.MVVM.TitleBar.ObservableTimer;assembly=DailyTracker.MVVM">
 
     <Design.PreviewWith>
         <Border Padding="20" Width="500">
@@ -48,13 +47,21 @@
                         x:Name="PART_RootGrid">
 
                         <Interaction.Behaviors>
-                            <AdaptiveBehavior SourceControl="{Binding #PART_RootGrid}"
-                                              TargetControl="{Binding $parent[myControls:AppTitleBar]}">
-                                <AdaptiveClassSetter
-                                    ClassName="IsMini"
-                                    MaxWidth="1000"
-                                    MinWidth="0" />
-                            </AdaptiveBehavior>
+                            <DataTriggerBehavior
+                                Binding="{Binding Source={StaticResource LayoutState}, Path=(dailyTracker:LayoutState).IsMini, Mode=OneWay}"
+                                ComparisonCondition="Equal"
+                                Value="True">
+                                <AddClassAction ClassName="IsMini"
+                                                StyledElement="{Binding $parent[myControls:AppTitleBar]}" />
+                            </DataTriggerBehavior>
+
+                            <DataTriggerBehavior
+                                Binding="{Binding Source={StaticResource LayoutState}, Path=(dailyTracker:LayoutState).IsMini, Mode=OneWay}"
+                                ComparisonCondition="Equal"
+                                Value="False">
+                                <RemoveClassAction ClassName="IsMini"
+                                                   StyledElement="{Binding $parent[myControls:AppTitleBar]}" />
+                            </DataTriggerBehavior>
                         </Interaction.Behaviors>
 
                         <Grid.Styles>
@@ -63,9 +70,11 @@
                                 <Setter Property="VerticalAlignment" Value="Stretch" />
                                 <Setter Property="HorizontalContentAlignment" Value="Center" />
                                 <Setter Property="VerticalContentAlignment" Value="Center" />
+                                <Setter Property="Margin" Value="3,3,3,0" />
                                 <Setter Property="Padding" Value="12,4,12,4" />
                                 <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
                                 <Setter Property="FontSize" Value="16" />
+                                <Setter Property="WindowDecorationProperties.ElementRole" Value="User" />
                             </Style>
 
                             <Style Selector="myControls|FontIconButton.CommandButton">
@@ -76,6 +85,7 @@
                                 <Setter Property="VerticalAlignment" Value="Stretch" />
                                 <Setter Property="HorizontalAlignment" Value="Left" />
                                 <Setter Property="FontSize" Value="16" />
+                                <Setter Property="WindowDecorationProperties.ElementRole" Value="User" />
                             </Style>
 
                         </Grid.Styles>
@@ -115,9 +125,18 @@
                             Margin="0,5"
                             Orientation="Horizontal"
                             dailyTracker:TransformExtensions.TransformFormat="translateX(#px)"
-                            dailyTracker:TransformExtensions.Value="{Binding RelativeSource={RelativeSource AncestorType=myControls:AppTitleBar}, Path=ViewModel.Translation, Mode=OneWay, Converter={x:Static myControls:AppTitleBar.VectorToXTranslationConverter}}"
                             x:Name="TitlePanel">
 
+                            <dailyTracker:TransformExtensions.Value>
+                                <MultiBinding
+                                    Converter="{x:Static myControls:AppTitleBar.VectorToXTranslationConverter}">
+                                    <Binding RelativeSource="{RelativeSource AncestorType=myControls:AppTitleBar}"
+                                             Path="ViewModel.Translation" Mode="OneWay" />
+                                    <Binding Source="{StaticResource LayoutState}"
+                                             Path="(dailyTracker:LayoutState).IsMini" Mode="OneWay" />
+
+                                </MultiBinding>
+                            </dailyTracker:TransformExtensions.Value>
                             <StackPanel.Transitions>
                                 <Transitions>
                                     <TransformOperationsTransition
@@ -127,7 +146,8 @@
                                 </Transitions>
                             </StackPanel.Transitions>
 
-                            <PathIcon Data="{StaticResource AppIconPath}" Margin="5,0,10,0" />
+                            <PathIcon Data="{StaticResource AppIconPath}" Margin="5,0,10,0"
+                                      x:Name="TitleIcon" />
 
                             <TextBlock
                                 Margin="0,0,5,0"
@@ -163,6 +183,7 @@
                                 CornerRadius="99"
                                 FontSize="18"
                                 Margin="0,0,0,0"
+                                WindowDecorationProperties.ElementRole="User"
                                 x:Name="backgroundTimersPopupButton">
                                 <Interaction.Behaviors>
                                     <EventTriggerBehavior EventName="Click">
@@ -250,7 +271,7 @@
                                                         </TextBlock>
                                                         <myControls:FontIconButton
                                                             Background="Red"
-                                                            Command="{Binding (observableTimer:ObservableBackgroundTimerDecorator).CancelTimerCommand}"
+                                                            Command="{Binding (timer:IObservableBackgroundTimer).CancelTimerCommand}"
                                                             Content="&#xE711;"
                                                             CornerRadius="99"
                                                             DockPanel.Dock="Right"
@@ -286,6 +307,7 @@
                                 CornerRadius="99"
                                 FontSize="18"
                                 Margin="0,0,0,0"
+                                WindowDecorationProperties.ElementRole="User"
                                 x:Name="financesFlyoutPopupButton">
                                 <Interaction.Behaviors>
                                     <EventTriggerBehavior EventName="Click">
@@ -343,20 +365,21 @@
                                 Height="35"
                                 MinHeight="35"
                                 MinWidth="65"
-								Padding="0"
+                                Padding="0"
                                 HorizontalContentAlignment="Center"
                                 Foreground="{DynamicResource TextFillColorInverseBrush}"
                                 Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TitlebarNotificationState, Mode=OneWay, Converter={x:Static myControls:AppTitleBar.NotificationStateToBackgroundConverter}}"
                                 Classes="CommandButton"
                                 Content="&#xE182;"
+                                WindowDecorationProperties.ElementRole="User"
                                 FontFamily="{StaticResource SymbolThemeFontFamily}">
 
                                 <SplitButton.Resources>
                                     <x:Double x:Key="SplitButtonSecondaryButtonSize">24</x:Double>
                                 </SplitButton.Resources>
-                                
+
                                 <Interaction.Behaviors>
-                                    <EventTriggerBehavior EventName="Click">
+                                    <EventTriggerBehavior EventName="Tapped">
                                         <ChangePropertyAction
                                             PropertyName="IsOpen"
                                             TargetObject="{Binding #PART_NotificationsFlyoutPopup, Mode=OneWay}"
@@ -407,8 +430,10 @@
                                 Foreground="{DynamicResource TextFillColorInverseBrush}">
                                 <TextBlock.Text>
                                     <MultiBinding Converter="{StaticResource AddManyConverter}">
-                                        <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="ViewModel.RequiredCount" Mode="OneWay"/>
-                                        <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="ViewModel.AlertCount" Mode="OneWay"/>
+                                        <Binding RelativeSource="{RelativeSource TemplatedParent}"
+                                                 Path="ViewModel.RequiredCount" Mode="OneWay" />
+                                        <Binding RelativeSource="{RelativeSource TemplatedParent}"
+                                                 Path="ViewModel.AlertCount" Mode="OneWay" />
                                     </MultiBinding>
                                 </TextBlock.Text>
                             </TextBlock>
@@ -456,6 +481,7 @@
                             <myControls:FontIconButton
                                 Classes="CommandButton"
                                 Content="{StaticResource ShortcutsButtonGlyph}"
+                                WindowDecorationProperties.ElementRole="User"
                                 Margin="0,0,0,0"
                                 x:Name="shortcutFlyoutPopupButton">
                                 <Interaction.Behaviors>
@@ -525,8 +551,8 @@
             <Setter Property="IsVisible" Value="False" />
         </Style>
 
-        <Style Selector="^.IsMini /template/ StackPanel#TitlePanel">
-            <Setter Property="dailyTracker:TransformExtensions.TransformFormat" Value="" />
+        <Style Selector="^.IsMini /template/ PathIcon#TitleIcon">
+            <Setter Property="IsVisible" Value="False" />
         </Style>
 
     </ControlTheme>

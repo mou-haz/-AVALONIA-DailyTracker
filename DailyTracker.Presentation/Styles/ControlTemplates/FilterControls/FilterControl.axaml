@@ -2,7 +2,6 @@
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:stylePreviewHelpers="clr-namespace:DailyTracker.Styles.StylePreviewHelpers"
@@ -34,8 +33,9 @@
                             <ItemsRepeater.ItemTemplate>
                                 <DataTemplate x:DataType="filterCriteriaItem:FilterCriteriaItem">
                                     <StackPanel Orientation="Horizontal">
-                                        <fluControls:FontIcon
-                                            Glyph="&#xE94D;"
+                                        <TextBlock
+                                            Text="&#xE94D;"
+                                            Classes="FontIcon"
                                             IsVisible="{Binding Invert}"
                                             Margin="5,0" />
                                         <TextBlock
@@ -51,8 +51,9 @@
                                             CommandParameter="{Binding}"
                                             Foreground="Red"
                                             Margin="25,0">
-                                            <fluControls:FontIcon
-                                                Glyph="&#xE894;"
+                                            <TextBlock
+                                                Classes="FontIcon"
+                                                Text="&#xE894;"
                                                 HorizontalAlignment="Center"
                                                 VerticalAlignment="Center" />
                                         </Button>
@@ -109,7 +110,7 @@
                                         <myControls:FilterInputSection
                                             DockPanel.Dock="Bottom"
                                             Filter="{Binding SpecificFilter, Mode=OneWay}"
-                                            IsVisible="{Binding NeedsSpecificFilter, Mode=OneWay}" />
+                                            IsVisible="{Binding NeedsSpecificFilter, Mode=OneWay}"/>
                                     </DockPanel>
                                 </TreeDataTemplate>
                             </TreeView.ItemTemplate>
@@ -122,14 +123,14 @@
                             IsVisible="{TemplateBinding SubmitFilterCommand,
                                                         Converter={StaticResource NonNullConverter}}"
                             Margin="10,0,5,0"
-                            VerticalAlignment="Center" />
+                            VerticalAlignment="Top" />
 
                         <Button
                             Command="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Filter.AddCurrentFilterCommand}"
                             Content="Add"
                             DockPanel.Dock="Right"
                             Margin="10,0,35,0"
-                            VerticalAlignment="Center" />
+                            VerticalAlignment="Top" />
 
                         <myControls:FilterInputSection
                             DockPanel.Dock="Left"

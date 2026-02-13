@@ -13,7 +13,7 @@
         <TextBlock Text="{Binding Converter={StaticResource MemberInfoToDisplayNameConverter}}" />
     </DataTemplate>
 
-    <DataTemplate x:Key="PropertySelectorTemplate" x:DataType="chartPropertySelectors11:IChartPropertySelector">
+    <DataTemplate x:Key="PropertySelectorTemplate" x:DataType="chartPropertySelectors11:ILabelChartPropertySelector">
         <StackPanel Orientation="Vertical">
             <ComboBox
                 Margin="10,0"
@@ -38,6 +38,57 @@
                 SimpleNumberFormat="#"
                 SmallChange="1"
                 Value="{Binding Rounding, Mode=TwoWay}" />
+
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="LabelPropertySelectorTemplate" x:DataType="chartPropertySelectors11:ILabelChartPropertySelector">
+        <StackPanel Orientation="Vertical">
+            <ComboBox
+                Margin="10,0"
+                ItemTemplate="{StaticResource PropertyInfoTemplate}"
+                ItemsSource="{Binding Properties, Mode=OneWay}"
+                SelectedItem="{Binding SelectedProperty, Mode=TwoWay}" />
+
+            <HeaderedContentControl Header="{dailyTracker:Localize Key=DateRangeGrouping}" IsVisible="{Binding CanSelectPrecision, Mode=OneWay}">
+                <ComboBox
+                    Margin="10,0"
+                    ItemsSource="{dailyTracker:EnumValues Type=enums:DateTimePrecision}"
+                    SelectedItem="{Binding Precision, Mode=TwoWay}" />
+            </HeaderedContentControl>
+
+            <controls:NumberBox
+                Margin="10,0"
+                Header="{dailyTracker:Localize Key=Rounding}"
+                IsVisible="{Binding CanSelectRounding, Mode=OneWay}"
+                LargeChange="3"
+                Minimum="0"
+                PlaceholderText="0"
+                SimpleNumberFormat="#"
+                SmallChange="1"
+                Value="{Binding Rounding, Mode=TwoWay}" />
+
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ValuePropertySelectorTemplate" x:DataType="chartPropertySelectors11:IValueChartPropertySelector">
+        <StackPanel Orientation="Vertical">
+            <ComboBox
+                Margin="10,0"
+                ItemTemplate="{StaticResource PropertyInfoTemplate}"
+                ItemsSource="{Binding Properties, Mode=OneWay}"
+                SelectedItem="{Binding SelectedProperty, Mode=TwoWay}" />
+
+            <controls:NumberBox
+                Margin="10,0"
+                Header="{dailyTracker:Localize Key=Aggregate}"
+                IsVisible="{Binding CanSelectAggregation, Mode=OneWay}"
+                LargeChange="3"
+                Minimum="0"
+                PlaceholderText="0"
+                SimpleNumberFormat="#"
+                SmallChange="1"
+                Value="{Binding Aggregation, Mode=TwoWay}" />
 
         </StackPanel>
     </DataTemplate>

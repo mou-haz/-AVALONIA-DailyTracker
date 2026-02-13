@@ -2,6 +2,7 @@
     Background="{Binding #mainFrame.Content, Mode=OneWay, Converter={x:Static views:MainView.ContentBrushConverter}}"
     Focusable="True"
     Margin="0"
+    LayoutState="{StaticResource LayoutState}"
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.MainView"
     xmlns="https://github.com/avaloniaui"
@@ -11,7 +12,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:views="clr-namespace:DailyTracker.Views"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:utilities="clr-namespace:DailyTracker.Presentation.Utilities">
 
     <UserControl.Resources>
         <SolidColorBrush Color="#FF373737" x:Key="defaultTreeGridBorderBrush" />
@@ -45,16 +47,34 @@
             <Setter Property="BorderBrush" Value="{StaticResource defaultTreeGridBorderBrush}" />
         </Style>
 
+        <Style Selector="fluControls|FontIconSource">
+            <Setter Property="FontFamily" Value="{StaticResource IconsFont}" />
+        </Style>
 
-		<Style Selector="Button.Transparent">
-			<Setter Property="Padding" Value="5" />
-			<Setter Property="BorderThickness" Value="0" />
-			<Setter Property="CornerRadius" Value="7" />
-			<Setter Property="HorizontalContentAlignment" Value="Center" />
-			<Setter Property="VerticalContentAlignment" Value="Center" />
-		</Style>
+        <Style Selector="Button.Transparent">
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
 
-	</UserControl.Styles>
+        <Style Selector="myControls|DataGridListControl">
+            <Setter Property="Classes.IsMini"
+                    Value="{Binding Source={StaticResource LayoutState}, Path=(local:LayoutState).IsMini, Mode=OneWay}" />
+        </Style>
+
+        <Style Selector=":is(myControls|ResponsiveUserControl)">
+            <Setter Property="LayoutState" Value="{StaticResource LayoutState}" />
+        </Style>
+
+        <Style Selector=":is(UserControl).IsMini">
+            <Style Selector="^ TextBlock.Label">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+
+    </UserControl.Styles>
 
     <Grid RowDefinitions="Auto,Auto,*" VerticalAlignment="Stretch">
 
@@ -66,6 +86,7 @@
 
         <fluControls:Frame
             Grid.Row="2"
+            CacheSize="0"
             VerticalAlignment="Stretch"
             VerticalContentAlignment="Stretch"
             x:Name="mainFrame">

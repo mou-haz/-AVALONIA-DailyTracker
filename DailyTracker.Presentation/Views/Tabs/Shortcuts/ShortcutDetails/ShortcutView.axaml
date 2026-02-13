@@ -3,7 +3,7 @@
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.ShortcutView"
     x:DataType="details:ShortcutDetailsViewModel"
-    x:TypeArguments="shortcutModels1:ShortcutModel,shortcutEntities:ShortcutEntity"
+    x:TypeArguments="models:ShortcutModel,shortcutEntities:ShortcutEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="using:DailyTracker.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -14,7 +14,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:details="clr-namespace:DailyTracker.MVVM.Shortcut.ViewModels.Details;assembly=DailyTracker.MVVM"
     xmlns:shortcutModels1="clr-namespace:DailyTracker.MVVM.Shortcut.Models.ShortcutModels;assembly=DailyTracker.MVVM"
-    xmlns:shortcutEntities="clr-namespace:DailyTracker.Domain.Entities.Shortcuts;assembly=DailyTracker.Domain">
+    xmlns:shortcutEntities="clr-namespace:DailyTracker.Domain.Entities.Shortcuts;assembly=DailyTracker.Domain"
+    xmlns:models="clr-namespace:DailyTracker.MVVM.Shortcut.Models;assembly=DailyTracker.MVVM">
 
     <views:DetailsPageWithAuxillarySupport.Resources>
 
@@ -58,7 +59,7 @@
                                     <ControlTheme
                                         BasedOn="{StaticResource {x:Type ComboBoxItem}}"
                                         TargetType="ComboBoxItem"
-                                        x:DataType="shortcutModels1:ShortcutModel">
+                                        x:DataType="models:ShortcutModel">
                                         <Setter Property="TextSearch.Text" Value="{Binding Name, Mode=OneWay}" />
                                     </ControlTheme>
                                 </ComboBox.ItemContainerTheme>

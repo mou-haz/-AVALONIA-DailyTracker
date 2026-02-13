@@ -13,7 +13,6 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:views="clr-namespace:DailyTracker.Presentation.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:enums="clr-namespace:DailyTracker.Base.Application.Enums;assembly=BuildBase.Application"
     xmlns:charting="clr-namespace:DailyTracker.Base.Application.Charting;assembly=BuildBase.Application"
     xmlns:chart="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Chart;assembly=BuildBase.MVVM">
 
@@ -47,14 +46,14 @@
 
                     <HeaderedContentControl Header="{local:Localize Key=ChartType}">
                         <ComboBox
-                            ItemsSource="{local:EnumValues Type=enums:ChartType}"
+                            ItemsSource="{local:EnumValues Type=charting:ChartType}"
                             Margin="10,0"
                             SelectedItem="{Binding SelectedChartType, Mode=TwoWay}" />
                     </HeaderedContentControl>
 
                     <HeaderedContentControl
                         Content="{Binding XAxisProperty}"
-                        ContentTemplate="{StaticResource PropertySelectorTemplate}"
+                        ContentTemplate="{StaticResource LabelPropertySelectorTemplate}"
                         Header="{local:Localize Key=XAxis}"
                         IsVisible="{Binding CurrentChartType, Mode=OneWay, Converter={x:Static views:ChartFlyoutPage.CanSelectXAxisProperty}}"
                         Margin="10,0"
@@ -63,7 +62,7 @@
 
                     <HeaderedContentControl
                         Content="{Binding GroupProperty}"
-                        ContentTemplate="{StaticResource PropertySelectorTemplate}"
+                        ContentTemplate="{StaticResource LabelPropertySelectorTemplate}"
                         Header="{local:Localize Key=GroupBy}"
                         Margin="10,0"
                         VerticalAlignment="Center"
@@ -71,7 +70,7 @@
 
                     <HeaderedContentControl
                         Content="{Binding SortProperty}"
-                        ContentTemplate="{StaticResource PropertySelectorTemplate}"
+                        ContentTemplate="{StaticResource ValuePropertySelectorTemplate}"
                         Header="{local:Localize Key=Rank}"
                         Margin="10,0"
                         VerticalAlignment="Center"
@@ -92,11 +91,18 @@
             </ScrollViewer>
         </DockPanel>
 
-        <custom:FilterControl
-            Filter="{Binding ChartFilter, Mode=OneWay}"
+        <myControls:AdaptiveContentControl
             Grid.Row="1"
-            IsVisible="{Binding #filterMenuButton.IsChecked, Mode=OneWay}"
-            Margin="3,5" />
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            IsActive="{Binding ElementName=filterMenuButton, Path=IsChecked, Mode=TwoWay}"
+            InlineMode="{Binding Source={StaticResource LayoutState}, Path=!(local:LayoutState).IsMini, Mode=OneWay}">
+            <myControls:AdaptiveContentControl.Content>
+                <myControls:FilterControl
+                    Filter="{Binding ChartFilter, Mode=OneWay}"
+                    Margin="3,5"/>
+            </myControls:AdaptiveContentControl.Content>
+        </myControls:AdaptiveContentControl>
 
         <custom:SwitchPresenter
             Grid.Row="2"

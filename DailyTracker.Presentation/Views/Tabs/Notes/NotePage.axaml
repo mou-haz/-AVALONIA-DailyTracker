@@ -26,124 +26,135 @@
         <Grid
             ColumnDefinitions="*,Auto"
             HorizontalAlignment="Stretch"
-            VerticalAlignment="Stretch">
+            VerticalAlignment="Stretch"
+            x:Name="mainGrid">
 
             <controls:TileGallery
                 Grid.Column="1"
                 ItemClickCommand="{Binding NavigationItemClickCommand, Mode=OneWay}"
                 ItemsSource="{Binding NavigationItems, Mode=OneWay}"
                 ItemsTemplate="{StaticResource DefaultNavigationItemTileTemplate}"
+                x:Name="navigationTiles"
                 Orientation="Horizontal" />
-
-            <Grid
+            
+            <ScrollViewer
                 Grid.Column="0"
                 HorizontalAlignment="Stretch"
-                RowDefinitions="2*,7,3*"
-                VerticalAlignment="Stretch">
-
-                <Border
-                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                    CornerRadius="9"
-                    Grid.Row="0"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalAlignment="Stretch"
+                VerticalScrollBarVisibility="Disabled"
+                x:Name="contentScroller">
+                <Grid
                     HorizontalAlignment="Stretch"
-                    Padding="10,5"
-                    VerticalAlignment="Stretch">
+                    RowDefinitions="2*,7,3*"
+                    VerticalAlignment="Stretch"
+                    x:Name="contentGrid">
 
-                    <Grid ColumnDefinitions="*,3,Auto" RowDefinitions="Auto,7,*">
+                    <Border
+                        Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                        CornerRadius="9"
+                        Grid.Row="0"
+                        HorizontalAlignment="Stretch"
+                        Padding="10,5"
+                        VerticalAlignment="Stretch"
+                        x:Name="quickSearchRegion">
 
-                        <TextBox
-                            Grid.Column="0"
-                            Grid.Row="0"
-                            HorizontalAlignment="Stretch"
-                            Watermark="{dailyTracker:Localize Key=Search}"
-                            x:Name="quickSearchTerm" />
+                        <Grid ColumnDefinitions="*,3,Auto" RowDefinitions="Auto,7,*">
 
-                        <controls:FontIconButton
-                            Background="{DynamicResource DefaultButtonBackground}"
-                            Classes="DefaultButton"
-                            Command="{Binding LoadQuickSearchResultsCommand}"
-                            CommandParameter="{Binding #quickSearchTerm.Text, Mode=OneWay}"
-                            Content="&#xE11A;"
-                            FontSize="20"
-                            Grid.Column="2"
-                            Grid.Row="0" />
+                            <TextBox
+                                Grid.Column="0"
+                                Grid.Row="0"
+                                HorizontalAlignment="Stretch"
+                                Watermark="{dailyTracker:Localize Key=Search}"
+                                x:Name="quickSearchTerm" />
 
-                        <controls:OperationBusyContentSwitcher
-                            BaseOperation="{Binding LoadQuickSearchResultsOperation}"
-                            Grid.Column="0"
-                            Grid.ColumnSpan="3"
-                            Grid.Row="2"
-                            HorizontalAlignment="Stretch"
+                            <controls:FontIconButton
+                                Background="{DynamicResource DefaultButtonBackground}"
+                                Classes="DefaultButton"
+                                Command="{Binding LoadQuickSearchResultsCommand}"
+                                CommandParameter="{Binding #quickSearchTerm.Text, Mode=OneWay}"
+                                Content="&#xE11A;"
+                                FontSize="20"
+                                Grid.Column="2"
+                                Grid.Row="0" />
+
+                            <controls:OperationBusyContentSwitcher
+                                BaseOperation="{Binding LoadQuickSearchResultsOperation}"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="3"
+                                Grid.Row="2"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch">
+
+                                <controls:OperationBusyContentSwitcher.LoadingControl>
+                                    <controls:Shimmer
+                                        Count="5"
+                                        IsLoading="{Binding LoadQuickSearchResultsOperation.BusyState.IsBusy, Mode=OneWay}"
+                                        ItemTemplate="{StaticResource GenericLabelShimmer}"
+                                        Padding="5,0" />
+                                </controls:OperationBusyContentSwitcher.LoadingControl>
+
+                                <ListBox ItemsSource="{Binding QuickSearchResults}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="summaryItems:ISummaryItem">
+                                            <Button
+                                                Command="{StaticResource nodeTappedCommand}"
+                                                CommandParameter="{Binding .}"
+                                                Content="{Binding Text, Mode=OneWay}"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Stretch"
+                                                Padding="0"
+                                                Theme="{StaticResource SimpleButtonStyleWithNoAdditions}"
+                                                VerticalAlignment="Stretch"
+                                                VerticalContentAlignment="Stretch" />
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </controls:OperationBusyContentSwitcher>
+                        </Grid>
+
+                    </Border>
+
+                    <controls:OperationBusyContentSwitcher
+                        BaseOperation="{Binding RefreshLineChartSeriesOperation}"
+                        Grid.Row="2"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,10,0,0"
+                        VerticalAlignment="Stretch"
+                        x:Name="chartRegion">
+
+                        <controls:OperationBusyContentSwitcher.LoadingControl>
+
+                            <controls:Loading
+                                Content="{Binding RefreshLineChartSeriesOperation.BusyState.LoadingItem, Mode=OneWay}"
+                                ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
+                                CornerRadius="9"
+                                IsLoading="{Binding RefreshLineChartSeriesOperation.BusyState.IsBusy, Mode=OneWay}" />
+
+                        </controls:OperationBusyContentSwitcher.LoadingControl>
+
+                        <controls:LiveChartWrapper
+                            FontFamily="{StaticResource ElMessiriFont}"
+                            IsVisible="{Binding LineChartSeries.HasItems, Mode=OneWay}"
+                            LegendPositionAdjusted="Bottom"
+                            Margin="0,10,15,0"
+                            SeriesGetter="{x:Static dailyTracker:DefaultLiveChart.DefaultLineSeriesGetter}"
+                            Source="{Binding LineChartSeries, Mode=OneWay}"
                             VerticalAlignment="Stretch">
 
-                            <controls:OperationBusyContentSwitcher.LoadingControl>
-                                <controls:Shimmer
-                                    Count="5"
-                                    IsLoading="{Binding LoadQuickSearchResultsOperation.BusyState.IsBusy, Mode=OneWay}"
-                                    ItemTemplate="{StaticResource GenericLabelShimmer}"
-                                    Padding="5,0" />
-                            </controls:OperationBusyContentSwitcher.LoadingControl>
+                            <avalonia:CartesianChart
+                                LegendTextPaint="{x:Static dailyTracker:DefaultLiveChart.DefaultSeriesColorPaint}"
+                                Title="{Binding #root.TitleElement}"
+                                TooltipFindingStrategy="CompareAll"
+                                TooltipTextPaint="{x:Static dailyTracker:DefaultLiveChart.DefaultSeriesColorPaint}"
+                                XAxes="{Binding #root.XAxis}"
+                                YAxes="{Binding #root.YAxis}"
+                                ZoomMode="X" />
+                        </controls:LiveChartWrapper>
+                    </controls:OperationBusyContentSwitcher>
 
-                            <ListBox ItemsSource="{Binding QuickSearchResults}">
-                                <ListBox.ItemTemplate>
-                                    <DataTemplate x:DataType="summaryItems:ISummaryItem">
-                                        <Button
-                                            Command="{StaticResource nodeTappedCommand}"
-                                            CommandParameter="{Binding .}"
-                                            Content="{Binding Text, Mode=OneWay}"
-                                            HorizontalAlignment="Stretch"
-                                            HorizontalContentAlignment="Stretch"
-                                            Padding="0"
-                                            Theme="{StaticResource SimpleButtonStyleWithNoAdditions}"
-                                            VerticalAlignment="Stretch"
-                                            VerticalContentAlignment="Stretch" />
-                                    </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
-                        </controls:OperationBusyContentSwitcher>
-                    </Grid>
-
-                </Border>
-
-                <controls:OperationBusyContentSwitcher
-                    BaseOperation="{Binding RefreshLineChartSeriesOperation}"
-                    Grid.Row="2"
-                    HorizontalAlignment="Stretch"
-                    Margin="0,10,0,0"
-                    VerticalAlignment="Stretch">
-
-                    <controls:OperationBusyContentSwitcher.LoadingControl>
-
-                        <controls:Loading
-                            Content="{Binding RefreshLineChartSeriesOperation.BusyState.LoadingItem, Mode=OneWay}"
-                            ContentTemplate="{StaticResource ProgressRingProgressionTemplate}"
-                            CornerRadius="9"
-                            IsLoading="{Binding RefreshLineChartSeriesOperation.BusyState.IsBusy, Mode=OneWay}" />
-
-                    </controls:OperationBusyContentSwitcher.LoadingControl>
-
-                    <controls:LiveChartWrapper
-                        FontFamily="{StaticResource ElMessiriFont}"
-                        IsVisible="{Binding LineChartSeries.HasItems, Mode=OneWay}"
-                        LegendPositionAdjusted="Bottom"
-                        Margin="0,10,15,0"
-                        SeriesGetter="{x:Static dailyTracker:DefaultLiveChart.DefaultLineSeriesGetter}"
-                        Source="{Binding LineChartSeries, Mode=OneWay}"
-                        VerticalAlignment="Stretch">
-
-                        <avalonia:CartesianChart
-                            LegendTextPaint="{x:Static dailyTracker:DefaultLiveChart.DefaultSeriesColorPaint}"
-                            Title="{Binding #root.TitleElement}"
-                            TooltipFindingStrategy="CompareAll"
-                            TooltipTextPaint="{x:Static dailyTracker:DefaultLiveChart.DefaultSeriesColorPaint}"
-                            XAxes="{Binding #root.XAxis}"
-                            YAxes="{Binding #root.YAxis}"
-                            ZoomMode="X" />
-                    </controls:LiveChartWrapper>
-                </controls:OperationBusyContentSwitcher>
-
-            </Grid>
-
+                </Grid>
+            </ScrollViewer>
         </Grid>
     </Border>
 </UserControl>

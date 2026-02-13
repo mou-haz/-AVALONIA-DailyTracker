@@ -2,7 +2,6 @@
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -15,7 +14,11 @@
         <Setter Property="MinWidth" Value="{DynamicResource DefaultHeaderTileWidth}" />
         <Setter Property="MinHeight" Value="{DynamicResource DefaultHeaderTileHeight}" />
 
-        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
 
         <Setter Property="Template">
             <Setter.Value>
@@ -23,33 +26,48 @@
 
                     <Border
                         CornerRadius="{TemplateBinding CornerRadius}"
-                        HorizontalAlignment="Stretch"
                         MinHeight="{TemplateBinding MinHeight}"
                         MinWidth="{TemplateBinding MinWidth}"
+                        HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch">
 
                         <Border.Resources>
                             <ResourceDictionary>
                                 <ResourceDictionary.ThemeDictionaries>
                                     <ResourceDictionary x:Key="Light">
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrush" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}" x:Key="HyperlinkButtonBorderBrushPointerOver" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrushPressed" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrushDisabled" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackground" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}" x:Key="HyperlinkButtonBackgroundPointerOver" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackgroundPressed" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackgroundDisabled" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBorderBrush" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}"
+                                                         x:Key="HyperlinkButtonBorderBrushPointerOver" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBorderBrushPressed" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBorderBrushDisabled" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBackground" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}"
+                                                         x:Key="HyperlinkButtonBackgroundPointerOver" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBackgroundPressed" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBackgroundDisabled" />
                                     </ResourceDictionary>
                                     <ResourceDictionary x:Key="Dark">
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrush" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}" x:Key="HyperlinkButtonBorderBrushPointerOver" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrushPressed" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBorderBrushDisabled" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackground" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBorderBrush" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorSecondary}"
+                                                         x:Key="HyperlinkButtonBorderBrushPointerOver" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBorderBrushPressed" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBorderBrushDisabled" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBackground" />
                                         <SolidColorBrush Color="#444444" x:Key="HyperlinkButtonBackgroundPointerOver" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackgroundPressed" />
-                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}" x:Key="HyperlinkButtonBackgroundDisabled" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBackgroundPressed" />
+                                        <SolidColorBrush Color="{DynamicResource ControlStrokeColorDefault}"
+                                                         x:Key="HyperlinkButtonBackgroundDisabled" />
                                     </ResourceDictionary>
                                     <!--<ResourceDictionary x:Key="HighContrast">
                                             <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="{DynamicResource SystemColorButtonTextColor}" />
@@ -66,7 +84,7 @@
                             ClickMode="{TemplateBinding ClickMode}"
                             Command="{TemplateBinding Command}"
                             CommandParameter="{TemplateBinding CommandParameter}"
-                            CornerRadius="{StaticResource OverlayCornerRadius}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
                             Foreground="{DynamicResource ButtonForeground}"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Stretch"
@@ -76,7 +94,7 @@
                             VerticalContentAlignment="Stretch">
 
                             <Border
-                                CornerRadius="8"
+                                CornerRadius="{TemplateBinding CornerRadius}"
                                 HorizontalAlignment="Stretch"
                                 Padding="24"
                                 VerticalAlignment="Stretch">
@@ -85,13 +103,17 @@
                                     RowDefinitions="56,16,*"
                                     VerticalAlignment="Stretch">
 
-                                    <fluControls:FontIcon
-                                        Glyph="&#xE8A7;"
+                                    <TextBlock
+                                        Classes="FontIcon"
+                                        Text="&#xE8A7;"
                                         Grid.RowSpan="3"
+                                        Grid.Row="0"
                                         HorizontalAlignment="Right"
                                         Margin="-12"
                                         Name="headerTileFontIcon"
-                                        VerticalAlignment="Bottom" />
+                                        VerticalAlignment="Bottom"
+                                        TextAlignment="End" 
+                                        Padding="0"/>
 
                                     <ContentPresenter
                                         Content="{Binding Source, RelativeSource={RelativeSource Mode=TemplatedParent}, Mode=OneWay}"
@@ -125,11 +147,11 @@
             </Setter.Value>
         </Setter>
 
-        <Style Selector="^[FlowDirection=RightToLeft] /template/ fluControls|FontIcon#headerTileFontIcon">
+        <Style Selector="^[FlowDirection=RightToLeft] /template/ TextBlock#headerTileFontIcon">
             <Setter Property="HorizontalAlignment" Value="Left" />
         </Style>
 
-        <Style Selector="^[FlowDirection=LeftToRight] /template/ fluControls|FontIcon#headerTileFontIcon">
+        <Style Selector="^[FlowDirection=LeftToRight] /template/ TextBlock#headerTileFontIcon">
             <Setter Property="HorizontalAlignment" Value="Right" />
         </Style>
 

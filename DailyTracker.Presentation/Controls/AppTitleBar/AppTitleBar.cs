@@ -24,7 +24,7 @@ public class AppTitleBar : TemplatedControl
     }
 
     private void InitializeNotificationManager()
-    {  
+    {
         //var manager = NativeNotificationManager.Current;
         //if (manager != null)
         //{
@@ -44,6 +44,7 @@ public class AppTitleBar : TemplatedControl
                     Dispatcher.UIThread.InvokeAsync(() => { notificationsFlyoutPopup.IsOpen = true; },
                         DispatcherPriority.Send);
                 }
+
                 break;
             case TitlebarViewModel.FinanceAlertsKey:
                 if (financesFlyoutPopup is not null)
@@ -51,6 +52,7 @@ public class AppTitleBar : TemplatedControl
                     Dispatcher.UIThread.InvokeAsync(() => { financesFlyoutPopup.IsOpen = true; },
                         DispatcherPriority.Send);
                 }
+
                 break;
         }
     }
@@ -101,8 +103,8 @@ public class AppTitleBar : TemplatedControl
     private static readonly SolidColorBrush AlertWarning = new(Colors.OrangeRed);
     private static readonly SolidColorBrush Information = new(Colors.DarkGray);
 
-    public static FuncValueConverter<NotificationState, Brush> NotificationStateToBackgroundConverter = new(
-        value => value switch
+    public static FuncValueConverter<NotificationState, Brush> NotificationStateToBackgroundConverter = new(value =>
+        value switch
         {
             null => Information,
             _ when value.Equals(NotificationState.Good) => Good,
@@ -112,6 +114,6 @@ public class AppTitleBar : TemplatedControl
             _ => Information
         });
 
-    public static FuncValueConverter<Vector3, double> VectorToXTranslationConverter = new(
-        vector3 => vector3.X);
+    public static FuncMultiValueConverter<object, double> VectorToXTranslationConverter =
+        new(args => args is not [Vector3 vector3, false] ? 5 : vector3.X);
 }

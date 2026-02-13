@@ -1,3 +1,5 @@
+using FluentAvalonia.UI.Controls;
+
 namespace DailyTracker;
 
 public static class NVIExtensions

@@ -3,7 +3,7 @@ using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 
-public sealed partial class FinancePage : UserControl, IPageWithViewModel<FinanceViewModel>
+public sealed partial class FinancePage : ResponsiveUserControl, IPageWithViewModel<FinanceViewModel>
 {
     public FinancePage()
     {
@@ -40,59 +40,38 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
         return Task.CompletedTask;
     }
 
-    private VisualElement? titleElement;
-
-    public VisualElement TitleElement => titleElement ??=
+    public VisualElement TitleElement => field ??=
         DefaultLiveChart.GetTitleVisual(LocalizationManager.Instance["FinancesPerMonth"].ToString());
-
-    private Axis[]? _yAxes;
 
     public Axis[] YAxis
     {
         get
         {
-            if (_yAxes is not null)
+            if (field is not null)
             {
-                return _yAxes;
+                return field;
             }
 
             Axis newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Sum"].ToString(), value =>
                 Labelers.FormatCurrency(Math.Round(value, 2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol));
-            
+
             newValue.LabelsAlignment = Align.Start;
             newValue.MinStep = 2_000;
             newValue.NamePadding = new(5, 0);
 
-            _yAxes = [newValue];
-            return _yAxes;
+            field = [newValue];
+            return field;
         }
     }
 
-    private Axis[]? _xAxes;
-
-    public Axis[] XAxis => _xAxes ??=
+    public Axis[] XAxis => field ??=
     [
         DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),
             TimeSpan.FromDays(30.4375), dateTime => dateTime.ToString("MMM - yy"))
     ];
 
-    private bool isMini;
-
-    private void OnRootSizeChanged(object? sender, SizeChangedEventArgs e)
+    protected override void RespondImpl(bool isMini, Size newSize)
     {
-        if (!e.WidthChanged)
-        {
-            return;
-        }
-
-        var newMini = e.NewSize.Width < 1_000;
-        if (newMini == isMini)
-        {
-            return;
-        }
-
-        isMini = newMini;
-
         if (isMini)
         {
             navigationTiles.Orientation = Orientation.Vertical;
@@ -105,7 +84,7 @@ public sealed partial class FinancePage : UserControl, IPageWithViewModel<Financ
             contentGrid.ColumnDefinitions = [];
             contentGrid.RowDefinitions = RowDefinitions.Parse("*,5,*,5,*");
 
-            contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
+            //contentScroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
             contentScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
 
             var regionMinHeight = 300;

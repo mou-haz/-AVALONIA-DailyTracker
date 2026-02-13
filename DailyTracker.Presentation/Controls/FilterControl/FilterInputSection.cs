@@ -11,7 +11,7 @@ public class FilterInputSection : TemplatedControl
     }
 
     public static readonly StyledProperty<DomainEntityFilterBase> FilterProperty =
-        AvaloniaProperty.Register<FilterInputSection, DomainEntityFilterBase>(nameof(Filter), null);
+        AvaloniaProperty.Register<FilterInputSection, DomainEntityFilterBase>(nameof(Filter));
 
     #endregion
 }

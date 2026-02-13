@@ -1,4 +1,3 @@
-using DailyTracker.Base.Application.Enums.CustomProvider;
 using DailyTracker.MVVM.Settings.ViewModels.Backup.Handlers;
 
 namespace DailyTracker.Views;

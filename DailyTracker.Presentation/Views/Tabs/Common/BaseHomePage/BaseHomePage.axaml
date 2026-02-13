@@ -1,7 +1,7 @@
 ﻿<UserControl
     mc:Ignorable="d"
     x:Class="DailyTracker.Views.BaseHomePage"
-    x:DataType="home:GenericModelHomeViewModel"
+    x:DataType="home:HomeViewModel"
     x:Name="root"
     xmlns="https://github.com/avaloniaui"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
@@ -27,7 +27,7 @@
         <ListBox.ItemTemplate>
             <DataTemplate>
                 <controls:HeaderTile
-                    Command="{Binding ElementName=root, Path=((home:GenericModelHomeViewModel)DataContext).NavigationItemClickCommand, Mode=OneWay}"
+                    Command="{Binding ElementName=root, Path=((home:HomeViewModel)DataContext).NavigationItemClickCommand, Mode=OneWay}"
                     CommandParameter="{Binding Mode=OneWay}"
                     Description="{Binding Description, Mode=OneWay, Converter={StaticResource FuncStringToString}}"
                     Title="{Binding Label, Mode=OneWay, Converter={StaticResource FuncStringToString}}">

@@ -32,7 +32,7 @@
             Margin="0,5,0,0" />
 
         <HyperlinkButton
-            Command="{Binding AdvancedInitailizeSettingsCommand, Mode=OneWay}"
+            Command="{Binding AdvancedInitializeSettingsCommand, Mode=OneWay}"
             Content="{local:Localize Key=AdvancedSettings}"
             DockPanel.Dock="Bottom"
             HorizontalAlignment="Center"

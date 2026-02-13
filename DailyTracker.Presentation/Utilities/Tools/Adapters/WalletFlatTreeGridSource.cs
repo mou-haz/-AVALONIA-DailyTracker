@@ -19,6 +19,11 @@ public sealed class WalletFlatTreeGridSource : FlatTreeDataGridSourceWithEnumera
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(new(150))),
                 [nameof(WalletEntity.CurrentPayout)]);
 
+        var creditColumn = new TextColumn<WalletModel, double>(
+            LocalizationManager.Instance["WalletCredit"],
+            model => (double)Math.Round(model.Credit, 2),
+            options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(new(150)));
+        
         Columns.AddRange(
         [
             RegisterColumn(
@@ -28,12 +33,7 @@ public sealed class WalletFlatTreeGridSource : FlatTreeDataGridSourceWithEnumera
                     options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(new(150))),
                 [nameof(WalletEntity.Name)]),
 
-            RegisterColumn(
-                new TextColumn<WalletModel, double>(
-                    LocalizationManager.Instance["WalletCredit"],
-                    model => (double)Math.Round(model.Credit, 2),
-                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(new(150))),
-                [nameof(WalletEntity.Credit)]),
+            RegisterColumn(creditColumn, [nameof(WalletEntity.Credit)]),
 
             RegisterColumn(
                 new TextColumn<WalletModel, PayoutFrequency?>(
@@ -61,6 +61,6 @@ public sealed class WalletFlatTreeGridSource : FlatTreeDataGridSourceWithEnumera
         ]);
 
         ITreeDataGridSource tdgs = this;
-        tdgs.SortBy(currentPayoutColumn, ListSortDirection.Descending);
+        tdgs.SortBy(creditColumn, ListSortDirection.Descending);
     }
 }

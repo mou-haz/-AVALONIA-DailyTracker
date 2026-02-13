@@ -19,7 +19,7 @@ public sealed class DecoyDialogService : IDialogService
     {
     }
 
-    public ValueTask<Result<bool>> ShowMessageAsync(DialogMessage message) => ValueTask.FromResult(Result<bool>.Ok(default));
+    public ValueTask<Result<bool>> ShowMessageAsync(IDialogMessage message) => ValueTask.FromResult(Result<bool>.Ok(default));
 
     public ValueTask<Result<string>> PromptTextAsync(TextInputDialogMessage message) =>
         ValueTask.FromResult(Result<string>.Ok(default));

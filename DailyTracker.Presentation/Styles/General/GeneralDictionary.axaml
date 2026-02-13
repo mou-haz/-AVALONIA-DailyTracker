@@ -8,7 +8,8 @@
     xmlns:shimmer="using:SimpleShimmer"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:labelSource="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Dashboard.LabelSource;assembly=BuildBase.MVVM"
-    xmlns:navigation1="clr-namespace:DailyTracker.Base.Application.Navigation;assembly=BuildBase.Application">
+    xmlns:navigation1="clr-namespace:DailyTracker.Base.Application.Navigation;assembly=BuildBase.Application"
+    xmlns:labels="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Dashboard.Labels;assembly=BuildBase.MVVM">
     
     <StackLayout
         x:Key="VerticalStackLayout"
@@ -147,7 +148,7 @@
         </Border>
     </DataTemplate>
 
-    <DataTemplate x:DataType="labelSource:IDefaultDashboardLabelSource" x:Key="DashboardLabelTemplate">
+    <DataTemplate x:DataType="labels:IDefaultDashboardLabelSource" x:Key="DashboardLabelTemplate">
         <ContentControl
             Content="{Binding DashboardLabel, Mode=OneWay}"
             ContentTemplate="{StaticResource DashboardLabelValueTemplate}"

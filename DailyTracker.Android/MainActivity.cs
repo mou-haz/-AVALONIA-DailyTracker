@@ -1,20 +1,15 @@
 ﻿using System;
-using System.Diagnostics;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Collections.Generic;
 using Android.App;
 using Android.Content;
 using Android.Content.PM;
-using Avalonia;
+using Android.Hardware.Biometrics;
+using Android.OS;
+using AndroidX.Core.Content;
 using Avalonia.Android;
-using Avalonia.Labs.Notifications;
+using DailyTracker.Base.Domain.Common.Extensions;
 using DailyTracker.Services;
-using DailyTracker.Core.Services.CloudBackup.DriveService;
-using DailyTracker.Infrastructure;
-using DailyTracker.MVVM.TitleBar;
-using DailyTracker.Services.CredentialManager;
-using DryIoc;
-using NotificationChannel = Avalonia.Labs.Notifications.NotificationChannel;
+using Java.Lang;
 
 namespace DailyTracker;
 
@@ -25,91 +20,72 @@ namespace DailyTracker;
     Exported = true,
     MainLauncher = true,
     LaunchMode = LaunchMode.SingleTask,
-    ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation)]
+    ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode |
+                           ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation)]
 [IntentFilter([Intent.ActionView],
     Categories = new[] { Intent.CategoryDefault, Intent.CategoryBrowsable },
     DataScheme = "com.dailytrackerapp")]
-public class MainActivity : AvaloniaMainActivity<App>
+public class MainActivity : AvaloniaMainActivity
 {
     protected override void OnNewIntent(Intent? intent)
     {
         base.OnNewIntent(intent);
 
-        var uri = intent.Data;
-        if (uri != null)
+        var code = intent?.Data?.GetQueryParameter("code");
+        if (code is not null)
         {
-            var isIt = uri.Scheme == "dailytracker" && uri.Host == "auth";
-            var code = uri.GetQueryParameter("code");
-
             AndroidDriveAuthHelper.OnAuthResponseReceived(code);
         }
-
-        Debug.WriteLine("DailyTracker", $"OnNewIntent called with URI: {intent?.DataString}, Cat: {intent?.Categories}, Action: {intent?.Action}, Flags: {intent?.Flags}");
-        Console.WriteLine("DailyTracker", $"OnNewIntent called with URI: {intent?.DataString}, Cat: {intent?.Categories}, Action: {intent?.Action}, Flags: {intent?.Flags}");
     }
 
-    protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
+    protected override void OnDestroy()
     {
-        App.SetupContainer = container =>
+        base.OnDestroy();
+    }
+
+    protected override void OnResume()
+    {
+        //PromptBiometricAndRestore();
+        base.OnResume();
+    }
+    
+    private void PromptBiometricAndRestore()
+    {
+        try
         {
-            container.RegisterMany<CredentialService>(reuse: Reuse.Singleton, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
-            container.RegisterMany<AndroidDriveAuthHelper>(reuse: Reuse.Transient, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
-            container.RegisterMany<UriLauncher>(reuse: Reuse.Transient, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
-            container.RegisterInstanceMany(this, ifAlreadyRegistered: IfAlreadyRegistered.Replace);
-        };
+            var prompt = new BiometricPrompt.Builder(this);
+            prompt.SetTitle("Unlock App")
+                .SetSubtitle("Unlock App");
 
-        var _builder = base.CustomizeAppBuilder(builder)
-            .WithInterFont()
-            .ConfigureFonts(fontManager =>
-            {
-                fontManager.AddFontCollection(new SegoeFontCollection());
-                fontManager.AddFontCollection(new CairoFontCollection());
-            })
-            .WithAppNotifications(this, new AppNotificationOptions()
-            {
-                Channels =
-                [
-                    new NotificationChannel(TitlebarViewModel.AlertsNotificationsKey, "Alerts")
-                    {
-                        Actions =
-                        [
-                            new NativeNotificationAction(TitlebarViewModel.AlertsNotificationsKey,
-                                TitlebarViewModel.AlertsNotificationsKey),
-                        ]
-                    },
-                    new NotificationChannel("1001", "Send Notification with Custom Actions",
-                        Avalonia.Labs.Notifications.NotificationPriority.High),
-                    new NotificationChannel("reply", "Send Notification with Reply Action",
-                        Avalonia.Labs.Notifications.NotificationPriority.High)
-                    {
-                        Actions = [new NativeNotificationAction("Reply", "reply")]
-                    }
-                ]
-            });
-
-        DailyTracker.Services.NotificationService.NotificationService.UpdatePushNotifier(pushNotification =>
+            prompt
+                .Build()
+                .Authenticate(new CancellationSignal(), ContextCompat.GetMainExecutor(this), new DefaultAuthCallback());
+        }
+        catch (System.Exception ex)
         {
-            var notification = NativeNotificationManager.Current?.CreateNotification(pushNotification.Title);
+            Console.WriteLine($"Biometric authentication failed: {ex.Message}\n{ex.GetExceptionDescription()}");
+        }
+    }
+}
 
-            if (notification is not null)
-            {
-                notification.Title = pushNotification.Title;
-                notification.Message = pushNotification.Content;
-                if (pushNotification.Buttons is not null)
-                {
-                    notification.SetActions(pushNotification.Buttons.Select(
-                            button => new NativeNotificationAction(button.ButtonContent,
-                                button.Argument?.Key ?? string.Empty))
-                        .ToList()
-                        .AsReadOnly());
-                }
+public sealed record NavState(object currentArg, IList<Type> pageHistory);
 
-                notification.Show();
-            }
+public sealed class DefaultAuthCallback() : BiometricPrompt.AuthenticationCallback
+{
+    public override async void OnAuthenticationSucceeded(BiometricPrompt.AuthenticationResult? result)
+    {
+        base.OnAuthenticationSucceeded(result);
+    }
 
-            return ValueTask.CompletedTask;
-        });
+    public override void OnAuthenticationError(BiometricErrorCode errorCode, ICharSequence? errString)
+    {
+        base.OnAuthenticationError(errorCode, errString);
+        System.Environment.Exit(0);
+    }
 
-        return _builder;
+    public override void OnAuthenticationFailed()
+    {
+        base.OnAuthenticationFailed();
+        System.Environment.Exit(0);
     }
 }

@@ -16,6 +16,7 @@
 		<SubType>Designer</SubType>
 	</AppxManifest>
     <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="AvaloniaUI.DiagnosticsSupport" />
   </ItemGroup>
   
   <ItemGroup>

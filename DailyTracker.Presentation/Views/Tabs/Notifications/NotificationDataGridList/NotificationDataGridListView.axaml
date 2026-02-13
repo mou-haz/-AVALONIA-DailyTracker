@@ -9,8 +9,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:notificationModel="clr-namespace:DailyTracker.MVVM.Notifications.Models.NotificationModels;assembly=DailyTracker.MVVM"
-    xmlns:list1="clr-namespace:DailyTracker.MVVM.Notifications.ViewModels.List;assembly=DailyTracker.MVVM">
+    xmlns:list1="clr-namespace:DailyTracker.MVVM.Notifications.ViewModels.List;assembly=DailyTracker.MVVM"
+    xmlns:notificationModel="clr-namespace:DailyTracker.MVVM.Notifications.Models;assembly=DailyTracker.MVVM">
 
     <controls:DataGridListControl CountLabel="{local:Localize Key=NotificationsCount}" ViewModel="{Binding Mode=OneWay}">
         <controls:DataGridListControl.Styles>

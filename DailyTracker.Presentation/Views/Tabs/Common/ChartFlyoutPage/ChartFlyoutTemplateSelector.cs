@@ -1,4 +1,5 @@
-﻿using DailyTracker.Base.Application.Charting.ChartingView;
+﻿using DailyTracker.Base.Application.Charting;
+using DailyTracker.Base.Application.Charting.ChartingView;
 
 namespace DailyTracker.Controls;
 

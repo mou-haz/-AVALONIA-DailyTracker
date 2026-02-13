@@ -18,9 +18,9 @@ public class FontIconExtension : TextIconExtension
     {
         ArgumentNullException.ThrowIfNull(Glyph);
 
-        var fontIcon = new FontIcon
+        var fontIcon = new TextBlock
         {
-            Glyph = Glyph,
+            Text = Glyph,
             FontFamily = FontFamily ?? SymbolThemeFontFamily,
             FontWeight = FontWeight,
             FontStyle = FontStyle,

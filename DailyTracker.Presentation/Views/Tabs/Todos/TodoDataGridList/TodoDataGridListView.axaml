@@ -12,7 +12,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:list="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.List;assembly=DailyTracker.MVVM"
     xmlns:todoModels1="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM"
-    xmlns:todos="clr-namespace:DailyTracker.MVVM.Todos.Models.Todos;assembly=DailyTracker.MVVM">
+    xmlns:todos="clr-namespace:DailyTracker.MVVM.Todos.Models.Todos;assembly=DailyTracker.MVVM"
+    Classes.IsMini="{Binding Source={StaticResource LayoutState}, Path=(local:LayoutState).IsMini, Mode=OneWay}">
 
     <controls:DataGridListControl CountLabel="{local:Localize Key=TodosCount}" ViewModel="{Binding Mode=OneWay}">
         <controls:DataGridListControl.HeaderFoot>
@@ -24,11 +25,11 @@
                 Grid.Column="1"
                 HorizontalAlignment="Right">
                 <StackPanel Orientation="Horizontal" Spacing="5">
-                    <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=LastMonthOnly}" />
-                    <TextBlock
+                    <TextBlock Classes="Label" FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=LastMonthOnly}" />
+                    <ContentPresenter
                         Classes="FontIcon"
                         Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}"
-                        Text="&#xE787;" />
+                        Content="&#xE787;" />
                 </StackPanel>
             </Button>
 

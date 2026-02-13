@@ -1,0 +1,41 @@
+﻿<ResourceDictionary
+    mc:Ignorable="d"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:myControls="clr-namespace:DailyTracker.Controls">
+
+    <ControlTheme TargetType="myControls:AdaptiveContentControl" x:Key="{x:Type myControls:AdaptiveContentControl}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:AdaptiveContentControl">
+
+                    <Grid>
+
+                        <!-- INLINE -->
+                        <Border x:Name="PART_InlineHost" IsVisible="False" />
+
+                        <!-- POPUP -->
+                        <Popup
+                            x:Name="PART_PopupHost"
+                            IsOpen="False"
+                            IsLightDismissEnabled="True"
+                            Placement="Center">
+                            <Border x:Name="PART_PopupContent"
+                                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                    Background="#FF2C2C2C">
+                                <Border.Styles>
+                                    <Style Selector="myControls|FilterInputSection">
+                                        <Setter Property="Theme" Value="{StaticResource VerticalFilterSection}" />
+                                    </Style>
+                                </Border.Styles>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

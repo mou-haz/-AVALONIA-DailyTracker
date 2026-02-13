@@ -11,7 +11,7 @@ public sealed class FilterControl : TemplatedControl
     }
 
     public static readonly StyledProperty<DomainEntityFilterBase> FilterProperty =
-        AvaloniaProperty.Register<FilterControl, DomainEntityFilterBase>(nameof(Filter), null);
+        AvaloniaProperty.Register<FilterControl, DomainEntityFilterBase>(nameof(Filter));
 
     #endregion
 
@@ -24,7 +24,7 @@ public sealed class FilterControl : TemplatedControl
     }
 
     public static readonly StyledProperty<ICommand> SubmitFilterCommandProperty =
-        AvaloniaProperty.Register<FilterControl, ICommand>(nameof(SubmitFilterCommand), null);
+        AvaloniaProperty.Register<FilterControl, ICommand>(nameof(SubmitFilterCommand));
 
     #endregion
 }

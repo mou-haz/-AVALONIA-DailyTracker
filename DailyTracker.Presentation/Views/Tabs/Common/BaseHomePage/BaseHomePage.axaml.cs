@@ -11,7 +11,7 @@ public partial class BaseHomePage : UserControl
     }
 }
 
-public partial class BaseHomePage<T> : BaseHomePage, IPageWithViewModel<T> where T : GenericModelHomeViewModel
+public partial class BaseHomePage<T> : BaseHomePage, IPageWithViewModel<T> where T : HomeViewModel
 {
     public T PageViewModelImpl => DataContext as T;
 

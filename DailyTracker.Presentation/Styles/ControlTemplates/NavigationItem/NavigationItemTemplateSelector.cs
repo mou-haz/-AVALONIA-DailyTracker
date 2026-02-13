@@ -2,7 +2,7 @@
 
 namespace DailyTracker.Styles;
 
-public class NavigationItemTemplateSelector : DataTemplateSelector
+public class NavigationItemTemplateSelector : FluentAvalonia.UI.Controls.DataTemplateSelector
 {
     public DataTemplate NavigationItemTemplate { get; set; }
     public DataTemplate NavigationItemSeparatorTemplate { get; set; }

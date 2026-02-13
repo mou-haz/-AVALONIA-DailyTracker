@@ -2,7 +2,6 @@
     mc:Ignorable="d"
     xmlns="https://github.com/avaloniaui"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:input="clr-namespace:FluentAvalonia.UI.Input;assembly=FluentAvalonia"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
@@ -23,8 +22,6 @@
                         </myControls:CustomUIElementCollection>
                     </myControls:TileGallery.ItemsSource>
                 </myControls:TileGallery>
-
-                <fluControls:NavigationViewItemSeparator />
 
                 <myControls:TileGallery Orientation="Horizontal">
                     <myControls:TileGallery.ItemsSource>

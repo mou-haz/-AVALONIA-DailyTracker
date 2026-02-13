@@ -9,12 +9,22 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:common="clr-namespace:DailyTracker.MVVM.Base.ViewModels.List.Common;assembly=BuildBase.MVVM">
 
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Spacing="15">
+                <myControls:DataGridListControl />
+                <myControls:DataGridListControl Classes="IsMini" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
     <ControlTheme TargetType="myControls:DataGridListControl" x:Key="{x:Type myControls:DataGridListControl}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:DataGridListControl">
 
                     <myControls:ListViewModelContainer
+                        x:Name="root"
                         CountLabel="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=CountLabel, Mode=OneWay}"
                         HeaderFoot="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=HeaderFoot, Mode=OneWay}"
                         ViewModel="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel, Mode=OneWay}">
@@ -22,10 +32,11 @@
                         <Grid RowDefinitions="*,6,Auto">
 
                             <DockPanel LastChildFill="True">
-                                <DockPanel
+                                <Grid
                                     DockPanel.Dock="Top"
+                                    ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto,Auto"
+                                    RowDefinitions="Auto,Auto"
                                     HorizontalAlignment="Stretch"
-                                    LastChildFill="True"
                                     Margin="0,0,0,5"
                                     VerticalAlignment="Center">
 
@@ -36,19 +47,21 @@
                                         <ToggleButton.Content>
                                             <StackPanel Orientation="Horizontal" Spacing="10">
                                                 <ContentPresenter Classes="FontIcon" Content="&#xE71C;" />
-                                                <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Filter}" />
+                                                <TextBlock FontFamily="{StaticResource CairoFont}"
+                                                           Text="{dailyTracker:Localize Key=Filter}" />
                                             </StackPanel>
                                         </ToggleButton.Content>
                                     </ToggleButton>
 
                                     <DropDownButton
-                                        CornerRadius="9"
+                                        Grid.Row="0" Grid.Column="1" CornerRadius="9"
                                         DataContext="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel, Mode=OneWay}"
                                         DockPanel.Dock="Left"
                                         Foreground="OrangeRed"
                                         IsEnabled="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.SelectedItem, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
                                         IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.EnableNavigateToItem, Mode=OneWay}"
-                                        Margin="5,0,0,0">
+                                        Margin="5,0,0,0"
+                                        x:Name="OptionsButton">
                                         <DropDownButton.Content>
                                             <TextBlock
                                                 Classes="FontIcon"
@@ -104,47 +117,18 @@
                                         </DropDownButton.Flyout>
                                     </DropDownButton>
 
-                                    <Button
-                                        Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.NavigateToItemCommand, Mode=OneWay}"
-                                        CommandParameter="{x:Null}"
-                                        CornerRadius="9"
-                                        DockPanel.Dock="Right"
-                                        Foreground="OrangeRed"
-                                        IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.EnableNavigateToItem, Mode=OneWay}"
-                                        Margin="5,0,0,0">
-                                        <StackPanel Orientation="Horizontal" Spacing="5">
-                                            <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Add}" />
-                                            <TextBlock Classes="FontIcon" Text="&#xF8AA;" />
-                                        </StackPanel>
-                                    </Button>
+                                    <TextBox
+                                        Grid.Row="0" Grid.Column="2" DockPanel.Dock="Left"
+                                        HorizontalAlignment="Stretch"
+                                        Margin="5,0"
+                                        Text="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=SearchString, Mode=TwoWay}"
+                                        VerticalAlignment="Center"
+                                        PlaceholderText="{dailyTracker:Localize Key=Search}"
+                                        x:Name="SearchTokenBox" />
 
                                     <myControls:FontIconButton
-                                        Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.NavigateToGridCommand, Mode=OneWay}"
-                                        Content="&#xF0E2;"
-                                        CornerRadius="9"
-                                        DockPanel.Dock="Right"
-                                        FontSize="18"
-                                        Height="35"
-                                        HorizontalAlignment="Center"
-                                        IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.CanNavigateToGrid, Mode=OneWay}"
-                                        Padding="7"
-                                        Theme="{StaticResource DefaultButtonTheme}"
-                                        Width="35" />
-
-                                    <Button
-                                        Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.NavigateToChartingCommand, Mode=OneWay}"
-                                        CornerRadius="9"
-                                        DockPanel.Dock="Right"
-                                        HorizontalAlignment="Center"
-                                        IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.CanNavigateToCharting, Mode=OneWay}"
-                                        Margin="5,0">
-                                        <StackPanel Orientation="Horizontal" Spacing="5">
-                                            <TextBlock FontFamily="{StaticResource CairoFont}" Text="{dailyTracker:Localize Key=Charting}" />
-                                            <TextBlock Classes="FontIcon" Text="&#xE9D2;" />
-                                        </StackPanel>
-                                    </Button>
-
-                                    <myControls:FontIconButton
+                                        Grid.Row="0" Grid.Column="3"
+                                        x:Name="DeleteButton"
                                         Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.DeleteSelectionCommand, Mode=OneWay}"
                                         CommandParameter="{TemplateBinding SelectedItems}"
                                         Content="&#xE107;"
@@ -163,23 +147,68 @@
                                         </Interaction.Behaviors>
                                     </myControls:FontIconButton>
 
-                                    <TextBox
-                                        DockPanel.Dock="Left"
-                                        HorizontalAlignment="Stretch"
+                                    <Button
+                                        Grid.Row="0" Grid.Column="4"
+                                        Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.NavigateToChartingCommand, Mode=OneWay}"
+                                        CornerRadius="9"
+                                        DockPanel.Dock="Right"
+                                        HorizontalAlignment="Center"
+                                        IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.CanNavigateToCharting, Mode=OneWay}"
                                         Margin="5,0"
-                                        Text="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=SearchString, Mode=TwoWay}"
-                                        VerticalAlignment="Center"
-                                        Watermark="{dailyTracker:Localize Key=Search}"
-                                        x:Name="SearchTokenBox" />
+                                        x:Name="ChartingButton">
+                                        <StackPanel Orientation="Horizontal" Spacing="5">
+                                            <TextBlock FontFamily="{StaticResource CairoFont}"
+                                                       Text="{dailyTracker:Localize Key=Charting}" />
+                                            <ContentPresenter Classes="FontIcon" Content="&#xE9D2;" />
+                                        </StackPanel>
+                                    </Button>
 
-                                </DockPanel>
+                                    <myControls:FontIconButton
+                                        x:Name="GridViewButton"
+                                        Grid.Row="0" Grid.Column="5"
+                                        Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.NavigateToGridCommand, Mode=OneWay}"
+                                        Content="&#xF0E2;"
+                                        CornerRadius="9"
+                                        DockPanel.Dock="Right"
+                                        FontSize="18"
+                                        Height="35"
+                                        HorizontalAlignment="Center"
+                                        IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.CanNavigateToGrid, Mode=OneWay}"
+                                        Padding="7"
+                                        Theme="{StaticResource DefaultButtonTheme}"
+                                        Width="35" />
 
-                                <myControls:FilterControl
+                                    <Button
+                                        Grid.Row="0" Grid.Column="6"
+                                        Command="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.NavigateToItemCommand, Mode=OneWay}"
+                                        CommandParameter="{x:Null}"
+                                        CornerRadius="9"
+                                        HorizontalAlignment="Right"
+                                        Foreground="OrangeRed"
+                                        IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.EnableNavigateToItem, Mode=OneWay}"
+                                        Margin="5,0,5,3">
+                                        <StackPanel Orientation="Horizontal" Spacing="5">
+                                            <TextBlock FontFamily="{StaticResource CairoFont}"
+                                                       Text="{dailyTracker:Localize Key=Add}" />
+                                            <ContentPresenter Classes="FontIcon" Content="&#xF8AA;" />
+                                        </StackPanel>
+                                    </Button>
+
+                                </Grid>
+
+                                <myControls:AdaptiveContentControl
                                     DockPanel.Dock="Top"
-                                    Filter="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.ListFilter, Mode=OneWay}"
-                                    IsVisible="{Binding ElementName=filterMenuButton, Path=IsChecked, Mode=OneWay}"
-                                    Margin="3,5"
-                                    SubmitFilterCommand="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.SubmitFilterCommand, Mode=OneWay}" />
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    IsActive="{Binding ElementName=filterMenuButton, Path=IsChecked, Mode=TwoWay}"
+                                    InlineMode="{Binding Source={StaticResource LayoutState}, Path=!(dailyTracker:LayoutState).IsMini, Mode=OneWay}">
+                                    <myControls:AdaptiveContentControl.Content>
+                                        <myControls:FilterControl
+                                            Filter="{Binding ElementName=root, Path=ViewModel.ListFilter, Mode=OneWay}"
+                                            Margin="3,5"
+                                            SubmitFilterCommand="{Binding ElementName=root, Path=ViewModel.SubmitFilterCommand, Mode=OneWay}" />
+                                    </myControls:AdaptiveContentControl.Content>
+                                </myControls:AdaptiveContentControl>
 
                                 <myControls:OperationBusyContentSwitcher
                                     BaseOperation="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.RefreshItemsOperation, Mode=OneWay}"
@@ -210,11 +239,43 @@
                                 IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=Summaries, Converter={StaticResource NonEmptyListConverter}, Mode=OneWay}"
                                 LastChildFill="False"
                                 Margin="10,0,10,5"
+                                MaxHeight="50"
                                 dailyTracker:PanelExtensions.CustomPanelChildren="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=Summaries, Mode=OneWay}" />
                         </Grid>
                     </myControls:ListViewModelContainer>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+
+        <Style Selector="^.IsMini">
+            <Style Selector="^ ToggleButton#filterMenuButton">
+                <Setter Property="Grid.Row" Value="1" />
+            </Style>
+
+            <Style Selector="^ DropDownButton#OptionsButton">
+                <Setter Property="Grid.Column" Value="0" />
+            </Style>
+
+            <Style Selector="^ TextBox#SearchTokenBox">
+                <Setter Property="Grid.Row" Value="1" />
+                <Setter Property="Grid.Column" Value="1" />
+                <Setter Property="Grid.ColumnSpan" Value="4" />
+            </Style>
+
+            <Style Selector="^ myControls|FontIconButton#GridViewButton">
+                <Setter Property="Grid.Row" Value="1" />
+                <Setter Property="Grid.Column" Value="5" />
+            </Style>
+
+            <Style Selector="^ Button#ChartingButton">
+                <Setter Property="Grid.Row" Value="1" />
+                <Setter Property="Grid.Column" Value="6" />
+            </Style>
+
+            <Style Selector="^ myControls|FontIconButton#DeleteButton">
+                <Setter Property="Grid.Column" Value="5" />
+            </Style>
+
+        </Style>
     </ControlTheme>
 </ResourceDictionary>

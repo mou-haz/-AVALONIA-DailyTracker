@@ -1,7 +1,7 @@
 ﻿using Avalonia.Data;
 using Avalonia.Threading;
 using DailyTracker.Application.Shortcut.ExtractShortcuts;
-using DailyTracker.Application.Wallets.UpdateWalletProfit;
+using DailyTracker.Application.Wallets.UpdateWalletProfit.UpdateData;
 using DailyTracker.Base.Application.Services.BackupRestore;
 using DailyTracker.Base.Application.Services.Dialog;
 using DailyTracker.Base.Application.Services.Dialog.DialogMessages;
@@ -15,19 +15,13 @@ using DailyTracker.MVVM.TitleBar.QuickReminders;
 using DailyTracker.MVVM.Wallet.Models;
 using DailyTracker.SharedUI.Strings;
 using FluentAvalonia.UI.Controls;
+using Serilog;
 
 namespace DailyTracker.Application.Services;
 
-public sealed class DialogService : IDialogService
+public sealed class DialogService(ILogger logger) : IDialogService
 {
-    private Func<TopLevel> _topLevelFactory;
-
-    public void Initialize(object senderFunc)
-    {
-        _topLevelFactory = senderFunc as Func<TopLevel> ?? App.GetTopLevel;
-    }
-
-    public async ValueTask<Result<bool>> ShowMessageAsync(DialogMessage message)
+    public async ValueTask<Result<bool>> ShowMessageAsync(IDialogMessage message)
     {
         var result = await CommonShowAsync(message, _message => _message.Content).ConfigureAwait(false);
         return result.Item1 is ContentDialogResult.Primary;
@@ -93,7 +87,10 @@ public sealed class DialogService : IDialogService
                 //Header = _message.PlaceholderText,
                 ItemsSource = _message.ItemSource,
                 SelectedItem = _message.DefaultValue,
-                DisplayMemberBinding = new Binding(_message.DisplayMemberPath, BindingMode.OneWay)
+                DisplayMemberBinding = new Binding(_message.DisplayMemberPath)
+                {
+                    Mode =  BindingMode.OneWay
+                }
             }).ConfigureAwait(false);
 
         return result.Item1 is ContentDialogResult.Primary
@@ -195,24 +192,21 @@ public sealed class DialogService : IDialogService
     }
 
     private Task<(ContentDialogResult, TContent)> CommonShowAsync<T, TContent>(T message,
-        Func<T, TContent> contentCreator) where T : DialogMessage
+        Func<T, TContent> contentCreator) where T : IDialogMessage
     {
         //Func<object> contentCreator
         //so content is created on UI Thread
         try
         {
-            var topRoot = _topLevelFactory();
-            return topRoot is null
-                ? Task.FromException<(ContentDialogResult, TContent)>(
-                    new Exception("[DialogService] Can't get topLevel"))
-                : Dispatcher.UIThread.InvokeAsync(() => CommonDialogTaskImpl(message, topRoot));
+            return Dispatcher.UIThread.InvokeAsync(() => CommonDialogTaskImpl(message));
         }
         catch (Exception ex)
         {
+            logger.Error(ex, "Message dialog failed, {@Message}", message);
             return Task.FromException<(ContentDialogResult, TContent)>(ex);
         }
 
-        async Task<(ContentDialogResult, TContent)> CommonDialogTaskImpl(T _message, TopLevel topLevel)
+        async Task<(ContentDialogResult, TContent)> CommonDialogTaskImpl(T _message)
         {
             var content = contentCreator(_message);
             var dialog = new ContentDialog
@@ -225,7 +219,7 @@ public sealed class DialogService : IDialogService
                 SecondaryButtonCommand = _message.CancelButtonCommand,
             };
 
-            return (await dialog.ShowAsync(topLevel), content);
+            return (await dialog.ShowAsync(App.TopLevel), content);
         }
     }
 }

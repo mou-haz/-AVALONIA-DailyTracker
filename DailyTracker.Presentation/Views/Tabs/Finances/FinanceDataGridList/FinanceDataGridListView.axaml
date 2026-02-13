@@ -12,10 +12,12 @@
     xmlns:view="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:list="clr-namespace:DailyTracker.MVVM.Finances.ViewModels.List;assembly=DailyTracker.MVVM"
-    xmlns:financeModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.FinanceModels;assembly=DailyTracker.MVVM">
+    xmlns:financeModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.FinanceModels;assembly=DailyTracker.MVVM"
+    xmlns:finance="clr-namespace:DailyTracker.MVVM.Finances.Models.Finance;assembly=DailyTracker.MVVM"
+    Classes.IsMini="{Binding Source={StaticResource LayoutState}, Path=(local:LayoutState).IsMini, Mode=OneWay}">
 
     <UserControl.Resources>
-        <DataTemplate x:DataType="financeModels1:FinanceModel" x:Key="{x:Static local:FinanceFlatTreeGridSource.walletColumnTemplateResourceKey}">
+        <DataTemplate x:DataType="finance:FinanceModel" x:Key="{x:Static local:FinanceFlatTreeGridSource.walletColumnTemplateResourceKey}">
             <TextBlock
                 HorizontalAlignment="Stretch"
                 TextAlignment="Center"
@@ -39,7 +41,7 @@
                     Command="{Binding FilterIncomesOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=Income}" />
+                        <TextBlock Classes="Label" FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=Income}" />
                         <ContentPresenter
                             Classes="FontIcon"
                             Content="&#xF0AE;"
@@ -52,7 +54,7 @@
                     Command="{Binding FilterExpensesOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=Expense}" />
+                        <TextBlock Classes="Label" FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=Expense}" />
                         <ContentPresenter
                             Classes="FontIcon"
                             Content="&#xF0AD;"
@@ -65,7 +67,7 @@
                     Command="{Binding FilterTransfersOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=Transfer}" />
+                        <TextBlock Classes="Label" FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=Transfer}" />
                         <ContentPresenter
                             Classes="FontIcon"
                             Content="&#xE84F;"
@@ -78,7 +80,7 @@
                     Command="{Binding FilterLastMonthOnlyCommand, Mode=OneWay}"
                     CornerRadius="9">
                     <StackPanel Orientation="Horizontal" Spacing="5">
-                        <TextBlock FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=LastMonthOnly}" />
+                        <TextBlock Classes="Label" FontFamily="{StaticResource CairoFont}" Text="{local:Localize Key=LastMonthOnly}" />
                         <ContentPresenter
                             Classes="FontIcon"
                             Content="&#xE787;"

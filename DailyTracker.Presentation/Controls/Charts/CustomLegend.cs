@@ -63,7 +63,7 @@ public class CustomLegend : IChartLegend
                         Path = SKPath.ParseSvgPathData(SVGPoints.Pin),
                         Width = 25,
                         Height = 25,
-                        ClippingMode = ClipMode.None, // required on legends 
+                        
                         Fill = new SolidColorPaint(theme.GetSeriesColor(series).AsSKColor())
                         {
                             ZIndex = s_zIndex + 1
@@ -74,7 +74,6 @@ public class CustomLegend : IChartLegend
                         Text = series.Name ?? string.Empty,
                         Paint = _fontPaint,
                         TextSize = 15,
-                        ClippingMode = ClipMode.None, // required on legends 
                         Padding = new Padding(8, 0, 0, 0),
                         VerticalAlignment = Align.Start,
                         HorizontalAlignment = Align.Start

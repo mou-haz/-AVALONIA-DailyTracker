@@ -3,7 +3,7 @@ using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 
-public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewModel>
+public sealed partial class TodoPage : ResponsiveUserControl, IPageWithViewModel<TodoViewModel>
 {
     public TodoPage()
     {
@@ -94,23 +94,8 @@ public sealed partial class TodoPage : UserControl, IPageWithViewModel<TodoViewM
         }
     }
 
-    private bool isMini;
-
-    private void OnRootSizeChanged(object? sender, SizeChangedEventArgs e)
+    protected override void RespondImpl(bool isMini, Size newSize)
     {
-        if (!e.WidthChanged)
-        {
-            return;
-        }
-
-        var newMini = e.NewSize.Width < 1_000;
-        if (newMini == isMini)
-        {
-            return;
-        }
-
-        isMini = newMini;
-
         if (isMini)
         {
             navigationTiles.Orientation = Orientation.Vertical;

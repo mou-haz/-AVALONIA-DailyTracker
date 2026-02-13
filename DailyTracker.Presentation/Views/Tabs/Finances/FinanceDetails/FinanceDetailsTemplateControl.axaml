@@ -18,7 +18,8 @@
     xmlns:details="clr-namespace:DailyTracker.MVVM.Finances.ViewModels.Details;assembly=DailyTracker.MVVM"
     xmlns:productModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.ProductModels;assembly=DailyTracker.MVVM"
     xmlns:financeType="clr-namespace:DailyTracker.Base.Domain.Enums.Finance;assembly=BuildBase.Domain"
-    xmlns:walletModel="clr-namespace:DailyTracker.MVVM.Wallet.Views;assembly=DailyTracker.MVVM">
+    xmlns:walletModel="clr-namespace:DailyTracker.MVVM.Wallet.Views;assembly=DailyTracker.MVVM"
+    xmlns:product="clr-namespace:DailyTracker.MVVM.Finances.Models.Product;assembly=DailyTracker.MVVM">
 
     <Grid ColumnDefinitions="*,10,45">
         <ScrollViewer x:Name="scroller">
@@ -349,11 +350,11 @@
                                     <Style Selector="TreeDataGridRow">
                                         <Setter Property="ToolTip.Tip">
                                             <Template>
-                                                <ToolTip Content="{Binding $self.((productModels1:ProductModelWrapper)DataContext).StateTooltip, Mode=OneWay, FallbackValue='FallbackValue'}" />
+                                                <ToolTip Content="{Binding $self.((product:ProductModelWrapper)DataContext).StateTooltip, Mode=OneWay, FallbackValue='FallbackValue'}" />
                                             </Template>
                                         </Setter>
 
-                                        <Setter Property="Background" Value="{Binding $self.((productModels1:ProductModelWrapper)DataContext).ProductState, Mode=OneWay, Converter={x:Static views:FinanceView.StateToBrushConverter}, FallbackValue=Transparent}" />
+                                        <Setter Property="Background" Value="{Binding $self.((product:ProductModelWrapper)DataContext).ProductState, Mode=OneWay, Converter={x:Static views:FinanceView.StateToBrushConverter}, FallbackValue=Transparent}" />
                                     </Style>
                                 </TreeDataGrid.Styles>
 

@@ -3,7 +3,6 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:fluControls="using:FluentAvalonia.UI.Controls"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:myControls="using:DailyTracker.Controls"
@@ -23,7 +22,7 @@
 
                 <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=LocalizationSettingsOption.Header}">
                     <myControls:SettingsCard.HeaderIcon>
-                        <fluControls:FontIcon Glyph="&#xF2B7;" />
+                        <TextBlock Classes="FontIcon" Text="&#xF2B7;" />
                     </myControls:SettingsCard.HeaderIcon>
                     <ComboBox
                         DisplayMemberBinding="{Binding Name}"
@@ -47,21 +46,21 @@
 
                 <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=RegularBackupInterval}">
                     <myControls:SettingsCard.HeaderIcon>
-                        <fluControls:FontIcon Glyph="&#xE916;" />
+                        <TextBlock Classes="FontIcon" Text="&#xE916;" />
                     </myControls:SettingsCard.HeaderIcon>
-                    <fluControls:NumberBox Minimum="1" Value="{Binding BackupInterval, Mode=TwoWay}" />
+                    <NumericUpDown Minimum="1" Value="{Binding BackupInterval, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
                 <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=NotificationRefreshFrequencySettingsCard.Header}">
-                    <fluControls:NumberBox Minimum="1" Value="{Binding NotificationRefreshMins, Mode=TwoWay}" />
+                    <NumericUpDown Minimum="1" Value="{Binding NotificationRefreshMins, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
                 <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=RecentCountSettingsCard.Header}">
-                    <fluControls:NumberBox Minimum="1" Value="{Binding RecentCount, Mode=TwoWay}" />
+                    <NumericUpDown Minimum="1" Value="{Binding RecentCount, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
                 <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=ShortcutHistoryLifeInDays}">
-                    <fluControls:NumberBox Minimum="1" Value="{Binding ShortcutHistoryLifeInDays, Mode=TwoWay}" />
+                    <NumericUpDown Minimum="1" Value="{Binding ShortcutHistoryLifeInDays, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
             </StackPanel>

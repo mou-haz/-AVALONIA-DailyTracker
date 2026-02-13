@@ -34,8 +34,14 @@ class Program
     {
         try
         {
-            BuildAvaloniaApp()
-                .StartWithClassicDesktopLifetime(args);
+            var builder = BuildAvaloniaApp()
+#if DEBUG
+            .WithDeveloperTools()
+#endif
+                ;
+            
+            builder.StartWithClassicDesktopLifetime(args);
+
         }
         catch (Exception ex)
         {
@@ -97,7 +103,7 @@ class Program
         };
 
 #if DEBUG
-        Logger.Sink = new DebugLogSink(LogEventLevel.Warning);
+        //Logger.Sink = new DebugLogSink(LogEventLevel.Warning);
 #endif
 
         return appBuilder;

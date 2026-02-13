@@ -23,11 +23,24 @@
                             MaxHeight="350"
                             MinWidth="250">
 
+                            <TreeView.Resources>
+                                <x:Double x:Key="TreeViewItemExpandCollapseChevronSize">36</x:Double>
+                            </TreeView.Resources>
+                            <TreeView.Styles>
+                                <Style Selector="ToggleButton#PART_ExpandCollapseChevron">
+                                    <Setter Property="Background" Value="White"/>
+                                    <Setter Property="FontSize" Value="22"/>
+                                    <Setter Property="MinWidth" Value="36"/>
+                                    <Setter Property="MinHeight" Value="36"/>
+                                </Style>
+                            </TreeView.Styles>
+                            
                             <TreeView.ItemContainerTheme>
                                 <ControlTheme
                                     BasedOn="{StaticResource {x:Type TreeViewItem}}"
                                     TargetType="TreeViewItem"
                                     x:DataType="summaryItems:ISummaryItem">
+                                    <Setter Property="FontSize" Value="15"/>
                                     <Setter Property="(dailyTracker:ControlExtensions.DoubleTappedCommand)"
                                             Value="{Binding ClickCommand, Mode=OneWay}" />
                                 </ControlTheme>

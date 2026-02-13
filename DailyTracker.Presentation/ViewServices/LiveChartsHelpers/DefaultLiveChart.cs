@@ -165,18 +165,14 @@ public static class DefaultLiveChart
     public static Func<object, ISeries[]?> DefaultLineSeriesGetter =>
         DefaultLineSeriesGetterImpl;
 
-    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[]? DefaultLineSeriesGetterImpl(object obj)
-    {
-        return obj is not ChartLineSeries chartSeries
+    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[]? DefaultLineSeriesGetterImpl(object obj) =>
+        obj is not ChartLineSeries chartSeries
             ? null
             : GetDefaultLineSeries(chartSeries);
-    }
 
-    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries)
-    {
-        return GetDefaultLineSeries(chartSeries,
+    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries) =>
+        GetDefaultLineSeries(chartSeries,
             (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value));
-    }
 
     public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries,
         Func<ChartDataPoint, int, Coordinate>? mapping, double smoothness = 8) =>

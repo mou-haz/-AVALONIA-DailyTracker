@@ -2,12 +2,13 @@
 using DailyTracker.Base.Application.Charting.ChartingView.Series;
 using DailyTracker.MVVM.Dashboard;
 using DailyTracker.MVVM.TitleBar;
+using DailyTracker.Presentation.Utilities;
 using LiveChartsCore.SkiaSharpView.VisualElements;
 using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
 namespace DailyTracker.Views;
 
-public sealed partial class DashboardPage : UserControl, IPageWithViewModel<DashboardViewModel>
+public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithViewModel<DashboardViewModel>
 {
     public DashboardPage()
     {
@@ -27,23 +28,8 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
         return Task.CompletedTask;
     }
 
-    private bool isMini;
-
-    private void OnGridSizeChanged(object? sender, SizeChangedEventArgs e)
+    protected override void RespondImpl(bool isMini, Size newSize)
     {
-        if (!e.WidthChanged)
-        {
-            return;
-        }
-
-        var newMini = e.NewSize.Width < 1_000;
-        if (newMini == isMini)
-        {
-            return;
-        }
-
-        isMini = newMini;
-
         if (isMini)
         {
             Classes.Add("IsMini");
@@ -52,12 +38,17 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
 
             scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
 
+            var labelsPadding = new Thickness(3, 0);
+            
+            TodoLabels.Padding = labelsPadding;
             Grid.SetRow(TodoLabels, 4);
             Grid.SetRow(TodoDurationChart, 6);
             TodoDurationChart.MinHeight = 400;
             Grid.SetRow(TodoCategoaryChart, 8);
             TodoCategoaryChart.MinHeight = 400;
             Grid.SetRow(SecondSeparator, 10);
+            
+            FinanceLabels.Padding = labelsPadding;
             Grid.SetRow(FinanceLabels, 12);
             Grid.SetRow(FinanceTypesChart, 14);
             FinanceTypesChart.MinHeight = 400;
@@ -72,12 +63,17 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
 
             scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
 
+            var labelsPadding = new Thickness(0,0,10,0);
+            
+            TodoLabels.Padding = labelsPadding;
             Grid.SetRow(TodoLabels, 4);
             Grid.SetRow(TodoDurationChart, 4);
             TodoDurationChart.MinHeight = 0;
             Grid.SetRow(TodoCategoaryChart, 4);
             TodoCategoaryChart.MinHeight = 0;
             Grid.SetRow(SecondSeparator, 6);
+            
+            FinanceLabels.Padding = labelsPadding;
             Grid.SetRow(FinanceLabels, 8);
             Grid.SetRow(FinanceTypesChart, 8);
             FinanceTypesChart.MinHeight = 0;
@@ -109,7 +105,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
 
     public Func<object, ISeries[]> FinanceSeriesGetter => FinanceColumnSeriesGetter;
 
-    public static StackedColumnSeries<ChartDataPoint>[] FinanceColumnSeriesGetter(object obj)
+    public static StackedRowSeries<ChartDataPoint>[] FinanceColumnSeriesGetter(object obj)
     {
         if (obj is not ChartLineSeries chartSeries)
         {
@@ -121,7 +117,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
 
         return
         [
-            new StackedColumnSeries<ChartDataPoint>
+            new StackedRowSeries<ChartDataPoint>
             {
                 Stroke = new SolidColorPaint(SKColors.White, 7),
 
@@ -131,25 +127,26 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
 
                 Mapping = (point, index) =>
                 {
-                    var strName = point.Name is DateTime dateTime
-                        ? dateTime.ToString("MMM - yy")
-                        : point?.Name?.ToString() ?? string.Empty;
+                    var strName = point?.Name?.ToString() ?? string.Empty;
 
                     var categoryIndex = financeXAxesLabelsList.IndexOf(strName);
 
-                    if (categoryIndex >= 0)
+                    if (categoryIndex < 0)
                     {
-                        return new Coordinate(categoryIndex, point.Value);
+                        categoryIndex = financeXAxesLabelsList.Count;
+                        financeXAxesLabelsList.Add(strName);
                     }
-
-                    categoryIndex = financeXAxesLabelsList.Count;
-                    financeXAxesLabelsList.Add(strName);
-
+                    
                     return new Coordinate(categoryIndex, point.Value);
                 },
 
                 Fill = fillPaint,
-
+                
+                IsHoverable = true,
+                
+                YToolTipLabelFormatter = point => point.Model?.ValueString ?? string.Empty,
+                XToolTipLabelFormatter = point => point.Model?.Name?.ToString() ?? string.Empty,
+                
                 DataLabelsFormatter = point => point.Model.Name + ": " + point.Model.ValueString,
             }
         ];
@@ -209,15 +206,13 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
 
     private Axis[] financeYAxes =
     [
-        new Axis
+        new()
         {
-            Labeler = value =>
-                Labelers.FormatCurrency(Math.Round(value, 2), ",", ".", NumberFormatInfo.CurrentInfo.CurrencySymbol),
+            Labeler = value => Math.Round(value, 2).ToString("0.##"),
             LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8)
             {
                 //SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
             },
-            Name = LocalizationManager.Instance["Sum"].ToString(),
             CrosshairLabelsBackground = SKColors.DarkOrange.AsLvcColor(),
             CrosshairLabelsPaint = new SolidColorPaint(SKColors.DarkRed, 1),
             CrosshairPaint = new SolidColorPaint(SKColors.DarkOrange, 1),
@@ -232,6 +227,9 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
     [
         new Axis
         {
+            MinStep = 1,
+            ForceStepToMin = true,
+            
             Labeler = index => index >= financeXAxesLabelsList.Count || index < 0
                 ? string.Empty
                 : financeXAxesLabelsList[(int)index],
@@ -239,7 +237,7 @@ public sealed partial class DashboardPage : UserControl, IPageWithViewModel<Dash
             {
                // SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
             },
-            Name = LocalizationManager.Instance["DatetimeRange"].ToString(),
+            Name = LocalizationManager.Instance["FinanceType"].ToString(),
             LabelsAlignment = Align.Middle,
             Position = AxisPosition.Start,
             Padding = new Padding(5, 0),

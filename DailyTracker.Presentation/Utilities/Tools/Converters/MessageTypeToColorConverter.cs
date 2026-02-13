@@ -1,4 +1,6 @@
-﻿namespace DailyTracker;
+﻿using DailyTracker.Base.Application.Messages.Status;
+
+namespace DailyTracker;
 
 internal sealed class MessageTypeToForeColorConverter : IValueConverter
 {

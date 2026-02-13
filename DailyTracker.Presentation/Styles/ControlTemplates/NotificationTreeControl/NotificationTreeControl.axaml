@@ -170,7 +170,7 @@
                                 </TreeView.ItemsPanel>
                                 
                                 <TreeView.ItemContainerTheme>
-                                    <ControlTheme BasedOn="{StaticResource {x:Type TreeViewItem}}" TargetType="TreeViewItem">
+                                    <ControlTheme BasedOn="{StaticResource TreeViewItemWithCheckbox}" TargetType="TreeViewItem">
                                         <Setter Property="IsExpanded" Value="{Binding RelativeSource={RelativeSource AncestorType=myControls:NotificationTreeControl}, Path=IsExpandedAtStart, Mode=OneWay}" />
                                     </ControlTheme>
                                 </TreeView.ItemContainerTheme>

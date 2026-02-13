@@ -1,5 +1,5 @@
 ﻿using DailyTracker.Domain.Entities.Finances;
-using DailyTracker.MVVM.Finances.Models.FinanceModels;
+using DailyTracker.MVVM.Finances.Models.Finance;
 
 namespace DailyTracker.Views;
 
