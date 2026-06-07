@@ -133,7 +133,7 @@ public sealed partial class DateTimePicker
         }
 
         //first try parsing using the defined format
-        if (DateTime.TryParseExact(sourceString, displayFormat, CultureInfo.CurrentCulture, DateTimeStyles.None,
+        if (DateTime.TryParseExact(sourceString, displayFormat, CultureInfo.CurrentCulture, DateTimeStyles.AssumeLocal,
                 out var _result))
         {
             result = _result;
@@ -144,7 +144,7 @@ public sealed partial class DateTimePicker
         //TODO: the format return in this case, is the defined format, not the parsed one?, for now, text is updated to match defined format
         if (DateTime.TryParse(sourceString, out _result))
         {
-            result = _result;
+            result = DateTime.SpecifyKind(_result , DateTimeKind.Local);
             //TODO: rethink this design
             //trying to keep selection in same index, however, difference in length between formats will result in different part being selected.
             var tempSelectionIndex = textbox.SelectionStart;
