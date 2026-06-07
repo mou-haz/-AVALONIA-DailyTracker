@@ -12,13 +12,6 @@
             <StackPanel>
                 <TextBlock Text="Secondth" />
 
-                <myControls:NotificationTreeControl
-                    DataContext="{x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}"
-                    HeaderCommand="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=LoadRequiredNotificationsCommand}"
-                    PredictedCount="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=RequiredNotificationsCount, Mode=OneWay}"
-                    RefreshOperation="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=RefreshRequiredNotificationsOperation}"
-                    Root="{Binding Source={x:Static decoys:Decoys.DecoyNotificationFlyoutViewModel}, Path=RequiredNotificationsNode}" />
-
                 <TextBlock Text="Some Test" />
             </StackPanel>
         </Border>

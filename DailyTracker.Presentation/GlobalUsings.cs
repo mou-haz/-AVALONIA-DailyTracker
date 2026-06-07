@@ -44,7 +44,6 @@ global using CommunityToolkit.Mvvm.Messaging;
 global using DailyTracker.Application.Common.Helpers;
 global using DailyTracker.Application.Services.TimeConverter;
 global using DailyTracker.Application.Wallets.UpdateWalletProfit;
-global using DailyTracker.Base.Application.Extensions;
 global using DailyTracker.Base.Application.Services.Dispatcher;
 global using DailyTracker.Base.Application.Services.Notification;
 global using DailyTracker.Base.Application.Services.Notification.ActionNotifications;

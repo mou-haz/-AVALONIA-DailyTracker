@@ -121,18 +121,18 @@ public static class DefaultLiveChart
 
     public static ColumnSeries<ChartDataPoint>[]? DefaultColumnSeriesGetterImpl(object obj)
     {
-        return obj is not ChartLineSeries chartSeries
+        return obj is not ChartSeries chartSeries
             ? null
             : GetDefaultColumnSeries(chartSeries);
     }
 
-    public static ColumnSeries<ChartDataPoint>[] GetDefaultColumnSeries(ChartLineSeries chartSeries)
+    public static ColumnSeries<ChartDataPoint>[] GetDefaultColumnSeries(ChartSeries chartSeries)
     {
         return GetDefaultColumnSeries(chartSeries,
             (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value));
     }
 
-    public static ColumnSeries<ChartDataPoint>[] GetDefaultColumnSeries(ChartLineSeries chartSeries,
+    public static ColumnSeries<ChartDataPoint>[] GetDefaultColumnSeries(ChartSeries chartSeries,
         Func<ChartDataPoint, int, Coordinate>? mapping)
     {
         var fillColor = DailyTracker.Base.Domain.Common.Extensions.Extensions.StringToColor(chartSeries.DisplayName);
@@ -166,15 +166,15 @@ public static class DefaultLiveChart
         DefaultLineSeriesGetterImpl;
 
     public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[]? DefaultLineSeriesGetterImpl(object obj) =>
-        obj is not ChartLineSeries chartSeries
+        obj is not ChartSeries chartSeries
             ? null
             : GetDefaultLineSeries(chartSeries);
 
-    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries) =>
+    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[] GetDefaultLineSeries(ChartSeries chartSeries) =>
         GetDefaultLineSeries(chartSeries,
             (point, _) => new Coordinate(((DateTime)point.Name).Ticks, point.Value));
 
-    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[] GetDefaultLineSeries(ChartLineSeries chartSeries,
+    public static LineSeries<ChartDataPoint, VariableSVGPathGeometry>[] GetDefaultLineSeries(ChartSeries chartSeries,
         Func<ChartDataPoint, int, Coordinate>? mapping, double smoothness = 8) =>
         GetDefaultLineSeries(
             chartSeries.DisplayName,

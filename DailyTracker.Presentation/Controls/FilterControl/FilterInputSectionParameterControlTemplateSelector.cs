@@ -18,7 +18,7 @@ public sealed class FilterInputSectionParameterControlTemplateSelector : IDataTe
         StringFilter => TextDataTemplate,
         DatetimeFilter => DatetimeDataTemplate,
         CompareToSelfPropertyFilter => PropertiesSuggestionDataTemplate,
-        { } => ClosedEnumerationDataTemplate,
+        not null => ClosedEnumerationDataTemplate,
         _ => EmptyDataTemplate,
     })?.Build(param);
 

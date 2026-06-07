@@ -1,5 +1,6 @@
 ﻿using Avalonia.Metadata;
 using DailyTracker.Base.Application.Charting.ChartingView.Series;
+using DailyTracker.Base.Domain.Common.Extensions.ObjectExtensions;
 using LiveChartsCore.SkiaSharpView.Avalonia;
 
 namespace DailyTracker.Controls;
@@ -14,17 +15,17 @@ public partial class LiveChartWrapper : TemplatedControl
 
         HandleSourceChanged(change);
         HandleSeriesTemplateChanged(change.Property);
-        //HandleIsVisibleChanged(change);
+        HandleIsVisibleChanged(change);
     }
 
     private async void HandleIsVisibleChanged(AvaloniaPropertyChangedEventArgs change)
     {
-        /*if (change.Property != IsVisibleProperty)
+        if (change.Property != IsVisibleProperty)
         {
             return;
         }
 
-        if (IsVisible)
+        /*if (IsVisible)
         {
             await GenerateSeries().ConfigureAwait(false);
         }*/
@@ -277,12 +278,12 @@ public partial class LiveChartWrapper : TemplatedControl
             return Task.CompletedTask;
         }
 
-        if (item is ChartLineSeries chartLineSeries)
+        if (item is ChartSeries chartSeries)
         {
-            chartLineSeries.Points.CollectionChanged += async (sender, args) =>
+            chartSeries.Points.CollectionChanged += async (sender, args) =>
             {
-                RemoveSeriesForItem(chartLineSeries);
-                await AddSeriesForItem(chartLineSeries).ConfigureAwait(false);
+                RemoveSeriesForItem(chartSeries);
+                await AddSeriesForItem(chartSeries).ConfigureAwait(false);
             };
         }
 
@@ -299,7 +300,7 @@ public partial class LiveChartWrapper : TemplatedControl
             _series.Tag = item;
         }
 
-        var chartSeries = WrappedChart switch
+        var chartLineSeries = WrappedChart switch
         {
             CartesianChart cartesianChart => Series = cartesianChart.Series,
             PieChart pieChart => Series = pieChart.Series,
@@ -307,7 +308,7 @@ public partial class LiveChartWrapper : TemplatedControl
             _ => null
         };
 
-        if (chartSeries is not ICollection<ISeries> seriesList)
+        if (chartLineSeries is not ICollection<ISeries> seriesList)
         {
             return Task.CompletedTask;
         }
@@ -336,8 +337,8 @@ public partial class LiveChartWrapper : TemplatedControl
         }
 
         var toRemove = seriesList.FirstOrDefault(s =>
-            (s is ISeries cartesianSeries && cartesianSeries.Tag == item) ||
-            s.Equals(SeriesGetter(item)));
+            (s is not null && s.Tag == item) ||
+            s.NullableEquals(SeriesGetter(item)));
 
         return toRemove is not null && seriesList.Remove(toRemove);
     }

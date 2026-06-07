@@ -6,6 +6,20 @@ namespace DailyTracker.Views;
 
 public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel, NoteEntity>
 {
+    #region NotepointsGridState
+
+    public static readonly StyledProperty<SubItemsContainerWithExpanderStateHolder> NotepointsGridStateProperty =
+        AvaloniaProperty.Register<NoteView, SubItemsContainerWithExpanderStateHolder>(
+            nameof(NotepointsGridState));
+
+    public SubItemsContainerWithExpanderStateHolder NotepointsGridState
+    {
+        get => GetValue(NotepointsGridStateProperty);
+        set => SetValue(NotepointsGridStateProperty, value);
+    }
+
+    #endregion
+
     public NoteView()
     {
         InitializeComponent();
@@ -17,47 +31,11 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
     public static FuncValueConverter<int, bool> CountToBoolVisibleConverter = new(
         notepointsCount => notepointsCount > 0);
 
-    #region CanEdit
-
-    public static readonly StyledProperty<bool> CanEditProperty =
-        AvaloniaProperty.Register<NoteView, bool>(nameof(CanEdit), true);
-
-    public bool CanEdit
-    {
-        get => GetValue(CanEditProperty);
-        set => SetValue(CanEditProperty, value);
-    }
-
-    #endregion
-
-    public static FuncValueConverter<IEnumerable<NotepointModel>, FlatTreeDataGridSource<NotepointModel>>
-        ObservableNotepointsToTreeListConverter { get; } =
-        new(source =>
+    public static FuncValueConverter<bool, VerticalAlignment> ChartPanelAlignmentConverter = new(
+        condition => condition switch
         {
-            var result = new FlatTreeDataGridSource<NotepointModel>(source);
-
-            result.Columns.AddRange(
-            [
-                new TemplateColumn<NotepointModel>(
-                    LocalizationManager.Instance["Description"],
-                    "DescriptionColumn",
-                    width: GridLength.Star,
-                    options: TreeDataGridHelpers.GetDefaultStringOptions<NotepointModel>(model => model.Description)),
-
-                new TemplateColumn<NotepointModel>(
-                    LocalizationManager.Instance["Datetime"],
-                    "DatetimeColumn",
-                    width: GridLength.Star,
-                    options: TreeDataGridHelpers.GetDefaultOptions<NotepointModel, DateTime>(model => model.Datetime)),
-
-                new TemplateColumn<NotepointModel>(
-                    LocalizationManager.Instance["Value"],
-                    "ValueColumn",
-                    width: GridLength.Star,
-                    options: TreeDataGridHelpers.GetDefaultOptions<NotepointModel, double>(model => model.Value)),
-            ]);
-
-            return result;
+            true => VerticalAlignment.Stretch,
+            _ => VerticalAlignment.Bottom
         });
 
     public static FuncMultiValueConverter<object, Func<object, ISeries[]>>
@@ -92,6 +70,12 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
                 };
             });
 
+    public static Func<NotepointModel, int, Coordinate> NotepointMapping =
+        (point, _) => new Coordinate(point.Datetime.Ticks, point.Value, 0);
+
+    public static Func<ChartPoint, string> NotepointChartPointFormatter = point =>
+        (point.Context.DataSource as NotepointModel)?.Description + ": " + point.Coordinate.SecondaryValue;
+
     public static ColumnSeries<NotepointModel>[] NoteColumnSeriesGetter(object obj)
     {
         if (obj is not NoteModel model)
@@ -112,7 +96,7 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
 
                 Name = model.Title,
 
-                Mapping = (point, _) => new Coordinate(((DateTime)point.Datetime).Ticks, point.Value),
+                Mapping = (point, _) => new Coordinate(point.Datetime.Ticks, point.Value),
 
                 Fill = fillPaint,
 
@@ -135,7 +119,9 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
     [field: AllowNull, MaybeNull]
     public Axis[] XAxis => field ??=
     [
-        DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),
-            TimeSpan.FromHours(1), dateTime => dateTime.ToString("yy - MMM - dd , hh tt"))
+        DefaultLiveChart.GetDatetimeAxis(
+            LocalizationManager.Instance["DatetimeRange"].ToString(),
+            TimeSpan.FromHours(1), 
+            dateTime => dateTime.ToString("dd-MMM-yy, hh tt"))
     ];
 }

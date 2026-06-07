@@ -1,18 +1,24 @@
-using DailyTracker.MVVM.Todos.Models.Checkpoints;
-using DailyTracker.MVVM.Todos.ViewModels.Details;
-
 namespace DailyTracker.Views;
 
 public sealed partial class TodoDetailsTemplateControl : BaseCustomDetails
 {
+    #region CheckpointsGridState
+
+    public static readonly StyledProperty<SubItemsContainerWithExpanderStateHolder> CheckpointsGridStateProperty =
+        AvaloniaProperty.Register<TodoDetailsTemplateControl, SubItemsContainerWithExpanderStateHolder>(
+            nameof(CheckpointsGridState));
+
+    public SubItemsContainerWithExpanderStateHolder CheckpointsGridState
+    {
+        get => GetValue(CheckpointsGridStateProperty);
+        set => SetValue(CheckpointsGridStateProperty, value);
+    }
+
+    #endregion
+
     public TodoDetailsTemplateControl()
     {
         InitializeComponent();
-
-        detailsGrid.AddWeakSelectionChangedListener(treeDataGrid =>
-        {
-            deleteButton.CommandParameter = treeDataGrid.RowSelection?.SelectedItems?.AsList();
-        });
     }
 
     protected override void UpdateToMiniLayout()
@@ -28,7 +34,7 @@ public sealed partial class TodoDetailsTemplateControl : BaseCustomDetails
         Grid.SetRow(datesAndCheckpointsPanel, 2);
         Grid.SetRowSpan(datesAndCheckpointsPanel, 1);
 
-        detailsGrid.MaxHeight = 300;
+        CheckpointsContainer.MaxHeight = 300;
     }
 
     protected override void UpdateToNormalLayout()
@@ -43,54 +49,7 @@ public sealed partial class TodoDetailsTemplateControl : BaseCustomDetails
         Grid.SetColumn(datesAndCheckpointsPanel, 2);
         Grid.SetRow(datesAndCheckpointsPanel, 0);
         Grid.SetRowSpan(datesAndCheckpointsPanel, 3);
-      
-        detailsGrid.MaxHeight = double.PositiveInfinity;
+
+        CheckpointsContainer.MaxHeight = double.PositiveInfinity;
     }
-
-    private static FuncMultiValueConverter<object, FlatTreeDataGridSource<CheckpointModel>>?
-        _observableCheckpointsToTreeListConverter;
-
-    public static FuncMultiValueConverter<object, FlatTreeDataGridSource<CheckpointModel>>
-        ObservableCheckpointsToTreeListConverter => _observableCheckpointsToTreeListConverter ??=
-        new(parameters =>
-        {
-            var parametersArray = parameters.AsArray();
-            if (parametersArray.Length < 2 || parametersArray[0] is not TodoDetailsViewModel viewModel ||
-                parametersArray[1] is not IEnumerable<CheckpointModel> source)
-            {
-                return null;
-            }
-
-            var result = new FlatTreeDataGridSource<CheckpointModel>(source);
-            var startdateColumn = new DatetimeColumn<CheckpointModel>(
-                LocalizationManager.Instance["CheckpointsStartdate"],
-                model => model.CheckpointStartdate,
-                nameof(CheckpointModel.CheckpointStartdate),
-                width: GridLength.Star);
-
-            result.Columns.AddRange(
-            [
-                new IndicatorColumn<CheckpointModel>(model => model),
-
-                new AutoCompleteColumn<CheckpointModel>(
-                    LocalizationManager.Instance["Checkpoint"],
-                    model => model.Name,
-                    boundPropertyName: nameof(CheckpointModel.Name),
-                    suggestionSource: viewModel.SuggestionSource,
-                    (model, newName) => model.Name = newName,
-                    width: GridLength.Star),
-
-                startdateColumn,
-
-                new DatetimeColumn<CheckpointModel>(
-                    LocalizationManager.Instance["CheckpointEnddate"],
-                    model => model.CheckpointDonedate,
-                    nameof(CheckpointModel.CheckpointDonedate),
-                    width: GridLength.Star),
-            ]);
-
-            ITreeDataGridSource _tdgs = result;
-            _tdgs.SortBy(startdateColumn, ListSortDirection.Descending);
-            return result;
-        });
 }

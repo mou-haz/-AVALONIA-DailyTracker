@@ -1,3 +1,5 @@
+using DailyTracker.Base.Application.Suggestions;
+
 namespace DailyTracker.Views;
 
 public class BaseCustomDetails : UserControl
@@ -11,6 +13,19 @@ public class BaseCustomDetails : UserControl
     {
         get => GetValue(CanEditProperty);
         set => SetValue(CanEditProperty, value);
+    }
+
+    #endregion
+
+    #region SuggestionsSource
+
+    public static readonly StyledProperty<IEntitySuggestionsHelper> SuggestionsSourceProperty =
+        AvaloniaProperty.Register<BaseCustomDetails, IEntitySuggestionsHelper>(nameof(SuggestionsSource));
+
+    public IEntitySuggestionsHelper SuggestionsSource
+    {
+        get => GetValue(SuggestionsSourceProperty);
+        set => SetValue(SuggestionsSourceProperty, value);
     }
 
     #endregion

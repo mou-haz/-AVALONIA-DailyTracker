@@ -27,7 +27,7 @@
                                     Background="#FF2C2C2C">
                                 <Border.Styles>
                                     <Style Selector="myControls|FilterInputSection">
-                                        <Setter Property="Theme" Value="{StaticResource VerticalFilterSection}" />
+                                        <Setter Property="Orientation" Value="Vertical" />
                                     </Style>
                                 </Border.Styles>
                             </Border>

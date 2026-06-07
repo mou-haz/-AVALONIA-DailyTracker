@@ -13,7 +13,10 @@
     xmlns:tabHolders="clr-namespace:DailyTracker.MVVM.ViewHolders.TabHolders;assembly=DailyTracker.MVVM"
     xmlns:controls="clr-namespace:DailyTracker.Controls"
     xmlns:local="clr-namespace:DailyTracker"
-    xmlns:utilities="clr-namespace:DailyTracker.Presentation.Utilities">
+    xmlns:utilities="clr-namespace:DailyTracker.Presentation.Utilities"
+    xmlns:primitives="clr-namespace:FluentAvalonia.UI.Controls.Primitives;assembly=FluentAvalonia"
+    xmlns:views="clr-namespace:DailyTracker.Views"
+    x:Name="root">
 
     <UserControl.Resources>
 
@@ -33,17 +36,18 @@
         <DataTemplate x:DataType="tabs:BaseTabViewModel" x:Key="TabTemplate">
             <fluControls:TabViewItem Padding="0,5,0,0" x:Name="tabItemRoot"
                                      IsClosable="{Binding #TitleTextBlock.IsVisible, Mode=OneWay}">
-                
+
                 <fluControls:TabViewItem.Resources>
                     <utilities:BoolValueHolder x:Key="MiniStateHolder">
                         <utilities:BoolValueHolder.Value>
                             <MultiBinding Converter="{x:Static BoolConverters.Or}">
-                                <Binding ElementName="tabItemRoot" Path="IsSelected" Mode="OneWay"/>
-                                <Binding Source="{StaticResource LayoutState}" Path="!(local:LayoutState).IsMini" Mode="OneWay"/>
+                                <Binding ElementName="tabItemRoot" Path="IsSelected" Mode="OneWay" />
+                                <Binding Source="{StaticResource LayoutState}" Path="!(local:LayoutState).IsMini"
+                                         Mode="OneWay" />
                             </MultiBinding>
                         </utilities:BoolValueHolder.Value>
                     </utilities:BoolValueHolder>
-                    
+
                     <input:XamlUICommand Command="{Binding InitializeNavigationCommand}"
                                          x:Key="initializeNavigationCommand" />
                 </fluControls:TabViewItem.Resources>
@@ -93,8 +97,9 @@
                 -->
 
                 <fluControls:TabViewItem.Header>
-                    <DockPanel MinWidth="24">
+                    <DockPanel MinWidth="24" Height="24">
                         <fluControls:IconSourceElement
+                            MaxHeight="18"
                             DockPanel.Dock="Left"
                             Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
                             IconSource="{Binding Icon, Mode=OneWay, Converter={StaticResource IconSourceGenerator}}"
@@ -104,15 +109,15 @@
                             Command="{Binding GoForwardCommand, Mode=OneWay}"
                             Content="&#xE72A;"
                             DockPanel.Dock="Right"
-                            Theme="{StaticResource NavigationButtonTheme}" 
-                            IsVisible="{Binding Source={StaticResource MiniStateHolder}, Path=Value, Mode=OneWay}"/>
+                            Theme="{StaticResource NavigationButtonTheme}"
+                            IsVisible="{Binding Source={StaticResource MiniStateHolder}, Path=Value, Mode=OneWay}" />
 
                         <Button
                             Command="{Binding GoBackCommand, Mode=OneWay}"
                             Content="&#xE72B;"
                             DockPanel.Dock="Right"
-                            Theme="{StaticResource NavigationButtonTheme}" 
-                            IsVisible="{Binding Source={StaticResource MiniStateHolder}, Path=Value, Mode=OneWay}"/>
+                            Theme="{StaticResource NavigationButtonTheme}"
+                            IsVisible="{Binding Source={StaticResource MiniStateHolder}, Path=Value, Mode=OneWay}" />
 
                         <TextBlock
                             FontFamily="Cairo"
@@ -123,15 +128,16 @@
                             x:Name="TitleTextBlock"
                             Text="{Binding Title, Mode=OneWay}"
                             ToolTip.Tip="{Binding Title, Mode=OneWay}"
-                            VerticalAlignment="Center" 
-                            IsVisible="{Binding Source={StaticResource MiniStateHolder}, Path=Value, Mode=OneWay}"/>
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding Source={StaticResource MiniStateHolder}, Path=Value, Mode=OneWay}" />
 
                     </DockPanel>
                 </fluControls:TabViewItem.Header>
 
-                <!--  using anything other than the defualt navigation entrance transition result in the problematic top padding ?!  -->
-                <Grid>
-                    <fluControls:Frame Background="{DynamicResource SystemChromeMediumColor}" x:Name="mainFrame">
+                <Grid x:Name="newContentRoot">
+                    <fluControls:Frame Background="{DynamicResource SystemChromeMediumColor}"
+                                       CacheSize="10"
+                                       x:Name="mainFrame">
                         <Interaction.Behaviors>
                             <EventTriggerBehavior EventName="Loaded">
                                 <InvokeCommandAction Command="{StaticResource initializeNavigationCommand}"
@@ -139,6 +145,7 @@
                             </EventTriggerBehavior>
                         </Interaction.Behaviors>
                     </fluControls:Frame>
+
                     <controls:Loading IsLoading="{Binding IsBusy, Mode=OneWay}"
                                       Content="{Binding LoadingItem, Mode=OneWay}"
                                       ContentTemplate="{StaticResource ProgressBarProgressionTemplate}" />
@@ -152,15 +159,32 @@
         AddTabButtonCommand="{Binding AddTabCommand}"
         Margin="0,0,0,0"
         Padding="0"
-        TabItemTemplate="{StaticResource TabTemplate}"
-        TabItems="{Binding TabsList, Mode=OneWay}"
         TabWidthMode="SizeToContent"
         VerticalAlignment="Stretch"
+        SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
         x:Name="tabView">
+        
+        <fluControls:TabView.TabItemsSource>
+            <MultiBinding Converter="{x:Static views:TabHolderPage.TabItemsConverter}">
+                <Binding Path="TabsList" Mode="OneWay" />
+                <Binding Source="{StaticResource TabTemplate}" />
+            </MultiBinding>
+        </fluControls:TabView.TabItemsSource>
 
-        <fluControls:TabView.SelectedItem>
-            <Binding Mode="TwoWay" Path="SelectedTab" />
-        </fluControls:TabView.SelectedItem>
+        <fluControls:TabView.Styles>
+            <!--  using anything other than the defualt navigation entrance transition result in the problematic top padding ?! 
+            disapling virtualization for:
+                    When using virtualization with ItemsPanel in avalonia, when the new contaienr generated, it checks for ContentControl(like our tabviewItem),
+                    in this case, it sets the datacontext item as content, (so avoid setting content directly here, as it will be overriden.) -->
+
+            <Style Selector="primitives|TabViewListView">
+                <Setter Property="ItemsPanel">
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </Setter>
+            </Style>
+        </fluControls:TabView.Styles>
 
         <Interaction.Behaviors>
             <EventTriggerBehavior EventName="TabCloseRequested">

@@ -9,7 +9,10 @@
     <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/TextBlock/TextBlock.Styles.axaml" />
     <StyleInclude
         Source="avares://DailyTracker.Presentation/Styles/ControlStyles/AutoCompleteBox/AutoCompleteBox.Styles.axaml" />
+    
     <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/NavigationView.axaml" />
+    
+    <StyleInclude Source="avares://DailyTracker.Presentation/Styles/ControlStyles/CalendarView/AvaloniaCalendarView.axaml" />
 
     <Styles.Resources>
 

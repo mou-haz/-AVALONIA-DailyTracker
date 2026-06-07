@@ -12,12 +12,11 @@
     xmlns:view="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:list="clr-namespace:DailyTracker.MVVM.Finances.ViewModels.List;assembly=DailyTracker.MVVM"
-    xmlns:financeModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.FinanceModels;assembly=DailyTracker.MVVM"
     xmlns:finance="clr-namespace:DailyTracker.MVVM.Finances.Models.Finance;assembly=DailyTracker.MVVM"
     Classes.IsMini="{Binding Source={StaticResource LayoutState}, Path=(local:LayoutState).IsMini, Mode=OneWay}">
 
     <UserControl.Resources>
-        <DataTemplate x:DataType="finance:FinanceModel" x:Key="{x:Static local:FinanceFlatTreeGridSource.walletColumnTemplateResourceKey}">
+        <DataTemplate x:DataType="finance:FinanceModel" x:Key="{x:Static local:FinanceFlatTreeGridSource.WalletColumnTemplateResourceKey}">
             <TextBlock
                 HorizontalAlignment="Stretch"
                 TextAlignment="Center"

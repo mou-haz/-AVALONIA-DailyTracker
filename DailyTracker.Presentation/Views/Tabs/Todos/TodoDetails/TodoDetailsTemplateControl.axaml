@@ -15,7 +15,10 @@
     xmlns:styles="clr-namespace:DailyTracker.Styles"
     xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:details="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Details;assembly=DailyTracker.MVVM">
+    xmlns:details="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Details;assembly=DailyTracker.MVVM"
+    xmlns:checkpointmodel="clr-namespace:DailyTracker.MVVM.Todos.Models.Checkpoints;assembly=DailyTracker.MVVM"
+    xmlns:utilities="clr-namespace:DailyTracker.Presentation.Utilities"
+    xmlns:sortOptions="clr-namespace:DailyTracker.SharedUI.ViewHelpers;assembly=DailyTracker.SharedUI">
 
     <Grid ColumnDefinitions="*,10,45">
         <ScrollViewer x:Name="scroller" VerticalScrollBarVisibility="Disabled">
@@ -214,118 +217,260 @@
                         </StackPanel>
                     </Border>
 
-                    <Border
+                    <views:CheckpointsContainer
                         Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                         CornerRadius="9"
                         DockPanel.Dock="Top"
                         HorizontalAlignment="Stretch"
-                        Margin="0,10,0,0"
+                        Margin="3,10,3,0"
                         Padding="10,7,10,2"
-                        VerticalAlignment="Stretch">
-                        <DockPanel
-                            HorizontalAlignment="Stretch"
-                            LastChildFill="True"
-                            VerticalAlignment="Stretch">
+                        VerticalAlignment="Stretch"
+                        MinHeight="200"
+                        AddCommand="{Binding CheckpointsHelper.AddCommand}"
+                        ClearCommand="{Binding CheckpointsHelper.ClearCommand}"
+                        DeleteCommand="{Binding CheckpointsHelper.DeleteCommand}"
+                        SelectionChangedCommand="{Binding SelectionChangedCommand, Mode=OneWay}"
+                        SubItems="{Binding EditableItem.Checkpoints, Mode=OneWay}"
+                        StateHelper="{Binding #todoDetailsTemplateRoot.CheckpointsGridState, Mode=TwoWay}"
+                        x:Name="CheckpointsContainer">
 
-                            <TextBlock
-                                DockPanel.Dock="Top"
-                                Margin="0,5,0,15"
-                                TextAlignment="Start"
-                                Theme="{StaticResource SubtitleTextBlockStyle}">
-                                <Run Text="{local:Localize Key=Checkpoints}" />
-                                <Run Text=" : " />
-                                <Run Text="{Binding EditableItem.Checkpoints.Count, Mode=OneWay}" />
-                            </TextBlock>
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior SourceObject="{Binding #CheckpointsContainer}" EventName="ItemAdded">
+                                <CallMethodAction
+                                    TargetObject="{Binding #todoDetailsTemplateRoot.CheckpointsGridState.ExpanderChecker, Mode=OneWay}"
+                                    MethodName="UpdateContext" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
 
-                            <Border
-                                DockPanel.Dock="Top"
-                                Height="43"
-                                Padding="5">
-                                <Grid
-                                    ColumnDefinitions="40,3,40,3,40,3,*,3,40"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Stretch">
+                        <views:CheckpointsContainer.Title>
+                            <MultiBinding Converter="{x:Static local:StaticHelpers.FormatConverter}">
+                                <local:Localize Key="CheckpointsSection" />
+                                <Binding Path="EditableItem.Checkpoints.Count" Mode="OneWay" />
+                            </MultiBinding>
+                        </views:CheckpointsContainer.Title>
 
-                                    <myControls:FontIconButton
-                                        Classes="DefaultButton"
-                                        Command="{Binding CheckpointsHelper.AddCommand}"
-                                        Content="&#xECC8;"
-                                        FontSize="20"
-                                        Foreground="Green"
-                                        HorizontalAlignment="Stretch"
-                                        Padding="2"
-                                        VerticalAlignment="Stretch" />
+                        <views:CheckpointsContainer.ItemTemplate>
+                            <DataTemplate x:DataType="checkpointmodel:CheckpointModel">
+                                <Border>
+                                    <Border.Resources>
 
-                                    <ToggleButton
-                                        FontSize="20"
-                                        Foreground="Red"
-                                        Grid.Column="2"
-                                        HorizontalAlignment="Stretch"
-                                        IsChecked="{Binding #todoDetailsTemplateRoot.CanEdit, Mode=TwoWay}"
-                                        Padding="2"
-                                        VerticalAlignment="Stretch"
-                                        VerticalContentAlignment="Stretch"
-                                        x:Name="toggleEdit">
-                                        <ContentPresenter Classes="FontIcon" Content="&#xEB7E;" />
-                                    </ToggleButton>
+                                        <utilities:BoolValueHolder x:Key="isMatch">
+                                            <utilities:BoolValueHolder.Value>
+                                                <MultiBinding
+                                                    Converter="{x:Static local:StaticHelpers.IsMatchConverter}">
+                                                    <Binding Path="Name" Mode="OneWay" />
+                                                    <Binding ElementName="todoDetailsTemplateRoot"
+                                                             Path="CheckpointsGridState.ContainHelper.Search"
+                                                             Mode="OneWay" />
+                                                    <Binding ElementName="todoDetailsTemplateRoot"
+                                                             Path="CheckpointsGridState.ContainHelper.Comparsion"
+                                                             Mode="OneWay" />
+                                                </MultiBinding>
+                                            </utilities:BoolValueHolder.Value>
+                                        </utilities:BoolValueHolder>
 
-                                    <myControls:FontIconButton
-                                        Classes="DefaultButton"
-                                        Command="{Binding CheckpointsHelper.DeleteCommand}"
-                                        Content="&#xE74D;"
-                                        FontSize="20"
-                                        Foreground="Red"
-                                        Grid.Column="4"
-                                        HorizontalAlignment="Stretch"
-                                        Padding="2"
-                                        VerticalAlignment="Stretch"
-                                        x:Name="deleteButton" />
+                                        <utilities:BoolValueHolder x:Key="isEditable"
+                                                                   Value="{Binding #todoDetailsTemplateRoot.CheckpointsGridState.EditHelper.State, Mode=OneWay}" />
 
-                                    <TextBox
-                                        Grid.Column="6"
-                                        HorizontalAlignment="Stretch"
-                                        Watermark="{local:Localize Key=Search}"
-                                        x:Name="productGridSearch" />
+                                    </Border.Resources>
 
-                                    <myControls:FontIconButton
-                                        Classes="DefaultButton"
-                                        Command="{Binding CheckpointsHelper.ClearCommand}"
-                                        Content="&#xE894;"
-                                        FontSize="20"
-                                        Grid.Column="8"
-                                        HorizontalAlignment="Stretch"
-                                        Margin="0"
-                                        Padding="0"
-                                        VerticalAlignment="Stretch"
-                                        x:Name="clearButton">
-                                        <Interaction.Behaviors>
-                                            <behaviours:ControlIsEnabledChangedBehaviours />
-                                        </Interaction.Behaviors>
-                                    </myControls:FontIconButton>
-                                </Grid>
-                            </Border>
+                                    <Border BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
+                                            CornerRadius="8"
+                                            local:ControlsExtensions.EnableBorderThickness="{Binding Source={StaticResource isMatch},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                            local:ControlsExtensions.EnabledBorderThickness="2"
+                                            local:ControlsExtensions.DisabledBorderThickness="0"
+                                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                            x:Name="CardBorder">
 
-                            <TreeDataGrid
-                                CanUserSortColumns="True"
-                                DockPanel.Dock="Top"
-                                HorizontalAlignment="Stretch"
-                                Margin="3,0"
-                                MinHeight="200"
-                                VerticalAlignment="Stretch"
-                                x:Name="detailsGrid"
-                                ScrollViewer.VerticalScrollBarVisibility="Visible">
+                                        <Expander Padding="3,5"
+                                                  HorizontalAlignment="Stretch"
+                                                  HorizontalContentAlignment="Stretch">
 
-                                <TreeDataGrid.Source>
-                                    <MultiBinding
-                                        Converter="{x:Static views:TodoDetailsTemplateControl.ObservableCheckpointsToTreeListConverter}">
-                                        <Binding Mode="OneWay" Path="." />
-                                        <Binding Mode="OneWay" Path="EditableItem.Checkpoints" />
-                                    </MultiBinding>
-                                </TreeDataGrid.Source>
-                            </TreeDataGrid>
+                                            <Expander.IsExpanded>
+                                                <MultiBinding
+                                                    Converter="{x:Static local:StaticHelpers.IsRefEqualConverter}">
+                                                    <Binding Mode="OneWay" />
+                                                    <Binding ElementName="todoDetailsTemplateRoot"
+                                                             Path="CheckpointsGridState.ExpanderChecker.Context"
+                                                             Mode="OneWay" />
+                                                </MultiBinding>
+                                            </Expander.IsExpanded>
 
-                        </DockPanel>
-                    </Border>
+                                            <Interaction.Behaviors>
+                                                <EventTriggerBehavior EventName="Expanding">
+                                                    <CallMethodAction
+                                                        TargetObject="{Binding #todoDetailsTemplateRoot.CheckpointsGridState.ExpanderChecker, Mode=OneWay}"
+                                                        MethodName="OnExpanding" />
+                                                </EventTriggerBehavior>
+                                                <EventTriggerBehavior EventName="Collapsed">
+                                                    <CallMethodAction
+                                                        TargetObject="{Binding #todoDetailsTemplateRoot.CheckpointsGridState.ExpanderChecker, Mode=OneWay}"
+                                                        MethodName="OnCollapsed" />
+                                                </EventTriggerBehavior>
+                                            </Interaction.Behaviors>
+
+                                            <Expander.Header>
+                                                <Border Padding="0,2,0,5">
+                                                    <Grid ColumnDefinitions="Auto,Auto,3*,1*,Auto"
+                                                          RowDefinitions="*,*">
+
+                                                        <TextBlock Grid.Column="1"
+                                                                   Grid.RowSpan="2"
+                                                                   Margin="0,2,10,0"
+                                                                   Classes="FontIcon"
+                                                                   Foreground="IndianRed"
+                                                                   Text="&#xE783;"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center"
+                                                                   IsVisible="{Binding ValidationResult, Converter={x:Static myControls:ValidationControl.FailConverter}, Mode=OneWay}">
+
+                                                            <ToolTip.Tip>
+                                                                <ToolTip Content="{Binding AllErrors, Mode=OneWay}"
+                                                                         IsVisible="{Binding ValidationResult, Converter={x:Static myControls:ValidationControl.FailConverter}, Mode=OneWay}" />
+                                                            </ToolTip.Tip>
+
+                                                        </TextBlock>
+
+                                                        <myControls:CustomAutoCompleteBox HorizontalAlignment="Stretch"
+                                                                Classes="InlineAutoSuggestBoxStyle"
+                                                                FontSize="20"
+                                                                FontWeight="Bold"
+                                                                Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                local:ControlsExtensions.LoadedCommand="{Binding #todoDetailsTemplateRoot.CheckpointsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                local:ControlsExtensions.LoadedCommandArgument="{Binding #headerNameBox, Mode=OneWay}"
+                                                                local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:CheckpointSortingOptions.Name}"
+                                                                x:Name="headerNameBox"
+                                                                Grid.Row="0"
+                                                                Grid.Column="2"
+                                                                IsVisible="{Binding Name, Converter={x:Static local:StaticHelpers.NonEmptyStringConverter}, Mode=OneWay}">
+
+                                                            <Interaction.Behaviors>
+                                                                <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                                    BoundPropertyName="Name"
+                                                                    SuggestionSource="{Binding #todoDetailsTemplateRoot.DataContext, Mode=OneWay}" />
+                                                            </Interaction.Behaviors>
+                                                        </myControls:CustomAutoCompleteBox>
+
+                                                        <TextBlock Grid.Row="1"
+                                                                   Grid.Column="2"
+                                                                   IsVisible="{Binding Name, Converter={x:Static local:StaticHelpers.NonEmptyStringConverter}, Mode=OneWay}"
+                                                                   Margin="15,0,0,0">
+                                                            <Run
+                                                                Text="{Binding CheckpointStartdate, StringFormat='dd-MMM-yy hh:mm tt', Mode=OneWay}" />
+                                                            <Run Text="  :  " />
+                                                            <Run
+                                                                Text="{Binding CheckpointDonedate,StringFormat='dd-MMM-yy hh:mm tt', Mode=OneWay}" />
+                                                        </TextBlock>
+
+                                                        <TextBlock Grid.Column="2"
+                                                                   Grid.Row="0"
+                                                                   Grid.RowSpan="2"
+                                                                   Text="{local:Localize Key=Empty}"
+                                                                   TextAlignment="Center"
+                                                                   VerticalAlignment="Center"
+                                                                   HorizontalAlignment="Center"
+                                                                   FontSize="20"
+                                                                   FontWeight="Bold"
+                                                                   IsVisible="{Binding Name, Converter={x:Static local:StaticHelpers.EmptyStringConverter}, Mode=OneWay}" />
+
+                                                        <TextBlock Grid.Row="0"
+                                                                   Grid.RowSpan="2"
+                                                                   Grid.Column="3"
+                                                                   VerticalAlignment="Center"
+                                                                   Margin="5,0,0,0"
+                                                                   IsVisible="{Binding Duration, Converter={x:Static local:StaticHelpers.GreaterThanZeroConverter}, Mode=OneWay}"
+                                                                   TextWrapping="Wrap">
+                                                            <Run
+                                                                Text="{local:Localize Key=Duration}" />
+                                                            <Run Text=":  " />
+                                                            <Run
+                                                                Text="{Binding Duration, Converter={StaticResource DatetimeConverter}, Mode=OneWay}" />
+
+                                                        </TextBlock>
+
+                                                        <Border
+                                                            Grid.Column="4"
+                                                            Grid.Row="0"
+                                                            Grid.RowSpan="2"
+                                                            CornerRadius="10"
+                                                            Padding="8,2"
+                                                            ClipToBounds="True">
+                                                            <StackPanel Orientation="Horizontal"
+                                                                        ClipToBounds="True"
+                                                                        Spacing="4"
+                                                                        VerticalAlignment="Center"
+                                                                        Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                                                                        MinHeight="30"
+                                                                        IsHitTestVisible="False"
+                                                                        IsVisible="{Binding Source={StaticResource isMatch},Path=Value, Mode=OneWay, FallbackValue='False'}">
+                                                                <TextBlock Text="&#xE721; &#xE73E;"
+                                                                           Classes="FontIcon"
+                                                                           FontSize="18"
+                                                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </Grid>
+                                                </Border>
+                                            </Expander.Header>
+
+                                            <Grid RowSpacing="3"
+                                                  ColumnSpacing="5" ColumnDefinitions="*,*" RowDefinitions="*,*">
+
+                                                <HeaderedContentControl
+                                                    Header="{local:Localize Key=Name}"
+                                                    HorizontalAlignment="Stretch"
+                                                    Grid.ColumnSpan="2">
+                                                    <myControls:CustomAutoCompleteBox HorizontalAlignment="Stretch"
+                                                            Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                            IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                            local:ControlsExtensions.LoadedCommand="{Binding #todoDetailsTemplateRoot.CheckpointsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                            local:ControlsExtensions.LoadedCommandArgument="{Binding #nameBox, Mode=OneWay}"
+                                                            local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:CheckpointSortingOptions.Name}"
+                                                            x:Name="nameBox">
+
+                                                        <Interaction.Behaviors>
+                                                            <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                                BoundPropertyName="Name"
+                                                                SuggestionSource="{Binding #todoDetailsTemplateRoot.DataContext, Mode=OneWay}" />
+                                                        </Interaction.Behaviors>
+                                                    </myControls:CustomAutoCompleteBox>
+                                                </HeaderedContentControl>
+
+                                                <myControls:DateTimePicker Grid.Row="1"
+                                                                           Grid.Column="0"
+                                                                           HorizontalAlignment="Stretch"
+                                                                           Header="{local:Localize Key=CheckpointsStartdate}"
+                                                                           AllowNullInput="False"
+                                                                           DisplayFormat="yyyy-MMM-dd hh:mm tt"
+                                                                           SelectedValue="{Binding CheckpointStartdate, Mode=TwoWay}"
+                                                                           IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                           local:ControlsExtensions.LoadedCommand="{Binding #todoDetailsTemplateRoot.CheckpointsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                           local:ControlsExtensions.LoadedCommandArgument="{Binding #startPicker, Mode=OneWay}"
+                                                                           local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:CheckpointSortingOptions.StartDate}"
+                                                                           x:Name="startPicker" />
+
+                                                <myControls:DateTimePicker Grid.Row="1"
+                                                                           Grid.Column="1"
+                                                                           HorizontalAlignment="Stretch"
+                                                                           Header="{local:Localize Key=CheckpointEnddate}"
+                                                                           AllowNullInput="True"
+                                                                           DisplayFormat="yyyy-MMM-dd hh:mm tt"
+                                                                           SelectedValue="{Binding CheckpointDonedate, Mode=TwoWay}"
+                                                                           IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                           local:ControlsExtensions.LoadedCommand="{Binding #todoDetailsTemplateRoot.CheckpointsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                           local:ControlsExtensions.LoadedCommandArgument="{Binding #donePicker, Mode=OneWay}"
+                                                                           local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:CheckpointSortingOptions.DoneDate}"
+                                                                           x:Name="donePicker" />
+
+                                            </Grid>
+                                        </Expander>
+                                    </Border>
+                                </Border>
+                            </DataTemplate>
+                        </views:CheckpointsContainer.ItemTemplate>
+                    </views:CheckpointsContainer>
+
                 </DockPanel>
 
             </Grid>

@@ -41,7 +41,7 @@
                                     TargetType="TreeViewItem"
                                     x:DataType="summaryItems:ISummaryItem">
                                     <Setter Property="FontSize" Value="15"/>
-                                    <Setter Property="(dailyTracker:ControlExtensions.DoubleTappedCommand)"
+                                    <Setter Property="(dailyTracker:ControlsExtensions.DoubleTappedCommand)"
                                             Value="{Binding ClickCommand, Mode=OneWay}" />
                                 </ControlTheme>
                             </TreeView.ItemContainerTheme>

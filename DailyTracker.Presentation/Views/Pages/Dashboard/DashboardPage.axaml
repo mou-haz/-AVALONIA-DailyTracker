@@ -13,7 +13,6 @@
     xmlns:shimmer="using:SimpleShimmer"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:dashboard1="clr-namespace:DailyTracker.MVVM.Dashboard;assembly=DailyTracker.MVVM"
-    xmlns:labelsource="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Dashboard.LabelSource;assembly=BuildBase.MVVM"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
     xmlns:labels="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Dashboard.Labels;assembly=BuildBase.MVVM">
 

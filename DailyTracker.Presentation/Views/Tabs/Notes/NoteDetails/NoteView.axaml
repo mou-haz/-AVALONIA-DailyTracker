@@ -7,8 +7,6 @@
     x:TypeArguments="models1:NoteModel, noteEntities:NoteEntity"
     xmlns="https://github.com/avaloniaui"
     xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
-    xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
-    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -19,41 +17,14 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:details="clr-namespace:DailyTracker.MVVM.Notes.ViewModels.Details;assembly=DailyTracker.MVVM"
     xmlns:models1="clr-namespace:DailyTracker.MVVM.Notes.Models;assembly=DailyTracker.MVVM"
-    xmlns:noteEntities="clr-namespace:DailyTracker.Domain.Entities.Notes;assembly=DailyTracker.Domain">
+    xmlns:noteEntities="clr-namespace:DailyTracker.Domain.Entities.Notes;assembly=DailyTracker.Domain"
+    xmlns:utilities="clr-namespace:DailyTracker.Presentation.Utilities"
+    xmlns:sortOptions="clr-namespace:DailyTracker.SharedUI.ViewHelpers;assembly=DailyTracker.SharedUI"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    xmlns:painting="clr-namespace:LiveChartsCore.SkiaSharpView.Painting;assembly=LiveChartsCore.SkiaSharpView"
+    xmlns:sk="clr-namespace:SkiaSharp;assembly=SkiaSharp">
 
     <UserControl.Resources>
-
-        <DataTemplate x:DataType="models1:NotepointModel" x:Key="DescriptionColumn">
-            <myControls:CustomAutoCompleteBox
-                HorizontalAlignment="Stretch"
-                IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
-                Text="{Binding Description, Mode=TwoWay}">
-                <Interaction.Behaviors>
-                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource BoundPropertyName="Description" SuggestionSource="{Binding #root.((details:NoteDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}" />
-                </Interaction.Behaviors>
-            </myControls:CustomAutoCompleteBox>
-        </DataTemplate>
-
-        <DataTemplate x:DataType="models1:NotepointModel" x:Key="DatetimeColumn">
-            <myControls:DateTimePicker
-                AllowNullInput="False"
-                DisplayFormat="yyyy-MMMM-dd hh:mm tt"
-                HorizontalAlignment="Stretch"
-                IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
-                SelectedValue="{Binding Datetime, Mode=TwoWay}" />
-        </DataTemplate>
-
-        <DataTemplate x:DataType="models1:NotepointModel" x:Key="ValueColumn">
-            <controls:NumberBox
-                HorizontalAlignment="Stretch"
-                IsEnabled="{Binding #root.CanEdit, Mode=OneWay}"
-                LargeChange="10"
-                Minimum="0"
-                PlaceholderText="1.00"
-                SmallChange="1"
-                SpinButtonPlacementMode="Compact"
-                Value="{Binding Value, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}" />
-        </DataTemplate>
 
         <DataTemplate x:DataType="details:NoteDetailsViewModel" x:Key="DetailsTemplate">
 
@@ -74,7 +45,9 @@
                     VerticalAlignment="Stretch">
 
                     <HeaderedContentControl Header="{local:Localize Key=NoteTitle}">
-                        <myControls:CustomAutoCompleteBox Text="{Binding EditableItem.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Watermark="{local:Localize Key=NoteTitle}">
+                        <myControls:CustomAutoCompleteBox
+                            Text="{Binding EditableItem.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            Watermark="{local:Localize Key=NoteTitle}">
                             <Interaction.Behaviors>
                                 <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
                                     BoundPropertyName="Title"
@@ -152,6 +125,7 @@
                                             HorizontalContentAlignment="Stretch"
                                             Margin="10,0,10,0"
                                             Text="{Binding EditableItem.Note, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            local:TextBoxExtensions.Text="{Binding EditableItem.Note, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                             TextWrapping="Wrap"
                                             VerticalAlignment="Stretch"
                                             VerticalContentAlignment="Stretch"
@@ -162,140 +136,345 @@
                             </TabItem>
 
                             <TabItem Header="{local:Localize Key=Notepoints}">
-                                <Border Padding="0,20,0,0">
-                                    <DockPanel LastChildFill="True">
-                                        <Border
-                                            DockPanel.Dock="Top"
-                                            HorizontalAlignment="Stretch"
-                                            Padding="5">
+                                <Grid>
+                                    <views:NotepointsContainer AddCommand="{Binding NotepointsHelper.AddCommand}"
+                                                               ClearCommand="{Binding NotepointsHelper.ClearCommand}"
+                                                               DeleteCommand="{Binding NotepointsHelper.DeleteCommand}"
+                                                               SelectionChangedCommand="{Binding SelectionChangedCommand, Mode=OneWay}"
+                                                               SubItems="{Binding EditableItem.Notepoints, Mode=OneWay}"
+                                                               StateHelper="{Binding #root.NotepointsGridState, Mode=TwoWay}"
+                                                               x:Name="NotepointsContainer">
 
-                                            <Grid
-                                                ColumnDefinitions="40,3,40,3,40,3,*,3,40"
-                                                Height="40"
-                                                HorizontalAlignment="Stretch">
+                                        <Interaction.Behaviors>
+                                            <EventTriggerBehavior SourceObject="{Binding #NotepointsContainer}"
+                                                                  EventName="ItemAdded">
+                                                <CallMethodAction
+                                                    TargetObject="{Binding #root.NotepointsGridState.ExpanderChecker, Mode=OneWay}"
+                                                    MethodName="UpdateContext" />
+                                            </EventTriggerBehavior>
+                                        </Interaction.Behaviors>
 
-                                                <myControls:FontIconButton
-                                                    Classes="DefaultButton"
-                                                    Command="{Binding NotepointsHelper.AddCommand}"
-                                                    Content="&#xECC8;"
-                                                    FontSize="20"
-                                                    Foreground="Green"
-                                                    HorizontalAlignment="Stretch"
-                                                    Padding="2"
-                                                    VerticalAlignment="Stretch" />
+                                        <views:NotepointsContainer.Title>
+                                            <MultiBinding Converter="{x:Static local:StaticHelpers.FormatConverter}">
+                                                <local:Localize Key="NotepointsSection" />
+                                                <Binding Path="EditableItem.Notepoints.Count" Mode="OneWay" />
+                                            </MultiBinding>
+                                        </views:NotepointsContainer.Title>
 
-                                                <ToggleButton
-                                                    FontSize="20"
-                                                    Foreground="Red"
-                                                    Grid.Column="2"
-                                                    HorizontalAlignment="Stretch"
-                                                    IsChecked="{Binding #root.CanEdit, Mode=TwoWay}"
-                                                    Padding="2"
-                                                    VerticalAlignment="Stretch"
-                                                    VerticalContentAlignment="Stretch"
-                                                    x:Name="toggleEdit">
-                                                    <ContentPresenter Classes="FontIcon" Content="&#xEB7E;" />
-                                                </ToggleButton>
+                                        <views:NotepointsContainer.ItemTemplate>
+                                            <DataTemplate x:DataType="models1:NotepointModel">
+                                                <Border>
 
-                                                <myControls:FontIconButton
-                                                    Classes="DefaultButton"
-                                                    Command="{Binding NotepointsHelper.DeleteCommand}"
-                                                    CommandParameter="{Binding #detailsGrid.RowSelection.SelectedItems, Mode=OneWay, FallbackValue={x:Null}}"
-                                                    Content="&#xE74D;"
-                                                    FontSize="20"
-                                                    Foreground="Red"
-                                                    Grid.Column="4"
-                                                    HorizontalAlignment="Stretch"
-                                                    Padding="2"
-                                                    VerticalAlignment="Stretch"
-                                                    x:Name="deleteButton" />
+                                                    <Border.Resources>
 
-                                                <TextBox
-                                                    Grid.Column="6"
-                                                    HorizontalAlignment="Stretch"
-                                                    Watermark="{local:Localize Key=Search}"
-                                                    x:Name="productGridSearch" />
+                                                        <utilities:BoolValueHolder x:Key="isMatch">
+                                                            <utilities:BoolValueHolder.Value>
+                                                                <MultiBinding
+                                                                    Converter="{x:Static local:StaticHelpers.IsMatchConverter}">
+                                                                    <Binding Path="Description" Mode="OneWay" />
+                                                                    <Binding ElementName="root"
+                                                                             Path="#root.NotepointsGridState.ContainHelper.Search"
+                                                                             Mode="OneWay" />
+                                                                    <Binding ElementName="root"
+                                                                             Path="#root.NotepointsGridState.ContainHelper.Comparsion"
+                                                                             Mode="OneWay" />
+                                                                </MultiBinding>
+                                                            </utilities:BoolValueHolder.Value>
+                                                        </utilities:BoolValueHolder>
 
-                                                <myControls:FontIconButton
-                                                    Classes="DefaultButton"
-                                                    Command="{Binding NotepointsHelper.ClearCommand}"
-                                                    Content="&#xE894;"
-                                                    FontSize="20"
-                                                    Grid.Column="8"
-                                                    HorizontalAlignment="Stretch"
-                                                    Margin="0"
-                                                    Padding="0"
-                                                    VerticalAlignment="Stretch"
-                                                    x:Name="clearButton">
-                                                    <Interaction.Behaviors>
-                                                        <behaviours:ControlIsEnabledChangedBehaviours />
-                                                    </Interaction.Behaviors>
-                                                </myControls:FontIconButton>
-                                            </Grid>
-                                        </Border>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="*" />
-                                                <RowDefinition Height="{Binding EditableItem.Notepoints.Count, Mode=OneWay, Converter={x:Static views:NoteView.CountToGridLengthConverter}}" />
-                                            </Grid.RowDefinitions>
+                                                        <utilities:BoolValueHolder x:Key="isEditable"
+                                                                Value="{Binding #root.NotepointsGridState.EditHelper.State, Mode=OneWay}" />
 
-                                            <TreeDataGrid
-                                                CanUserSortColumns="true"
-                                                DockPanel.Dock="Top"
-                                                HorizontalAlignment="Stretch"
-                                                Margin="3,0,3,0"
-                                                Source="{Binding EditableItem.Notepoints, Mode=OneWay, Converter={x:Static views:NoteView.ObservableNotepointsToTreeListConverter}}"
-                                                VerticalAlignment="Stretch"
-                                                x:Name="detailsGrid">
-                                                <TreeDataGrid.Styles>
-                                                    <Style Selector="TreeDataGridColumnHeader">
-                                                        <Setter Property="HorizontalContentAlignment" Value="Center" />
-                                                        <Setter Property="Margin" Value="5,3" />
-                                                        <Setter Property="FontFamily" Value="Cairo" />
-                                                    </Style>
-                                                </TreeDataGrid.Styles>
-                                            </TreeDataGrid>
+                                                    </Border.Resources>
 
-                                            <myControls:LiveChartWrapper
-                                                FontFamily="{StaticResource ElMessiriFont}"
-                                                Grid.Column="0"
-                                                Grid.Row="1"
-                                                IsVisible="{Binding EditableItem.Notepoints.Count, Mode=OneWay, Converter={x:Static views:NoteView.CountToBoolVisibleConverter}}"
-                                                LegendPositionAdjusted="Bottom"
-                                                Margin="0,10,15,0"
-                                                Source="{Binding EditableItem, Mode=OneWay, Converter={StaticResource ObjectToEnumerableObjectConverter}}"
-                                                VerticalAlignment="Stretch">
+                                                    <Border BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
+                                                            CornerRadius="8"
+                                                            local:ControlsExtensions.EnableBorderThickness="{Binding Source={StaticResource isMatch},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                            local:ControlsExtensions.EnabledBorderThickness="2"
+                                                            local:ControlsExtensions.DisabledBorderThickness="0"
+                                                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                                            x:Name="CardBorder">
 
-                                                <myControls:LiveChartWrapper.SeriesGetter>
-                                                    <MultiBinding Converter="{x:Static views:NoteView.SeriesGetterConverter}">
-                                                        <Binding Mode="OneWay" Path="EditableItem.Title" />
-                                                        <Binding Mode="OneWay" Path="SortedNotepoints" />
-                                                    </MultiBinding>
-                                                </myControls:LiveChartWrapper.SeriesGetter>
+                                                        <Expander Padding="3,5"
+                                                                  HorizontalAlignment="Stretch"
+                                                                  HorizontalContentAlignment="Stretch">
 
-                                                <avalonia:CartesianChart
-                                                    LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
-                                                    TooltipFindingStrategy="Automatic"
-                                                    TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
-                                                    XAxes="{Binding #root.XAxis}"
-                                                    YAxes="{Binding #root.YAxis}"
-                                                    ZoomMode="X">
-                                                    <!--
-                                                        Title="{Binding #root.TitleElement}"
-                                                    -->
-                                                    <avalonia:CartesianChart.Title>
-                                                        <visualElements:LabelVisual Text="Notepoints Datetime / Values" />
-                                                    </avalonia:CartesianChart.Title>
+                                                            <Expander.IsExpanded>
+                                                                <MultiBinding
+                                                                    Converter="{x:Static local:StaticHelpers.IsRefEqualConverter}">
+                                                                    <Binding Mode="OneWay" />
+                                                                    <Binding ElementName="root"
+                                                                             Path="NotepointsGridState.ExpanderChecker.Context"
+                                                                             Mode="OneWay" />
+                                                                </MultiBinding>
+                                                            </Expander.IsExpanded>
 
-                                                    <!--<avalonia:CartesianChart.Series>
-                                                        <views:NotepointSeries Name="{Binding EditableItem.Title, Mode=OneWay}" Values="{Binding SortedNotepoints, Mode=OneWay}" />
-                                                    </avalonia:CartesianChart.Series>-->
-                                                </avalonia:CartesianChart>
-                                            </myControls:LiveChartWrapper>
+                                                            <Interaction.Behaviors>
+                                                                <EventTriggerBehavior EventName="Expanding">
+                                                                    <CallMethodAction
+                                                                        TargetObject="{Binding #root.NotepointsGridState.ExpanderChecker, Mode=OneWay}"
+                                                                        MethodName="OnExpanding" />
+                                                                </EventTriggerBehavior>
+                                                                <EventTriggerBehavior EventName="Collapsed">
+                                                                    <CallMethodAction
+                                                                        TargetObject="{Binding #root.NotepointsGridState.ExpanderChecker, Mode=OneWay}"
+                                                                        MethodName="OnCollapsed" />
+                                                                </EventTriggerBehavior>
+                                                            </Interaction.Behaviors>
 
-                                        </Grid>
+                                                            <Expander.Header>
+                                                                <Border Padding="0,2,0,5">
+                                                                    <Grid RowDefinitions="*,*"
+                                                                          ColumnDefinitions="Auto,Auto,*,Auto">
+
+                                                                        <TextBlock Grid.Column="1"
+                                                                                Grid.RowSpan="2"
+                                                                                Margin="0,2,10,0"
+                                                                                Classes="FontIcon"
+                                                                                Foreground="IndianRed"
+                                                                                Text="&#xE783;"
+                                                                                HorizontalAlignment="Center"
+                                                                                VerticalAlignment="Center"
+                                                                                IsVisible="{Binding ValidationResult, Converter={x:Static myControls:ValidationControl.FailConverter}, Mode=OneWay}">
+
+                                                                            <ToolTip.Tip>
+                                                                                <ToolTip
+                                                                                    Content="{Binding AllErrors, Mode=OneWay}"
+                                                                                    IsVisible="{Binding ValidationResult, Converter={x:Static myControls:ValidationControl.FailConverter}, Mode=OneWay}" />
+                                                                            </ToolTip.Tip>
+
+                                                                        </TextBlock>
+
+                                                                        <myControls:CustomAutoCompleteBox
+                                                                            HorizontalAlignment="Stretch"
+                                                                            Classes="InlineAutoSuggestBoxStyle"
+                                                                            FontSize="{DynamicResource SubtitleTextBlockFontSize}"
+                                                                            FontWeight="Bold"
+                                                                            Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                            IsEnabled="{Binding Source={StaticResource isEditable}, Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                            local:ControlsExtensions.LoadedCommand="{Binding #root.NotepointsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                            local:ControlsExtensions.LoadedCommandArgument="{Binding #headerNameBox, Mode=OneWay}"
+                                                                            local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:NotepointSortingOptions.Description}"
+                                                                            x:Name="headerNameBox"
+                                                                            Grid.Row="0"
+                                                                            Grid.Column="2"
+                                                                            IsVisible="{Binding Description, Converter={x:Static local:StaticHelpers.NonEmptyStringConverter}, Mode=OneWay}">
+
+                                                                            <Interaction.Behaviors>
+                                                                                <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                                                    BoundPropertyName="Description"
+                                                                                    SuggestionSource="{Binding #root.((details:NoteDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}" />
+                                                                            </Interaction.Behaviors>
+                                                                        </myControls:CustomAutoCompleteBox>
+
+                                                                        <TextBlock Grid.Row="1"
+                                                                                Grid.Column="2"
+                                                                                IsVisible="{Binding Description, Converter={x:Static local:StaticHelpers.NonEmptyStringConverter}, Mode=OneWay}"
+                                                                                Margin="21,0,0,0">
+                                                                            <Run
+                                                                                Text="{Binding Datetime, StringFormat='dd-MMM-yy hh:mm tt', Mode=OneWay}" />
+                                                                            <Run Text="  :  " />
+                                                                            <Run
+                                                                                Text="{Binding Value,  StringFormat='0.###', Mode=OneWay}" />
+                                                                        </TextBlock>
+
+                                                                        <TextBlock Grid.Column="2"
+                                                                                Grid.Row="0"
+                                                                                Grid.RowSpan="2"
+                                                                                Text="{local:Localize Key=Empty}"
+                                                                                TextAlignment="Center"
+                                                                                VerticalAlignment="Center"
+                                                                                HorizontalAlignment="Center"
+                                                                                FontWeight="Bold"
+                                                                                FontSize="20"
+                                                                                IsVisible="{Binding Description, Converter={x:Static local:StaticHelpers.EmptyStringConverter}, Mode=OneWay}" />
+
+                                                                        <Border
+                                                                            Grid.Column="3"
+                                                                            Grid.Row="0"
+                                                                            Grid.RowSpan="2"
+                                                                            CornerRadius="10"
+                                                                            Padding="8,2"
+                                                                            MinHeight="30"
+                                                                            ClipToBounds="True">
+                                                                            <StackPanel Orientation="Horizontal"
+                                                                                    ClipToBounds="True"
+                                                                                    Spacing="4"
+                                                                                    VerticalAlignment="Center"
+                                                                                    Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                                                                                    IsHitTestVisible="False"
+                                                                                    IsVisible="{Binding Source={StaticResource isMatch}, Path=Value, Mode=OneWay, FallbackValue='Collapsed'}">
+                                                                                <TextBlock Text="&#xE721; &#xE73E;"
+                                                                                    Classes="FontIcon"
+                                                                                    FontSize="18"
+                                                                                    Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                                                            </StackPanel>
+                                                                        </Border>
+                                                                    </Grid>
+                                                                </Border>
+                                                            </Expander.Header>
+
+                                                            <Grid RowSpacing="3"
+                                                                  ColumnSpacing="5" RowDefinitions="*,*"
+                                                                  ColumnDefinitions="*,*">
+
+                                                                <HeaderedContentControl
+                                                                    Grid.ColumnSpan="2"
+                                                                    Header="{local:Localize Key=Description}">
+                                                                    <myControls:CustomAutoCompleteBox
+                                                                        HorizontalAlignment="Stretch"
+                                                                        Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                                        IsEnabled="{Binding Source={StaticResource isEditable}, Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                        local:ControlsExtensions.LoadedCommand="{Binding #root.NotepointsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                        local:ControlsExtensions.LoadedCommandArgument="{Binding #nameBox, Mode=OneWay}"
+                                                                        local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:NotepointSortingOptions.Description}"
+                                                                        x:Name="nameBox">
+
+                                                                        <Interaction.Behaviors>
+                                                                            <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                                                BoundPropertyName="Description"
+                                                                                SuggestionSource="{Binding #root.((details:NoteDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}" />
+                                                                        </Interaction.Behaviors>
+                                                                    </myControls:CustomAutoCompleteBox>
+                                                                </HeaderedContentControl>
+
+                                                                <myControls:DateTimePicker Grid.Row="1"
+                                                                        Grid.Column="0"
+                                                                        HorizontalAlignment="Stretch"
+                                                                        Header="{local:Localize Key=LogDatetime}"
+                                                                        AllowNullInput="False"
+                                                                        DisplayFormat="yyyy-MMM-dd hh:mm tt"
+                                                                        SelectedValue="{Binding Datetime, Mode=TwoWay}"
+                                                                        IsEnabled="{Binding Source={StaticResource isEditable}, Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                        local:ControlsExtensions.LoadedCommand="{Binding #root.NotepointsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                        local:ControlsExtensions.LoadedCommandArgument="{Binding #datetimePicker, Mode=OneWay}"
+                                                                        local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:NotepointSortingOptions.Date}"
+                                                                        x:Name="datetimePicker" />
+
+                                                                <HeaderedContentControl
+                                                                    Grid.Row="1"
+                                                                    Grid.Column="1"
+                                                                    Header="{local:Localize Key=Value}">
+                                                                    <NumericUpDown
+                                                                        HorizontalAlignment="Stretch"
+                                                                        IsEnabled="{Binding Source={StaticResource isEditable}, Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                        Minimum="0"
+                                                                        FormatString="0.##"
+                                                                        PlaceholderText="1.00"
+                                                                        ShowButtonSpinner="False"
+                                                                        Value="{Binding Value, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}"
+                                                                        local:ControlsExtensions.LoadedCommand="{Binding #root.NotepointsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                        local:ControlsExtensions.LoadedCommandArgument="{Binding #valueBox, Mode=OneWay}"
+                                                                        local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:NotepointSortingOptions.Value}"
+                                                                        x:Name="valueBox" />
+                                                                </HeaderedContentControl>
+                                                            </Grid>
+                                                        </Expander>
+                                                    </Border>
+                                                </Border>
+                                            </DataTemplate>
+                                        </views:NotepointsContainer.ItemTemplate>
+                                    </views:NotepointsContainer>
+
+                                    <DockPanel Margin="0,93,0,-1.5"
+                                               LastChildFill="True"
+                                               HorizontalAlignment="Stretch"
+                                               VerticalAlignment="{Binding #ChartToggle.IsChecked, Mode=OneWay, Converter={x:Static views:NoteView.ChartPanelAlignmentConverter}}"
+                                               Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                               IsVisible="{Binding EditableItem.Notepoints.Count, Converter={x:Static local:StaticHelpers.GreaterThanZeroConverter}, Mode=OneWay}">
+
+                                        <ToggleButton Content="{local:FontIcon Glyph=&#xE9D2;}"
+                                                      BorderThickness="0"
+                                                      Padding="13,8"
+                                                      CornerRadius="8,0,0,8"
+                                                      HorizontalAlignment="Right"
+                                                      VerticalAlignment="Stretch"
+                                                      HorizontalContentAlignment="Center"
+                                                      ToolTip.Tip="{local:Localize Key=Charting}"
+                                                      DockPanel.Dock="Top"
+                                                      ZIndex="9999"
+                                                      x:Name="ChartToggle">
+                                            <ToggleButton.Resources>
+                                                <StaticResource x:Key="ToggleButtonBackgroundChecked"
+                                                                ResourceKey="ButtonBackground" />
+                                                <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver"
+                                                                ResourceKey="ButtonBackgroundPointerOver" />
+                                                <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed"
+                                                                ResourceKey="ButtonBackgroundPressed" />
+                                                <StaticResource x:Key="ToggleButtonForegroundChecked"
+                                                                ResourceKey="ButtonForeground" />
+                                                <StaticResource x:Key="ToggleButtonForegroundCheckedPointerOver"
+                                                                ResourceKey="ButtonForeground" />
+                                            </ToggleButton.Resources>
+                                        </ToggleButton>
+
+                                        <avalonia:CartesianChart
+                                            FontFamily="{StaticResource ElMessiriFont}"
+                                            IsVisible="{Binding #ChartToggle.IsChecked, Mode=OneWay}"
+                                            Margin="5,7"
+                                            XAxes="{Binding #root.XAxis}"
+                                            YAxes="{Binding #root.YAxis}"
+                                            LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                                            FindingStrategy="Automatic"
+                                            TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                                            ZoomMode="X">
+
+                                            <avalonia:CartesianChart.Title>
+                                                <visualElements:LabelVisual Text="Notepoints Datetime / Values" />
+                                            </avalonia:CartesianChart.Title>
+
+                                            <avalonia:CartesianChart.Series>
+                                                <avalonia:XamlLineSeries
+                                                    x:TypeArguments="models1:NotepointModel"
+                                                    LineSmoothness="8"
+                                                    Name="{Binding EditableItem.Title, Mode=OneWay}"
+                                                    Values="{Binding SortedNotepoints, Mode=OneWay}"
+                                                    Mapping="{x:Static views:NoteView.NotepointMapping}"
+                                                    DataLabelsFormatter="{x:Static views:NoteView.NotepointChartPointFormatter}">
+
+                                                    <avalonia:XamlLineSeries.Stroke>
+                                                        <painting:SolidColorPaint Color="{x:Static sk:SKColors.White}"
+                                                                StrokeThickness="2.5" />
+                                                    </avalonia:XamlLineSeries.Stroke>
+                                                </avalonia:XamlLineSeries>
+                                            </avalonia:CartesianChart.Series>
+
+                                        </avalonia:CartesianChart>
+
+                                        <!--
+                                        <myControls:LiveChartWrapper
+                                            FontFamily="{StaticResource ElMessiriFont}"
+                                            IsVisible="{Binding #ChartToggle.IsChecked, Mode=OneWay}"
+                                            LegendPositionAdjusted="Bottom"
+                                            Margin="0,10,15,0"
+                                            Source="{Binding SortedNotepoints, Mode=OneWay}"
+                                            VerticalAlignment="Stretch"
+                                            x:Name="notepointsChart">
+
+                                            <myControls:LiveChartWrapper.SeriesGetter>
+                                                <MultiBinding
+                                                    Converter="{x:Static views:NoteView.SeriesGetterConverter}">
+                                                    <Binding Mode="OneWay" Path="EditableItem.Title" />
+                                                    <Binding Mode="OneWay" Path="SortedNotepoints" />
+                                                </MultiBinding>
+                                            </myControls:LiveChartWrapper.SeriesGetter>
+
+                                            <avalonia:CartesianChart
+                                                LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                                                FindingStrategy="Automatic"
+                                                TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
+                                                XAxes="{Binding #root.XAxis}"
+                                                YAxes="{Binding #root.YAxis}"
+                                                ZoomMode="X">
+                                                
+                                                <avalonia:CartesianChart.Title>
+                                                    <visualElements:LabelVisual Text="Notepoints Datetime / Values" />
+                                                </avalonia:CartesianChart.Title>
+                                            </avalonia:CartesianChart>
+                                        </myControls:LiveChartWrapper>-->
+
                                     </DockPanel>
-                                </Border>
+                                </Grid>
 
                             </TabItem>
                         </TabControl.Items>

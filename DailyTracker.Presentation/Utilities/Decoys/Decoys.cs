@@ -92,11 +92,11 @@ internal static class Decoys
 
     // internal static FinancesDashboardViewModel DecoyFinanceDashboardViewModel = new FinancesDashboardViewModel(DecoyCommonServices, new DecoyAlertsMonitor())
     // {
-    //     LineChartSeries = new ObservableRangedCollection<ChartLineSeries>(
+    //     LineChartSeries = new ObservableRangedCollection<ChartSeries>(
     //     [
-    //         new ChartLineSeries("Income", [new ChartDataPoint(new DateTime(2024,1,1),150)],ChartType.Column),
-    //         new ChartLineSeries("Expense", [new ChartDataPoint(new DateTime(2024,1,1),-50)],ChartType.Column),
-    //         new ChartLineSeries("Net", [new ChartDataPoint(new DateTime(2024,1,1),100)],ChartType.Column),
+    //         new ChartSeries("Income", [new ChartDataPoint(new DateTime(2024,1,1),150)],ChartType.Column),
+    //         new ChartSeries("Expense", [new ChartDataPoint(new DateTime(2024,1,1),-50)],ChartType.Column),
+    //         new ChartSeries("Net", [new ChartDataPoint(new DateTime(2024,1,1),100)],ChartType.Column),
     //     ])
     // };
 
@@ -141,26 +141,6 @@ public sealed partial class DecoyGridListViewModel : GenericListViewModel<TodoMo
     [RelayCommand]
     private Task OnFilterLastMonthOnly()
     {
-        var now = DateTime.Now;
-
-        ListFilter.UpdateFilter(
-        [
-            /*new FilterCriteriaItem(
-                typeof(TodoEntity).GetProperty(nameof(TodoEntity.DoneDate))!,
-                null,
-                null,
-                now.RoundedToDay().AddMonths(-1),
-                null,
-                false),
-
-            new FilterCriteriaItem(
-                typeof(TodoEntity).GetProperty(nameof(TodoEntity.DoneDate))!,
-                null,
-                null,
-                now,
-                FilterItemsConcatenationMethod.And,
-                false),*/
-        ]);
 
         return SubmitFilterCommand.TryExecuteAsync();
     }

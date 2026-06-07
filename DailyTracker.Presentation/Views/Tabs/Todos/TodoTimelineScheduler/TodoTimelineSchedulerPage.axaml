@@ -3,93 +3,77 @@
     x:Class="DailyTracker.Views.TodoTimelineSchedulerPage"
     x:DataType="scheduler:TodoSchedulerViewModel"
     xmlns="https://github.com/avaloniaui"
-    xmlns:calendar="clr-namespace:SatialInterfaces.Controls.Calendar;assembly=CalendarControl"
     xmlns:controls="using:DailyTracker.Controls"
-    xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:DailyTracker"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:appointment="clr-namespace:DailyTracker.Base.Application.Appointments;assembly=BuildBase.Application"
-    xmlns:scheduler="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Scheduler;assembly=DailyTracker.MVVM">
-
-    <!--  Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"  -->
-
-    <UserControl.Resources>
-
-        <DataTemplate x:DataType="x:String" x:Key="ListHeaderTemplate">
-            <TextBlock FontSize="18" Margin="6,4,0,0">
-                <Run Text="{local:Localize Key=TodosCount}" />
-                <Run Foreground="Gray" Text="{Binding}" />
-            </TextBlock>
-        </DataTemplate>
-
-    </UserControl.Resources>
-
+    xmlns:scheduler="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Scheduler;assembly=DailyTracker.MVVM"
+    xmlns:views="clr-namespace:DailyTracker.Views">
 
     <Grid HorizontalAlignment="Stretch" RowDefinitions="Auto,*">
 
         <Border Padding="3,7,3,5">
-            <Grid ColumnDefinitions="Auto,*">
+        <Grid ColumnDefinitions="Auto,*">
 
-                <Border Grid.Column="0" Padding="5,0">
-                    <StackPanel
-                        Orientation="Horizontal"
-                        Spacing="4"
-                        VerticalAlignment="Center">
+        <Border Padding="5,0"
+                Grid.Column="0">
+            <StackPanel
+                Orientation="Horizontal"
+                Spacing="4"
+                VerticalAlignment="Center">
 
-                        <TextBlock
-                            FontSize="18"
-                            HorizontalAlignment="Center"
-                            Margin="6,6,0,0"
-                            Text="{local:Localize Key=TodosCount}"
-                            VerticalAlignment="Center" />
+                <TextBlock
+                    FontSize="18"
+                    HorizontalAlignment="Center"
+                    Margin="6,0,0,0"
+                    Text="{local:Localize Key=TodosCount}"
+                    VerticalAlignment="Center" />
 
-                        <controls:OperationBusyContentSwitcher
-                            BaseOperation="{Binding RefreshOperation, Mode=OneWay}"
-                            HorizontalAlignment="Center"
-                            LoadingMode="OnlyLoadingTemplate"
-                            MinWidth="100"
-                            VerticalAlignment="Center">
+                <controls:OperationBusyContentSwitcher
+                    BaseOperation="{Binding RefreshOperation, Mode=OneWay}"
+                    HorizontalAlignment="Center"
+                    LoadingMode="OnlyLoadingTemplate"
+                    Margin="3,3,3,0"
+                    VerticalAlignment="Center">
 
-                            <controls:OperationBusyContentSwitcher.LoadingControl>
-                                <controls:Shimmer
-                                    IsLoading="{Binding RefreshOperation.BusyState.IsBusy, Mode=OneWay}"
-                                    ItemTemplate="{StaticResource GenericLabelShimmer}"
-                                    Padding="5,0" />
-                            </controls:OperationBusyContentSwitcher.LoadingControl>
+                    <controls:OperationBusyContentSwitcher.LoadingControl>
+                        <controls:Shimmer
+                            IsLoading="{Binding RefreshOperation.BusyState.IsBusy, Mode=OneWay}"
+                            ItemTemplate="{StaticResource GenericLabelShimmer}"
+                            Padding="5,0" />
+                    </controls:OperationBusyContentSwitcher.LoadingControl>
 
-                            <TextBlock
-                                FontSize="18"
-                                Foreground="Gray"
-                                HorizontalAlignment="Center"
-                                Text="{Binding Title, Mode=OneWay}"
-                                VerticalAlignment="Center" />
-                        </controls:OperationBusyContentSwitcher>
+                    <TextBlock
+                        FontSize="18"
+                        Foreground="Gray"
+                        Text="{Binding Title, Mode=OneWay}" />
+                </controls:OperationBusyContentSwitcher>
 
-                    </StackPanel>
-                </Border>
-                <StackPanel
-                    Grid.Column="1"
-                    HorizontalAlignment="Right"
-                    Orientation="Horizontal"
-                    Spacing="5">
-
-                    <controls:DateTimePicker
-                        Header="{local:Localize Key=QuickDatetime}"
-                        HorizontalAlignment="Stretch"
-                        x:Name="desiredDateTimePicker" />
-
-                    <Button
-                        Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
-                        Command="{Binding GoToDateCommand, Mode=OneWay}"
-                        CommandParameter="{Binding #desiredDateTimePicker.SelectedValue, Mode=OneWay}"
-                        CornerRadius="9">
-                        <controls1:SymbolIcon Foreground="Gray" Symbol="{local:Localize Key=loginButtonSymbol.Symbol}" />
-                    </Button>
-                </StackPanel>
-            </Grid>
+            </StackPanel>
+            
         </Border>
+            <StackPanel
+                Grid.Column="1"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal"
+                Spacing="5">
+
+                <controls:DateTimePicker
+                    Header="{local:Localize Key=QuickDatetime}"
+                    HorizontalAlignment="Stretch"
+                    x:Name="desiredDateTimePicker" />
+
+                <Button
+                    Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
+                    Command="{Binding GoToDateCommand, Mode=OneWay}"
+                    CommandParameter="{Binding #desiredDateTimePicker.SelectedValue, Mode=OneWay}"
+                    CornerRadius="9"
+                    Content="Go"/>
+            </StackPanel>
+        </Grid>
+        </Border>
+        
         <controls:OperationBusyContentSwitcher
             BaseOperation="{Binding RefreshOperation, Mode=OneWay}"
             Grid.Row="1"
@@ -111,92 +95,11 @@
 
             </controls:OperationBusyContentSwitcher.LoadingControl>
 
-            <Grid RowDefinitions="Auto,*">
-
-                <controls:ComparableRange
-                    HorizontalAlignment="Stretch"
-                    Margin="20,0"
-                    MinHeight="25"
-                    Orientation="Horizontal"
-                    Source="{Binding Timeline, Mode=OneWay}"
-                    VerticalAlignment="Stretch" />
-
-                <calendar:CalendarControl
-                    AutoScrollToSelectedItem="True"
-                    CurrentWeek="{Binding Start, Mode=OneWay}"
-                    FirstDayOfWeek="Saturday"
-                    Grid.Row="1"
-                    Padding="10"
-                    VerticalContentAlignment="Center"
-                    WeekendIsVisible="True"
-                    x:Name="scheduler">
-                    <calendar:CalendarControl.ItemTemplate>
-                        <DataTemplate x:DataType="appointment:Appointment">
-                            <calendar:AppointmentControl
-                                Begin="{Binding Start}"
-                                End="{Binding End}"
-                                Text="{Binding Description}" />
-                        </DataTemplate>
-                    </calendar:CalendarControl.ItemTemplate>
-                </calendar:CalendarControl>
-                <!--
-    <dxsch:SchedulerControl
-        x:Name="scheduler"
-        Grid.Row="1"
-        Padding="10"
-        VerticalContentAlignment="Center"
-        ActiveViewIndex="3"
-        AppointmentsDisplayMode="ShowAll"
-        FirstDayOfWeek="Saturday"
-        Start="{Binding Start, Mode=OneWay}">
-
-        <dx:Interaction.Behaviors>
-            <dx:EventToCommand
-                Command="{Binding IntervalChangedCommand}"
-                CommandParameter="{x:Bind GetDateTimeRanges(scheduler.VisibleIntervals), Mode=OneWay}"
-                EventName="VisibleIntervalsChanged" />
-
-            <dx:EventToCommand
-                Command="{Binding IntervalChangedCommand}"
-                CommandParameter="{x:Bind GetDateTimeRanges(scheduler.VisibleIntervals), Mode=OneWay}"
-                EventName="Loaded" />
-        </dx:Interaction.Behaviors>
-
-        ~1~<dxsch:SchedulerControl.Views>
-            <dxsch:WorkWeekView Caption="Week View" />
-            <dxsch:WeekView Caption="Work Week View" />
-            <dxsch:MonthView Caption="Month View" />
-            <dxsch:DayView Caption="Day View">
-                <dxsch:DayView.TimeRulers>
-                    <dxsch:TimeRulerCollection>
-                        <dxsch:TimeRuler AlwaysShowTimeDesignator="True" ShowMinutes="True" />
-                    </dxsch:TimeRulerCollection>
-                </dxsch:DayView.TimeRulers>
-            </dxsch:DayView>
-
-        </dxsch:SchedulerControl.Views>@1@
-
-        <dxsch:Calendar AppointmentsSource="{Binding Appointments, Mode=OneWay}" LabelsSource="{Binding Labels, Mode=OneWay}">
-            <dxsch:Calendar.AppointmentMappings>
-                <dxsch:AppointmentMappings
-                    AllDay="AllDay"
-                    Description="Description"
-                    End="End"
-                    Id="Id"
-                    LabelId="LabelId"
-                    Location="Location"
-                    RecurrenceRule="RecurrenceInfo"
-                    Start="Start"
-                    Subject="Subject" />
-            </dxsch:Calendar.AppointmentMappings>
-            <dxsch:Calendar.LabelMappings>
-                <dxsch:AppointmentLabelMappings Caption="Caption" Id="Id" />
-            </dxsch:Calendar.LabelMappings>
-        </dxsch:Calendar>
-
-    </dxsch:SchedulerControl>-->
-            </Grid>
-
+            <views:TodoTimelineScheduler
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                DataContext="{Binding  Mode=OneWay}"
+                x:Name="scheduler" />
         </controls:OperationBusyContentSwitcher>
     </Grid>
 </UserControl>

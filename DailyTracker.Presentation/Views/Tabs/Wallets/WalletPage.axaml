@@ -98,7 +98,7 @@
                                             BasedOn="{StaticResource {x:Type ListBoxItem}}"
                                             TargetType="ListBoxItem"
                                             x:DataType="summaryItems:ISummaryItem">
-                                            <Setter Property="(local:ControlExtensions.DoubleTappedCommand)" Value="{Binding ElementName=root, Path=((homeViewModel:WalletViewModel)DataContext).NodeIdTappedCommand, Mode=OneWay}" />
+                                            <Setter Property="(local:ControlsExtensions.DoubleTappedCommand)" Value="{Binding ElementName=root, Path=((homeViewModel:WalletViewModel)DataContext).NodeIdTappedCommand, Mode=OneWay}" />
                                         </ControlTheme>
                                     </ListBox.ItemContainerTheme>
 

@@ -7,8 +7,8 @@ namespace DailyTracker.Presentation.Utilities.Decoys;
 
 sealed class DecoyNotificationsMonitor : INotificationsMonitor
 {
-    public MonitorData UpcomingNotificationsData { get; }
-    public MonitorData RequiredNotificationsData { get; }
+    public MonitorData UpcomingData { get; }
+    public MonitorData RequiredData { get; }
 
     public IAsyncEnumerable<T> GetRequiredNotificationsAs<T>(ExpressionFuncDecoy<NotificationEntity, T> selector,
         CancellationToken cancellationToken = default) => new NotificationEntity[]

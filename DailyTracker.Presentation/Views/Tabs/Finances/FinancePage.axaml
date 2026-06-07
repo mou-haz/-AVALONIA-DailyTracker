@@ -101,7 +101,7 @@
                                             BasedOn="{StaticResource {x:Type ListBoxItem}}"
                                             TargetType="ListBoxItem"
                                             x:DataType="summaryItems:ISummaryItem">
-                                            <Setter Property="(local:ControlExtensions.DoubleTappedCommand)" Value="{Binding ElementName=root, Path=((homeViewModel:FinanceViewModel)DataContext).NodeIdTappedCommand, Mode=OneWay}" />
+                                            <Setter Property="(local:ControlsExtensions.DoubleTappedCommand)" Value="{Binding ElementName=root, Path=((homeViewModel:FinanceViewModel)DataContext).NodeIdTappedCommand, Mode=OneWay}" />
                                         </ControlTheme>
                                     </ListBox.ItemContainerTheme>
 
@@ -165,7 +165,7 @@
                             <avalonia:CartesianChart
                                 FindingStrategy="CompareAll"
                                 LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
-                                Name="financeChart"
+                                x:Name="financeChart"
                                 Title="{Binding #root.TitleElement}"
                                 TooltipTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
                                 XAxes="{Binding #root.XAxis}"

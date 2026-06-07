@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -6,6 +6,8 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <Platforms>AnyCPU;x64;x86;ARM64</Platforms>
     <LangVersion>preview</LangVersion>
+    <Configurations>Debug;Release;Android</Configurations>
+    <RootNamespace>DailyTracker</RootNamespace>
   </PropertyGroup>
   
   <ItemGroup>
@@ -21,6 +23,7 @@
     <PackageReference Include="Avalonia.Labs.Controls" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" />
     
     <PackageReference Include="Xaml.Behaviors.Avalonia" />
       
@@ -29,25 +32,17 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\WINUI3.DailyTracker\DailyTracker\DailyTracker.SharedUI\DailyTracker.SharedUI.csproj" />
-    <ProjectReference Include="..\..\..\[CSharp]Project\LiveCharts\LiveCharts2\src\skiasharp\LiveChartsCore.SkiaSharp.Avalonia\LiveChartsCore.SkiaSharpView.Avalonia.csproj" />
     <ProjectReference Include="..\..\Avalonia.Controls.TreeDataGrid\src\Avalonia.Controls.TreeDataGrid\Avalonia.Controls.TreeDataGrid.csproj" />
     <ProjectReference Include="..\..\FluentAvalonia\FluentAvalonia\src\FluentAvalonia\FluentAvalonia.csproj" />
     <ProjectReference Include="..\..\SimpleShimmer\SimpleShimmer.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <AdditionalFiles Include="Views\Popups\WalletProfitPopup\WalletProfitPopup.axaml" />
+    <Folder Include="Controls\CalendarView\" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="MainWindow.axaml.cs">
-      <DependentUpon>MainWindow.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Views\Tabs\Wallets\WalletPage.axaml.cs">
-      <DependentUpon>TodoPage.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
+    <AdditionalFiles Include="Styles\ControlStyles\CalendarView\AvaloniaCalendarView.axaml" />
   </ItemGroup>
 
 </Project>

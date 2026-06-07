@@ -23,7 +23,7 @@ public sealed partial class DateTimePicker
         }
         else if (TryExtractDatetimeFromTextbox(out var result, out var _) && SelectedValue != result)
         {
-            SelectedValue = result?;
+            SelectedValue = result;
         }
     }
 }

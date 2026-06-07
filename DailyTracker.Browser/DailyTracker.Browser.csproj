@@ -4,6 +4,7 @@
     <OutputType>Exe</OutputType>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <WasmNativeBuild>true</WasmNativeBuild>
+    <Configurations>Debug;Release;Android</Configurations>
   </PropertyGroup>
 
   <ItemGroup>

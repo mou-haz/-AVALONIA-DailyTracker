@@ -1,15 +1,26 @@
+using DailyTracker.MVVM.Finances.Models.Product;
+
 namespace DailyTracker.Views;
 
 public sealed partial class FinanceDetailsTemplateControl : BaseCustomDetails
 {
+    #region ProductsGridState
+
+    public static readonly StyledProperty<SubItemsContainerWithExpanderStateHolder> ProductsGridStateProperty =
+        AvaloniaProperty.Register<FinanceDetailsTemplateControl, SubItemsContainerWithExpanderStateHolder>(
+            nameof(ProductsGridState));
+
+    public SubItemsContainerWithExpanderStateHolder ProductsGridState
+    {
+        get => GetValue(ProductsGridStateProperty);
+        set => SetValue(ProductsGridStateProperty, value);
+    }
+
+    #endregion
+
     public FinanceDetailsTemplateControl()
     {
         InitializeComponent();
-        
-        detailsGrid.AddWeakSelectionChangedListener(treeDataGrid =>
-        {
-            deleteButton.CommandParameter = treeDataGrid.RowSelection?.SelectedItems?.AsList();
-        });
     }
 
     protected override void UpdateToMiniLayout()
@@ -39,4 +50,26 @@ public sealed partial class FinanceDetailsTemplateControl : BaseCustomDetails
         Grid.SetRow(datesAndProductsPanel, 0);
         Grid.SetRowSpan(datesAndProductsPanel, 3);
     }
+    
+    private Expander? _currentExpanded;
+
+    private void OnProductItemExpanding(object sender, CancelRoutedEventArgs args)
+    {
+        if (_currentExpanded == sender)
+        {
+            return;
+        }
+
+        _currentExpanded?.IsExpanded = false;
+        _currentExpanded = sender as Expander;
+    }
+
+    private void OnProductItemCollapsed(object sender, RoutedEventArgs args)
+    {
+        if ((sender as Expander)?.DataContext is ProductModel model)
+        {
+            model.ValidateAllProperties();
+        }
+    }
+
 }

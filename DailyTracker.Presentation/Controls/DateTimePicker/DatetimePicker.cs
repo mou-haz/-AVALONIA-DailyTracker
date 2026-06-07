@@ -89,7 +89,7 @@ public sealed partial class DateTimePicker : TemplatedControl
         textbox.GotFocus -= HandleTextboxFocus;
         textbox.LostFocus -= HandleTextboxLosingFocus;
 
-        listener.Dispose();
+        listener?.Dispose();
         textbox.KeyUp -= KeydownWeakListener.OnEvent; 
 
         textbox.PointerReleased -= HandlePointerPressed;

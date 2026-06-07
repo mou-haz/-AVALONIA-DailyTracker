@@ -7,7 +7,6 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:shimmer="using:SimpleShimmer"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:labelSource="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Dashboard.LabelSource;assembly=BuildBase.MVVM"
     xmlns:navigation1="clr-namespace:DailyTracker.Base.Application.Navigation;assembly=BuildBase.Application"
     xmlns:labels="clr-namespace:DailyTracker.MVVM.Base.ViewModels.Dashboard.Labels;assembly=BuildBase.MVVM">
     

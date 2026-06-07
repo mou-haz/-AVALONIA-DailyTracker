@@ -82,7 +82,7 @@ public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithView
         }
     }
 
-    public Func<object, ISeries[]> TodoSeriesGetter => series => series is ChartLineSeries chart
+    public Func<object, ISeries[]> TodoSeriesGetter => series => series is ChartSeries chart
         ? DefaultLiveChart.GetDefaultLineSeries(chart, (point, index) =>
         {
             var strName = point.Name is DateTime dateTime
@@ -107,7 +107,7 @@ public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithView
 
     public static StackedRowSeries<ChartDataPoint>[] FinanceColumnSeriesGetter(object obj)
     {
-        if (obj is not ChartLineSeries chartSeries)
+        if (obj is not ChartSeries chartSeries)
         {
             return null;
         }

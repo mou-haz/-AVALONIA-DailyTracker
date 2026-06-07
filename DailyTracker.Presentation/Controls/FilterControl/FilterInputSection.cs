@@ -14,4 +14,17 @@ public class FilterInputSection : TemplatedControl
         AvaloniaProperty.Register<FilterInputSection, DomainEntityFilterBase>(nameof(Filter));
 
     #endregion
+    
+    #region Orientation
+
+    public Orientation Orientation
+    {
+        get => GetValue(OrientationProperty);
+        set => SetValue(OrientationProperty, value);
+    }
+
+    public static readonly StyledProperty<Orientation> OrientationProperty =
+        AvaloniaProperty.Register<FilterInputSection, Orientation>(nameof(Orientation));
+
+    #endregion
 }

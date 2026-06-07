@@ -37,7 +37,7 @@
                                 </Panel>
                                 
                                 <CheckBox Grid.Column="1"
-                                          IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected, Mode=TwoWay}" />
+                                          IsChecked="{Binding RelativeSource={RelativeSource AncestorType=TreeViewItem}, Path=IsSelected, Mode=TwoWay}" />
                                 
                                 <ContentPresenter Name="PART_HeaderPresenter"
                                                   Grid.Column="2"

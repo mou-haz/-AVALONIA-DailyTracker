@@ -1,8 +1,9 @@
 ﻿using DailyTracker.Base.Application.Navigation;
+using FluentAvalonia.UI.Controls;
 
 namespace DailyTracker.Styles;
 
-public class NavigationItemTemplateSelector : FluentAvalonia.UI.Controls.DataTemplateSelector
+public class NavigationItemTemplateSelector : DataTemplateSelector
 {
     public DataTemplate NavigationItemTemplate { get; set; }
     public DataTemplate NavigationItemSeparatorTemplate { get; set; }

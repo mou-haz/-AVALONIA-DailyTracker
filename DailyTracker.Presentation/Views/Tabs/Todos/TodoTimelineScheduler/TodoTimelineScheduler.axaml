@@ -1,0 +1,127 @@
+﻿<Border
+    x:Class="DailyTracker.Views.TodoTimelineScheduler"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:scheduler="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Scheduler;assembly=DailyTracker.MVVM"
+    xmlns:calendar="clr-namespace:SatialInterfaces.Controls.Calendar;assembly=CalendarControl"
+    xmlns:appointment="clr-namespace:DailyTracker.Base.Application.Appointments;assembly=BuildBase.Application"
+    xmlns:views="clr-namespace:DailyTracker.Views"
+    Padding="3,10,0,0"
+    x:DataType="scheduler:TodoSchedulerViewModel"
+    mc:Ignorable="d">
+
+    <Grid>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <myControls:ComparableRange
+        Grid.Column="0"
+        MinHeight="25"
+        Margin="25,0,0,0"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        Orientation="Horizontal"
+        Source="{Binding Timeline, Mode=OneWay}" />
+
+    <!--
+    <myControls:CalendarView
+        Grid.Row="1"
+        Padding="10"
+        VerticalContentAlignment="Center"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        x:Name="scheduler"
+        DateEvents="{Binding  Appointments, Converter={x:Static views:TodoTimelineScheduler.AppointmentToEventConverter}, Mode=OneWay}"
+        ViewDate="{Binding Start, Mode=OneWay}"
+        ViewType="Week"/>-->
+    
+    <calendar:CalendarControl
+        AutoScrollToSelectedItem="True"
+        CurrentWeek="{Binding Start, Mode=OneWay}"
+        FirstDayOfWeek="Saturday"
+        Grid.Row="1"
+        Padding="10"
+        VerticalContentAlignment="Center"
+        WeekendIsVisible="True"
+        x:Name="scheduler">
+        <calendar:CalendarControl.ItemTemplate>
+            <DataTemplate x:DataType="appointment:Appointment">
+                <calendar:AppointmentControl
+                    Begin="{Binding Start}"
+                    End="{Binding End}"
+                    Text="{Binding Description}" />
+            </DataTemplate>
+        </calendar:CalendarControl.ItemTemplate>
+    </calendar:CalendarControl>
+    
+    <!--
+    <calendar:CalendarControl
+        AutoScrollToSelectedItem="True"
+        CurrentWeek="{Binding Start, Mode=OneWay}"
+        FirstDayOfWeek="Saturday"
+        Grid.Row="1"
+        Padding="10"
+        VerticalContentAlignment="Center"
+        WeekendIsVisible="True"
+        x:Name="scheduler">
+        <calendar:CalendarControl.ItemTemplate>
+            <DataTemplate x:DataType="appointment:Appointment">
+                <calendar:AppointmentControl
+                    Begin="{Binding Start}"
+                    End="{Binding End}"
+                    Text="{Binding Description}" />
+            </DataTemplate>
+        </calendar:CalendarControl.ItemTemplate>
+    </calendar:CalendarControl>
+    -->
+    
+    <!--
+    <dxsch:SchedulerControl
+        x:Name="scheduler"
+        Grid.Row="1"
+        HorizontalAlignment="Stretch"
+        HorizontalContentAlignment="Stretch"
+        VerticalContentAlignment="Stretch"
+        ActiveViewIndex="3"
+        AppointmentsDisplayMode="ShowAll"
+        FirstDayOfWeek="Saturday"
+        Start="{x:Bind ViewModel.Start, Mode=OneWay}">
+
+        <dx:Interaction.Behaviors>
+            <dx:EventToCommand
+                Command="{x:Bind ViewModel.IntervalChangedCommand}"
+                CommandParameter="{x:Bind GetDateTimeRanges(scheduler.VisibleIntervals), Mode=OneWay}"
+                EventName="VisibleIntervalsChanged" />
+
+            <dx:EventToCommand
+                Command="{x:Bind ViewModel.IntervalChangedCommand}"
+                CommandParameter="{x:Bind GetDateTimeRanges(scheduler.VisibleIntervals), Mode=OneWay}"
+                EventName="Loaded" />
+        </dx:Interaction.Behaviors>
+
+        <dxsch:Calendar AppointmentsSource="{x:Bind ViewModel.Appointments, Mode=OneWay}" LabelsSource="{x:Bind ViewModel.Labels, Mode=OneWay}">
+            <dxsch:Calendar.AppointmentMappings>
+                <dxsch:AppointmentMappings
+                    AllDay="AllDay"
+                    Description="Description"
+                    End="End"
+                    LabelId="LabelId"
+                    Location="Location"
+                    RecurrenceRule="RecurrenceInfo"
+                    Start="Start"
+                    Subject="Subject" />
+            </dxsch:Calendar.AppointmentMappings>
+            <dxsch:Calendar.LabelMappings>
+                <dxsch:AppointmentLabelMappings Caption="Caption" Id="Id" />
+            </dxsch:Calendar.LabelMappings>
+        </dxsch:Calendar>
+
+    </dxsch:SchedulerControl>-->
+    </Grid>
+
+</Border>

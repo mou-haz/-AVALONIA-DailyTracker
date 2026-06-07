@@ -1,5 +1,4 @@
-using Avalonia.Controls.Presenters;
-using Avalonia.Diagnostics;
+using DailyTracker.Base.Domain.Common.Collections.Observable;
 using DailyTracker.MVVM.Base.ViewModels.Tabs;
 using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
 
@@ -10,7 +9,6 @@ public abstract partial class TabHolderPage : UserControl, IPageWithViewModel<Ta
     public TabHolderPage()
     {
         InitializeComponent();
-        //DataContext = Ioc.Default.GetService<MainTabsHolderViewModel>();
     }
 
     public TabHolderBaseViewModel PageViewModelImpl => DataContext as TabHolderBaseViewModel;
@@ -26,13 +24,13 @@ public abstract partial class TabHolderPage : UserControl, IPageWithViewModel<Ta
         return Task.CompletedTask;
     }
 
-    private async void MainFrameLoaded(object? sender, RoutedEventArgs e)
-    {
-        Debug.WriteLine("main Frame Loaded");
-
-        if (sender is IDataContextProvider { DataContext: BaseTabViewModel vm })
-        {
-            await vm.InitializeNavigationCommand.TryExecuteAsync(sender);
-        }
-    }
+    public static FuncMultiValueConverter<object, ObservableRangedCollection<Control?>> TabItemsConverter = new(args =>
+        args is not [ObservableRangedCollection<BaseTabViewModel> tabViewModels, IDataTemplate tabTemplate]
+            ? []
+            : tabViewModels.ToMappingCollection<BaseTabViewModel, Control?>(viewModel =>
+            {
+                var control = tabTemplate.Build(null);
+                control?.DataContext = viewModel;
+                return control;
+            }));
 }

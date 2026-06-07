@@ -158,10 +158,7 @@ public sealed class DialogService(ILogger logger) : IDialogService
     private async ValueTask<Result<WalletProfitUpdateData>> HandleWalletProfitDialogMessage(
         WalletProfitDialogMessage actualMessage)
     {
-        var result = await CommonShowAsync(actualMessage, message => new WalletProfitPopup
-        {
-            DataContext = (WalletModel?)message.Context
-        }).ConfigureAwait(false);
+        var result = await CommonShowAsync(actualMessage, message => new WalletProfitPopup(message.Context as WalletModel)).ConfigureAwait(false);
 
         return result.Item1 == ContentDialogResult.Primary
             ? Result<WalletProfitUpdateData>.Ok(await Dispatcher.UIThread.InvokeAsync(result.Item2.GetProfitUpdateData))

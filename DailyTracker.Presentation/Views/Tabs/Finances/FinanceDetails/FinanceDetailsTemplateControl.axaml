@@ -16,10 +16,11 @@
     xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:details="clr-namespace:DailyTracker.MVVM.Finances.ViewModels.Details;assembly=DailyTracker.MVVM"
-    xmlns:productModels1="clr-namespace:DailyTracker.MVVM.Finances.Models.ProductModels;assembly=DailyTracker.MVVM"
     xmlns:financeType="clr-namespace:DailyTracker.Base.Domain.Enums.Finance;assembly=BuildBase.Domain"
     xmlns:walletModel="clr-namespace:DailyTracker.MVVM.Wallet.Views;assembly=DailyTracker.MVVM"
-    xmlns:product="clr-namespace:DailyTracker.MVVM.Finances.Models.Product;assembly=DailyTracker.MVVM">
+    xmlns:product="clr-namespace:DailyTracker.MVVM.Finances.Models.Product;assembly=DailyTracker.MVVM"
+    xmlns:sortOptions="clr-namespace:DailyTracker.SharedUI.ViewHelpers;assembly=DailyTracker.SharedUI"
+    xmlns:utilities="clr-namespace:DailyTracker.Presentation.Utilities">
 
     <Grid ColumnDefinitions="*,10,45">
         <ScrollViewer x:Name="scroller">
@@ -95,7 +96,8 @@
                             Margin="0,0,0,5">
                             <Run Text="{local:Localize Key=WalletCredit}" />
                             <Run Text=" : " />
-                            <Run Text="{Binding #walletCombobox.((walletModel:MinimalWallet)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
+                            <Run
+                                Text="{Binding #walletCombobox.((walletModel:MinimalWallet)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
                         </TextBlock>
 
                         <HeaderedContentControl
@@ -142,14 +144,16 @@
                             x:Name="transferWalletCredit">
                             <Run Text="{local:Localize Key=WalletCredit}" />
                             <Run Text=" : " />
-                            <Run Text="{Binding #transferWalletCombobox.((walletModel:MinimalWallet)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
+                            <Run
+                                Text="{Binding #transferWalletCombobox.((walletModel:MinimalWallet)SelectedItem).Credit, Mode=OneWay, FallbackValue='0', TargetNullValue='0'}" />
                         </TextBlock>
 
                         <HeaderedContentControl
                             DockPanel.Dock="Top"
                             Header="{local:Localize Key=Category}"
                             Margin="0,0,0,5">
-                            <myControls:CustomAutoCompleteBox Text="{Binding EditableItem.Category, Mode=TwoWay}" Watermark="{local:Localize Key=Category}">
+                            <myControls:CustomAutoCompleteBox Text="{Binding EditableItem.Category, Mode=TwoWay}"
+                                                              Watermark="{local:Localize Key=Category}">
                                 <Interaction.Behaviors>
                                     <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
                                         BoundPropertyName="Category"
@@ -230,7 +234,7 @@
                                 LargeChange="10"
                                 Minimum="0"
                                 PlaceholderText="1.00"
-                                SimpleNumberFormat="N2"
+                                SimpleNumberFormat="0.###"
                                 SmallChange="1"
                                 SpinButtonPlacementMode="Inline"
                                 Value="{Binding EditableItem.Due, Mode=TwoWay}" />
@@ -242,132 +246,342 @@
                                 LargeChange="10"
                                 Minimum="0"
                                 PlaceholderText="1.00"
-                                SimpleNumberFormat="N2"
+                                SimpleNumberFormat="0.###"
                                 SmallChange="1"
                                 SpinButtonPlacementMode="Inline"
                                 Value="{Binding EditableItem.Paid, Mode=TwoWay}" />
                         </StackPanel>
                     </Border>
 
-                    <Border
+                    <views:ProductsContainer
                         Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                         CornerRadius="9"
+                        DockPanel.Dock="Top"
                         HorizontalAlignment="Stretch"
-                        Margin="0,10,0,0"
-                        MinHeight="75"
+                        Margin="3,10,3,0"
                         Padding="10,7,10,2"
-                        VerticalAlignment="Stretch">
-                        <DockPanel
-                            HorizontalAlignment="Stretch"
-                            LastChildFill="True"
-                            VerticalAlignment="Stretch">
+                        VerticalAlignment="Stretch"
+                        MinHeight="200"
+                        AddCommand="{Binding ProductsHelper.AddCommand}"
+                        ClearCommand="{Binding ProductsHelper.ClearCommand}"
+                        DeleteCommand="{Binding ProductsHelper.DeleteCommand}"
+                        SelectionChangedCommand="{Binding SelectionChangedCommand, Mode=OneWay}"
+                        SubItems="{Binding EditableItem.Products, Mode=OneWay}"
+                        StateHelper="{Binding #root.ProductsGridState, Mode=TwoWay}"
+                        x:Name="ProductsContainer">
 
-                            <TextBlock
-                                DockPanel.Dock="Top"
-                                Margin="0,5,0,15"
-                                TextAlignment="Start"
-                                Theme="{StaticResource SubtitleTextBlockStyle}">
-                                <Run Text="{local:Localize Key=Products}" />
-                                <Run Text=" : " />
-                                <Run Text="{Binding EditableItem.Products.Count, Mode=OneWay}" />
-                            </TextBlock>
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior SourceObject="{Binding #ProductsContainer}" EventName="ItemAdded">
+                                <CallMethodAction
+                                    TargetObject="{Binding #root.ProductsGridState.ExpanderChecker, Mode=OneWay}"
+                                    MethodName="UpdateContext" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
 
-                            <Border
-                                DockPanel.Dock="Top"
-                                Height="43"
-                                Padding="5">
-                                <Grid ColumnDefinitions="40,3,40,3,40,3,*,3,40">
+                        <views:ProductsContainer.Title>
+                            <MultiBinding Converter="{x:Static local:StaticHelpers.FormatConverter}">
+                                <local:Localize Key="ProductsSection" />
+                                <Binding Path="EditableItem.Products.Count" Mode="OneWay" />
+                            </MultiBinding>
+                        </views:ProductsContainer.Title>
 
-                                    <myControls:FontIconButton
-                                        Classes="DefaultButton"
-                                        Command="{Binding ProductsHelper.AddCommand}"
-                                        Content="&#xECC8;"
-                                        FontSize="20"
-                                        Foreground="Green"
-                                        HorizontalAlignment="Stretch"
-                                        Padding="2"
-                                        VerticalAlignment="Stretch" />
+                        <views:ProductsContainer.ItemTemplate>
+                            <DataTemplate x:DataType="product:ProductModelWrapper">
+                                <Border>
+                                    <Border.Resources>
 
-                                    <ToggleButton
-                                        FontSize="20"
-                                        Foreground="Red"
-                                        Grid.Column="2"
-                                        HorizontalAlignment="Stretch"
-                                        IsChecked="{Binding #root.CanEdit, Mode=TwoWay}"
-                                        Padding="2"
-                                        VerticalAlignment="Stretch"
-                                        VerticalContentAlignment="Stretch"
-                                        x:Name="toggleEdit">
-                                        <ContentPresenter Classes="FontIcon" Content="&#xEB7E;" />
-                                    </ToggleButton>
+                                        <utilities:BoolValueHolder x:Key="isMatch">
+                                            <utilities:BoolValueHolder.Value>
+                                                <MultiBinding
+                                                    Converter="{x:Static local:StaticHelpers.IsMatchConverter}">
+                                                    <Binding Path="Name" Mode="OneWay" />
+                                                    <Binding ElementName="root"
+                                                             Path="ProductsGridState.ContainHelper.Search"
+                                                             Mode="OneWay" />
+                                                    <Binding ElementName="root"
+                                                             Path="ProductsGridState.ContainHelper.Comparsion"
+                                                             Mode="OneWay" />
+                                                </MultiBinding>
+                                            </utilities:BoolValueHolder.Value>
+                                        </utilities:BoolValueHolder>
 
-                                    <myControls:FontIconButton
-                                        Classes="DefaultButton"
-                                        Command="{Binding ProductsHelper.DeleteCommand}"
-                                        CommandParameter="{Binding #detailsGrid.RowSelection.SelectedItems, Mode=OneWay, FallbackValue={x:Null}}"
-                                        Content="&#xE74D;"
-                                        FontSize="20"
-                                        Foreground="Red"
-                                        Grid.Column="4"
-                                        HorizontalAlignment="Stretch"
-                                        Padding="2"
-                                        VerticalAlignment="Stretch"
-                                        x:Name="deleteButton" />
+                                        <utilities:BoolValueHolder x:Key="isEditable"
+                                                                   Value="{Binding #root.ProductsGridState.EditHelper.State, Mode=OneWay}" />
 
-                                    <TextBox
-                                        Grid.Column="6"
-                                        HorizontalAlignment="Stretch"
-                                        Watermark="{local:Localize Key=Search}"
-                                        x:Name="productGridSearch" />
+                                    </Border.Resources>
 
-                                    <myControls:FontIconButton
-                                        Classes="DefaultButton"
-                                        Command="{Binding ProductsHelper.ClearCommand}"
-                                        Content="&#xE894;"
-                                        FontSize="20"
-                                        Grid.Column="8"
-                                        HorizontalAlignment="Stretch"
-                                        Margin="0"
-                                        Padding="0"
-                                        VerticalAlignment="Stretch"
-                                        x:Name="clearButton">
-                                        <Interaction.Behaviors>
-                                            <behaviours:ControlIsEnabledChangedBehaviours />
-                                        </Interaction.Behaviors>
-                                    </myControls:FontIconButton>
-                                </Grid>
-                            </Border>
+                                    <Border BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
+                                            CornerRadius="8"
+                                            local:ControlsExtensions.EnableBorderThickness="{Binding Source={StaticResource isMatch},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                            local:ControlsExtensions.EnabledBorderThickness="2"
+                                            local:ControlsExtensions.DisabledBorderThickness="0"
+                                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                            x:Name="CardBorder">
 
-                            <TreeDataGrid
-                                CanUserSortColumns="true"
-                                Margin="3,0,3,0"
-                                MaxHeight="220"
-                                MinHeight="170"
-                                VerticalAlignment="Top"
-                                x:Name="detailsGrid">
+                                        <Expander Padding="3,5"
+                                                  HorizontalAlignment="Stretch"
+                                                  HorizontalContentAlignment="Stretch">
 
-                                <TreeDataGrid.Styles>
-                                    <Style Selector="TreeDataGridRow">
-                                        <Setter Property="ToolTip.Tip">
-                                            <Template>
-                                                <ToolTip Content="{Binding $self.((product:ProductModelWrapper)DataContext).StateTooltip, Mode=OneWay, FallbackValue='FallbackValue'}" />
-                                            </Template>
-                                        </Setter>
+                                            <Expander.IsExpanded>
+                                                <MultiBinding
+                                                    Converter="{x:Static local:StaticHelpers.IsRefEqualConverter}">
+                                                    <Binding Mode="OneWay" />
+                                                    <Binding ElementName="root"
+                                                             Path="ProductsGridState.ExpanderChecker.Context"
+                                                             Mode="OneWay" />
+                                                </MultiBinding>
+                                            </Expander.IsExpanded>
 
-                                        <Setter Property="Background" Value="{Binding $self.((product:ProductModelWrapper)DataContext).ProductState, Mode=OneWay, Converter={x:Static views:FinanceView.StateToBrushConverter}, FallbackValue=Transparent}" />
-                                    </Style>
-                                </TreeDataGrid.Styles>
+                                            <Interaction.Behaviors>
+                                                <EventTriggerBehavior EventName="Expanding">
+                                                    <CallMethodAction
+                                                        TargetObject="{Binding #root.ProductsGridState.ExpanderChecker, Mode=OneWay}"
+                                                        MethodName="OnExpanding" />
+                                                </EventTriggerBehavior>
+                                                <EventTriggerBehavior EventName="Collapsed">
+                                                    <CallMethodAction
+                                                        TargetObject="{Binding #root.ProductsGridState.ExpanderChecker, Mode=OneWay}"
+                                                        MethodName="OnCollapsed" />
+                                                </EventTriggerBehavior>
+                                            </Interaction.Behaviors>
 
-                                <TreeDataGrid.Source>
-                                    <MultiBinding Converter="{x:Static views:FinanceView.ObservableProductsToTreeListConverter}">
-                                        <Binding Mode="OneWay" Path="." />
-                                        <Binding Mode="OneWay" Path="EditableItem.Products" />
-                                    </MultiBinding>
-                                </TreeDataGrid.Source>
-                            </TreeDataGrid>
+                                            <Expander.Header>
+                                                <Border Padding="0,2,0,5">
+                                                    <Grid ColumnDefinitions="Auto,Auto,1*,Auto"
+                                                          RowDefinitions="*,*">
 
-                        </DockPanel>
-                    </Border>
+                                                        <Ellipse Grid.RowSpan="2"
+                                                                 Height="18"
+                                                                 Width="18"
+                                                                 VerticalAlignment="Center"
+                                                                 Margin="0,10,10,0"
+                                                                 Fill="{Binding  ProductState,Converter={x:Static views:FinanceView.StateToBrushConverter} , Mode=OneWay}"
+                                                                 ToolTip.Tip="{Binding StateTooltip, Mode=OneWay}"
+                                                                 IsVisible="{Binding StateTooltip, Converter={x:Static local:StaticHelpers.NonEmptyStringConverter}, Mode=OneWay}" />
+
+                                                        <TextBlock Grid.Row="0"
+                                                                   Grid.RowSpan="2"
+                                                                   Grid.Column="1"
+                                                                   Margin="0,2,10,0"
+                                                                   Classes="FontIcon"
+                                                                   Foreground="IndianRed"
+                                                                   Text="&#xE783;"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center"
+                                                                   IsVisible="{Binding ValidationResult, Converter={x:Static myControls:ValidationControl.FailConverter}, Mode=OneWay}">
+
+                                                            <ToolTip.Tip>
+                                                                <ToolTip Content="{Binding AllErrors, Mode=OneWay}"
+                                                                         IsVisible="{Binding ValidationResult, Converter={x:Static myControls:ValidationControl.FailConverter}, Mode=OneWay}" />
+                                                            </ToolTip.Tip>
+
+                                                        </TextBlock>
+
+                                                        <StackPanel Grid.Row="0"
+                                                                    Grid.Column="2"
+                                                                    IsVisible="{Binding  Name, Converter={x:Static local:StaticHelpers.NonEmptyStringConverter}, Mode=OneWay}"
+                                                                    Orientation="Horizontal">
+                                                            <TextBlock VerticalAlignment="Center">
+                                                                <Run Text="{Binding Quantity, Mode=OneWay}" />
+                                                                <Run Text=" x " />
+                                                            </TextBlock>
+
+                                                            <myControls:CustomAutoCompleteBox
+                                                                HorizontalAlignment="Stretch"
+                                                                Classes="InlineAutoSuggestBoxStyle"
+                                                                FontSize="20"
+                                                                FontWeight="Bold"
+                                                                Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                local:ControlsExtensions.LoadedCommand="{Binding #root.ProductsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                local:ControlsExtensions.LoadedCommandArgument="{Binding #headerNameBox, Mode=OneWay}"
+                                                                local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:ProductSortingOptions.Name}"
+                                                                x:Name="headerNameBox"
+                                                                IsVisible="{Binding Name, Converter={x:Static local:StaticHelpers.NonEmptyStringConverter}, Mode=OneWay}">
+
+                                                                <Interaction.Behaviors>
+                                                                    <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                                        BoundPropertyName="Name"
+                                                                        SuggestionSource="{Binding #root.DataContext, Mode=OneWay}" />
+                                                                </Interaction.Behaviors>
+                                                            </myControls:CustomAutoCompleteBox>
+
+                                                            <TextBlock VerticalAlignment="Center"
+                                                                       Text=" : " />
+
+                                                            <NumericUpDown
+                                                                FormatString="0.##"
+                                                                PlaceholderText="1.00"
+                                                                Background="Transparent"
+                                                                BorderBrush="Transparent"
+                                                                HorizontalContentAlignment="Center"
+                                                                Value="{Binding FinalPrice, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}"
+                                                                BorderThickness="0"
+                                                                Classes="InlineNumericUpDown"
+                                                                InnerRightContent="{x:Null}"
+                                                                IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                FontSize="{DynamicResource SubtitleTextBlockFontSize}"
+                                                                FontWeight="Bold"
+                                                                ShowButtonSpinner="False"
+                                                                local:ControlsExtensions.LoadedCommand="{Binding #root.ProductsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                local:ControlsExtensions.LoadedCommandArgument="{Binding #headerFinalPriceBox, Mode=OneWay}"
+                                                                local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:ProductSortingOptions.FinalPrice}"
+                                                                x:Name="headerFinalPriceBox" />
+                                                        </StackPanel>
+
+                                                        <TextBlock Grid.Row="1"
+                                                                   Grid.Column="2"
+                                                                   IsVisible="{Binding Name, Converter={x:Static local:StaticHelpers.NonEmptyStringConverter}, Mode=OneWay}"
+                                                                   Margin="21,0,0,0">
+                                                            <Run Text="{local:Localize Key=UnitDue}"
+                                                                 FontWeight="Bold" />
+                                                            <Run Text=": " />
+                                                            <Run Text="{Binding ProductDue, Mode=OneWay}" />
+                                                            <Run Text="     " />
+                                                            <Run Text="{local:Localize Key=UnitPaid}"
+                                                                 FontWeight="Bold" />
+                                                            <Run Text=": " />
+                                                            <Run Text="{Binding ProductPaid, Mode=OneWay}" />
+                                                        </TextBlock>
+
+                                                        <TextBlock Grid.Column="2"
+                                                                   Grid.Row="0"
+                                                                   Grid.RowSpan="2"
+                                                                   Text="{local:Localize Key=Empty}"
+                                                                   TextAlignment="Center"
+                                                                   VerticalAlignment="Center"
+                                                                   HorizontalAlignment="Center"
+                                                                   FontSize="20"
+                                                                   FontWeight="Bold"
+                                                                   IsVisible="{Binding Name, Converter={x:Static local:StaticHelpers.EmptyStringConverter}, Mode=OneWay}" />
+
+                                                        <Border
+                                                            Grid.Row="0"
+                                                            Grid.RowSpan="2"
+                                                            Grid.Column="3"
+                                                            CornerRadius="10"
+                                                            Padding="8,2"
+                                                            ClipToBounds="True"
+                                                            IsVisible="{Binding Source={StaticResource isMatch},Path=Value, Mode=OneWay, FallbackValue='False'}">
+                                                            <StackPanel Orientation="Horizontal"
+                                                                        ClipToBounds="True"
+                                                                        Spacing="4"
+                                                                        VerticalAlignment="Center"
+                                                                        Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                                                                        MinHeight="30"
+                                                                        IsHitTestVisible="False"
+                                                                        IsVisible="{Binding Source={StaticResource isMatch},Path=Value, Mode=OneWay, FallbackValue='False'}">
+                                                                <TextBlock Text="&#xE721; &#xE73E;"
+                                                                           Classes="FontIcon"
+                                                                           FontSize="18"
+                                                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </Grid>
+                                                </Border>
+                                            </Expander.Header>
+
+                                            <Grid RowSpacing="3"
+                                                  ColumnSpacing="5" ColumnDefinitions="*,*,*,0.75*"
+                                                  RowDefinitions="*,*">
+
+                                                <HeaderedContentControl
+                                                    Header="{local:Localize Key=Name}"
+                                                    HorizontalAlignment="Stretch"
+                                                    Grid.ColumnSpan="3">
+                                                    <myControls:CustomAutoCompleteBox HorizontalAlignment="Stretch"
+                                                            Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                            IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                            local:ControlsExtensions.LoadedCommand="{Binding #root.ProductsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                            local:ControlsExtensions.LoadedCommandArgument="{Binding #nameBox, Mode=OneWay}"
+                                                            local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:ProductSortingOptions.Name}"
+                                                            x:Name="nameBox">
+
+                                                        <Interaction.Behaviors>
+                                                            <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
+                                                                BoundPropertyName="Name"
+                                                                SuggestionSource="{Binding #root.DataContext, Mode=OneWay}" />
+                                                            <styles:AutoSuggestBoxIsTextFromSuggestionsBehavior
+                                                                SetIsTextFromSuggestionCommand="{Binding SetNameHasHistoryCommand, Mode=OneWay}" />
+                                                        </Interaction.Behaviors>
+                                                    </myControls:CustomAutoCompleteBox>
+                                                </HeaderedContentControl>
+
+                                                <HeaderedContentControl
+                                                    Grid.Row="1"
+                                                    Grid.Column="0"
+                                                    Header="{local:Localize Key=Quantity}">
+                                                    <NumericUpDown
+                                                        HorizontalAlignment="Stretch"
+                                                        Minimum="0"
+                                                        FormatString="0.###"
+                                                        PlaceholderText="1.00"
+                                                        Value="{Binding Quantity, Mode=TwoWay, Converter={StaticResource DecimalDoubleConverter}}"
+                                                        IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                        local:ControlsExtensions.LoadedCommand="{Binding #root.ProductsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                        local:ControlsExtensions.LoadedCommandArgument="{Binding #quantityBox, Mode=OneWay}"
+                                                        local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:ProductSortingOptions.Quantity}"
+                                                        x:Name="quantityBox" />
+                                                </HeaderedContentControl>
+
+                                                <HeaderedContentControl
+                                                    Grid.Row="1"
+                                                    Grid.Column="1"
+                                                    Header="{local:Localize Key=ProductDue}">
+                                                    <NumericUpDown FormatString="0.###"
+                                                                   PlaceholderText="1.00"
+                                                                   Value="{Binding ProductDue, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}"
+                                                                   IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                   local:ControlsExtensions.LoadedCommand="{Binding #root.ProductsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                   local:ControlsExtensions.LoadedCommandArgument="{Binding #dueBox, Mode=OneWay}"
+                                                                   local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:ProductSortingOptions.Due}"
+                                                                   ShowButtonSpinner="False"
+                                                                   x:Name="dueBox" />
+                                                </HeaderedContentControl>
+
+                                                <HeaderedContentControl
+                                                    Grid.Row="1"
+                                                    Grid.Column="2"
+                                                    Header="{local:Localize Key=ProductPaid}">
+                                                    <NumericUpDown FormatString="0.###"
+                                                                   PlaceholderText="1.00"
+                                                                   Value="{Binding ProductPaid, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}"
+                                                                   IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                                   local:ControlsExtensions.LoadedCommand="{Binding #root.ProductsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                                   local:ControlsExtensions.LoadedCommandArgument="{Binding #paidBox, Mode=OneWay}"
+                                                                   local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:ProductSortingOptions.Paid}"
+                                                                   ShowButtonSpinner="False"
+                                                                   x:Name="paidBox" />
+                                                </HeaderedContentControl>
+
+                                                <HeaderedContentControl
+                                                    Grid.Row="0"
+                                                    Grid.Column="3"
+                                                    Grid.RowSpan="2"
+                                                    Header="{local:Localize Key=FinalPrice}">
+                                                    <NumericUpDown
+                                                        VerticalContentAlignment="Center"
+                                                        VerticalAlignment="Stretch"
+                                                        FormatString="0.###"
+                                                        PlaceholderText="1.00"
+                                                        Background="Transparent"
+                                                        BorderBrush="Transparent"
+                                                        HorizontalContentAlignment="Center"
+                                                        ShowButtonSpinner="False"
+                                                        Value="{Binding FinalPrice, Mode=TwoWay, Converter={StaticResource TargetTypeAsserterConverter}}"
+                                                        IsEnabled="{Binding Source={StaticResource isEditable},Path=Value, Mode=OneWay, FallbackValue='False'}"
+                                                        local:ControlsExtensions.LoadedCommand="{Binding #root.ProductsGridState.ValueChangedMonitor.RegisterCommand, Mode=OneWay}"
+                                                        local:ControlsExtensions.LoadedCommandArgument="{Binding #finalPriceBox, Mode=OneWay}"
+                                                        local:ControlsExtensions.ValueChangeTag="{x:Static sortOptions:ProductSortingOptions.FinalPrice}"
+                                                        x:Name="finalPriceBox" />
+                                                </HeaderedContentControl>
+                                            </Grid>
+                                        </Expander>
+                                    </Border>
+                                </Border>
+                            </DataTemplate>
+                        </views:ProductsContainer.ItemTemplate>
+                    </views:ProductsContainer>
 
                 </DockPanel>
             </Grid>

@@ -34,14 +34,8 @@ class Program
     {
         try
         {
-            var builder = BuildAvaloniaApp()
-#if DEBUG
-            .WithDeveloperTools()
-#endif
-                ;
-            
+            var builder = BuildAvaloniaApp();
             builder.StartWithClassicDesktopLifetime(args);
-
         }
         catch (Exception ex)
         {
@@ -87,6 +81,8 @@ class Program
 
         App.AfterSetup = app =>
         {
+            app.AttachDeveloperTools();
+            
             if (app.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime
                 {
                     MainWindow: { } mainWindow

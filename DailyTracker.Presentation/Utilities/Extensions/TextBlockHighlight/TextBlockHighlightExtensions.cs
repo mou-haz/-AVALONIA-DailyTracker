@@ -57,7 +57,7 @@ public static class TextBlockHightlighExtensions
     // IsTextHighlightingCaseSensitive attached property
     public static readonly AttachedProperty<bool> IsTextHighlightingCaseSensitiveProperty =
         AvaloniaProperty.RegisterAttached<TextBlock, bool>(
-            "IsTextHighlightingCaseSensitive", typeof(TextBlockHightlighExtensions), false);
+            "IsTextHighlightingCaseSensitive", typeof(TextBlockHightlighExtensions));
 
     public static bool GetIsTextHighlightingCaseSensitive(TextBlock obj) =>
         obj.GetValue(IsTextHighlightingCaseSensitiveProperty);

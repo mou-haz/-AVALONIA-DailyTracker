@@ -10,13 +10,15 @@
     xmlns:views="using:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:details="clr-namespace:DailyTracker.MVVM.Todos.ViewModels.Details;assembly=DailyTracker.MVVM"
-    xmlns:todoModels1="clr-namespace:DailyTracker.MVVM.Todos.Models.TodoModels;assembly=DailyTracker.MVVM"
     xmlns:todoEntities="clr-namespace:DailyTracker.Domain.Entities.Todos;assembly=DailyTracker.Domain"
     xmlns:todos="clr-namespace:DailyTracker.MVVM.Todos.Models.Todos;assembly=DailyTracker.MVVM">
 
     <views:GenericDetailsPage.DetailsTemplate>
         <DataTemplate x:DataType="details:TodoDetailsViewModel">
-            <views:TodoDetailsTemplateControl DataContext="{Binding}" ShowAuxillaryCommand="{Binding #root.ShowAuxillaryCommand, Mode=OneWay}" />
+            <views:TodoDetailsTemplateControl DataContext="{Binding }"
+                                              SuggestionsSource="{Binding #root.((details:TodoDetailsViewModel)DataContext).SuggestionSource, Mode=OneWay}"
+                                              ShowAuxillaryCommand="{Binding #root.ShowAuxillaryCommand, Mode=OneWay}" 
+                                              CheckpointsGridState="{StaticResource CheckpointsGridState}"/>
         </DataTemplate>
     </views:GenericDetailsPage.DetailsTemplate>
 

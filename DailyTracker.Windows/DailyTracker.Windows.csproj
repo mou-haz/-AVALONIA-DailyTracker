@@ -9,6 +9,7 @@
     <Platforms>AnyCPU;x64;x86;ARM64</Platforms>
 	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	<UserSecretsId>f01932a7-094d-420f-bcd2-882b4ec2f684</UserSecretsId>
+	<Configurations>Debug;Release;Android</Configurations>
   </PropertyGroup>
 	
   <ItemGroup>
@@ -16,7 +17,7 @@
 		<SubType>Designer</SubType>
 	</AppxManifest>
     <PackageReference Include="Avalonia.Desktop" />
-    <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="AvaloniaUI.DiagnosticsSupport" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" />
   </ItemGroup>
   
   <ItemGroup>

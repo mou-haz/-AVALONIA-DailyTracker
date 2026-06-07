@@ -1,7 +1,6 @@
 using DailyTracker.Base.Application.Charting;
 using DailyTracker.Base.Application.Charting.ChartingView.Point;
 using DailyTracker.Base.Application.Charting.ChartingView.Series;
-using DailyTracker.Base.Domain.Attributes;
 using DailyTracker.MVVM.Base.ViewModels.Chart;
 using DailyTracker.MVVM.Base.ViewModels.Chart.ChartPropertySelectors;
 using DispatcherPriority = Avalonia.Threading.DispatcherPriority;
@@ -91,7 +90,7 @@ public sealed partial class ChartFlyoutPage : UserControl, IPageWithViewModel<Ch
 
     private ISeries[]? CartesianSeriesGetterImpl(object item)
     {
-        if (item is not ChartLineSeries chartItem)
+        if (item is not ChartSeries chartItem)
         {
             return null;
         }

@@ -1,0 +1,196 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:myControls="using:DailyTracker.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DailyTracker"
+    xmlns:behaviours="using:DailyTracker.Behaviours"
+    xmlns:sharedUi="using:DailyTracker.SharedUI">
+
+    <ControlTheme BasedOn="{StaticResource DefaultSubItemsContainerBaseStyle}"
+                  TargetType="myControls:SubItemsContainerBase"
+                  x:Key="{x:Type myControls:SubItemsContainerBase}" />
+
+    <ControlTheme x:Key="DefaultSubItemsContainerBaseStyle"
+                  TargetType="myControls:SubItemsContainerBase">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="myControls:SubItemsContainerBase">
+                    <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                            CornerRadius="9"
+                            HorizontalAlignment="Stretch"
+                            MinHeight="75"
+                            Padding="10,7,10,2"
+                            VerticalAlignment="Stretch">
+                        <DockPanel LastChildFill="True">
+
+                            <TextBlock Margin="0,5,0,15"
+                                       Theme="{StaticResource SubtitleTextBlockStyle}"
+                                       TextAlignment="Start"
+                                       DockPanel.Dock="Top"
+                                       Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Title, Mode=OneWay}" />
+
+                            <Border Padding="5"
+                                    Height="43"
+                                    DockPanel.Dock="Top">
+                                <Grid ColumnSpacing="3"
+                                      ColumnDefinitions="40,40,*,150,40,40">
+
+                                    <Grid.Resources>
+
+                                        <StaticResource x:Key="ToggleButtonBackgroundChecked"
+                                                        ResourceKey="ToggleButtonBackground" />
+                                        <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver"
+                                                        ResourceKey="ToggleButtonBackgroundPointerOver" />
+                                        <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed"
+                                                        ResourceKey="ToggleButtonBackgroundPressed" />
+
+                                        <StaticResource x:Key="ToggleButtonForegroundChecked"
+                                                        ResourceKey="ToggleButtonForeground" />
+                                        <StaticResource x:Key="ToggleButtonForegroundCheckedPointerOver"
+                                                        ResourceKey="ToggleButtonForegroundPointerOver" />
+                                        <StaticResource x:Key="ToggleButtonForegroundCheckedPressed"
+                                                        ResourceKey="ToggleButtonForegroundPressed" />
+
+                                        <sharedUi:SortButtonContentHelper x:Key="SortButtonContentHelper"
+                                                                          Condition="True" />
+
+                                    </Grid.Resources>
+
+                                    <Button
+                                        Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=AddCommand}"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="2"
+                                        Content="{local:FontIcon Glyph=&#xECC8;, Foreground=Green}"
+                                        VerticalAlignment="Stretch"
+                                        x:Name="AddButton" />
+
+                                    <Button
+                                        Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DeleteCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=#productsView.SelectedItems, Mode=OneWay}"
+                                        Grid.Column="1"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="2"
+                                        VerticalAlignment="Stretch"
+                                        Content="{local:FontIcon Glyph=&#xE74D;, Foreground=Red}"
+                                        x:Name="deleteButton">
+                                        <Interaction.Behaviors>
+                                            <behaviours:ControlIsEnabledChangedBehaviours />
+                                        </Interaction.Behaviors>
+                                    </Button>
+
+                                    <TextBox Grid.Column="2"
+                                             HorizontalAlignment="Stretch"
+                                             PlaceholderText="{local:Localize Key=Search}"
+                                             Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ContainHelper.Search, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             x:Name="productGridSearch" />
+
+                                    <Border Grid.Column="3"
+                                            Background="Transparent"
+                                            CornerRadius="{DynamicResource ControlCornerRadius}">
+                                        <Grid Height="32"
+                                              HorizontalAlignment="Stretch"
+                                              Background="Transparent" ColumnDefinitions="*,1,35">
+
+                                            <ComboBox PlaceholderText="{local:Localize Key=Sort}"
+                                                      BorderThickness="0"
+                                                      CornerRadius="4,0,0,4"
+                                                      HorizontalAlignment="Stretch"
+                                                      VerticalAlignment="Stretch"
+                                                      ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SortOptions, Mode=OneWay}"
+                                                      x:Name="SortOptionsCombobox">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="sharedUi:IHaveDisplayName">
+                                                        <TextBlock Text="{Binding DisplayName, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+
+                                            <ToggleButton Grid.Column="2"
+                                                          VerticalAlignment="Stretch"
+                                                          x:Name="SortToggle"
+                                                          FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                                          HorizontalContentAlignment="Center"
+                                                          VerticalContentAlignment="Center"
+                                                          CornerRadius="0,4,4,0"
+                                                          Padding="10,8"
+                                                          IsThreeState="False"
+                                                          IsChecked="{Binding Source={StaticResource SortButtonContentHelper}, Path=Condition, Mode=TwoWay}"
+                                                          BorderThickness="0"
+                                                          Content="{Binding Source={StaticResource SortButtonContentHelper}, Path=Content, Mode=OneWay}" />
+                                        </Grid>
+                                    </Border>
+
+                                    <ToggleButton Grid.Column="4"
+                                                  HorizontalAlignment="Stretch"
+                                                  Padding="2"
+                                                  VerticalAlignment="Stretch"
+                                                  Foreground="Red"
+                                                  FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                                  HorizontalContentAlignment="Center"
+                                                  VerticalContentAlignment="Center"
+                                                  IsThreeState="False"
+                                                  IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=EditButtonContentHelper.Condition, Mode=TwoWay}"
+                                                  Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=EditButtonContentHelper.Content, Mode=OneWay}"
+                                                  x:Name="toggleEdit" />
+
+                                    <Button
+                                        Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ClearCommand}"
+                                        Grid.Column="5"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="2"
+                                        VerticalAlignment="Stretch"
+                                        Content="{local:FontIcon Glyph=&#xE894;, Foreground=Red}"
+                                        x:Name="clearButton">
+                                        <Interaction.Behaviors>
+                                            <behaviours:ControlIsEnabledChangedBehaviours />
+                                        </Interaction.Behaviors>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                            <ListBox x:Name="productsView"
+                                     ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SubItems, Mode=OneWay}"
+                                     MinHeight="170"
+                                     VerticalAlignment="Stretch"
+                                     DockPanel.Dock="Top"
+                                     HorizontalAlignment="Stretch"
+                                     SelectionMode="Multiple"
+                                     ItemTemplate="{TemplateBinding ItemTemplate}">
+
+                                <ListBox.ItemContainerTheme>
+                                    <ControlTheme TargetType="ListBoxItem">
+                                        <ControlTheme.Setters>
+                                            <Setter Property="HorizontalContentAlignment"
+                                                    Value="Stretch" />
+                                            <Setter Property="CornerRadius"
+                                                    Value="8" />
+                                            <!--<Setter Property="local:SelectorItemExtensions.OverlayCornerRadius"
+                                                    Value="8" />-->
+                                        </ControlTheme.Setters>
+                                    </ControlTheme>
+                                </ListBox.ItemContainerTheme>
+
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Vertical" />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+
+                                <Interaction.Behaviors>
+                                    <EventTriggerBehavior EventName="SelectionChanged">
+                                        <InvokeCommandAction
+                                            Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectionChangedCommand}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=#productsView.SelectedItems, Mode=OneWay}" />
+                                    </EventTriggerBehavior>
+                                </Interaction.Behaviors>
+
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

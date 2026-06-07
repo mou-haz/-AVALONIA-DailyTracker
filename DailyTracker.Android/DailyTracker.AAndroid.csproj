@@ -3,6 +3,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-android</TargetFramework>
     <SupportedOSPlatformVersion>28</SupportedOSPlatformVersion>
+	<Configurations>Debug;Release;Android</Configurations>  
     <Nullable>enable</Nullable>
     <ApplicationId>com.DailyTrackerApp</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
@@ -12,6 +13,9 @@
     <RunAOTCompilation>false</RunAOTCompilation>
     <Platforms>AnyCPU;ARM64;x64</Platforms>
     <UserSecretsId>4dbf4886-a38c-42c5-92cd-e65a38b77fd3</UserSecretsId>
+	<DebugSymbols>true</DebugSymbols>
+	<DebugType>portable</DebugType>
+	<AndroidIncludeDebugSymbols>true</AndroidIncludeDebugSymbols>
   </PropertyGroup>
   <ItemGroup>
     <AndroidAsset Remove="Assets\Fonts\Cairo.ttf" />

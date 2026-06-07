@@ -1,4 +1,7 @@
-﻿using Avalonia.Controls.Presenters;
+﻿using System.Threading;
+using Avalonia;
+using Avalonia.Animation;
+using Avalonia.Controls.Presenters;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using DailyTracker.Base.Application.Services.Navigation;

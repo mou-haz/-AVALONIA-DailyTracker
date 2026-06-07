@@ -9,45 +9,53 @@ public sealed class WalletFlatTreeGridSource : FlatTreeDataGridSourceWithEnumera
 {
     public WalletFlatTreeGridSource(SourceWithIndexMonitor<WalletModel, WalletEntity> items) : base(items)
     {
+        var length1 = new GridLength(1);
+        
         var currentPayoutColumn =
             RegisterColumn(
                 new DatetimeColumn<WalletModel>(
                     LocalizationManager.Instance["WalletNextPayout"],
                     model => model.CurrentPayout,
+                    width: GridLength.Star,
                     displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
                     nullText: LocalizationManager.Instance["FixedAsset"].ToString() ?? string.Empty,
-                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(new(150))),
+                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(length1)),
                 [nameof(WalletEntity.CurrentPayout)]);
 
         var creditColumn = new TextColumn<WalletModel, double>(
             LocalizationManager.Instance["WalletCredit"],
             model => (double)Math.Round(model.Credit, 2),
-            options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(new(150)));
-        
+            width: GridLength.Star,
+            options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(length1));
+
         Columns.AddRange(
         [
             RegisterColumn(
                 new TextColumn<WalletModel, string>(
                     LocalizationManager.Instance["WalletName"],
                     model => model.Name,
-                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(new(150))),
+                    width: new(2, GridUnitType.Star),
+                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(length1)),
                 [nameof(WalletEntity.Name)]),
 
             RegisterColumn(creditColumn, [nameof(WalletEntity.Credit)]),
 
             RegisterColumn(
-                new TextColumn<WalletModel, PayoutFrequency?>(
+                new TextColumn<WalletModel, string?>(
                     LocalizationManager.Instance["WalletFrequency"],
-                    model => model.Frequency),
+                    model => model.Frequency == null ? LocalizationManager.Instance["FixedAsset"].ToString() : model.Frequency.ToString(),
+                    width: GridLength.Star,
+                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(length1)),
                 [nameof(WalletEntity.Frequency)]),
 
             RegisterColumn(
                 new DatetimeColumn<WalletModel>(
                     LocalizationManager.Instance["WalletFirstPayout"],
                     model => model.FirstPayout,
+                    width: GridLength.Star,
                     displayFormat: "yyyy - MMM - dd, hh:mm tt dddd",
                     nullText: LocalizationManager.Instance["FixedAsset"].ToString() ?? string.Empty,
-                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(new(150))),
+                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(length1)),
                 [nameof(WalletEntity.FirstPayout)]),
 
             currentPayoutColumn,
@@ -56,7 +64,8 @@ public sealed class WalletFlatTreeGridSource : FlatTreeDataGridSourceWithEnumera
                 new TextColumn<WalletModel, string>(
                     LocalizationManager.Instance["WalletProfitPercent"],
                     model => model.ProfitString,
-                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(new(150))),
+                    width: GridLength.Star,
+                    options: TreeDataGridHelpers.GetDefaultTextColumnOptions<WalletModel>(length1)),
                 [nameof(WalletEntity.Profit)])
         ]);
 

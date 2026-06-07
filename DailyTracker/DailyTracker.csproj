@@ -5,6 +5,7 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <Platforms>AnyCPU;x64;x86;ARM64</Platforms>
     <UserSecretsId>151d7cdd-22fd-4ba9-ac2e-91310ea32b39</UserSecretsId>
+    <Configurations>Debug;Release;Android</Configurations>
   </PropertyGroup>
   
   <ItemGroup>

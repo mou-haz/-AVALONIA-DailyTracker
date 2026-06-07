@@ -1,5 +1,5 @@
 using DailyTracker.Base.Domain.Enums.Notification.Frequency;
-using DailyTracker.Base.Domain.Enums.Notification.NextDateBasis;
+using DailyTracker.Base.Domain.Enums.Notification.NextDate;
 using DailyTracker.Base.Domain.Enums.Notification.Repeat;
 using DailyTracker.Domain.Entities.Notifications;
 using DailyTracker.MVVM.Base.ViewModels.List.Helpers.ListItemsSource.SourcesWithIndexMonitor;

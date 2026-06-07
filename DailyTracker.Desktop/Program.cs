@@ -71,11 +71,7 @@ class Program
             notification.Show();
             return ValueTask.CompletedTask;
         });
-
-#if DEBUG
-        Logger.Sink = new DebugLogSink(LogEventLevel.Warning);
-#endif
-
+        
         return appBuilder;
     }
 }
