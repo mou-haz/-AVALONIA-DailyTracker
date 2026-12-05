@@ -36,25 +36,42 @@
                                 <Grid ColumnSpacing="3"
                                       ColumnDefinitions="40,40,*,150,40,40">
 
+                                    <Grid.Styles>
+                                        <!-- Checked Default -->
+                                        <Style Selector="ToggleButton:checked">
+                                            <Style
+                                                Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                                                <Setter Property="Background"
+                                                        Value="{DynamicResource ToggleButtonBackground}" />
+                                                <Setter Property="BorderBrush"
+                                                        Value="{DynamicResource ToggleButtonBorderBrush}" />
+                                                <Setter Property="Foreground"
+                                                        Value="{DynamicResource ToggleButtonForeground}" />
+                                            </Style>
+
+                                            <!-- Checked PointerOver -->
+                                            <Style
+                                                Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                                <Setter Property="Background"
+                                                        Value="{DynamicResource ToggleButtonBackgroundPointerOver}" />
+                                                <Setter Property="Foreground"
+                                                        Value="{DynamicResource ToggleButtonForegroundPointerOver}" />
+                                            </Style>
+
+                                            <!-- Checked Pressed -->
+                                            <Style
+                                                Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                                <Setter Property="Background"
+                                                        Value="{DynamicResource ToggleButtonBackgroundPressed}" />
+                                                <Setter Property="Foreground"
+                                                        Value="{DynamicResource ToggleButtonForegroundPressed}" />
+                                            </Style>
+                                        </Style>
+                                    </Grid.Styles>
+
                                     <Grid.Resources>
-
-                                        <StaticResource x:Key="ToggleButtonBackgroundChecked"
-                                                        ResourceKey="ToggleButtonBackground" />
-                                        <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver"
-                                                        ResourceKey="ToggleButtonBackgroundPointerOver" />
-                                        <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed"
-                                                        ResourceKey="ToggleButtonBackgroundPressed" />
-
-                                        <StaticResource x:Key="ToggleButtonForegroundChecked"
-                                                        ResourceKey="ToggleButtonForeground" />
-                                        <StaticResource x:Key="ToggleButtonForegroundCheckedPointerOver"
-                                                        ResourceKey="ToggleButtonForegroundPointerOver" />
-                                        <StaticResource x:Key="ToggleButtonForegroundCheckedPressed"
-                                                        ResourceKey="ToggleButtonForegroundPressed" />
-
                                         <sharedUi:SortButtonContentHelper x:Key="SortButtonContentHelper"
                                                                           Condition="True" />
-
                                     </Grid.Resources>
 
                                     <Button

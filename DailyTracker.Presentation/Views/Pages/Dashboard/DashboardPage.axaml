@@ -240,7 +240,7 @@
 
                         <avalonia:CartesianChart
                             LegendTextPaint="{x:Static local:DefaultLiveChart.DefaultSeriesColorPaint}"
-                            Name="todosLineChart"
+                            x:Name="todosLineChart"
                             Title="{Binding #root.TodoSeriesTitleElement}"
                             XAxes="{Binding #root.TodoXAxis}"
                             YAxes="{Binding #root.TodoYAxis}"

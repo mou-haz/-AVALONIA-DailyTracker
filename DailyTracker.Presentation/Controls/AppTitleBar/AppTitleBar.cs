@@ -8,28 +8,26 @@ namespace DailyTracker.Controls;
 
 public class AppTitleBar : TemplatedControl
 {
-    private Popup? notificationsFlyoutPopup;
-    private Popup? financesFlyoutPopup;
+    private Popup? _notificationsFlyoutPopup;
+    private Popup? _financesFlyoutPopup;
 
     public AppTitleBar()
     {
+        NotificationFlyoutPopupCommand =
+            new RelayCommand(() => _notificationsFlyoutPopup?.IsOpen = !_notificationsFlyoutPopup.IsOpen);
         InitializeNotificationManager();
     }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
-        notificationsFlyoutPopup = e.NameScope.Find<Popup>("PART_NotificationsFlyoutPopup")!;
-        financesFlyoutPopup = e.NameScope.Find<Popup>("PART_FinancesFlyoutPopup")!;
+        _notificationsFlyoutPopup = e.NameScope.Find<Popup>("PART_NotificationsFlyoutPopup")!;
+        _financesFlyoutPopup = e.NameScope.Find<Popup>("PART_FinancesFlyoutPopup")!;
     }
 
     private void InitializeNotificationManager()
     {
-        //var manager = NativeNotificationManager.Current;
-        //if (manager != null)
-        //{
-        //    manager.NotificationCompleted += OnNotificationInvoked;
-        //}
+        NativeNotificationManager.Current?.NotificationCompleted += OnNotificationInvoked;
     }
 
     private async void OnNotificationInvoked(object? sender, NativeNotificationCompletedEventArgs e)
@@ -39,17 +37,17 @@ public class AppTitleBar : TemplatedControl
             case TitlebarViewModel.AlertsNotificationsKey:
                 var uriService = Ioc.Default.GetRequiredService<IUriLauncher>();
                 await uriService.BringSelfToFront(CancellationToken.None).ConfigureAwait(false);
-                if (notificationsFlyoutPopup is not null)
+                if (_notificationsFlyoutPopup is not null)
                 {
-                    Dispatcher.UIThread.InvokeAsync(() => { notificationsFlyoutPopup.IsOpen = true; },
+                    await Dispatcher.UIThread.InvokeAsync(() => { _notificationsFlyoutPopup.IsOpen = true; },
                         DispatcherPriority.Send);
                 }
 
                 break;
             case TitlebarViewModel.FinanceAlertsKey:
-                if (financesFlyoutPopup is not null)
+                if (_financesFlyoutPopup is not null)
                 {
-                    Dispatcher.UIThread.InvokeAsync(() => { financesFlyoutPopup.IsOpen = true; },
+                    await Dispatcher.UIThread.InvokeAsync(() => { _financesFlyoutPopup.IsOpen = true; },
                         DispatcherPriority.Send);
                 }
 
@@ -57,6 +55,8 @@ public class AppTitleBar : TemplatedControl
         }
     }
 
+    public ICommand NotificationFlyoutPopupCommand { get; }
+    
     #region BarHeight
 
     public int BarHeight

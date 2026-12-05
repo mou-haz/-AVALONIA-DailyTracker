@@ -35,6 +35,8 @@ public sealed partial class FinanceDetailsTemplateControl : BaseCustomDetails
         Grid.SetColumn(datesAndProductsPanel, 0);
         Grid.SetRow(datesAndProductsPanel, 2);
         Grid.SetRowSpan(datesAndProductsPanel, 1);
+
+        ProductsContainer.MaxHeight = 300;
     }
 
     protected override void UpdateToNormalLayout()
@@ -49,6 +51,8 @@ public sealed partial class FinanceDetailsTemplateControl : BaseCustomDetails
         Grid.SetColumn(datesAndProductsPanel, 2);
         Grid.SetRow(datesAndProductsPanel, 0);
         Grid.SetRowSpan(datesAndProductsPanel, 3);
+        
+        ProductsContainer.MaxHeight = double.PositiveInfinity;
     }
     
     private Expander? _currentExpanded;

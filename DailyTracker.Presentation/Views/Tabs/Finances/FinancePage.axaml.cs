@@ -67,7 +67,8 @@ public sealed partial class FinancePage : ResponsiveUserControl, IPageWithViewMo
     public Axis[] XAxis => field ??=
     [
         DefaultLiveChart.GetDatetimeAxis(LocalizationManager.Instance["DatetimeRange"].ToString(),
-            TimeSpan.FromDays(30.4375), dateTime => dateTime.ToString("MMM - yy"))
+            TimeSpan.FromDays(30.4375), 
+            dateTime => dateTime.ToString("   MMM yy   "))
     ];
 
     protected override void RespondImpl(bool isMini, Size newSize)

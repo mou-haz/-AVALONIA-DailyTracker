@@ -55,6 +55,10 @@
                     <NumericUpDown Minimum="1" Value="{Binding NotificationRefreshMins, Mode=TwoWay}" />
                 </myControls:SettingsCard>
 
+                <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=DashboardTrendPointsCount}">
+                    <NumericUpDown Minimum="1" Value="{Binding DashboardTrendPointsCount, Mode=TwoWay}" />
+                </myControls:SettingsCard>
+                
                 <myControls:SettingsCard ContentAlignment="Right" Header="{local:Localize Key=RecentCountSettingsCard.Header}">
                     <NumericUpDown Minimum="1" Value="{Binding RecentCount, Mode=TwoWay}" />
                 </myControls:SettingsCard>

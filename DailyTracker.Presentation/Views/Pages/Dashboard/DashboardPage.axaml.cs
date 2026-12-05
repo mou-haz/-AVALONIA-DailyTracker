@@ -39,7 +39,7 @@ public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithView
             scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
 
             var labelsPadding = new Thickness(3, 0);
-            
+
             TodoLabels.Padding = labelsPadding;
             Grid.SetRow(TodoLabels, 4);
             Grid.SetRow(TodoDurationChart, 6);
@@ -47,7 +47,7 @@ public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithView
             Grid.SetRow(TodoCategoaryChart, 8);
             TodoCategoaryChart.MinHeight = 400;
             Grid.SetRow(SecondSeparator, 10);
-            
+
             FinanceLabels.Padding = labelsPadding;
             Grid.SetRow(FinanceLabels, 12);
             Grid.SetRow(FinanceTypesChart, 14);
@@ -63,8 +63,8 @@ public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithView
 
             scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
 
-            var labelsPadding = new Thickness(0,0,10,0);
-            
+            var labelsPadding = new Thickness(0, 0, 10, 0);
+
             TodoLabels.Padding = labelsPadding;
             Grid.SetRow(TodoLabels, 4);
             Grid.SetRow(TodoDurationChart, 4);
@@ -72,7 +72,7 @@ public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithView
             Grid.SetRow(TodoCategoaryChart, 4);
             TodoCategoaryChart.MinHeight = 0;
             Grid.SetRow(SecondSeparator, 6);
-            
+
             FinanceLabels.Padding = labelsPadding;
             Grid.SetRow(FinanceLabels, 8);
             Grid.SetRow(FinanceTypesChart, 8);
@@ -81,27 +81,6 @@ public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithView
             PortfolioChart.MinHeight = 0;
         }
     }
-
-    public Func<object, ISeries[]> TodoSeriesGetter => series => series is ChartSeries chart
-        ? DefaultLiveChart.GetDefaultLineSeries(chart, (point, index) =>
-        {
-            var strName = point.Name is DateTime dateTime
-                ? dateTime.ToString("dd MM yy")
-                : point?.Name?.ToString() ?? string.Empty;
-
-            var categoryIndex = todoXAxesLabelsList.IndexOf(strName);
-
-            if (categoryIndex >= 0)
-            {
-                return new Coordinate(categoryIndex, point.Value);
-            }
-
-            categoryIndex = todoXAxesLabelsList.Count;
-            todoXAxesLabelsList.Add(strName);
-
-            return new Coordinate(categoryIndex, point.Value);
-        })
-        : null;
 
     public Func<object, ISeries[]> FinanceSeriesGetter => FinanceColumnSeriesGetter;
 
@@ -136,22 +115,22 @@ public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithView
                         categoryIndex = financeXAxesLabelsList.Count;
                         financeXAxesLabelsList.Add(strName);
                     }
-                    
+
                     return new Coordinate(categoryIndex, point.Value);
                 },
 
                 Fill = fillPaint,
-                
+
                 IsHoverable = true,
-                
+
                 YToolTipLabelFormatter = point => point.Model?.ValueString ?? string.Empty,
                 XToolTipLabelFormatter = point => point.Model?.Name?.ToString() ?? string.Empty,
-                
+
                 DataLabelsFormatter = point => point.Model.Name + ": " + point.Model.ValueString,
             }
         ];
     }
-    
+
     public VisualElement TodoSeriesTitleElement => todoSeriesTitleElement;
 
     public VisualElement todoSeriesTitleElement = new LabelVisual()
@@ -176,49 +155,72 @@ public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithView
         }
     };
 
-    public Axis[] TodoYAxis 
+    public Axis[] TodoXAxis
     {
         get
         {
-            if (todoYAxes is not null)
+            if (field is not null)
             {
-                return todoYAxes;
+                return field;
             }
 
-            var monthSpan = TimeSpan.FromDays(3.5);
+            var newValue = DefaultLiveChart.GetDatetimeAxis(
+                LocalizationManager.Instance["DatetimeRange"].ToString(),
+                dateTime => dateTime.ToString("   dd-MMM   "));
 
-            Axis newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Duration"].ToString(),
+            newValue.LabelsAlignment = Align.Middle;
+            newValue.LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8);
+            newValue.Position = AxisPosition.Start;
+            newValue.Padding = new(5, 0);
+            newValue.MinStep = TimeSpan.FromDays(3.5).TotalMinutes;
+
+            field = [newValue];
+            return field;
+        }
+    }
+    
+    public Axis[] TodoYAxis
+    {
+        get
+        {
+            if (field is not null)
+            {
+                return field;
+            }
+
+            var halfDaySpan = TimeSpan.FromDays(1);
+            var newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Duration"].ToString(),
                 value => TimeConverterService.Instance.GetStringFromTimeSpan(TimeSpan.FromMinutes(value)));
 
             newValue.LabelsAlignment = Align.Start;
-            newValue.MinStep = monthSpan.TotalMinutes;
-            //newValue.UnitWidth = TimeSpan.TicksPerDay;
+            newValue.MinStep = halfDaySpan.TotalMinutes;
             newValue.NamePadding = new(5, 0);
 
-            todoYAxes = [newValue];
-            return todoYAxes;
+            field = [newValue];
+            return field;
         }
     }
 
-    private Axis[] todoYAxes;
-
-    public Axis[] FinanceYAxis => financeYAxes;
-
-    private Axis[] financeYAxes =
-    [
-        new()
+    public Axis[] FinanceYAxis
+    {
+        get
         {
-            Labeler = value => Math.Round(value, 2).ToString("0.##"),
-            LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8)
+            if (field is not null)
             {
-                //SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
-            },
-            CrosshairLabelsBackground = SKColors.DarkOrange.AsLvcColor(),
-            CrosshairLabelsPaint = new SolidColorPaint(SKColors.DarkRed, 1),
-            CrosshairPaint = new SolidColorPaint(SKColors.DarkOrange, 1),
-            CrosshairSnapEnabled = true,
+                return field;
+            }
+
+            var newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Sum"].ToString(),
+                value => Math.Round(value, 2).ToString("0.##", CultureInfo.InvariantCulture));
+            
+            newValue.CrosshairLabelsBackground = SKColors.DarkOrange.AsLvcColor();
+            newValue.CrosshairLabelsPaint = new SolidColorPaint(SKColors.DarkRed, 1);
+            newValue.CrosshairPaint = new SolidColorPaint(SKColors.DarkOrange, 1);
+            
+            field = [newValue];
+            return field;
         }
-    ];
+    }
 
     private static readonly IList<string> financeXAxesLabelsList = new List<string>();
     public Axis[] FinanceXAxis => financeXAxes;
@@ -229,34 +231,15 @@ public sealed partial class DashboardPage : ResponsiveUserControl, IPageWithView
         {
             MinStep = 1,
             ForceStepToMin = true,
-            
+
             Labeler = index => index >= financeXAxesLabelsList.Count || index < 0
                 ? string.Empty
                 : financeXAxesLabelsList[(int)index],
             LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8)
             {
-               // SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
+                // SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
             },
             Name = LocalizationManager.Instance["FinanceType"].ToString(),
-            LabelsAlignment = Align.Middle,
-            Position = AxisPosition.Start,
-            Padding = new Padding(5, 0),
-        }
-    ];
-
-    private static readonly IList<string> todoXAxesLabelsList = new List<string>();
-    public Axis[] TodoXAxis => todoXAxes;
-
-    private Axis[] todoXAxes =
-    [
-        new Axis
-        {
-            Labeler = index => index >= todoXAxesLabelsList.Count || index < 0 ? string.Empty : todoXAxesLabelsList[(int)index],
-            LabelsPaint = new SolidColorPaint(SKColors.Wheat, 8)
-            {
-                //SKTypeface = SKTypeface.FromFamilyName("Noto", SKFontStyleWeight.Bold, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright)
-            },
-            Name = LocalizationManager.Instance["DatetimeRange"].ToString(),
             LabelsAlignment = Align.Middle,
             Position = AxisPosition.Start,
             Padding = new Padding(5, 0),

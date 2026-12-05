@@ -371,21 +371,13 @@
                                 Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TitlebarNotificationState, Mode=OneWay, Converter={x:Static myControls:AppTitleBar.NotificationStateToBackgroundConverter}}"
                                 Classes="CommandButton"
                                 Content="&#xE182;"
+                                Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=NotificationFlyoutPopupCommand}"
                                 WindowDecorationProperties.ElementRole="User"
                                 FontFamily="{StaticResource SymbolThemeFontFamily}">
 
                                 <SplitButton.Resources>
                                     <x:Double x:Key="SplitButtonSecondaryButtonSize">24</x:Double>
                                 </SplitButton.Resources>
-
-                                <Interaction.Behaviors>
-                                    <EventTriggerBehavior EventName="Tapped">
-                                        <ChangePropertyAction
-                                            PropertyName="IsOpen"
-                                            TargetObject="{Binding #PART_NotificationsFlyoutPopup, Mode=OneWay}"
-                                            Value="{Binding !#PART_NotificationsFlyoutPopup.IsOpen, Mode=OneWay}" />
-                                    </EventTriggerBehavior>
-                                </Interaction.Behaviors>
 
                                 <SplitButton.Flyout>
                                     <MenuFlyout Placement="Bottom">
@@ -401,24 +393,6 @@
                                     </MenuFlyout>
                                 </SplitButton.Flyout>
                             </SplitButton>
-
-                            <!--
-                            <myControls:FontIconButton
-                                Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TitlebarNotificationState, Mode=OneWay, Converter={x:Static myControls:AppTitleBar.NotificationStateToBackgroundConverter}}"
-                                Classes="CommandButton"
-                                Content="{StaticResource NotificationsButtonGlyph}"
-                                Margin="0,0,0,0"
-                                x:Name="notificationFlyoutPopupButton">
-                                <Interaction.Behaviors>
-                                    <EventTriggerBehavior EventName="Click">
-                                        <ChangePropertyAction
-                                            PropertyName="IsOpen"
-                                            TargetObject="{Binding #PART_NotificationsFlyoutPopup, Mode=OneWay}"
-                                            Value="{Binding !#PART_NotificationsFlyoutPopup.IsOpen, Mode=OneWay}" />
-                                    </EventTriggerBehavior>
-                                </Interaction.Behaviors>
-                            </myControls:FontIconButton>
-                            -->
 
                             <TextBlock
                                 Padding="3,-5,3,0"

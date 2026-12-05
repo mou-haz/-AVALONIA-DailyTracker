@@ -46,20 +46,17 @@ public sealed partial class TodoPage : ResponsiveUserControl, IPageWithViewModel
     public VisualElement TitleElement => titleElement ??=
         DefaultLiveChart.GetTitleVisual(LocalizationManager.Instance["DurationPerMonthForTodosGroups"].ToString());
 
-    private Axis[]? _yAxes;
-
     public Axis[] YAxis
     {
         get
         {
-            if (_yAxes is not null)
+            if (field is not null)
             {
-                return _yAxes;
+                return field;
             }
 
             var monthSpan = TimeSpan.FromDays(3.5);
-
-            Axis newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Duration"].ToString(),
+            var newValue = DefaultLiveChart.GetDoubleAxis(LocalizationManager.Instance["Duration"].ToString(),
                 value => TimeConverterService.Instance.GetStringFromTimeSpan(TimeSpan.FromMinutes(value)));
 
             newValue.LabelsAlignment = Align.Start;
@@ -67,30 +64,28 @@ public sealed partial class TodoPage : ResponsiveUserControl, IPageWithViewModel
             //newValue.UnitWidth = TimeSpan.TicksPerDay;
             newValue.NamePadding = new(5, 0);
 
-            _yAxes = [newValue];
-            return _yAxes;
+            field = [newValue];
+            return field;
         }
     }
-
-    private Axis[]? _xAxes;
 
     public Axis[] XAxis
     {
         get
         {
-            if (_xAxes is not null)
+            if (field is not null)
             {
-                return _xAxes;
+                return field;
             }
 
             Axis newValue = DefaultLiveChart.GetDatetimeAxis(
                 LocalizationManager.Instance["DatetimeRange"].ToString(),
-                dateTime => dateTime.ToString("MMM - yy"));
+                dateTime => dateTime.ToString("   MMM-yy   "));
 
             newValue.NamePadding = new(0, 5);
 
-            _xAxes = [newValue];
-            return _xAxes;
+            field = [newValue];
+            return field;
         }
     }
 
