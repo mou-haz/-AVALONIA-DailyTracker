@@ -4,7 +4,8 @@
     xmlns:liveChartsCore="clr-namespace:LiveChartsCore;assembly=LiveChartsCore"
     xmlns:local="using:DailyTracker"
     xmlns:myControls="using:DailyTracker.Controls"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="clr-namespace:DailyTracker.Views">
 
     <DataTemplate x:DataType="liveChartsCore:ISeries" x:Key="DefaultSeriesLegendTemplate">
         <myControls:CustomLegendControl SeriesContext="{Binding}" />
@@ -16,32 +17,52 @@
 
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
+        
+        <Setter Property="Margin" Value="0,5,5,0" />
+
+        <Setter Property="Command" Value="{x:Static views:MainView.ShowFullChartCommand}" />
 
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="myControls:LiveChartWrapper">
-                    <DockPanel
+                    <Grid
+                        Margin="{TemplateBinding Margin}"
+                        Background="{TemplateBinding Background}"
+                        Opacity="{TemplateBinding Opacity}"
                         HorizontalAlignment="Stretch"
-                        LastChildFill="True"
                         VerticalAlignment="Stretch">
-                        <ScrollViewer
-                            DockPanel.Dock="{Binding LegendPositionAdjusted, RelativeSource={RelativeSource TemplatedParent}}"
-                            HorizontalAlignment="Center"
-                            HorizontalContentAlignment="Center"
-                            HorizontalScrollBarVisibility="Auto"
-                            Padding="5"
-                            VerticalAlignment="Center"
-                            VerticalContentAlignment="Center"
-                            VerticalScrollBarVisibility="Auto">
-                            <ItemsControl
-                                ItemTemplate="{Binding LegendTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DefaultSeriesLegendTemplate}}"
-                                ItemsSource="{Binding Series, RelativeSource={RelativeSource TemplatedParent}}"
-                                Name="legendsPanel" />
-                        </ScrollViewer>
+                        
+                        <Button
+                            Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Command, Mode=OneWay}"
+                            CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Background="Gray"
+                            Content="{local:FontIcon Glyph=&#xE740;}" 
+                            ZIndex="99999"/>
 
-                        <ContentControl Content="{TemplateBinding WrappedChart}" />
-                    </DockPanel>
+                        <DockPanel
+                            HorizontalAlignment="Stretch"
+                            LastChildFill="True"
+                            VerticalAlignment="Stretch">
+                            <ScrollViewer
+                                DockPanel.Dock="{Binding LegendPositionAdjusted, RelativeSource={RelativeSource TemplatedParent}}"
+                                HorizontalAlignment="Center"
+                                HorizontalContentAlignment="Center"
+                                HorizontalScrollBarVisibility="Auto"
+                                Padding="5"
+                                VerticalAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                VerticalScrollBarVisibility="Auto">
+                                <ItemsControl
+                                    ItemTemplate="{Binding LegendTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DefaultSeriesLegendTemplate}}"
+                                    ItemsSource="{Binding Series, RelativeSource={RelativeSource TemplatedParent}}"
+                                    x:Name="legendsPanel" />
+                            </ScrollViewer>
 
+                            <ContentControl Content="{TemplateBinding WrappedChart}" />
+                        </DockPanel>
+                    </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

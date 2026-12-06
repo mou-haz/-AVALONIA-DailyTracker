@@ -25,7 +25,7 @@ public sealed partial class TodoDetailsTemplateControl : BaseCustomDetails
     {
         mainGrid.ColumnDefinitions = ColumnDefinitions.Parse("*");
 
-        scroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
+        scroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
         scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
 
         Grid.SetRowSpan(informationPanel, 1);

@@ -13,7 +13,7 @@
     xmlns:myControls="using:DailyTracker.Controls"
     xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:utilities="clr-namespace:DailyTracker.Presentation.Utilities">
+    x:Name="root">
 
     <UserControl.Resources>
         <SolidColorBrush Color="#FF373737" x:Key="defaultTreeGridBorderBrush" />
@@ -59,6 +59,11 @@
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
 
+        <Style Selector=":is(myControls|SubItemsContainerBase)">
+            <Setter Property="Classes.IsMini"
+                    Value="{Binding Source={StaticResource LayoutState}, Path=(local:LayoutState).IsMini, Mode=OneWay}" />
+        </Style>
+
         <Style Selector="myControls|DataGridListControl">
             <Setter Property="Classes.IsMini"
                     Value="{Binding Source={StaticResource LayoutState}, Path=(local:LayoutState).IsMini, Mode=OneWay}" />
@@ -83,7 +88,32 @@
             BarHeight="45"
             VerticalAlignment="Top"
             x:Name="titleBar" />
+        <myControls:LiveChartWrapper
+            Grid.Row="2"
+            Background="{DynamicResource SolidBackgroundFillColorBase}"
+            Margin="0"
+            VerticalAlignment="Stretch"
+            Command="{Binding #root.HideFullChartCommand, Mode=OneTime}"
+            ZIndex="999"
+            RenderTransform="{Binding Source={StaticResource LayoutState}, Path=(local:LayoutState).IsMini, Converter={x:Static views:MainView.IsMiniToTransformConverter}, Mode=OneWay}"
+            IsVisible="False"
+            x:Name="FullScreenChart">
+    
+            <myControls:LiveChartWrapper.Width>
+                <MultiBinding Converter="{x:Static views:MainView.ConditionalWidthConverter}">
+                    <Binding Path="#mainFrame.Bounds" Mode="OneWay" />
+                    <Binding Source="{StaticResource LayoutState}" Path="(local:LayoutState).IsMini" Mode="OneWay" />
+                </MultiBinding>
+            </myControls:LiveChartWrapper.Width>
 
+            <myControls:LiveChartWrapper.Height>
+                <MultiBinding Converter="{x:Static views:MainView.ConditionalHeightConverter}">
+                    <Binding Path="#mainFrame.Bounds" Mode="OneWay" />
+                    <Binding Source="{StaticResource LayoutState}" Path="(local:LayoutState).IsMini" Mode="OneWay" />
+                </MultiBinding>
+            </myControls:LiveChartWrapper.Height>
+        </myControls:LiveChartWrapper>
+        
         <fluControls:Frame
             Grid.Row="2"
             CacheSize="0"

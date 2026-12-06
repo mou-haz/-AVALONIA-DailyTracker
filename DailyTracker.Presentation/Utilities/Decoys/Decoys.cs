@@ -63,10 +63,10 @@ internal static class Decoys
         DecoyCommonServices);
 
     internal static FinanceDetailsViewModel DecoyFinanceDetailsViewModel = new(new FinanceDetailsViewModelArgs(
-        new DetailsViewModelConstructorArg<FinanceEntity>(DecoyCommonServices, null),
+        new DetailsViewModelWithExtendedSuggestionsCtorArg<FinanceEntity>(DecoyCommonServices, null),
         null,
         null));
-    internal static TodoDetailsViewModel DecoyTodoDetailsViewModel = new(new DetailsViewModelConstructorArg<TodoEntity>(DecoyCommonServices, null));
+    internal static TodoDetailsViewModel DecoyTodoDetailsViewModel = new(new DetailsViewModelWithExtendedSuggestionsCtorArg<TodoEntity>(DecoyCommonServices, null));
     internal static DecoyAuxillaryViewModel DecoyAuxillaryViewModel = new(DecoyCommonServices);
 
     /*

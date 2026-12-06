@@ -98,4 +98,11 @@ public partial class SubItemsContainerBase : TemplatedControl
             items.Move(index, 0);
         }
     }
+
+
+    private static readonly GridLength MiniWidth = new GridLength(100);
+    private static readonly GridLength NormalWidth = new GridLength(150);
+
+    public static readonly FuncValueConverter<bool, GridLength> LayoutStateToWidthConverter =
+        new FuncValueConverter<bool, GridLength>(isMini => isMini ? MiniWidth : NormalWidth);
 }

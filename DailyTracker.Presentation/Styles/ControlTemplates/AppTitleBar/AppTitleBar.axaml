@@ -10,7 +10,8 @@
     xmlns:views="clr-namespace:DailyTracker.Views"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:backgroundTimers="clr-namespace:DailyTracker.Base.Application.BackgroundTimers;assembly=BuildBase.Application"
-    xmlns:timer="clr-namespace:DailyTracker.MVVM.TitleBar.ObservableTimer;assembly=DailyTracker.MVVM">
+    xmlns:timer="clr-namespace:DailyTracker.MVVM.TitleBar.ObservableTimer;assembly=DailyTracker.MVVM"
+    xmlns:vm="clr-namespace:DailyTracker.MVVM.TitleBar;assembly=DailyTracker.MVVM">
 
     <Design.PreviewWith>
         <Border Padding="20" Width="500">
@@ -367,6 +368,7 @@
                                 MinWidth="65"
                                 Padding="0"
                                 HorizontalContentAlignment="Center"
+                                DataContext="{Binding RelativeSource={RelativeSource AncestorType=myControls:AppTitleBar}, Path=ViewModel, Mode=OneWay}"
                                 Foreground="{DynamicResource TextFillColorInverseBrush}"
                                 Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.TitlebarNotificationState, Mode=OneWay, Converter={x:Static myControls:AppTitleBar.NotificationStateToBackgroundConverter}}"
                                 Classes="CommandButton"
@@ -380,9 +382,9 @@
                                 </SplitButton.Resources>
 
                                 <SplitButton.Flyout>
-                                    <MenuFlyout Placement="Bottom">
+                                    <MenuFlyout Placement="Bottom" x:DataType="vm:TitlebarViewModel">
                                         <MenuItem
-                                            Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ViewModel.AddQuickReminderCommand, Mode=OneWay}"
+                                            Command="{Binding Path=AddQuickReminderCommand, Mode=OneWay}"
                                             Header="{dailyTracker:Localize Key=AddQuickReminder}"
                                             Foreground="{DynamicResource TextBoxForegroundThemeBrush}"
                                             HotKey="Ctrl+A">

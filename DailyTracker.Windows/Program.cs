@@ -93,7 +93,7 @@ class Program
                     WinApi.HandlePowerMsg(msg, param);
                     return IntPtr.Zero;
                 });
-                mainWindow.Activated += OnMainWindowActivated;
+                //mainWindow.Activated += OnMainWindowActivated;
                 mainWindow.PropertyChanged += OnMainWindowPropertyChanged;
             }
         };
@@ -182,6 +182,11 @@ class Program
             {
                 double_clicked = true;
                 window.Activate();
+                (Avalonia.Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
+                    ?.MainWindow = window;
+                window.Show();
+                window.WindowState = WindowState.Maximized;
+                TrayIcon?.RemoveTaskbarIcon();
             }
         };
 

@@ -30,11 +30,25 @@
                                        DockPanel.Dock="Top"
                                        Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Title, Mode=OneWay}" />
 
-                            <Border Padding="5"
-                                    Height="43"
+                            <Border Padding="1"
                                     DockPanel.Dock="Top">
                                 <Grid ColumnSpacing="3"
-                                      ColumnDefinitions="40,40,*,150,40,40">
+                                      RowSpacing="2"
+                                      x:Name="rootGrid">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="40" MaxWidth="40" />
+                                        <ColumnDefinition Width="40" MaxWidth="40" />
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="40" MaxWidth="40" />
+                                        <ColumnDefinition Width="40" MaxWidth="40" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="34" MaxHeight="43" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
 
                                     <Grid.Styles>
                                         <!-- Checked Default -->
@@ -85,6 +99,7 @@
                                     <Button
                                         Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DeleteCommand}"
                                         CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=#productsView.SelectedItems, Mode=OneWay}"
+                                        Grid.Row="0"
                                         Grid.Column="1"
                                         HorizontalAlignment="Stretch"
                                         Padding="2"
@@ -96,13 +111,17 @@
                                         </Interaction.Behaviors>
                                     </Button>
 
-                                    <TextBox Grid.Column="2"
+                                    <TextBox Grid.Row="0"
+                                             Grid.Column="2"
                                              HorizontalAlignment="Stretch"
                                              PlaceholderText="{local:Localize Key=Search}"
                                              Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ContainHelper.Search, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                              x:Name="productGridSearch" />
 
-                                    <Border Grid.Column="3"
+                                    <Border Grid.Row="0"
+                                            Grid.Column="3"
+                                            MinWidth="95"
+                                            x:Name="SortRegion"
                                             Background="Transparent"
                                             CornerRadius="{DynamicResource ControlCornerRadius}">
                                         <Grid Height="32"
@@ -138,7 +157,8 @@
                                         </Grid>
                                     </Border>
 
-                                    <ToggleButton Grid.Column="4"
+                                    <ToggleButton Grid.Row="0"
+                                                  Grid.Column="4"
                                                   HorizontalAlignment="Stretch"
                                                   Padding="2"
                                                   VerticalAlignment="Stretch"
@@ -153,6 +173,7 @@
 
                                     <Button
                                         Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ClearCommand}"
+                                        Grid.Row="0"
                                         Grid.Column="5"
                                         HorizontalAlignment="Stretch"
                                         Padding="2"
@@ -165,6 +186,7 @@
                                     </Button>
                                 </Grid>
                             </Border>
+
                             <ListBox x:Name="productsView"
                                      ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SubItems, Mode=OneWay}"
                                      MinHeight="170"
@@ -204,10 +226,23 @@
                             </ListBox>
                         </DockPanel>
                     </Border>
-
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+
+        <Style Selector="^.IsMini">
+            <Style Selector="^ TextBox#productGridSearch">
+                <Setter Property="Grid.Row" Value="1" />
+                <Setter Property="Grid.Column" Value="0" />
+                <Setter Property="Grid.ColumnSpan" Value="3" />
+            </Style>
+
+            <Style Selector="^ Border#SortRegion">
+                <Setter Property="Grid.Row" Value="1" />
+                <Setter Property="Grid.Column" Value="3" />
+                <Setter Property="Grid.ColumnSpan" Value="3" />
+            </Style>
+        </Style>
     </ControlTheme>
 
 </ResourceDictionary>

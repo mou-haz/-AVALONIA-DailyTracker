@@ -348,7 +348,7 @@
                                                             <Interaction.Behaviors>
                                                                 <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
                                                                     BoundPropertyName="Name"
-                                                                    SuggestionSource="{Binding #todoDetailsTemplateRoot.DataContext, Mode=OneWay}" />
+                                                                    SuggestionSource="{Binding #todoDetailsTemplateRoot.SuggestionsSource, Mode=OneWay}" />
                                                             </Interaction.Behaviors>
                                                         </myControls:CustomAutoCompleteBox>
 
@@ -432,7 +432,7 @@
                                                         <Interaction.Behaviors>
                                                             <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
                                                                 BoundPropertyName="Name"
-                                                                SuggestionSource="{Binding #todoDetailsTemplateRoot.DataContext, Mode=OneWay}" />
+                                                                SuggestionSource="{Binding #todoDetailsTemplateRoot.SuggestionsSource, Mode=OneWay}" />
                                                         </Interaction.Behaviors>
                                                     </myControls:CustomAutoCompleteBox>
                                                 </HeaderedContentControl>

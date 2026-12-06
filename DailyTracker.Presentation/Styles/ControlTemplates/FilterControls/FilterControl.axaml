@@ -9,7 +9,8 @@
     xmlns:filterCriteriaItem="clr-namespace:DailyTracker.Base.Application.Filtering.FilterCriteriaItems;assembly=BuildBase.Application"
     xmlns:propertyExtensions1="clr-namespace:DailyTracker.MVVM.Base.Filtering.PropertyExtensions;assembly=BuildBase.MVVM"
     xmlns:behaviours="clr-namespace:DailyTracker.Behaviours"
-    xmlns:filtering="clr-namespace:DailyTracker.MVVM.Base.Filtering;assembly=BuildBase.MVVM">
+    xmlns:filtering="clr-namespace:DailyTracker.MVVM.Base.Filtering;assembly=BuildBase.MVVM"
+    xmlns:dailyTracker="clr-namespace:DailyTracker">
 
     <Design.PreviewWith>
         <Border Padding="20" Width="550">
@@ -108,6 +109,11 @@
                                         HorizontalAlignment="Stretch"
                                         LastChildFill="True"
                                         VerticalAlignment="Stretch">
+                                        <HyperlinkButton DockPanel.Dock="Left"
+                                                         Content="{dailyTracker:Localize Key=Extend}"
+                                                         IsVisible="{Binding HasOptionalExtension, Mode=OneWay}"
+                                                         Command="{Binding UseOptionalExtensionCommand, Mode=OneWay}"/>
+                                        
                                         <ComboBox
                                             DockPanel.Dock="Left"
                                             IsVisible="{Binding PossibleExtensions, Mode=OneWay, Converter={StaticResource NonEmptyListConverter}}"

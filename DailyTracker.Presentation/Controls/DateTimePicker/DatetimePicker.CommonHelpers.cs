@@ -29,7 +29,7 @@ public sealed partial class DateTimePicker
         }
 
         var reference = source[index];
-        while (index < maxIndex && source[index + 1] == reference)
+        while (index < maxIndex &&  (source[index + 1] == reference /*|| !char.IsLetter(source[index + 1])*/))
         {
             index++;
         }

@@ -11,7 +11,7 @@ public sealed partial class NotificationDetailsTemplateControl : BaseCustomDetai
     {
         mainGrid.ColumnDefinitions = ColumnDefinitions.Parse("*");
 
-        scroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
+        scroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
         scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
 
         Grid.SetColumn(settingsPanel, 0);

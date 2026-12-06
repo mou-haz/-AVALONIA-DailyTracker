@@ -2,6 +2,7 @@
 using DailyTracker.Base.Application.Charting.ChartingView.Series;
 using DailyTracker.Base.Domain.Common.Extensions.ObjectExtensions;
 using LiveChartsCore.SkiaSharpView.Avalonia;
+using Visual = Avalonia.Visual;
 
 namespace DailyTracker.Controls;
 
@@ -30,6 +31,19 @@ public partial class LiveChartWrapper : TemplatedControl
             await GenerateSeries().ConfigureAwait(false);
         }*/
     }
+
+    #region Command
+
+    public static readonly StyledProperty<ICommand> CommandProperty =
+        AvaloniaProperty.Register<LiveChartWrapper, ICommand>(nameof(Command));
+
+    public ICommand Command
+    {
+        get => GetValue(CommandProperty);
+        set => SetValue(CommandProperty, value);
+    }
+
+    #endregion
 
     #region LegendTemplate
 

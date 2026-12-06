@@ -402,7 +402,7 @@
                                                                 <Interaction.Behaviors>
                                                                     <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
                                                                         BoundPropertyName="Name"
-                                                                        SuggestionSource="{Binding #root.DataContext, Mode=OneWay}" />
+                                                                        SuggestionSource="{Binding #root.SuggestionsSource, Mode=OneWay}" />
                                                                 </Interaction.Behaviors>
                                                             </myControls:CustomAutoCompleteBox>
 
@@ -500,7 +500,7 @@
                                                         <Interaction.Behaviors>
                                                             <styles:CustomAutoCompleteBoxWithSelectionCommandSuggestionSource
                                                                 BoundPropertyName="Name"
-                                                                SuggestionSource="{Binding #root.DataContext, Mode=OneWay}" />
+                                                                SuggestionSource="{Binding #root.SuggestionsSource, Mode=OneWay}" />
                                                             <styles:AutoSuggestBoxIsTextFromSuggestionsBehavior
                                                                 SetIsTextFromSuggestionCommand="{Binding SetNameHasHistoryCommand, Mode=OneWay}" />
                                                         </Interaction.Behaviors>

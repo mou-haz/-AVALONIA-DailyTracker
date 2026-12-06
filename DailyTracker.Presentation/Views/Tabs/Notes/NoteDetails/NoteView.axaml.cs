@@ -22,14 +22,9 @@ public sealed partial class NoteView : DetailsPageWithAuxillarySupport<NoteModel
 
     public NoteView()
     {
+        NotepointsGridState = new SubItemsContainerWithExpanderStateHolder();
         InitializeComponent();
     }
-
-    public static FuncValueConverter<int, GridLength> CountToGridLengthConverter = new(
-        notepointsCount => notepointsCount > 0 ? new GridLength(1, GridUnitType.Star) : new GridLength(0));
-
-    public static FuncValueConverter<int, bool> CountToBoolVisibleConverter = new(
-        notepointsCount => notepointsCount > 0);
 
     public static FuncValueConverter<bool, VerticalAlignment> ChartPanelAlignmentConverter = new(
         condition => condition switch

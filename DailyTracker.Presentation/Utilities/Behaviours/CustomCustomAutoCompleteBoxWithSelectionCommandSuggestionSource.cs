@@ -86,6 +86,11 @@ public sealed class CustomAutoCompleteBoxWithSelectionCommandSuggestionSource : 
 
     private void OnSuggestionChosen(object? sender, SuggestionChoosenArgs e)
     {
+        if (e.SelectedItem is null)
+        {
+            return;
+        }
+        
         AssociatedObject.Text = e.SelectedItem?.ToString();
         SelectPropertyCommand?.TryExecute(BoundPropertyName);
     }

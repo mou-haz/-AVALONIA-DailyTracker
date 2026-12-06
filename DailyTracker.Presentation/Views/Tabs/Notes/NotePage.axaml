@@ -34,6 +34,7 @@
                 ItemClickCommand="{Binding NavigationItemClickCommand, Mode=OneWay}"
                 ItemsSource="{Binding NavigationItems, Mode=OneWay}"
                 ItemsTemplate="{StaticResource DefaultNavigationItemTileTemplate}"
+                Classes="Compact"
                 x:Name="navigationTiles"
                 Orientation="Horizontal" />
             

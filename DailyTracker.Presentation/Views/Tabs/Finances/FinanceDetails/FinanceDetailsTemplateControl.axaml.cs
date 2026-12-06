@@ -27,7 +27,7 @@ public sealed partial class FinanceDetailsTemplateControl : BaseCustomDetails
     {
         mainGrid.ColumnDefinitions = ColumnDefinitions.Parse("*");
 
-        scroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
+        scroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
         scroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
 
         Grid.SetRowSpan(informationPanel, 1);
@@ -51,29 +51,7 @@ public sealed partial class FinanceDetailsTemplateControl : BaseCustomDetails
         Grid.SetColumn(datesAndProductsPanel, 2);
         Grid.SetRow(datesAndProductsPanel, 0);
         Grid.SetRowSpan(datesAndProductsPanel, 3);
-        
+
         ProductsContainer.MaxHeight = double.PositiveInfinity;
     }
-    
-    private Expander? _currentExpanded;
-
-    private void OnProductItemExpanding(object sender, CancelRoutedEventArgs args)
-    {
-        if (_currentExpanded == sender)
-        {
-            return;
-        }
-
-        _currentExpanded?.IsExpanded = false;
-        _currentExpanded = sender as Expander;
-    }
-
-    private void OnProductItemCollapsed(object sender, RoutedEventArgs args)
-    {
-        if ((sender as Expander)?.DataContext is ProductModel model)
-        {
-            model.ValidateAllProperties();
-        }
-    }
-
 }
