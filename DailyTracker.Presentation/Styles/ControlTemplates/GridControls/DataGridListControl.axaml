@@ -54,10 +54,13 @@
                                     </ToggleButton>
 
                                     <DropDownButton
-                                        Grid.Row="0" Grid.Column="1" CornerRadius="9"
-                                        DataContext="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel, Mode=OneWay}"
+                                        Grid.Row="0" Grid.Column="1" 
+                                        CornerRadius="9"
                                         DockPanel.Dock="Left"
                                         Foreground="OrangeRed"
+                                        MinHeight="35"
+                                        FontSize="16"
+                                        DataContext="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel, Mode=OneWay}"
                                         IsEnabled="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.SelectedItem, Mode=OneWay, Converter={StaticResource NonNullConverter}}"
                                         IsVisible="{Binding RelativeSource={RelativeSource AncestorType=myControls:DataGridListControl}, Path=ViewModel.EnableNavigateToItem, Mode=OneWay}"
                                         Margin="5,0,0,0"
